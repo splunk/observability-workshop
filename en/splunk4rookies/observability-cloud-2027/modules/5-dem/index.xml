@@ -22,7 +22,6 @@
 &lt;li&gt;Select the &lt;strong&gt;[NAME OF WORKSHOP]-store&lt;/strong&gt; link above the &lt;strong&gt;Page Views / JavaScript Errors&lt;/strong&gt; chart to open the application view.&lt;/li&gt;
 &lt;li&gt;On the &lt;strong&gt;UX Metrics&lt;/strong&gt; tab, find the three &lt;strong&gt;Core Web Vitals&lt;/strong&gt; charts.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;!-- TODO screenshot: RUM application view, UX Metrics tab, with the three Core Web Vitals charts visible --&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
  &lt;img src="../images/rum-web-vitals.webp" alt="Core Web Vitals in the RUM application view" loading="lazy" decoding="async"&gt;
@@ -101,7 +100,7 @@ The dashboard is two rows. The top row is the synthetic test — always on, alwa
 Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts pick up everyone's test without being edited.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Uptime | `synthetics.run.uptime.percent` | Single value chart, with our detector linked to it |
 | Failed runs | `synthetics.run.count` | Filter `failed:true` |
 | Run duration | `synthetics.run.duration.time.ms` | Mean aggregation, display units milliseconds |
@@ -114,7 +113,7 @@ Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts
 Filter these to our environment and application, the same way we filtered the RUM Overview on page 1.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Page views | `rum.page_view.count` | Traffic context — a metric that only makes sense next to the others |
 | JavaScript errors | `rum.client_error.count` | All RUM errors carry the dimension `sf_error=true` |
 | Checkout duration P75 | `rum.workflow.time.ns.p75` | Scoped to the `PlaceOrder` workflow |

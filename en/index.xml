@@ -704,6 +704,16 @@ requests.&lt;/p&gt;
  &lt;span class="heading-text"&gt;2. Install Splunk OTel using Helm&lt;/span&gt;
  &lt;a class="heading-anchor" href="#2-install-splunk-otel-using-helm" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Install the Splunk OpenTelemetry Collector&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
 &lt;p&gt;Install the OpenTelemetry Collector using the Splunk Helm chart. First, add the Splunk Helm chart repository and update:&lt;/p&gt;</description></item><item><title>Enable Evaluators on the Agent Stream</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/ai/3-splunk-agent-observability/6-enable-metrics/1-enable-evaluators/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/ai/3-splunk-agent-observability/6-enable-metrics/1-enable-evaluators/</guid><description>&lt;p&gt;Evaluators are configured on the &lt;strong&gt;agent stream&lt;/strong&gt;, so every new trace that lands is scored
 automatically. You&amp;rsquo;ll turn on a set of out-of-the-box evaluators that matter for a healthcare
 assistant.&lt;/p&gt;
@@ -1329,7 +1339,12 @@ The healthcare assistant is pre-loaded under &lt;code&gt;~/workshop/healthcare-a
 &lt;ul&gt;
 &lt;li&gt;In Splunk Observability Cloud from the main menu, select &lt;strong&gt;Digital Experience (1)&lt;/strong&gt;, then select &lt;strong&gt;Synthetics tests (2)&lt;/strong&gt;. This opens the list of configured synthetic tests.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;img src="../images/get-to-synth.webp" alt="Open Synthetics tests from the Digital Experience menu" style="display:block; width:auto; max-width:70%; max-height:300px; margin:1rem auto;"&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/get-to-synth.webp" alt="Open Synthetics tests from the Digital Experience menu" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;Earlier in the workshop, &lt;strong&gt;RUM&lt;/strong&gt; and &lt;strong&gt;APM&lt;/strong&gt; showed that users were experiencing failures during the &lt;em&gt;PlaceOrder&lt;/em&gt; interaction. Let’s see whether the scheduled synthetic test detected the same problem.&lt;/p&gt;</description></item><item><title>1. Synthetics Dashboard</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-short/6-synthetics/1-synthetics-dashboard/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-short/6-synthetics/1-synthetics-dashboard/</guid><description>&lt;section class="exercise"&gt;
@@ -1440,7 +1455,6 @@ infrastructure and APM monitoring alone.&lt;/p&gt;</description></item><item><ti
 &lt;li&gt;Select the &lt;strong&gt;[NAME OF WORKSHOP]-store&lt;/strong&gt; link above the &lt;strong&gt;Page Views / JavaScript Errors&lt;/strong&gt; chart to open the application view.&lt;/li&gt;
 &lt;li&gt;On the &lt;strong&gt;UX Metrics&lt;/strong&gt; tab, find the three &lt;strong&gt;Core Web Vitals&lt;/strong&gt; charts.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;!-- TODO screenshot: RUM application view, UX Metrics tab, with the three Core Web Vitals charts visible --&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
  &lt;img src="../images/rum-web-vitals.webp" alt="Core Web Vitals in the RUM application view" loading="lazy" decoding="async"&gt;
@@ -5773,10 +5787,20 @@ timing, and the nesting of each step.&lt;/p&gt;
 &lt;p&gt;Because the travel planner is a LangGraph workflow, you don&amp;rsquo;t need to edit every node. Instead,
 pass a single callback in the run config when the compiled graph is streamed. Splunk Agent Observability then records
 one trace per request, with a nested LLM span for each agent node (coordinator, flight, hotel,
-activity, and synthesizer).&lt;/p&gt;</description></item><item><title>Apache OTel Receiver</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</guid><description>&lt;h2 id="1-review-otel-receiver-for-phpapache"&gt;
- &lt;span class="heading-text"&gt;1. Review OTel receiver for PHP/Apache&lt;/span&gt;
- &lt;a class="heading-anchor" href="#1-review-otel-receiver-for-phpapache" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+activity, and synthesizer).&lt;/p&gt;</description></item><item><title>Apache OTel Receiver</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</guid><description>&lt;h2 id="1-review-otel-receiver-for-apache"&gt;
+ &lt;span class="heading-text"&gt;1. Review OTel receiver for Apache&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-review-otel-receiver-for-apache" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Inspect the Apache receiver configuration&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
 &lt;p&gt;Inspect the YAML file &lt;code&gt;~/workshop/k3s/otel-apache.yaml&lt;/code&gt; and validate the contents using the following command:&lt;/p&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
@@ -5784,7 +5808,7 @@ activity, and synthesizer).&lt;/p&gt;</description></item><item><title>Apache OT
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat ~/workshop/k3s/otel-apache.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;This file contains the configuration for the OpenTelemetry agent to monitor the PHP/Apache deployment.&lt;/p&gt;
+ &lt;/div&gt;&lt;p&gt;This file contains the configuration for the OpenTelemetry agent to monitor the Apache deployment:&lt;/p&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;yaml&lt;/span&gt;&lt;/span&gt;
@@ -5798,14 +5822,18 @@ activity, and synthesizer).&lt;/p&gt;</description></item><item><title>Apache OT
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;apache&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;rule&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;type == &amp;#34;port&amp;#34; &amp;amp;&amp;amp; pod.name matches &amp;#34;apache&amp;#34; &amp;amp;&amp;amp; port == 80&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;config&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;endpoint&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;http://php-apache-svc.apache.svc.cluster.local/server-status?auto&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;endpoint&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;http://apache-hpa-svc.apache.svc.cluster.local/server-status?auto&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;extraDimensions&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;service.name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;php-apache&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;h2 id="2--observation-rules-in-the-opentelemetry-config"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;service.name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;apache-hpa&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;h2 id="2-observation-rules-in-the-opentelemetry-config"&gt;
  &lt;span class="heading-text"&gt;2. Observation Rules in the OpenTelemetry config&lt;/span&gt;
- &lt;a class="heading-anchor" href="#2--observation-rules-in-the-opentelemetry-config" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+ &lt;a class="heading-anchor" href="#2-observation-rules-in-the-opentelemetry-config" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;The above file contains an observation rule for Apache using the OTel &lt;code&gt;receiver_creator&lt;/code&gt;. This receiver can instantiate other receivers at runtime based on whether observed endpoints match a configured rule.&lt;/p&gt;</description></item><item><title>APM Span</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/5-traces/3-spans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/5-traces/3-spans/</guid><description>&lt;p&gt;While we examine our spans, let&amp;rsquo;s look at several out-of-the-box features that you get &lt;strong&gt;without code modifications&lt;/strong&gt; when using &lt;strong&gt;automatic discovery and configuration&lt;/strong&gt; on top of tracing:&lt;/p&gt;
+&lt;p&gt;The file above contains an observation rule for Apache using the OTel &lt;code&gt;receiver_creator&lt;/code&gt;. This receiver can instantiate other receivers at runtime based on whether observed endpoints match a configured rule.&lt;/p&gt;</description></item><item><title>APM Span</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/5-traces/3-spans/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/5-traces/3-spans/</guid><description>&lt;p&gt;While we examine our spans, let&amp;rsquo;s look at several out-of-the-box features that you get &lt;strong&gt;without code modifications&lt;/strong&gt; when using &lt;strong&gt;automatic discovery and configuration&lt;/strong&gt; on top of tracing:&lt;/p&gt;
 &lt;p&gt;First, in the Waterfall Pane, make sure the &lt;code&gt;customers-service:SELECT petclinic&lt;/code&gt; or similar span is selected as shown in the screenshot below:&lt;/p&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
@@ -6244,11 +6272,11 @@ We can deploy the credit check service in our K8s cluster with the following com
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
 &lt;ol&gt;
-&lt;li&gt;Keep the search scope and investigation window from Step 2.&lt;/li&gt;
-&lt;li&gt;Select &lt;strong&gt;Add Filter → Keyword&lt;/strong&gt;, enter &lt;strong&gt;&lt;code&gt;order placed&lt;/code&gt;&lt;/strong&gt;, and select &lt;strong&gt;include&lt;/strong&gt;. Select &lt;strong&gt;Run search&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Open a row in the &lt;strong&gt;Logs table&lt;/strong&gt; and confirm that the &lt;code&gt;message&lt;/code&gt; field in its JSON body is &lt;code&gt;order placed&lt;/code&gt;.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;These completion events give you a consistent set of purchases to investigate.&lt;/p&gt;</description></item><item><title>Zero Configuration - Frontend Service</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</guid><description>&lt;h2 id="1-patching-the-frontend-service"&gt;
+&lt;li&gt;
+&lt;p&gt;Keep the search scope and investigation window from Step 2.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Select &lt;strong&gt;Add Filter → Keyword&lt;/strong&gt;, enter &lt;strong&gt;&lt;code&gt;order placed&lt;/code&gt;&lt;/strong&gt;, and select &lt;strong&gt;include&lt;/strong&gt;. Select &lt;strong&gt;Run search&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>Zero Configuration - Frontend Service</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</guid><description>&lt;h2 id="1-patching-the-frontend-service"&gt;
  &lt;span class="heading-text"&gt;1. Patching the Frontend service&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-patching-the-frontend-service" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -7640,19 +7668,28 @@ The first section is the selection header, where you can collapse the Pane via t
 &lt;p&gt;To use advanced features in &lt;strong&gt;Splunk Observability Cloud&lt;/strong&gt; such as &lt;strong&gt;Tag Spotlight&lt;/strong&gt;, we&amp;rsquo;ll need to first index one or more tags.&lt;/p&gt;
 &lt;p&gt;To do this, navigate to &lt;strong&gt;Settings&lt;/strong&gt; -&amp;gt; &lt;strong&gt;APM &amp;amp; RUM MetricSets&lt;/strong&gt; and ensure the &lt;strong&gt;APM&lt;/strong&gt; tab is selected.&lt;br&gt;
 Then click the &lt;strong&gt;Add MetricSet Configuration&lt;/strong&gt; drop-down and select &lt;strong&gt;Add Custom MetricSet&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;Let&amp;rsquo;s index the &lt;code&gt;credit.score.category&lt;/code&gt; tag by entering the following details (&lt;strong&gt;note&lt;/strong&gt;: since everyone in the workshop is using the same organization, the instructor will do this step on your behalf):&lt;/p&gt;</description></item><item><title>Deploy Apache</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/4-deploy-apache/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/4-deploy-apache/</guid><description>&lt;h2 id="1-review-phpapache-deployment-yaml"&gt;
- &lt;span class="heading-text"&gt;1. Review PHP/Apache deployment YAML&lt;/span&gt;
- &lt;a class="heading-anchor" href="#1-review-phpapache-deployment-yaml" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;p&gt;Let&amp;rsquo;s index the &lt;code&gt;credit.score.category&lt;/code&gt; tag by entering the following details (&lt;strong&gt;note&lt;/strong&gt;: since everyone in the workshop is using the same organization, the instructor will do this step on your behalf):&lt;/p&gt;</description></item><item><title>Deploy Apache</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/4-deploy-apache/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/4-deploy-apache/</guid><description>&lt;h2 id="1-review-apache-deployment-yaml"&gt;
+ &lt;span class="heading-text"&gt;1. Review Apache deployment YAML&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-review-apache-deployment-yaml" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Inspect the YAML file &lt;code&gt;~/workshop/k3s/php-apache.yaml&lt;/code&gt; and validate the contents using the following command:&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Inspect apache-hpa.yaml&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;Inspect the YAML file &lt;code&gt;~/workshop/k3s/apache-hpa.yaml&lt;/code&gt; and validate the contents using the following command:&lt;/p&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat ~/workshop/k3s/php-apache.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;This file contains the configuration for the PHP/Apache deployment and will create a new StatefulSet with a single replica of the PHP/Apache image.&lt;/p&gt;
-&lt;p&gt;A stateless application does not care which network it is using, and it does not need permanent storage. Examples of stateless apps may include web servers such as Apache, Nginx, or Tomcat.&lt;/p&gt;</description></item><item><title>Deploy the NVIDIA NIM Operator</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</guid><description>&lt;p&gt;The &lt;strong&gt;NVIDIA GPU Operator&lt;/strong&gt; is a Kubernetes Operator that automates the deployment, configuration,
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat ~/workshop/k3s/apache-hpa.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;This file defines a &lt;code&gt;StatefulSet&lt;/code&gt; with a single replica of the &lt;code&gt;ghcr.io/splunk/apache-hpa&lt;/code&gt; image (a lightweight Apache &lt;code&gt;httpd&lt;/code&gt; server with &lt;code&gt;mod_status&lt;/code&gt; enabled and a small Go CGI endpoint that burns CPU on each request) and a &lt;code&gt;Service&lt;/code&gt; exposing port 80.&lt;/p&gt;</description></item><item><title>Deploy the NVIDIA NIM Operator</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</guid><description>&lt;p&gt;The &lt;strong&gt;NVIDIA GPU Operator&lt;/strong&gt; is a Kubernetes Operator that automates the deployment, configuration,
 and management of all necessary NVIDIA software components to provision GPUs within a Kubernetes cluster.&lt;/p&gt;
 &lt;p&gt;The &lt;strong&gt;NVIDIA NIM Operator&lt;/strong&gt; is used to deploy LLMs in Kubernetes environments, such
 as the OpenShift cluster we created earlier in this workshop.&lt;/p&gt;
@@ -8677,12 +8714,26 @@ run the application:&lt;/p&gt;</description></item><item><title>Dockerize the Ap
 &lt;p&gt;&lt;em&gt;&amp;ldquo;Docker provides the ability to package and run an application in a loosely isolated environment
 called a container. The isolation and security lets you run many containers simultaneously on
 a given host. Containers are lightweight and contain everything needed to run the application,
-so you don&amp;rsquo;t need to rely on what&amp;rsquo;s installed on the host.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Fix PHP/Apache Issue</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/5-fix-apache/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/5-fix-apache/</guid><description>&lt;h2 id="1-kubernetes-resources"&gt;
+so you don&amp;rsquo;t need to rely on what&amp;rsquo;s installed on the host.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Fix Apache Issue</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/5-fix-apache/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/5-fix-apache/</guid><description>&lt;h2 id="1-kubernetes-resources"&gt;
  &lt;span class="heading-text"&gt;1. Kubernetes Resources&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-kubernetes-resources" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Especially in Production Kubernetes Clusters, CPU and Memory are considered precious resources. Cluster Operators will normally require you to specify the amount of CPU and Memory your Pod or Service will require in the deployment, so they can have the Cluster automatically manage on which Node(s) your solution will be placed.&lt;/p&gt;
-&lt;p&gt;You do this by placing a Resource section in the deployment of your application/Pod&lt;/p&gt;</description></item><item><title>5. Frustration Signals</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/9-dxa/5-frustration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/9-dxa/5-frustration/</guid><description>&lt;p&gt;Not every user interaction is intentional or successful. DXA tracks &lt;strong&gt;frustration signals&lt;/strong&gt; — behavioral indicators that suggest users are hitting friction — so teams can fix problems before they drive churn or support tickets.&lt;/p&gt;
+&lt;p&gt;Especially in production Kubernetes clusters, CPU and memory are precious resources. Cluster operators normally require you to specify the CPU and memory your Pod needs so the scheduler can place it on a Node with sufficient capacity.&lt;/p&gt;
+&lt;p&gt;You do this by adding a &lt;code&gt;resources&lt;/code&gt; section to the container specification:&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;yaml&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;resources&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;limits&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Maximum amount of CPU &amp;amp; memory for peak use&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;cpu&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;8&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Maximum of 8 CPU cores allowed at peak use&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;memory&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;6Mi&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Maximum allowed 6 MiB of memory&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;requests&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Expected amount of CPU &amp;amp; memory for normal use&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;cpu&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;6&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Requesting 6 CPU cores&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;memory&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;4Mi&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Requesting 4 MiB of memory&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;More information can be found here: &lt;a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener"&gt;&lt;strong&gt;Resource Management for Pods and Containers&lt;/strong&gt;&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;/p&gt;</description></item><item><title>5. Frustration Signals</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/9-dxa/5-frustration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/9-dxa/5-frustration/</guid><description>&lt;p&gt;Not every user interaction is intentional or successful. DXA tracks &lt;strong&gt;frustration signals&lt;/strong&gt; — behavioral indicators that suggest users are hitting friction — so teams can fix problems before they drive churn or support tickets.&lt;/p&gt;
 &lt;p&gt;Common frustration signals include &lt;strong&gt;rage clicks&lt;/strong&gt; (rapid repeated clicks), &lt;strong&gt;dead clicks&lt;/strong&gt; (clicks on non-interactive elements), and &lt;strong&gt;errors&lt;/strong&gt; during a session.&lt;/p&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
@@ -9068,10 +9119,8 @@ are some key differences to be aware of.&lt;/p&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
 &lt;ol&gt;
-&lt;li&gt;Return to the project &lt;strong&gt;Analyses&lt;/strong&gt; tab and open the &lt;strong&gt;&lt;code&gt;Homepage to Order Confirmation&lt;/code&gt;&lt;/strong&gt; funnel.&lt;/li&gt;
-&lt;li&gt;Confirm the chart is filtered to show &lt;strong&gt;All users&lt;/strong&gt;.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;This funnel tracks users from the homepage through shopping and checkout. Drop-off between steps is captured automatically based on the event definitions we reviewed earlier.&lt;/p&gt;</description></item><item><title>6. Create Detector</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/6-synthetics/6-create-detector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/6-synthetics/6-create-detector/</guid><description>&lt;section class="exercise"&gt;
+&lt;li&gt;
+&lt;p&gt;Return to the project &lt;strong&gt;Analyses&lt;/strong&gt; tab and open the &lt;strong&gt;&lt;code&gt;Homepage to Order Confirmation&lt;/code&gt;&lt;/strong&gt; funnel.&lt;/p&gt;</description></item><item><title>6. Create Detector</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/6-synthetics/6-create-detector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/6-synthetics/6-create-detector/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
@@ -9093,19 +9142,29 @@ Set &lt;strong&gt;Split by location (4)&lt;/strong&gt; to &lt;strong&gt;No&lt;/s
  &lt;a class="heading-anchor" href="#custom-attribution-custom-tags" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;To take a deeper look at this issue and make this much easier to debug we will implement Custom Attributes via OpenTelemetry Manual Instrumentation.&lt;/p&gt;
-&lt;p&gt;To speed up manual instrumentation in Java you can leverage OpenTelemetry Annotations, which automatically create a span around a method without modifying the actual code inside the method. This can be very valuable if you are working with an SRE that may have limited access to source code changes.&lt;/p&gt;</description></item><item><title>Deploy Load Generator</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</guid><description>&lt;p&gt;Now let&amp;rsquo;s apply some load against the &lt;code&gt;php-apache&lt;/code&gt; pod. To do this, you will need to start a different Pod to act as a client. The container within the client Pod runs in an infinite loop, sending HTTP GETs to the &lt;code&gt;php-apache&lt;/code&gt; service.&lt;/p&gt;
+&lt;p&gt;To speed up manual instrumentation in Java you can leverage OpenTelemetry Annotations, which automatically create a span around a method without modifying the actual code inside the method. This can be very valuable if you are working with an SRE that may have limited access to source code changes.&lt;/p&gt;</description></item><item><title>Deploy Load Generator</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</guid><description>&lt;p&gt;Now let&amp;rsquo;s apply load against the &lt;code&gt;apache-hpa&lt;/code&gt; pod. To do this, you will start a separate Pod to act as a client, running an infinite loop of HTTP &lt;code&gt;GET&lt;/code&gt; requests to the &lt;code&gt;apache-hpa-svc&lt;/code&gt; Service.&lt;/p&gt;
 &lt;h2 id="1-review-loadgen-yaml"&gt;
  &lt;span class="heading-text"&gt;1. Review loadgen YAML&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-review-loadgen-yaml" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Inspect the YAML file &lt;code&gt;~/workshop/k3s/loadgen.yaml&lt;/code&gt; and validate the contents using the following command:&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Inspect and deploy the load generator&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;Inspect &lt;code&gt;~/workshop/k3s/loadgen.yaml&lt;/code&gt;:&lt;/p&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat ~/workshop/k3s/loadgen.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;This file contains the configuration for the load generator and will create a new ReplicaSet with two replicas of the load generator image.&lt;/p&gt;</description></item><item><title>Edit test steps</title><link>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/6-edit-steps/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/6-edit-steps/</guid><description>&lt;p&gt;To edit the steps click on the &lt;button class="btn-inline" type="button"&gt;&lt;span&gt;&lt;ul&gt;
+ &lt;/div&gt;&lt;p&gt;This manifest creates a &lt;code&gt;ReplicaSet&lt;/code&gt; with two replicas of &lt;code&gt;busybox&lt;/code&gt;, each sending continuous HTTP requests to &lt;code&gt;apache-hpa-svc&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Edit test steps</title><link>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/6-edit-steps/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/6-edit-steps/</guid><description>&lt;p&gt;To edit the steps click on the &lt;button class="btn-inline" type="button"&gt;&lt;span&gt;&lt;ul&gt;
 &lt;li&gt;Edit steps or synthetic transactions&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/span&gt;&lt;/button&gt; button. From here, we are going to give meaningful names to each step.&lt;/p&gt;
@@ -9199,7 +9258,7 @@ The dashboard is two rows. The top row is the synthetic test — always on, alwa
 Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts pick up everyone's test without being edited.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Uptime | `synthetics.run.uptime.percent` | Single value chart, with our detector linked to it |
 | Failed runs | `synthetics.run.count` | Filter `failed:true` |
 | Run duration | `synthetics.run.duration.time.ms` | Mean aggregation, display units milliseconds |
@@ -9212,7 +9271,7 @@ Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts
 Filter these to our environment and application, the same way we filtered the RUM Overview on page 1.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Page views | `rum.page_view.count` | Traffic context — a metric that only makes sense next to the others |
 | JavaScript errors | `rum.client_error.count` | All RUM errors carry the dimension `sf_error=true` |
 | Checkout duration P75 | `rum.workflow.time.ns.p75` | Scoped to the `PlaceOrder` workflow |
@@ -9426,8 +9485,48 @@ accumulates tech debt.&lt;/p&gt;
  &lt;span class="heading-text"&gt;Organization-Wide Library Inventory&lt;/span&gt;
  &lt;a class="heading-anchor" href="#organization-wide-library-inventory" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h3&gt;
-&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;</description></item><item><title>Fixing Code</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/7-mttr-custom-tags/7-fixing-code/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/7-mttr-custom-tags/7-fixing-code/</guid><description>&lt;h2 id="finding-the-problem"&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Explore the Library Inventory&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ol&gt;
+&lt;li&gt;Navigate to &lt;strong&gt;APM → Application Security → Libraries&lt;/strong&gt;.
+&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/07-lib-inventory-sel.webp" alt="APM Application Security navigation highlighting the Libraries tab" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/li&gt;
+&lt;li&gt;Here, you will have a comprehensive catalog of all packages deployed across the instrumented application environments.&lt;/li&gt;
+&lt;li&gt;Observe libraries for vulnerability posture, CVSS, EPSS Risk Score, services and recommendations.&lt;/li&gt;
+&lt;li&gt;You can filter the applications by Library Type. This will highlight the various languages instrumented within your environment.
+&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/07a-lib-inventory.webp" alt="Organization-wide library inventory showing deployed packages, CVSS, EPSS Risk Score, and affected services" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/07b-lib-inventory.webp" alt="Library inventory filtered by library type" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/07c-lib-inventory.webp" alt="Library inventory showing additional instrumented languages and package risk posture" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;blockquote&gt;&lt;p&gt;&lt;em&gt;&amp;ldquo;This gives you the complete picture of what is running in your environment, who owns it and the risk level. It is also a useful view of legacy or unused libraries that still exist within your codebase that may need to be retired.&amp;rdquo;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Fixing Code</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/7-mttr-custom-tags/7-fixing-code/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/7-mttr-custom-tags/7-fixing-code/</guid><description>&lt;h2 id="finding-the-problem"&gt;
  &lt;span class="heading-text"&gt;Finding the Problem&lt;/span&gt;
  &lt;a class="heading-anchor" href="#finding-the-problem" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -9547,9 +9646,24 @@ as expected.&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; splunk-otel-collector-chart/splunk-otel-collector&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;Note: if you get an error that says &lt;code&gt;Missing variables&lt;/code&gt;, you&amp;rsquo;ll need to
 define your environment variables again. Add your participant number
-before running the following commands:&lt;/p&gt;</description></item><item><title>Setup Horizontal Pod Autoscaling (HPA)</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/7-setup-hpa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/7-setup-hpa/</guid><description>&lt;p&gt;In Kubernetes, a HorizontalPodAutoscaler automatically updates a workload resource (such as a Deployment or StatefulSet), to automatically scale the workload to match demand.&lt;/p&gt;
-&lt;p&gt;Horizontal scaling means that the response to increased load is to deploy more Pods. This is different from vertical scaling, which for Kubernetes would mean assigning more resources (for example: memory or CPU) to the Pods that are already running for the workload.&lt;/p&gt;
-&lt;p&gt;If the load decreases, and the number of Pods is above the configured minimum, the HorizontalPodAutoscaler instructs the workload resource (the Deployment, StatefulSet, or other similar resource) to scale back down.&lt;/p&gt;</description></item><item><title>Summary</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/6-lambda-kinesis/7-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/6-lambda-kinesis/7-summary/</guid><description>&lt;h2 id="before-you-go"&gt;
+before running the following commands:&lt;/p&gt;</description></item><item><title>Setup Horizontal Pod Autoscaling (HPA)</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/7-setup-hpa/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/1-hpa/7-setup-hpa/</guid><description>&lt;p&gt;In Kubernetes, a &lt;code&gt;HorizontalPodAutoscaler&lt;/code&gt; automatically updates a workload resource (such as a &lt;code&gt;Deployment&lt;/code&gt; or &lt;code&gt;StatefulSet&lt;/code&gt;) to scale the number of Pods to match demand.&lt;/p&gt;
+&lt;p&gt;Horizontal scaling responds to increased load by adding more Pods. This differs from vertical scaling, which assigns more CPU or memory to existing Pods.&lt;/p&gt;
+&lt;p&gt;When load decreases and the replica count is above &lt;code&gt;minReplicas&lt;/code&gt;, the HorizontalPodAutoscaler scales the workload back down.&lt;/p&gt;
+&lt;h2 id="1-setup-hpa"&gt;
+ &lt;span class="heading-text"&gt;1. Setup HPA&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-setup-hpa" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Inspect and apply hpa.yaml&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;Inspect &lt;code&gt;~/workshop/k3s/hpa.yaml&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Summary</title><link>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/6-lambda-kinesis/7-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/unsupported-field-workshops/6-lambda-kinesis/7-summary/</guid><description>&lt;h2 id="before-you-go"&gt;
  &lt;span class="heading-text"&gt;Before you Go&lt;/span&gt;
  &lt;a class="heading-anchor" href="#before-you-go" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -9618,7 +9732,7 @@ before running the following commands:&lt;/p&gt;</description></item><item><titl
 &lt;/ol&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="images/funnel-segment-comparison.webp" alt="Checkout funnel filtered by a user segment showing segment-specific drop-off rates" loading="lazy" decoding="async"&gt;
+ &lt;img src="../images/funnel-segment-comparison.webp" alt="Checkout funnel filtered by a user segment showing segment-specific drop-off rates" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
 &lt;/figure&gt;
 &lt;/p&gt;</description></item><item><title>View test results</title><link>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/7-view-test-results/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/scenarios/optimize-end-user-experiences/3-advanced-synthetics/7-view-test-results/</guid><description>&lt;p&gt;1. Click into a spike or failure in your test run results.&lt;/p&gt;
