@@ -28,7 +28,7 @@ Run duration is a good signal for *slow*. For *broken*, we use **Uptime**, becau
 * In **Alert details**:
 
   | Setting | Value | Why |
-  |---|---|---|
+  | --- | --- | --- |
   | **Trigger threshold** | `100` | Anything below a perfect run is a customer who could not buy |
   | **Orientation** | Below | Alert when uptime *drops* |
   | **Violates threshold** | `1` | Fire on the first failure, so we see it during the workshop |
@@ -69,7 +69,7 @@ Alerts from Synthetics detectors support **alert enrichment**, so the notificati
 Currently our detector watches the uptime of the whole checkout test. When creating detectors, think about what is the most useful, actionable, and easy to understand, and change the scope accordingly.
 
 | Detector scope | Alerts on | Typical use |
-|---|---|---|
+| --- | --- | --- |
 | **Test-level** | Metrics for the whole run: uptime, run count, run duration | "Checkout is down" — what we just built |
 | **Page-level** | Metrics for one page, scoped with `page_position` | "The product page LCP broke our 2.5 s budget" |
 | **Transaction-level** | Duration, requests, or size for one synthetic transaction | "The Checkout transaction breached its 8 s SLA" |

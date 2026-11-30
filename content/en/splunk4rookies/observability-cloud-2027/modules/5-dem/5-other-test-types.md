@@ -41,10 +41,11 @@ The storefront is serving pages perfectly well — it is only the payment step t
 
 {{% /exercise %}}
 Learn more in [Set up an uptime test](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/uptime-tests-for-port-and-http/set-up-an-uptime-test)
+
 ## When to use which test type
 
 | Test type | Answers | Use for |
-|---|---|---|---|
+| --- | --- | --- |
 | **Browser** | Can an end user complete this workflow, and how does it feel? | Revenue and conversion paths, logins, multi-step flows, anything running JavaScript |
 | **HTTP uptime** | Is this URL answering, and how fast? | Broad availability coverage across many endpoints |
 | **Port uptime** | Is this TCP or UDP port accepting connections? | Non-HTTP services: databases, mail, message brokers |
@@ -78,9 +79,10 @@ API tests can chain requests, saving a value from one response to use in the nex
 
 {{% /exercise %}}
 Learn more in [Set up an API test](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/api-tests-for-endpoints/set-up-an-api-test).
+
 ## Know before you go
 
 Keep these things in mind when you start testing your own application and endpoints.
 
-- **Bot protection.** Your site may block the synthetic testing agent, which is a sign your security controls are working. Allowlist the [public locations](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/advanced-test-configurations/public-locations) for your Observability Cloud realm, and check that your analytics tooling is configured to exclude synthetic traffic so it does not pollute your reporting.
-- **Anything not on the public internet.** Internal applications, pre-production environments, and endpoints behind a firewall can be reached with [private locations](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/advanced-test-configurations/private-locations) — a container you run on your own infrastructure that executes the tests from inside your network.
+* **Bot protection.** Your site may block the synthetic testing agent, which is a sign your security controls are working. Allowlist the [public locations](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/advanced-test-configurations/public-locations) for your Observability Cloud realm, and check that your analytics tooling is configured to exclude synthetic traffic so it does not pollute your reporting.
+* **Anything not on the public internet.** Internal applications, pre-production environments, and endpoints behind a firewall can be reached with [private locations](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/synthetic-monitoring/advanced-test-configurations/private-locations) — a container you run on your own infrastructure that executes the tests from inside your network.

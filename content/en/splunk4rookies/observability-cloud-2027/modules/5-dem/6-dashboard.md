@@ -30,7 +30,7 @@ The dashboard is two rows. The top row is the synthetic test — always on, alwa
 Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts pick up everyone's test without being edited.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Uptime | `synthetics.run.uptime.percent` | Single value chart, with our detector linked to it |
 | Failed runs | `synthetics.run.count` | Filter `failed:true` |
 | Run duration | `synthetics.run.duration.time.ms` | Mean aggregation, display units milliseconds |
@@ -43,7 +43,7 @@ Filter these on the custom property `workshop:[NAME OF WORKSHOP]`, so the charts
 Filter these to our environment and application, the same way we filtered the RUM Overview on page 1.
 
 | Chart | Metric | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Page views | `rum.page_view.count` | Traffic context — a metric that only makes sense next to the others |
 | JavaScript errors | `rum.client_error.count` | All RUM errors carry the dimension `sf_error=true` |
 | Checkout duration P75 | `rum.workflow.time.ns.p75` | Scoped to the `PlaceOrder` workflow |
@@ -58,7 +58,7 @@ Add a **text note** panel at the top left explaining what the dashboard is for a
 What does comparing Synthetic metrics to RUM help us understand? Here are some examples.
 
 | Pair these | Synthetic says | RUM says | Together they tell us |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Synthetic LCP vs. real user LCP | What the page does under controlled conditions | What customers on real devices and networks got | Whether a slowdown is our application or our customers' conditions. If the lab is fast and reality is slow, the problem could be related to the users' network, devices, or a scenario outside of our testing. |
 | `Checkout` synthetic transaction duration vs. Real User checkout workflow duration | How long a scripted workflow takes | How long real workflows take | Real users take longer to complete workflows for many reasons. If the synthetic transaction is still fast, we are providing the best possible starting point for users. If the synthetic transaction slows down, we need to address something on our side. |
 | Synthetic uptime vs. RUM Page Views | If the workflow is healthy | If users are attempting any workflows | Lack of RUM traffic doesn't mean we can't catch issues with critical user journeys. |

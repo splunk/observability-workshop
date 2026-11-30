@@ -20,19 +20,19 @@ All of us in this workshop test the same Astronomy Shop, so each of us needs to 
 
 {{% exercise title="Start a new browser test" %}}
 
-* From the main menu, select **Digital Experience**, then **Synthetic tests**.
-* Select {{% button style="blue" %}}Create new test{{% /button %}} and choose **Browser test**.
-* Set the configuration slider at the top of the page to **Advanced**. This reveals the custom properties and security settings we need.
-* In **Name**, enter:
+- From the main menu, select **Digital Experience**, then **Synthetic tests**.
+- Select {{% button style="blue" %}}Create new test{{% /button %}} and choose **Browser test**.
+- Set the configuration slider at the top of the page to **Advanced**. This reveals the custom properties and security settings we need.
+- In **Name**, enter:
 
   ```text
   [NAME OF WORKSHOP]-[YOUR INITIALS]-checkout
   ```
 
-* In **Custom properties**, add two key-value pairs:
+- In **Custom properties**, add two key-value pairs:
 
   | Key | Value |
-  |---|---|
+  | --- | --- |
   | `workshop` | `[NAME OF WORKSHOP]` |
   | `owner` | `[YOUR INITIALS]` |
 
@@ -42,21 +42,21 @@ All of us in this workshop test the same Astronomy Shop, so each of us needs to 
 {{% /exercise %}}
 
 {{< notice tip >}}
-Custom properties become dimensions on every metric the test produces, so later we can build one chart that covers every test tagged `workshop:[NAME OF WORKSHOP]` instead of editing the chart each time somebody adds a test. 
+Custom properties become dimensions on every metric the test produces, so later we can build one chart that covers every test tagged `workshop:[NAME OF WORKSHOP]` instead of editing the chart each time somebody adds a test.
 {{< /notice >}}
 
 ## Add the steps and transactions
 
 {{% exercise title="Script the checkout journey" %}}
 
-* Select {{% button style="grey" %}}Edit steps or synthetic transactions{{% /button %}}.
-* Create a synthetic transaction named **Browse**, and add these four steps to it.
-* Then create a second synthetic transaction named **Checkout**, and add the remaining three steps to it.
+- Select {{% button style="grey" %}}Edit steps or synthetic transactions{{% /button %}}.
+- Create a synthetic transaction named **Browse**, and add these four steps to it.
+- Then create a second synthetic transaction named **Checkout**, and add the remaining three steps to it.
 
 For every step that uses a selector, set **Selector type** to **CSS Path** and paste the value from the table into **Selector path**.
 
 | # | Transaction | Step name | Step type | Selector / value | Wait for navigation |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | Browse | Open the shop | **Go to URL** | `https://<YOUR SHOP URL>/` | — |
 | 2 | Browse | Products are on the page | **Assert element present** | `[data-cy="product-card"]` | — |
 | 3 | Browse | Open a product | **Click element** | `[data-cy="product-card"]` | Yes |
@@ -65,8 +65,8 @@ For every step that uses a selector, set **Selector type** to **CSS Path** and p
 | 6 | Checkout | Place the order | **Click element** | `[data-cy="checkout-place-order"]` | Yes |
 | 7 | Checkout | Order confirmed | **Assert text present**, using **contains** | `sent you a confirmation email` | — |
 
-* On steps 2, 4, and 7, set **Wait up to** `10000` ms so the assertion tolerates a slow page instead of failing on a race.
-* Leave the **device** at the default desktop viewport.
+- On steps 2, 4, and 7, set **Wait up to** `10000` ms so the assertion tolerates a slow page instead of failing on a race.
+- Leave the **device** at the default desktop viewport.
 
 <!-- TODO screenshot: Step editor showing the Browse and Checkout synthetic transactions with their named steps -->
 ![Step editor with Browse and Checkout transactions](../images/synth-steps.png)
@@ -100,14 +100,14 @@ The Astronomy Shop home page shows several products, and step 3 clicks the **fir
 
 In the **Details** section:
 
-* **Locations** — choose **one or two** public locations, ideally near us. More locations means more data, but in a shared workshop org it also means more noise for everyone.
-* **Frequency** — **5 minutes**. In production a revenue journey like this would typically run every 1 to 5 minutes.
-* **Auto retries** — leave **on**. A test that retries once before reporting a failure will not page us because of a single dropped packet.
-* **Round-robin scheduling** — leave **off**, so both locations run at every interval rather than alternating.
+- **Locations** — choose **one or two** public locations, ideally near us. More locations means more data, but in a shared workshop org it also means more noise for everyone.
+- **Frequency** — **5 minutes**. In production a revenue journey like this would typically run every 1 to 5 minutes.
+- **Auto retries** — leave **on**. A test that retries once before reporting a failure will not page us because of a single dropped packet.
+- **Round-robin scheduling** — leave **off**, so both locations run at every interval rather than alternating.
 
 In the **Security** section:
 
-* Leave **TLS/SSL validation** at its default. If the instructor says the workshop shop uses a self-signed certificate, turn it **off** — otherwise every run fails on the certificate before it ever reaches the checkout.
+- Leave **TLS/SSL validation** at its default. If the instructor says the workshop shop uses a self-signed certificate, turn it **off** — otherwise every run fails on the certificate before it ever reaches the checkout.
 
 {{% /exercise %}}
 
@@ -115,9 +115,9 @@ In the **Security** section:
 
 {{% exercise title="Try it before we trust it" %}}
 
-* Select {{% button style="grey" %}}Try now{{% /button %}}. The test runs immediately and shows us each step's result.
-* Work through any step that reports an error. The usual cause is a selector typo, or a missing **Wait for navigation** on a step that changes the page.
-* Once the **Browse** transaction completes successfully, select {{% button style="blue" %}}Create{{% /button %}}.
+- Select {{% button style="grey" %}}Try now{{% /button %}}. The test runs immediately and shows us each step's result.
+- Work through any step that reports an error. The usual cause is a selector typo, or a missing **Wait for navigation** on a step that changes the page.
+- Once the **Browse** transaction completes successfully, select {{% button style="blue" %}}Create{{% /button %}}.
 
 {{< quiz question="Your Try now run failed at step 7. Is your test broken?" >}}
 {{< quiz-option correct=true >}}No. If steps 1 through 6 passed, step 7 is catching the payment defect.{{< /quiz-option >}}

@@ -12,12 +12,12 @@ Checkout emits several messages while processing a purchase. Use its **`order pl
 2. Select **Add Filter → Keyword**, enter **`order placed`**, and select **include**. Select **Run search**.
 3. Open a row in the **Logs table** and confirm that the `message` field in its JSON body is `order placed`.
 
-These completion events give you a consistent set of purchases to investigate.
+    These completion events give you a consistent set of purchases to investigate.
 
 4. Locate **`app.order.amount.usd`** and **`app.order.amount.charged.usd`** in the JSON body or **Fields** list. These are the two fields you will add as columns in Step 4. Use the reference below to distinguish them from the native-currency amounts.
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | `app.order.id` | Identifies the order |
 | `app.order.currency` | The shopper's currency |
 | `app.order.amount` | Full order value in that currency |

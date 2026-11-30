@@ -21,7 +21,8 @@ Before the workshop begins, configure the Astronomy Shop’s feature flags:
 * Set **paymentFailure** to **50%**.
 
 This ensures that approximately half of the payment requests fail, producing the telemetry required for the workshop exercises.
-<img src="images/flagd-payment.webp" style="max-height: 160px; width: auto;">
+
+![Feature flag configuration with paymentFailure set to 50%](images/flagd-payment.webp)
 {{< /presenter >}}
 
 ## Introduction
@@ -31,15 +32,10 @@ Gain hands-on experience troubleshooting issues using Splunk Observability Cloud
 {{% notice title="Note" style="info" %}}
 Depending on where this workshop is run, the headers for the Splunk Observability suite may look different:
 
-<div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
-<div>
-
 * **Cisco Cloud Control** — a light (white) header
 * **Splunk Observability Cloud** — a dark header
 
-</div>
-<img src="images/headers.webp" alt="Cisco Cloud Control and Splunk Observability headers" style="max-width:320px; width:100%; height:auto;">
-</div>
+![Cisco Cloud Control and Splunk Observability headers](images/headers.webp)
 
 Use the left navigation and page titles to follow the steps. Ignore header color differences between your screen and the screenshots — this does not impact the workshop.
 {{% /notice %}}

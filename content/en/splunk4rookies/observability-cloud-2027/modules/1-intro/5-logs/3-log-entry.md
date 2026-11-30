@@ -16,6 +16,7 @@ You have narrowed the results to error logs from the selected trace. Now examine
 {{< quiz-option >}}The cart service ran out of memory.{{< /quiz-option >}}
 {{< quiz-option >}}The frontend failed to load its JavaScript.{{< /quiz-option >}}
 {{< quiz-feedback >}}
+
 * **The message reports that *ButtercupPayments* rejected an *invalid API token***.
 * **The development team should check the payment-provider credentials configured for version `v350.10`, correct or replace the invalid token, and verify that payment requests succeed afterward or rollback to `v350.9`**.
 {{< /quiz-feedback >}}
@@ -32,9 +33,9 @@ You have narrowed the results to error logs from the selected trace. Now examine
 **Investigation complete**  
 You have followed a slow checkout interaction in the Astronomy Shop from the browser to its underlying payment failure:
 
-- **RUM** revealed the poor user experience.
-- **APM** located the failing service and affected version.
-- **Logs** identified the invalid API token reported by the payment provider.
+* **RUM** revealed the poor user experience.
+* **APM** located the failing service and affected version.
+* **Logs** identified the invalid API token reported by the payment provider.
 
 Along the way, **Tag Spotlight** helped you identify patterns, while **Related Content** kept the investigation connected as you moved between traces and logs.
 

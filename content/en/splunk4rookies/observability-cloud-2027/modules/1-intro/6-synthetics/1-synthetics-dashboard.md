@@ -7,7 +7,7 @@ weight: 1
 
 * In Splunk Observability Cloud from the main menu, select **Digital Experience (1)**, then select **Synthetics tests (2)**. This opens the list of configured synthetic tests.
 
-<img src="../images/get-to-synth.webp" alt="Open Synthetics tests from the Digital Experience menu" style="display:block; width:auto; max-width:70%; max-height:300px; margin:1rem auto;">
+![Open Synthetics tests from the Digital Experience menu](../images/get-to-synth.webp)
 
 * Earlier in the workshop, **RUM** and **APM** showed that users were experiencing failures during the *PlaceOrder* interaction. Let’s see whether the scheduled synthetic test detected the same problem.
 

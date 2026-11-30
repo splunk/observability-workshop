@@ -12,7 +12,7 @@ See [Create and manage event definitions](https://help.splunk.com/en/splunk-obse
 DXA recognizes four event categories:
 
 | Category | Examples |
-|----------|----------|
+| ---------- | ---------- |
 | **Interaction** | Click, tap, rage click |
 | **Navigation** | Route change, document load, screen name change |
 | **Error** | JavaScript error, application crash |

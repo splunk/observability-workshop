@@ -11,14 +11,12 @@ Learn more in the [Introduction to Digital Experience Analytics](https://help.sp
 
 DXA organizes work into four building blocks:
 
-
-| Concept               | Purpose                                                                                                                                                                        |
+| Concept | Purpose |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Projects**          | Collaborative workspaces for a product or application                                                                                                                          |
+| **Projects** | Collaborative workspaces for a product or application |
 | **Event definitions** | Named user actions (clicks, navigation, errors) that power analyses. You can add custom event definitions in the DXA UI on top of what is already coming in from RUM sessions. |
-| **User segments**     | Groups of users based on attributes, behaviors, or session criteria                                                                                                            |
-| **Analyses**          | Visualizations — time series, conversion funnels, and journey maps                                                                                                             |
-
+| **User segments** | Groups of users based on attributes, behaviors, or session criteria |
+| **Analyses** | Visualizations — time series, conversion funnels, and journey maps |
 
 For more information about Projects in DXA, see [documentation on Projects in Digital Experience Analytics](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/digital-experience-analytics/set-up-digital-experience-analytics/projects-in-digital-experience-analytics).
 

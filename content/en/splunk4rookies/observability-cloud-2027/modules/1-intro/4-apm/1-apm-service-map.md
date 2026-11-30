@@ -9,7 +9,7 @@ You arrived here by selecting the `checkout:oteldemo.CheckoutService/PlaceOrder`
 
 Each circle represents a service, and the lines show how requests travel between services. The color of a circle indicates the service’s status. A *red* circle identifies the service where errors originate, while a *red* connection shows the path taken by failed requests.
 
-The panel on the right initially summarizes the selected business operation. When you select a service on the map, the panel updates to show metrics for that service, including requests, errors, latency, dependencies, traces, and endpoint performance. 
+The panel on the right initially summarizes the selected business operation. When you select a service on the map, the panel updates to show metrics for that service, including requests, errors, latency, dependencies, traces, and endpoint performance.
 
 {{% exercise title="Inspect payment service" %}}
 
