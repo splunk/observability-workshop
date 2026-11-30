@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: healthcare-assistant
-          image: ghcr.io/splunk/healthcare-assistant:app-with-controls-v4
+          image: ghcr.io/splunk/healthcare-assistant:app-with-controls-v5
           imagePullPolicy: Always
           ports:
             - containerPort: 8501
@@ -31,6 +31,8 @@ spec:
             - configMapRef:
                 name: splunk-agent-control-config
           env:
+            - name: AGENT_CONTROL_LLM_STEP_TYPE
+              value: "llm"
             - name: OPENAI_BASE_URL
               valueFrom:
                 secretKeyRef:

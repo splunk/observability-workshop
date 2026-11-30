@@ -52,9 +52,10 @@ the `AGENT_CONTROL` environment variables:
 Open the [requirements.txt](./requirements.txt) file for editing. Add the following packages: 
 
 ````
-agent-control-sdk[splunk-ao]>=7.10.0
-agent-control-evaluators>=7.10.0
-agent-control-evaluator-splunk-ao>=7.10.0
+agent-control-sdk[splunk-ao]==8.15.0
+agent-control-evaluators==8.15.0
+agent-control-evaluator-galileo==8.15.0
+agent-control-models==8.15.0
 ````
 
 ## Add Agent Control Code 
