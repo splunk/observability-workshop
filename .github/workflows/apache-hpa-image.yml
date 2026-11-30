@@ -1,0 +1,75 @@
+name: Build and publish apache-hpa image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workshop/k3s/apache-hpa/**'
+      - '.github/workflows/apache-hpa-image.yml'
+  pull_request:
+    paths:
+      - 'workshop/k3s/apache-hpa/**'
+      - '.github/workflows/apache-hpa-image.yml'
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: splunk/apache-hpa
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build local image
+        run: docker build -t apache-hpa:smoke workshop/k3s/apache-hpa
+
+      - name: Verify CPU-burn handler and mod_status
+        run: |
+          docker run -d --name apache-hpa-smoke -p 18080:80 --memory=32m --memory-swap=32m apache-hpa:smoke
+          sleep 2
+          curl -fsS http://127.0.0.1:18080/ | grep -q "OK!"
+          curl -fsS "http://127.0.0.1:18080/server-status?auto" | grep -q "ServerVersion:"
+          docker rm -f apache-hpa-smoke
+
+  publish:
+    needs: smoke-test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-qemu-action@v3
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-
+
+      - name: Build and push multi-arch image
+        uses: docker/build-push-action@v6
+        with:
+          context: workshop/k3s/apache-hpa
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

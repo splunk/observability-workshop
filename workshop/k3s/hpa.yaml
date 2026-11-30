@@ -1,7 +1,7 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: php-apache
+  name: apache-hpa
   namespace: apache
 spec:
   maxReplicas: 4
@@ -22,4 +22,4 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: php-apache
+    name: apache-hpa

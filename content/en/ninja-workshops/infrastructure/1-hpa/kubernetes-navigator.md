@@ -110,7 +110,7 @@ In navigators for Kubernetes, you can track dependent services and containers in
 
 ```yaml
 extraDimensions:
-  service.name: php-apache
+  service.name: apache-hpa
 ```
 
 The Navigator Sidebar will expand and a link to the discovered service will be added as seen in the image below:

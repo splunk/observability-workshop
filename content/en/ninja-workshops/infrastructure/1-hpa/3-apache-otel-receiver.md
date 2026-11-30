@@ -4,15 +4,17 @@ linkTitle: 3. Apache OTel Receiver
 weight: 3
 ---
 
-## 1. Review OTel receiver for PHP/Apache
+## 1. Review OTel receiver for Apache
+
+{{% exercise title="Inspect the Apache receiver configuration" %}}
 
 Inspect the YAML file `~/workshop/k3s/otel-apache.yaml` and validate the contents using the following command:
 
-``` bash
+```bash
 cat ~/workshop/k3s/otel-apache.yaml
 ```
 
-This file contains the configuration for the OpenTelemetry agent to monitor the PHP/Apache deployment.
+This file contains the configuration for the OpenTelemetry agent to monitor the Apache deployment:
 
 ```yaml
 agent:
@@ -23,26 +25,30 @@ agent:
           apache:
             rule: type == "port" && pod.name matches "apache" && port == 80
             config:
-              endpoint: http://php-apache-svc.apache.svc.cluster.local/server-status?auto
+              endpoint: http://apache-hpa-svc.apache.svc.cluster.local/server-status?auto
               extraDimensions:
-                service.name: php-apache
+                service.name: apache-hpa
 ```
 
-## 2.  Observation Rules in the OpenTelemetry config
+{{% /exercise %}}
 
-The above file contains an observation rule for Apache using the OTel `receiver_creator`. This receiver can instantiate other receivers at runtime based on whether observed endpoints match a configured rule.
+## 2. Observation Rules in the OpenTelemetry config
 
-The configured rules will be evaluated for each endpoint discovered. If the rule evaluates to true, then the receiver for that rule will be started as configured against the matched endpoint.
+The file above contains an observation rule for Apache using the OTel `receiver_creator`. This receiver can instantiate other receivers at runtime based on whether observed endpoints match a configured rule.
 
-In the file above we tell the OpenTelemetry agent to look for Pods that match the name `apache` and have port `80` open. Once found, the agent will configure an Apache receiver to read Apache metrics from the configured URL. Note, the K8s DNS-based URL in the above YAML for the service.
+The configured rules are evaluated for each endpoint discovered. If the rule evaluates to true, then the receiver for that rule is started as configured against the matched endpoint.
 
-To use the Apache configuration, you can upgrade the existing Splunk OpenTelemetry Collector Helm chart to use the `otel-apache.yaml` file with the following command:
+In this configuration, we tell the OpenTelemetry agent to look for Pods whose name matches `apache` and that expose port `80`. Once found, the agent starts an Apache receiver to scrape metrics from the configured Kubernetes DNS URL (`/server-status?auto`).
+
+{{% exercise title="Upgrade the Collector with the Apache receiver" %}}
+
+Upgrade the existing Splunk OpenTelemetry Collector Helm release to include `otel-apache.yaml`:
 
 {{< tabs >}}
 {{% tab title="Helm Upgrade" %}}
 
-``` bash
-helm upgrade splunk-otel-collector \
+```bash
+helm upgrade splunk-otel-collector --version {{< legacy-otel-version >}} \
 --set="splunkObservability.realm=$REALM" \
 --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
 --set="clusterName=$INSTANCE-k3s-cluster" \
@@ -57,10 +63,12 @@ splunk-otel-collector-chart/splunk-otel-collector \
 {{% /tab %}}
 {{< /tabs >}}
 
+{{% /exercise %}}
+
 {{% notice title="NOTE" style="info" %}}
 The **REVISION** number of the deployment has changed, which is a helpful way to keep track of your changes.
 
-``` text
+```text
 Release "splunk-otel-collector" has been upgraded. Happy Helming!
 NAME: splunk-otel-collector
 LAST DEPLOYED: Mon Nov  4 14:56:25 2024
@@ -78,30 +86,44 @@ Splunk OpenTelemetry Collector is installed and configured to send data to Splun
 
 ## 3. Kubernetes ConfigMaps
 
-A ConfigMap is an object in Kubernetes consisting of key-value pairs that can be injected into your application. With a ConfigMap, you can separate configuration from your Pods.
+A ConfigMap is an object in Kubernetes consisting of key-value pairs that can be injected into your application. With a ConfigMap, you can separate configuration from your Pods and avoid hardcoding non-sensitive configuration data.
 
-Using ConfigMap, you can prevent hardcoding configuration data. ConfigMaps are useful for storing and sharing non-sensitive, unencrypted configuration information.
+The OpenTelemetry collector uses ConfigMaps to store the configuration of the agent and the K8s Cluster receiver.
 
-The OpenTelemetry collector/agent uses ConfigMaps to store the configuration of the agent and the K8s Cluster receiver. You can/will always verify the current configuration of an agent after a change by running the following commands:
+{{% exercise title="Verify the updated ConfigMap" %}}
 
-``` bash
+List the ConfigMaps in the default namespace:
+
+```bash
 kubectl get cm
 ```
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-How many ConfigMaps are used by the collector?
-{{% /notice %}}
+{{< quiz question="How many ConfigMaps are created by the Splunk OpenTelemetry Collector chart?" >}}
+{{< quiz-option >}}One — a single shared ConfigMap for all collector pods.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}Two — one for the agent (otel-agent) and one for the K8s cluster receiver (otel-k8s-cluster-receiver).{{< /quiz-option >}}
+{{< quiz-option >}}None — configuration is passed only as command-line flags.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+The chart creates two collector ConfigMaps: `splunk-otel-collector-otel-agent` for the DaemonSet agent pods and `splunk-otel-collector-otel-k8s-cluster-receiver` for the cluster receiver pod.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-When you have a list of ConfigMaps from the namespace, select the one for the `otel-agent` and view it with the following command:
+Inspect the `otel-agent` ConfigMap in YAML format:
 
-``` bash
+```bash
 kubectl get cm splunk-otel-collector-otel-agent -o yaml
 ```
 
 {{% notice title="NOTE" style="info" %}}
-The option `-o yaml` will output the content of the ConfigMap in a readable YAML format.
+The option `-o yaml` outputs the content of the ConfigMap in a readable YAML format.
 {{% /notice %}}
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-Is the configuration from `otel-apache.yaml` visible in the ConfigMap for the collector agent?
-{{% /notice %}}
+{{< quiz question="Where does the configuration from otel-apache.yaml appear inside the otel-agent ConfigMap?" >}}
+{{< quiz-option correct=true >}}Under receivers.receiver_creator.receivers.apache, with the pod-matching rule and /server-status?auto endpoint.{{< /quiz-option >}}
+{{< quiz-option >}}Under exporters.apache, because it sends metrics to Apache.{{< /quiz-option >}}
+{{< quiz-option >}}It does not appear in the ConfigMap; Helm passes it directly to the Apache pod.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+The Helm upgrade merges `otel-apache.yaml` into the agent ConfigMap under `receivers.receiver_creator.receivers.apache`, so the agent automatically starts scraping `/server-status?auto` as soon as a matching Apache pod appears.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
+
+{{% /exercise %}}

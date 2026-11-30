@@ -14,6 +14,8 @@ Your workshop instance has been pre-configured with the correct **Access Token**
 
 ## 2. Install Splunk OTel using Helm
 
+{{% exercise title="Install the Splunk OpenTelemetry Collector" %}}
+
 Install the OpenTelemetry Collector using the Splunk Helm chart. First, add the Splunk Helm chart repository and update:
 
 {{< tabs >}}
@@ -40,12 +42,12 @@ Update Complete. ⎈Happy Helming!⎈
 {{% /tab %}}
 {{< /tabs >}}
 
-Install the OpenTelemetry Collector Helm with the following commands, do **NOT** edit this:
+Install the OpenTelemetry Collector Helm chart with the following command (do **NOT** edit this):
 
 {{< tabs >}}
 {{% tab title="helm install" %}}
 
-``` bash
+```bash
 helm install splunk-otel-collector --version {{< legacy-otel-version >}} \
 --set="splunkObservability.realm=$REALM" \
 --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
@@ -60,23 +62,27 @@ splunk-otel-collector-chart/splunk-otel-collector \
 {{% /tab %}}
 {{< /tabs >}}
 
+{{% /exercise %}}
+
 ## 3. Verify Deployment
 
-You can monitor the progress of the deployment by running `kubectl get pods` which should typically report that the new pods are up and running after about 30 seconds.
+{{% exercise title="Verify the Collector pods are running" %}}
+
+You can monitor the progress of the deployment by running `kubectl get pods`, which should typically report that the new pods are up and running after about 30 seconds.
 
 Ensure the status is reported as **Running** before continuing.
 
 {{< tabs >}}
 {{% tab title="kubectl get pods" %}}
 
-``` bash
+```bash
 kubectl get pods
 ```
 
 {{% /tab %}}
 {{% tab title="kubectl get pods Output" %}}
 
-``` text
+```text
 NAME                                                         READY   STATUS    RESTARTS   AGE
 splunk-otel-collector-agent-ks9jn                            1/1     Running   0          27s
 splunk-otel-collector-agent-lqs4j                            0/1     Running   0          27s
@@ -87,21 +93,23 @@ splunk-otel-collector-k8s-cluster-receiver-76bb6b555-7fhzj   0/1     Running   0
 {{% /tab %}}
 {{< /tabs >}}
 
-Use the label set by the `helm` install to tail logs (You will need to press `ctrl + c` to exit).
+Use the label set by the `helm` install to tail logs (press `ctrl + c` to exit):
 
 {{< tabs >}}
 {{% tab title="kubectl logs" %}}
 
-``` bash
+```bash
 kubectl logs -l app=splunk-otel-collector -f --container otel-collector
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-Or use the installed `k9s` terminal UI.
+Or use the installed `k9s` terminal UI:
 
 ![k9s](../images/k9s.webp)
+
+{{% /exercise %}}
 
 {{% notice title="Deleting a failed installation" style="warning" %}}
 If you make an error installing the Splunk OpenTelemetry Collector you can start over by deleting the installation using:
