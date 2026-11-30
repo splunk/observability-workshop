@@ -21,7 +21,7 @@ Our checkout test asserts that an order was confirmed, not that a button was cli
 ## Connecting signals to business outcomes
 
 | Signal | What the business calls it |
-|---|---|
+| --- | --- |
 | Synthetic uptime on a revenue journey | Lost orders per minute of downtime |
 | Synthetic transaction duration | Conversion rate and cart abandonment |
 | Core Web Vitals | Search ranking, bounce rate, customer satisfaction |

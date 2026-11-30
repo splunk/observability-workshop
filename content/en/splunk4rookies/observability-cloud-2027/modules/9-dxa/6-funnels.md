@@ -12,11 +12,11 @@ See [Analyses in Digital Experience Analytics](https://help.splunk.com/en/splunk
 1. Return to the project **Analyses** tab and open the **`Homepage to Order Confirmation`** funnel.
 2. Confirm the chart is filtered to show **All users**.
 
-This funnel tracks users from the homepage through shopping and checkout. Drop-off between steps is captured automatically based on the event definitions we reviewed earlier.
+    This funnel tracks users from the homepage through shopping and checkout. Drop-off between steps is captured automatically based on the event definitions we reviewed earlier.
 
-{{% notice title="Keep in mind" style="primary" icon="lightbulb" %}}
-Think about critical journeys in your own applications. How would you define the steps you want to monitor?
-{{% /notice %}}
+    {{% notice title="Keep in mind" style="primary" icon="lightbulb" %}}
+    Think about critical journeys in your own applications. How would you define the steps you want to monitor?
+    {{% /notice %}}
 
 3. Review the funnel visualization and click drop-off segments to view relevant user sessions.
 

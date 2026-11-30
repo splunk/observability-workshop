@@ -3,14 +3,14 @@ title: 5. Related Sessions
 weight: 5
 ---
 
-A **Related Session** or **User Session** represents one person’s activity in the application during a particular visit. Each session has a unique Session ID and contains a chronological timeline of the events captured by RUM. 
+A **Related Session** or **User Session** represents one person’s activity in the application during a particular visit. Each session has a unique Session ID and contains a chronological timeline of the events captured by RUM.
 
 The session view brings browser activity together in one place, including page visits, clicks, form submissions, custom workflows, JavaScript errors, network requests, and performance events. At the top of the page, the Session Timeline summarizes when these events occurred. The detailed list below shows their order, duration, and status.
 
 This view helps you move from an application-wide performance problem to the experience of an individual user. You can see what the user did, where delays or errors occurred, and—when a network request is connected to an APM trace—continue the investigation into the backend services that processed it.
 
 {{< notice >}}
-The session page may also provide a **Session Replay** option, which visually recreates the user’s interaction with the application. Session Replay is not covered in this exercise. Here, you’ll focus on the event timeline and use it to follow a slow checkout request from RUM into APM. 
+The session page may also provide a **Session Replay** option, which visually recreates the user’s interaction with the application. Session Replay is not covered in this exercise. Here, you’ll focus on the event timeline and use it to follow a slow checkout request from RUM into APM.
 {{< /notice >}}
 
 {{% exercise title="Investigate a Slow PlaceOrder Interaction" %}}
@@ -35,8 +35,7 @@ If the waterfall is long and hard to scan, keep only the events that matter for 
 * Locate the *PlaceOrder* custom section.
 * Review its **duration**. The length of the bar shows how long the workflow took to complete. A long bar confirms that this user experienced a slow checkout interaction.
 * Near the *PlaceOrder* Custom Event, locate the **Fetch (1)** event for the checkout request. Depending on the order of events in your session, it may appear immediately above or below *PlaceOrder*.  
-It should start with:
-  `POST https://<your-store>/api/checkout`.
+It should start with: `POST https://<your-store>/api/checkout`.
 
 ![RUM Session](../images/rum-waterfall-place-order.webp)
 
@@ -45,7 +44,7 @@ It should start with:
 
 ![RUM Session](../images/rum-performance.webp)
 
-* Review the services shown at the bottom of the summary. A red error indicator identifies a service containing one or more errors. In this example, errors are associated with services such as *checkout* or *payment* **(3)**. The exact services and order may differ in your session. 
+* Review the services shown at the bottom of the summary. A red error indicator identifies a service containing one or more errors. In this example, errors are associated with services such as *checkout* or *payment* **(3)**. The exact services and order may differ in your session.
 
 * Select the **Business Operation** (also called a business workflow) by clicking the blue link **(4)**. The name may be `PlaceOrder`, `checkout:oteldemo.CheckoutService/PlaceOrder`, or another label used in your environment — click the blue text next to **Business Operation**. This opens the APM Service Map, where you will investigate the backend services and their dependencies.
 

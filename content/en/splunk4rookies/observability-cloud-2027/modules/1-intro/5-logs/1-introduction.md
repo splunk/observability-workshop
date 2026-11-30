@@ -15,14 +15,14 @@ Even for a small application such as the **Astronomy Shop**, a single transactio
 
 Before continuing, let’s recap how the three pillars of observability have guided the investigation:
 
-|  Metrics                   | Traces                      |  Logs                      |
-| :-------:                  | :------:                    | :----:                     |
+| Metrics | Traces | Logs |
+| :-------: | :------: | :----: |
 | _**Do I have a problem?**_ | _**Where is the problem?**_ | _**What is the problem?**_ |
 
-* **Metrics** revealed the symptom. In **RUM**, the *PlaceOrder* duration showed that customers were experiencing slow checkout interactions.
+* **Metrics** revealed the symptom. In **RUM**, the _PlaceOrder_ duration showed that customers were experiencing slow checkout interactions.
 
-* **Traces** narrowed the investigation. Following a failing request into **APM** led us to the **payment** service. Comparing its versions showed that the errors were associated with *v350.10*, while *v350.9* completed requests successfully.
+* **Traces** narrowed the investigation. Following a failing request into **APM** led us to the **payment** service. Comparing its versions showed that the errors were associated with `v350.10`, while _v350.9_ completed requests successfully.
 
-* The **waterfall** exposed the failure. The affected request encountered **HTTP 401** errors and repeated *payment* attempts, contributing to the checkout delay. The span reported *“Invalid request,”* but that message alone did not explain why the request was rejected.
+* The **waterfall** exposed the failure. The affected request encountered **HTTP 401** errors and repeated _payment_ attempts, contributing to the checkout delay. The span reported `Invalid request`, but that message alone did not explain why the request was rejected.
 
 * **Logs** provide the next piece of evidence. Using **Related Content**, we opened the log records associated with the same trace. Now we’ll filter those records to uncover the details behind the payment failure.
