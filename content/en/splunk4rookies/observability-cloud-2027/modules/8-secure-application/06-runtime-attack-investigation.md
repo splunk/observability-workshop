@@ -13,34 +13,34 @@ Splunk's Runtime attack detection tells you *what is happening* in real-time - e
 
 > *"Shift from periodic scanning to runtime-aware threat detection."*
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Review the Attacks list" %}}
 
 1. From **APM → Application Security**, select the **Attacks** tab.
-![apm](../images/06-attack-nav.png)
+![APM Application Security navigation highlighting the Attacks tab](../images/06-attack-nav.webp)
 
 2. Review the attacks list. For each row, note:
     - **Attack type** - Classification of the exploit attempt
     - **CVE Reached** - How many CVE weaknesses are implicated
     - **Environment & Service** - Which entities in your stack are impacted
-![apm](../images/06-attack-view.png)
-{{% /notice %}}
+![Attacks list showing attack type, CVEs reached, environment, and affected service](../images/06-attack-view.webp)
+{{% /exercise %}}
 
 ### Investigate Attack Detail
 
 Having full context of the attack helps in actioning mitigation and remediation for it. It is important to know what kind of attack is active, where it is happening, what actions the bad actor has executed and what the vulnerable entry points are.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Investigate an attack detail" %}}
 
 1. Select one attack activity to open the detailed view.
-![apm](../images/06-attack-select.png)
+![Selecting an attack activity from the Attacks list to open its detail view](../images/06-attack-select.webp)
 
 2. Review forensic fields:
     - Attacked **service**, **environment**, and **CVE**
     - **Sequence of events** and actions performed
     - Specific **event** and **trigger**
     - **Vulnerable Method** - where in the code this vulnerability risk exists
-![apm](../images/06-attack-details.png)
-{{% /notice %}}
+![Attack detail view showing the attacked service, environment, CVE, sequence of events, trigger, and vulnerable method](../images/06-attack-details.webp)
+{{% /exercise %}}
 
 {{% notice title="Note" style="info" %}}
     - This is just a subset of available context to review. Take some time to review all the details shown in this detailed view.
@@ -51,14 +51,14 @@ Having full context of the attack helps in actioning mitigation and remediation 
 
 > *"Identifying exactly which line of code was accessed during this exploit shortens the loop from alert to remediation."*
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Inspect the stack trace" %}}
 
 1. Scroll to the **Stack Trace** attribute at the bottom of the attack detail.
-  ![apm](../images/06-attack-forensics-sel.png)
+  ![Stack Trace attribute at the bottom of the attack detail view](../images/06-attack-forensics-sel.webp)
 2. Expand the stack trace.
 3. Identify the frame and line reference for code accessed during the exploit.
-  ![apm](../images/06-attack-forensics.png)
-{{% /notice %}}
+  ![Expanded stack trace showing the frame and line of code accessed during the exploit](../images/06-attack-forensics.png)
+{{% /exercise %}}
 
 ### What you learned
 

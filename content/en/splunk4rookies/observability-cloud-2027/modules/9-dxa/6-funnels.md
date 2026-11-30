@@ -30,7 +30,7 @@ Funnels like this help teams monitor whether users succeed, troubleshoot where t
 {{< quiz-option >}}Between Add to cart and Place order.{{< /quiz-option >}}
 {{< quiz-option correct=true >}}Between Place order and Order confirmation.{{< /quiz-option >}}
 {{< quiz-feedback >}}
-Leaving from the homepage or a product page, or abandoning a cart, is relatively expected. A high drop-off between **Place order** and **Order confirmation** is alarming, because users who intend to buy should reach confirmation.
+Leaving from the homepage or a product page, or abandoning a cart, is relatively expected. A high drop-off between **Place order** and **Confirm Order** is alarming, because users who intend to buy should reach confirmation.
 {{< /quiz-feedback >}}
 {{< /quiz >}}
 
@@ -42,7 +42,7 @@ The most concerning segment is users who placed an order but never reached order
 
 {{% exercise title="Examine the drop-off" %}}
 
-1. On the **`Homepage to Order Confirmation`** funnel, click the drop-off segment between **Place order** and **Order confirmation**.
+1. On the **`Homepage to Order Confirmation`** funnel, click the drop-off segment between **Place order** and **Confirm Order**.
 2. Open a session replay from that segment. Pause, click events in the timeline, and scrub through the playback.
 
 {{< quiz question="What happened for the end user in the replay?" >}}

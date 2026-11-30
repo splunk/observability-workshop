@@ -2,7 +2,7 @@
 title: The Astronomy Shop
 linkTitle: 1. The Astronomy Shop
 weight: 1
-time: 10 minutes
+time: 5 minutes
 description: Explore the OpenTelemetry Demo application and generate telemetry data for the workshop modules.
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/1-intro/1-astronomy-shop/
@@ -16,7 +16,7 @@ aliases:
 > [!IMPORTANT]
 > The **Astronomy Shop** is the Splunk version of the OpenTelemetry Demo — a microservices e-commerce application fully instrumented with OpenTelemetry. It generates metrics, traces, and logs across multiple services written in different languages. The telemetry data you generate here will be used in whichever modules your trainer selects.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Explore the Astronomy Shop" %}}
 Your instructor will provide the URL for the Astronomy Shop.
 Explore and interact with the shop as a real customer would:
 
@@ -37,4 +37,4 @@ Some services in the Astronomy Shop have deliberately injected issues. You may h
 {{< /quiz-feedback >}}
 {{< /quiz >}}
 
-{{% /notice %}}
+{{% /exercise %}}

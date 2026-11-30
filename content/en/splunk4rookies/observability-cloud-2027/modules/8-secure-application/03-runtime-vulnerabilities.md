@@ -11,14 +11,14 @@ Splunk Secure Application discovers vulnerabilities **at runtime**, correlated t
 
 ### Accessing Vulnerabilities
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Open the Runtime Vulnerabilities list" %}}
 
 1. Navigate to the **Service map** → **Vulnerabilities Widget**
 2. Click on the **Runtime Vulnerabilities** label to open the Vulnerabilities list
 
-![apm](../images/03a-runtime-vuln-lbl.png)
+![Service Map Vulnerabilities widget highlighting the Runtime Vulnerabilities link](../images/03a-runtime-vuln-lbl.webp)
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ### Stakeholder Views
 
@@ -30,7 +30,7 @@ You will now see a list of vulnerabilities across the instrumented applications 
     - **Library** - vulnerable library identifier
     - **Status** - Triage states (e.g., Detected, Fixed, Ignored)
     - **Recommended action** - Remediation option for resolving the identified vulnerability
-![apm](../images/03a-runtime-vuln-lst.png)
+![Runtime Vulnerabilities list showing CVE ID, CVSS Score, EPSS Score, Library, Status, and Recommended action](../images/03a-runtime-vuln-lst.webp)
 
 > [!NOTE]
 > You can search for a specific CVE if you have the details. You can also sort the list of vulnerabilities by **CVSS Score** to review CVEs by severity **Critical, Medium or Low**.

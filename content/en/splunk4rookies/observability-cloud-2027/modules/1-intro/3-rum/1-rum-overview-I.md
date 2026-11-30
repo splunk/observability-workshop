@@ -2,7 +2,6 @@
 title: Open the RUM Overview
 linkTitle: 1. Open RUM Overview
 weight: 1
-time: 5 minutes
 ---
 
 In this exercise, you'll open the RUM Overview dashboard. The data here includes your own Astronomy Shop session and everyone else's. It captures the browsing and shopping everyone did in the Astronomy Shop earlier, now surfaced as real user metrics like page views, errors, and load performance. This is your chance to see your own session through the lens of Real User Monitoring.

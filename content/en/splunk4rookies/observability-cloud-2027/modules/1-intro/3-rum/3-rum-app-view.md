@@ -1,7 +1,6 @@
 ---
 title: 3. Application View
 weight: 3
-time: 8 minutes
 ---
 
 {{% exercise title="Explore the RUM dashboard" %}}
