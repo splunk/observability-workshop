@@ -13,7 +13,7 @@ Start with a clear scope so that every comparison refers to the same application
 3. In the time picker, select **Custom → Absolute** and enter the investigation window provided by your instructor. Check the displayed timezone, then select **Apply**. Keep this window unchanged while comparing results.
 4. Remove any trace ID, severity, or other filters left over from an earlier investigation.
 5. Select **Add Filter → Fields**, search for `deployment.environment`, select the field, enter your workshop environment, and select **include**. Repeat for `service.name = checkout`.
-6. Select **Run search**. 
+6. Select **Run search**.
 
 {{% /exercise %}}
 

@@ -24,5 +24,3 @@ Notice that **401** also appears in the *exception* and *gRPC* breakdowns. This 
 {{< /quiz >}}
 {{% /exercise %}}
 The overview confirms that the **payment** service has recurring *authentication* failures, but it does not yet show what the affected requests have in common. To look for a pattern, select the **Tag Spotlight** tab **(3)**.
-
-

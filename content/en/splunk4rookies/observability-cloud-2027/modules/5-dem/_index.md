@@ -44,12 +44,12 @@ On it. I'll use RUM to figure out which journey matters most, then build a Synth
 
 In this hands-on module, we will:
 
-- **See real user pain** in Web Vitals, per-page metrics, and custom workflows to choose the journey worth testing
-- **Build a Synthetics browser test** for the checkout journey, with named steps and synthetic transactions
-- **Test on demand** and interpret uptime, availability, and transaction-level results
-- **Activate a detector** so a failing checkout pages you instead of surprising you
-- **Check out the other test types** — uptime, port, API, and SSL certificate tests
-- **Review a combined dashboard** that puts real user and synthetic signals side by side
+* **See real user pain** in Web Vitals, per-page metrics, and custom workflows to choose the journey worth testing
+* **Build a Synthetics browser test** for the checkout journey, with named steps and synthetic transactions
+* **Test on demand** and interpret uptime, availability, and transaction-level results
+* **Activate a detector** so a failing checkout pages you instead of surprising you
+* **Check out the other test types** — uptime, port, API, and SSL certificate tests
+* **Review a combined dashboard** that puts real user and synthetic signals side by side
 
 {{% notice title="What you need" style="info" %}}
 The Astronomy Shop URL for your workshop, and your Splunk Observability Cloud login. Your instructor will also give you the workshop name used to prefix test names.
