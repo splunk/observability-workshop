@@ -1,128 +1,113 @@
 ---
-title: Fix PHP/Apache Issue
-linkTitle: 5. Fix PHP/Apache Issue
+title: Fix Apache Issue
+linkTitle: 5. Fix Apache Issue
 weight: 5
 ---
+
 ## 1. Kubernetes Resources
 
-Especially in Production Kubernetes Clusters, CPU and Memory are considered precious resources.  Cluster Operators will normally require you to specify the amount of CPU and Memory your Pod or Service will require in the deployment, so they can have the Cluster automatically manage on which Node(s) your solution will be placed.
+Especially in production Kubernetes clusters, CPU and memory are precious resources. Cluster operators normally require you to specify the CPU and memory your Pod needs so the scheduler can place it on a Node with sufficient capacity.
 
-You do this by placing a Resource section in the deployment of your application/Pod
+You do this by adding a `resources` section to the container specification:
 
-**Example:**
-
-``` yaml
+```yaml
 resources:
-  limits:         # Maximum amount of CPU & memory for peek use
-    cpu: "8"      # Maximum of 8 cores of CPU allowed at for peek use
-    memory: "8Mi" # Maximum allowed 8Mb of memory
-  requests:       # Request are the expected amount of CPU & memory for normal use
-    cpu: "6"      # Requesting 4 cores of a CPU
-    memory: "4Mi" # Requesting 4Mb of memory
+  limits:         # Maximum amount of CPU & memory for peak use
+    cpu: "8"      # Maximum of 8 CPU cores allowed at peak use
+    memory: "6Mi" # Maximum allowed 6 MiB of memory
+  requests:       # Expected amount of CPU & memory for normal use
+    cpu: "6"      # Requesting 6 CPU cores
+    memory: "4Mi" # Requesting 4 MiB of memory
 ```
 
 More information can be found here: [**Resource Management for Pods and Containers**](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
-If your application or Pod will go over the limits set in your deployment, Kubernetes will kill and restart your Pod to protect the other applications on the Cluster.
+If a container exceeds its memory `limit`, Kubernetes terminates and restarts it (`OOMKilled`) to protect other workloads on the Node.
 
-Another scenario that you will run into is when there is not enough Memory or CPU on a Node. In that case, the Cluster will try to reschedule your Pod(s) on a different Node with more space.
+If there is not enough unallocated CPU or memory on any Node to satisfy a Pod's `requests`, the scheduler leaves the Pod in `Pending` state until capacity becomes available.
 
-If that fails, or if there is not enough space when you deploy your application, the Cluster will put your workload/deployment in schedule mode until there is enough room on any of the available Nodes to deploy the Pods according to their limits.
+## 2. Fix the CPU Request
 
-## 2. Fix PHP/Apache Deployment
+{{% exercise title="Lower the CPU request and limit" %}}
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
+Before making changes, check **Alerts & Detectors** in Splunk Observability Cloud to see which detector has fired for the `apache` namespace (you can also see this in Kubernetes Navigator and Log Observer).
 
-Before we start, let's check the current status of the PHP/Apache deployment. Under **Alerts & Detectors** which detector has fired? Where else can you find this information?
+Edit `~/workshop/k3s/apache-hpa.yaml` to reduce the CPU resources:
 
-{{% /notice %}}
-
-To fix the PHP/Apache StatefulSet, edit `~/workshop/k3s/php-apache.yaml` using the following commands to reduce the CPU resources:
-
-``` bash
-vim ~/workshop/k3s/php-apache.yaml
+```bash
+vim ~/workshop/k3s/apache-hpa.yaml
 ```
 
-Find the resources section and reduce the CPU limits to **1** and the CPU requests to **0.5**:
+Find the `resources` section and set the CPU limit to `1` and the CPU request to `0.5`:
 
-``` yaml
+```yaml
 resources:
   limits:
     cpu: "1"
-    memory: "8Mi"
+    memory: "6Mi"
   requests:
     cpu: "0.5"
     memory: "4Mi"
 ```
 
-Save the changes you have made. (Hint: Use `Esc` followed by `:wq!` to save your changes).
+Save the file (press `Esc`, then `:wq!`).
 
-Now, we must delete the existing StatefulSet and re-create it. StatefulSets are immutable, so we must delete the existing one and re-create it with the new changes.
+Apply the updated manifest — `spec.template` on a StatefulSet is mutable, so `kubectl apply` updates it directly using its `RollingUpdate` strategy:
 
-``` bash
-kubectl delete statefulset php-apache -n apache
+```bash
+kubectl apply -f ~/workshop/k3s/apache-hpa.yaml -n apache
 ```
 
-Now, deploy your changes:
+Validate the changes have been applied:
 
-``` bash
-kubectl apply -f ~/workshop/k3s/php-apache.yaml -n apache
+```bash
+kubectl describe statefulset apache-hpa -n apache
 ```
 
-## 3. Validate the changes
+Watch the pod status in your terminal (`kubectl get pods -n apache`) and in Splunk Observability Cloud.
 
-You can validate the changes have been applied by running the following command:
+{{< quiz question="After fixing the CPU request, why does the apache-hpa-0 pod fail to stay healthy?" >}}
+{{< quiz-option >}}The 0.5 CPU request is still too large for the node.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}The 6Mi memory limit is too low for Apache, so the container hits OOMKilled and enters CrashLoopBackOff.{{< /quiz-option >}}
+{{< quiz-option >}}The Apache Service is listening on the wrong port.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+Once the CPU request is lowered, the pod can be scheduled onto the node — only to immediately exceed its `6Mi` memory limit (`OOMKilled`), so it restarts repeatedly and Apache metrics drop out.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-``` bash
-kubectl describe statefulset php-apache -n apache
+{{% /exercise %}}
+
+## 3. Fix the Memory Limit
+
+{{% exercise title="Increase the memory request and limit" %}}
+
+Edit the StatefulSet live to give Apache enough memory to run under load:
+
+```bash
+kubectl edit statefulset apache-hpa -n apache
 ```
 
-Validate the Pod is now running in Splunk Observability Cloud.
+Update the `resources` section to match:
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-Is the **Apache Web Servers** dashboard showing any data now?
-
-**Tip:** Don't forget to use filters and time frames to narrow down your data.
-{{% /notice %}}
-
-Monitor the Apache web servers Navigator dashboard for a few minutes.
-
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-What is happening with the # Hosts reporting chart?
-{{% /notice %}}
-
-## 4. Fix the memory issue
-
-If you navigate back to the Apache dashboard, you will notice that metrics are no longer coming in. We have another resource issue and this time we are Out of Memory. Let's edit the stateful set and increase the memory to what is shown in the image below:
-
-``` bash
-kubectl edit statefulset php-apache -n apache
-```
-
-``` yaml
+```yaml
 resources:
   limits:
     cpu: "1"
-    memory: 16Mi
+    memory: 32Mi
   requests:
     cpu: 500m
-    memory: 12Mi
+    memory: 16Mi
 ```
 
-Save the changes you have made.
+Save and exit (`Esc`, then `:wq!`). Kubernetes will roll out a new `apache-hpa-0` pod with the updated memory limits automatically.
 
-{{% notice title="Hint" style="info" icon="exclamation" %}}
-`kubectl edit` will open the contents in the `vi` editor, use `Esc` followed by `:wq!` to save your changes.
-{{% /notice %}}
+Verify the pod is **Running** and healthy:
 
-Because StatefulSets are immutable, we must delete the existing Pod and let the StatefulSet re-create it with the new changes.
-
-``` bash
-kubectl delete pod php-apache-0 -n apache
+```bash
+kubectl get pods -n apache
+kubectl describe statefulset apache-hpa -n apache
 ```
 
-Validate the changes have been applied by running the following command:
+Confirm in the **Apache web servers (OTel) Navigator** that metrics are now flowing steadily.
 
-``` bash
-kubectl describe statefulset php-apache -n apache
-```
+{{% /exercise %}}

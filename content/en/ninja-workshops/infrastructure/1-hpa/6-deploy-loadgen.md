@@ -4,19 +4,21 @@ linkTitle: 6. Deploy Load Generator
 weight: 6
 ---
 
-Now let's apply some load against the `php-apache` pod. To do this, you will need to start a different Pod to act as a client. The container within the client Pod runs in an infinite loop, sending HTTP GETs to the `php-apache` service.
+Now let's apply load against the `apache-hpa` pod. To do this, you will start a separate Pod to act as a client, running an infinite loop of HTTP `GET` requests to the `apache-hpa-svc` Service.
 
 ## 1. Review loadgen YAML
 
-Inspect the YAML file `~/workshop/k3s/loadgen.yaml` and validate the contents using the following command:
+{{% exercise title="Inspect and deploy the load generator" %}}
 
-``` bash
+Inspect `~/workshop/k3s/loadgen.yaml`:
+
+```bash
 cat ~/workshop/k3s/loadgen.yaml
 ```
 
-This file contains the configuration for the load generator and will create a new ReplicaSet with two replicas of the load generator image.
+This manifest creates a `ReplicaSet` with two replicas of `busybox`, each sending continuous HTTP requests to `apache-hpa-svc`:
 
-``` yaml
+```yaml
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
@@ -40,49 +42,53 @@ spec:
         command:
         - /bin/sh
         - -c
-        - "while true; do wget -q -O- http://php-apache-svc.apache.svc.cluster.local; done"
+        - "while true; do wget -q -O- http://apache-hpa-svc.apache.svc.cluster.local; done"
 ```
 
-## 2. Create a new namespace
+Create a `loadgen` namespace and deploy the load generator:
 
-``` text
+```bash
 kubectl create namespace loadgen
-```
-
-## 3. Deploy the loadgen YAML
-
-``` text
 kubectl apply -f ~/workshop/k3s/loadgen.yaml --namespace loadgen
 ```
 
-Once you have deployed the load generator, you can see the Pods running in the `loadgen` namespace. Use previous similar commands to check the status of the Pods from the command line.
+Verify the pods are running in the `loadgen` namespace:
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-Which metrics in the Apache Navigator have now significantly increased?
-{{% /notice %}}
+```bash
+kubectl get pods -n loadgen
+```
 
-## 4. Scale the load generator
+{{< quiz question="Which metrics in the Apache Navigator increase significantly once loadgen starts?" >}}
+{{< quiz-option correct=true >}}Request rate (requests/sec), active workers, and pod CPU utilization.{{< /quiz-option >}}
+{{< quiz-option >}}Only memory usage; CPU stays flat because the requests are simple HTTP GETs.{{< /quiz-option >}}
+{{< quiz-option >}}Pod restart count, because Apache crashes under load.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+Each `GET /` request triggers the CPU-burn CGI handler in `apache-hpa`, driving up request throughput, busy workers, and container CPU usage.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-A ReplicaSet is a process that runs multiple instances of a Pod and keeps the specified number of Pods constant. Its purpose is to maintain the specified number of Pod instances running in a cluster at any given time to prevent users from losing access to their application when a Pod fails or is inaccessible.
+{{% /exercise %}}
 
-ReplicaSet helps bring up a new instance of a Pod when the existing one fails, scale it up when the running instances are not up to the specified number, and scale down or delete Pods if another instance with the same label is created. A ReplicaSet ensures that a specified number of Pod replicas are running continuously and helps with load-balancing in case of an increase in resource usage.
+## 2. Scale the load generator
 
-Let's scale our ReplicaSet to 4 replicas using the following command:
+A `ReplicaSet` maintains a specified number of identical Pod replicas at all times. It creates new Pods if one fails, scales up when you increase the desired count, and scales down when you reduce it.
 
-``` text
+{{% exercise title="Scale loadgen to 4 replicas" %}}
+
+Scale the `loadgen` ReplicaSet to 4 replicas:
+
+```bash
 kubectl scale replicaset/loadgen --replicas 4 -n loadgen
 ```
 
 Validate the replicas are running from both the command line and Splunk Observability Cloud:
 
-``` text
+```bash
 kubectl get replicaset loadgen -n loadgen
 ```
 
 ![ReplicaSet](../images/k8s-workload-replicaset.webp)
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-What impact can you see in the Apache Navigator?
-{{% /notice %}}
+Let the load generator run for 2–3 minutes and observe the impact on CPU and request metrics in the **Kubernetes Navigator** and **Apache Navigator**.
 
-Let the load generator run for around 2-3 minutes and keep observing the metrics in the Kubernetes Navigator and the Apache Navigator.
+{{% /exercise %}}

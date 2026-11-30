@@ -21,4 +21,4 @@ spec:
         command:
         - /bin/sh
         - -c
-        - "while true; do wget -q -O- http://php-apache-svc.apache.svc.cluster.local; done"
+        - "while true; do wget -q -O- http://apache-hpa-svc.apache.svc.cluster.local; done"

@@ -4,45 +4,47 @@ linkTitle: 4. Deploy Apache
 weight: 4
 ---
 
-## 1. Review PHP/Apache deployment YAML
+## 1. Review Apache deployment YAML
 
-Inspect the YAML file `~/workshop/k3s/php-apache.yaml` and validate the contents using the following command:
+{{% exercise title="Inspect apache-hpa.yaml" %}}
 
-``` bash
-cat ~/workshop/k3s/php-apache.yaml
+Inspect the YAML file `~/workshop/k3s/apache-hpa.yaml` and validate the contents using the following command:
+
+```bash
+cat ~/workshop/k3s/apache-hpa.yaml
 ```
 
- This file contains the configuration for the PHP/Apache deployment and will create a new StatefulSet with a single replica of the PHP/Apache image.
+This file defines a `StatefulSet` with a single replica of the `ghcr.io/splunk/apache-hpa` image (a lightweight Apache `httpd` server with `mod_status` enabled and a small Go CGI endpoint that burns CPU on each request) and a `Service` exposing port 80.
 
-A stateless application does not care which network it is using, and it does not need permanent storage. Examples of stateless apps may include web servers such as Apache, Nginx, or Tomcat.
+Web servers like Apache are typically stateless (they do not need persistent storage), but deploying this workload as a `StatefulSet` gives each replica a predictable, numbered Pod name (`apache-hpa-0`, `apache-hpa-1`, and so on), making scaling easy to follow during the workshop.
 
 ```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: php-apache
+  name: apache-hpa
 spec:
   updateStrategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      run: php-apache
-  serviceName: "php-apache-svc"
+      run: apache-hpa
+  serviceName: "apache-hpa-svc"
   replicas: 1
   template:
     metadata:
       labels:
-        run: php-apache
+        run: apache-hpa
     spec:
       containers:
-      - name: php-apache
-        image: ghcr.io/splunk/php-apache:latest
+      - name: apache-hpa
+        image: ghcr.io/splunk/apache-hpa:latest
         ports:
         - containerPort: 80
         resources:
           limits:
             cpu: "8"
-            memory: "8Mi"
+            memory: "6Mi"
           requests:
             cpu: "6"
             memory: "4Mi"
@@ -51,44 +53,44 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: php-apache-svc
+  name: apache-hpa-svc
   labels:
-    run: php-apache
+    run: apache-hpa
 spec:
   ports:
   - port: 80
   selector:
-    run: php-apache
+    run: apache-hpa
 ```
 
-## 2. Deploy PHP/Apache
+{{% /exercise %}}
 
-Create an `apache` namespace then deploy the PHP/Apache application to the cluster.
+## 2. Deploy Apache
 
-Create the `apache` namespace:
+{{% exercise title="Create the apache namespace and deploy apache-hpa" %}}
 
-``` bash
+Create an `apache` namespace, then deploy the Apache application to the cluster:
+
+```bash
 kubectl create namespace apache
+kubectl apply -f ~/workshop/k3s/apache-hpa.yaml -n apache
 ```
 
-Deploy the PHP/Apache application:
+Verify the StatefulSet has been created:
 
-``` bash
-kubectl apply -f ~/workshop/k3s/php-apache.yaml -n apache
-```
-
-Ensure the deployment has been created:
-
-``` bash
+```bash
 kubectl get statefulset -n apache
 ```
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-What metrics for your Apache instance are being reported in the **Apache web servers (OTel) Navigator**?
-{{% /notice %}}
+Check the **Apache web servers (OTel) Navigator** and **Log Observer** in Splunk Observability Cloud. In Log Observer, filter by `k8s.namespace.name = apache` and `k8s.cluster.name = <your_cluster>`.
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
-Using Log Observer what is the issue with the PHP/Apache deployment?
+{{< quiz question="Why are no metrics appearing in the Apache web servers (OTel) Navigator yet?" >}}
+{{< quiz-option >}}The Apache OTel receiver rule is pointing at the wrong port.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}The apache-hpa-0 pod is stuck in Pending because the cluster does not have enough CPU to satisfy its 6-CPU request.{{< /quiz-option >}}
+{{< quiz-option >}}The apache namespace is excluded from the OpenTelemetry Collector.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+Log Observer (and `kubectl describe pod apache-hpa-0 -n apache`) shows `FailedScheduling`: the pod requests `6` CPUs, which exceeds the available CPU on the workshop node, so it never starts and no Apache metrics are reported.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-**Tip:** Adjust your filters to use: `k8s.namespace.name = apache` and `k8s.cluster.name = <your_cluster>`.
-{{% /notice %}}
+{{% /exercise %}}

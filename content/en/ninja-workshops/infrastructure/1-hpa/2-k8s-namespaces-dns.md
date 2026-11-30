@@ -20,22 +20,30 @@ The Domain Name System (DNS) is a mechanism for linking various sorts of informa
 
 Most Kubernetes clusters include an internal DNS service configured by default to offer a lightweight approach for service discovery. Even when Pods and Services are created, deleted, or shifted between nodes, built-in service discovery simplifies applications to identify and communicate with services on the Kubernetes clusters.
 
-In short, the DNS system for Kubernetes will create a DNS entry for each Pod and Service. In general, a Pod has the following DNS resolution:
+In short, the DNS system for Kubernetes creates DNS records for Services and Pods.
 
-``` text
-pod-name.my-namespace.pod.cluster-domain.example
+A **Service** receives a DNS name in the following format:
+
+```text
+service-name.my-namespace.svc.cluster-domain.example
 ```
 
-For example, if a Pod in the `default` namespace has the Pod name `my_pod`, and the domain name for your cluster is `cluster.local`, then the Pod has a DNS name:
+For example, the `apache-hpa-svc` Service in the `apache` namespace resolves at:
 
-``` text
-my_pod.default.pod.cluster.local
+```text
+apache-hpa-svc.apache.svc.cluster.local
 ```
 
-Any Pods exposed by a Service have the following DNS resolution available:
+A **Pod** receives an IP-based DNS record in the following format (with dots in its IP address replaced by hyphens):
 
-``` text
-my_pod.service-name.my-namespace.svc.cluster-domain.example
+```text
+pod-ipv4-address.my-namespace.pod.cluster-domain.example
 ```
 
-More information can be found here: [**DNS for Service and Pods**](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+For example, a Pod in the `default` namespace with IP `10.244.0.5` resolves at `10-244-0-5.default.pod.cluster.local`. When a StatefulSet is backed by a headless Service, each Pod also receives a stable per-pod DNS name:
+
+```text
+pod-name.service-name.my-namespace.svc.cluster-domain.example
+```
+
+More information can be found here: [**DNS for Services and Pods**](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)

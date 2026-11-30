@@ -4,27 +4,29 @@ linkTitle: 7. Setup HPA
 weight: 7
 ---
 
-In Kubernetes, a HorizontalPodAutoscaler automatically updates a workload resource (such as a Deployment or StatefulSet), to automatically scale the workload to match demand.
+In Kubernetes, a `HorizontalPodAutoscaler` automatically updates a workload resource (such as a `Deployment` or `StatefulSet`) to scale the number of Pods to match demand.
 
-Horizontal scaling means that the response to increased load is to deploy more Pods. This is different from vertical scaling, which for Kubernetes would mean assigning more resources (for example: memory or CPU) to the Pods that are already running for the workload.
+Horizontal scaling responds to increased load by adding more Pods. This differs from vertical scaling, which assigns more CPU or memory to existing Pods.
 
-If the load decreases, and the number of Pods is above the configured minimum, the HorizontalPodAutoscaler instructs the workload resource (the Deployment, StatefulSet, or other similar resource) to scale back down.
+When load decreases and the replica count is above `minReplicas`, the HorizontalPodAutoscaler scales the workload back down.
 
 ## 1. Setup HPA
 
-Inspect the `~/workshop/k3s/hpa.yaml` file and validate the contents using the following command:
+{{% exercise title="Inspect and apply hpa.yaml" %}}
 
-``` bash
+Inspect `~/workshop/k3s/hpa.yaml`:
+
+```bash
 cat ~/workshop/k3s/hpa.yaml
 ```
 
-This file contains the configuration for the Horizontal Pod Autoscaler and will create a new HPA for the `php-apache` deployment.
+This manifest creates an HPA targeting the `apache-hpa` StatefulSet:
 
-``` yaml
+```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: php-apache
+  name: apache-hpa
   namespace: apache
 spec:
   maxReplicas: 4
@@ -45,48 +47,43 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: php-apache
+    name: apache-hpa
 ```
 
-Once deployed, `php-apache` will autoscale when either the average CPU usage goes above 50% or the average memory usage for the deployment goes above 75%, with a minimum of 1 pod and a maximum of 4 pods.
+Once applied, `apache-hpa` autoscales between 1 and 4 pods whenever average CPU utilization exceeds 50% of its request (`500m`) or average memory utilization exceeds 75% of its request (`16Mi`).
 
-``` text
+Apply the HPA and check its status:
+
+```bash
 kubectl apply -f ~/workshop/k3s/hpa.yaml
-```
-
-## 2. Validate HPA
-
-``` text
 kubectl get hpa -n apache
 ```
 
-Go to the **Workloads** or **Node Detail** tab in Kubernetes and check the HPA deployment.
+Open the **Workloads** or **Node Detail** tab in Kubernetes Navigator and watch `apache-hpa` scale out (`apache-hpa-1`, `apache-hpa-2`, `apache-hpa-3`), then check how throughput changes in the **Apache web servers (OTel) Navigator**.
 
-{{% notice title="Workshop Questions" style="tip" icon="question" %}}
+{{% /exercise %}}
 
-1. How many additional `php-apache-x` pods have been created?
-2. Which metrics in the **Apache web servers (OTel) Navigator** have significantly increased again?
+## 2. Increase the HPA replica count
 
-{{% /notice %}}
+{{% exercise title="Raise maxReplicas to 8 and observe cluster limits" %}}
 
-## 3. Increase the HPA replica count
+Edit the HPA and increase `maxReplicas` from `4` to `8`:
 
-Increase the `maxReplicas` to 8
-
-``` bash
-kubectl edit hpa php-apache -n apache
+```bash
+kubectl edit hpa apache-hpa -n apache
 ```
 
-Save the changes you have made. (Hint: Use `Esc` followed by `:wq!` to save your changes).
+Save and exit (`Esc`, then `:wq!`). After a minute, check the pods in the `apache` namespace (`kubectl get pods -n apache`) and in Kubernetes Navigator.
 
-{{% notice title="Workshop Questions" style="tip" icon="question" %}}
+{{< quiz question="After raising maxReplicas to 8, why do some of the newly created apache-hpa pods stay in Pending?" >}}
+{{< quiz-option >}}StatefulSets cannot scale beyond 4 replicas.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}Each pod requests 500m CPU, and the cluster node runs out of allocatable CPU before all 8 replicas can be scheduled.{{< /quiz-option >}}
+{{< quiz-option >}}The HPA only scales pods up to the number of loadgen replicas.{{< /quiz-option >}}
+{{< quiz-feedback >}}
+The HPA can request up to 8 replicas, but Kubernetes still cannot schedule pods once the node's allocatable CPU is exhausted by existing workloads and `apache-hpa` CPU requests (`500m` each). Those extra pods stay `Pending` until capacity is added or load drops.
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-1. How many pods are now running?
-
-2. How many are pending?
-
-3. Why are they pending?
-
-{{% /notice %}}
+{{% /exercise %}}
 
 **Congratulations!** You have completed the workshop.
