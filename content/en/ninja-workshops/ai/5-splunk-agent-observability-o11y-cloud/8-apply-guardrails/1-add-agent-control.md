@@ -39,11 +39,13 @@ kubectl create configmap splunk-agent-control-config \
 
 {{< step title="Add the Agent Control packages" >}}
 
-Confirm `requirements.txt` includes the Agent Control SDK and evaluators:
+Confirm `requirements.txt` includes the Agent Control packages:
 
 ```text
-agent-control-sdk[splunk-ao]>=7.10.0
-agent-control-evaluators>=7.10.0
+agent-control-sdk[splunk-ao]==8.15.0
+agent-control-evaluators==8.15.0
+agent-control-evaluator-galileo==8.15.0
+agent-control-models==8.15.0
 ```
 
 {{< /step >}}
@@ -58,8 +60,8 @@ from agent_control import ControlSteerError, ControlViolationError, control
 
 The controls stage uses these in three places (already wired up in this folder):
 
-* The LLM call is wrapped with `@control(step_name=LLM_STEP_NAME)`, where
-  `LLM_STEP_NAME = "Healthcare Assistant"`, so the model's responses can be evaluated,
+* The LLM call is wrapped with `@control(step_name=LLM_STEP_NAME, step_type=LLM_STEP_TYPE)`, where
+  `LLM_STEP_NAME = "Healthcare Assistant"` and `LLM_STEP_TYPE = "llm"`, so the model's responses can be evaluated,
   blocked, or steered.
 * Each tool is registered as a controllable step (`get_patient_info`,
   `delete_patient_record`, and a shared `retrieval_step` for search tools) via the helpers in

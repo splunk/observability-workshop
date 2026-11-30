@@ -6,7 +6,7 @@ import threading
 import uuid
 from typing import Annotated, Any, Dict, List, Optional, TypedDict
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import StructuredTool
 from langchain_openai import ChatOpenAI
@@ -41,6 +41,10 @@ enable_console_logging(level=logging.INFO)
 from agent_control import ControlSteerError, ControlViolationError, control
 
 LLM_STEP_NAME = "Healthcare Assistant"
+# Step type the LLM call is reported as. Standalone Splunk Agent Observability
+# SLM evaluators are "trace"; Splunk Observability Cloud regex controls are
+# still scoped to "llm". Override with AGENT_CONTROL_LLM_STEP_TYPE.
+LLM_STEP_TYPE = (os.environ.get("AGENT_CONTROL_LLM_STEP_TYPE") or "trace").strip().lower()
 MAX_STEER_RETRIES = 3
 
 
@@ -233,11 +237,30 @@ class HealthcareAgent:
 
         last_llm_output: Dict[str, Any] = {"message": None}
 
-        @control(step_name=LLM_STEP_NAME)
-        async def _invoke_llm(msgs, config: RunnableConfig):
-            result = await llm_with_tools.ainvoke(msgs, config)
+        # Trace-type controls serialize the decorated function's full arguments
+        # as the step input, so the arguments must be plain JSON values. The
+        # message objects and RunnableConfig are passed via this closure instead,
+        # and only the prompt text / response text cross the @control boundary.
+        llm_call_ctx: Dict[str, Any] = {"msgs": None, "config": None}
+
+        @control(step_name=LLM_STEP_NAME, step_type=LLM_STEP_TYPE)
+        async def _invoke_llm(prompt: str) -> str:
+            result = await llm_with_tools.ainvoke(
+                llm_call_ctx["msgs"], llm_call_ctx["config"]
+            )
             last_llm_output["message"] = result
-            return result
+            content = result.content
+            text = content if isinstance(content, str) else json.dumps(content, default=str)
+            if not text.strip():
+                # Tool-call turns have no text content. SLM evaluators fail on an
+                # empty output, so report the tool calls as the output instead.
+                tool_calls = getattr(result, "tool_calls", None) or []
+                text = (
+                    "Calling tools: " + json.dumps(tool_calls, default=str)
+                    if tool_calls
+                    else "(no content)"
+                )
+            return text
 
         async def invoke_chatbot(state, config: RunnableConfig):
             messages = list(state["messages"])
@@ -250,7 +273,18 @@ class HealthcareAgent:
 
             for attempt in range(MAX_STEER_RETRIES):
                 try:
-                    message = await _invoke_llm(llm_messages, config)
+                    llm_call_ctx["msgs"] = llm_messages
+                    llm_call_ctx["config"] = config
+                    prompt_text = next(
+                        (
+                            m.content if isinstance(m.content, str) else str(m.content)
+                            for m in reversed(llm_messages)
+                            if isinstance(m, (HumanMessage, ToolMessage))
+                        ),
+                        "",
+                    )
+                    await _invoke_llm(prompt_text)
+                    message = last_llm_output["message"]
                     break
                 except ControlViolationError as e:
                     notify_control_block(e, step_name=LLM_STEP_NAME)
