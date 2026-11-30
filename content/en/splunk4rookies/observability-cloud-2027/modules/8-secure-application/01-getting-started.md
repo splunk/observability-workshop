@@ -19,7 +19,7 @@ The tenant has been pre-configured with APM-instrumented microservices without d
 
 ## Access Splunk Observability Cloud
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="Access Splunk Observability Cloud" %}}
 
 1. Open your browser and sign in to **Splunk Workshop Realm**
     (credentials provided by your workshop facilitator).
@@ -27,9 +27,9 @@ The tenant has been pre-configured with APM-instrumented microservices without d
 3. From the left navigation, expand **APM** - you will see the Application Security menu option.
 4. Note the workshop **environment** filter you will use: `astronomy-shop-*` and `ad`
 
-![apm](../images/01-home.png)
+![Splunk Observability Cloud home page with APM expanded in the left navigation showing Application Security](../images/01-home.webp)
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ### What you learned
 

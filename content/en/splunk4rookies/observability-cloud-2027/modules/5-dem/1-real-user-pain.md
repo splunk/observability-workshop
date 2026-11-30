@@ -18,17 +18,16 @@ Before we start creating tests with Synthetics, let's look at what real users ar
 * Select the **[NAME OF WORKSHOP]-store** link above the **Page Views / JavaScript Errors** chart to open the application view.
 * On the **UX Metrics** tab, find the three **Core Web Vitals** charts.
 
-<!-- TODO screenshot: RUM application view, UX Metrics tab, with the three Core Web Vitals charts visible -->
 ![Core Web Vitals in the RUM application view](../images/rum-web-vitals.webp)
 
 {{% /exercise %}}
 
 ## Reading Core Web Vitals
 
-Core Web Vitals are Google's primary measures of front-end experience, and Google uses them for search ranking. 
+Core Web Vitals are Google's primary measures of front-end experience, and Google uses them for search ranking.
 
 | Web Vital | What it measures | Good | Needs improvement | Poor |
-|---|---|---|---|---|
+| --------- | ---------------- | ---- | ----------------- | ---- |
 | **LCP** — Largest Contentful Paint | How quickly the main content appears | ≤ 2.5 s | 2.5 s – 4 s | > 4 s |
 | **INP** — Interaction to Next Paint | How quickly the page reacts to a click or tap | ≤ 200 ms | 200 ms – 500 ms | > 500 ms |
 | **CLS** — Cumulative Layout Shift | How much the layout jumps around while loading | ≤ 0.1 | 0.1 – 0.25 | > 0.25 |
@@ -65,8 +64,8 @@ The **checkout journey** carries high traffic, it is the only journey that produ
 
 RUM is honest but passive. Every chart we just read exists only because somebody was shopping.
 
-- At 03:00, when nobody is shopping, there is nothing to monitor and nothing to alert on.
-- In a region we have not launched in yet, a broken CDN edge produces no RUM data at all.
-- Straight after a deploy, before traffic arrives, the charts still look exactly like the last known good state.
+* At 03:00, when nobody is shopping, there is nothing to monitor and nothing to alert on.
+* In a region we have not launched in yet, a broken CDN edge produces no RUM data at all.
+* Straight after a deploy, before traffic arrives, the charts still look exactly like the last known good state.
 
 In each case the first signal that something is wrong comes from an end user. That is the gap **Synthetic Monitoring** closes: a scripted user that completes the checkout journey every few minutes from locations we choose, whether or not real end users are online.

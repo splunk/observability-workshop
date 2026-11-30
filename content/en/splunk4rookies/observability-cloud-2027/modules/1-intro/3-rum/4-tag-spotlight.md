@@ -1,7 +1,6 @@
 ---
 title: 4. Tag Spotlight
 weight: 4
-time: 5 minutes
 ---
 
 **Tag Spotlight** helps you explore the tags attached to your RUM data. Tags are key-value pairs that describe each interaction, such as its workflow name, application, environment, browser, operating system, or location.

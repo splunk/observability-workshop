@@ -3,7 +3,7 @@ title: Digital Experience (Synthetics)
 linkTitle: 6. Digital Experience (Synthetics)
 type: chapter
 weight: 6
-time: 15 minutes
+time: 10 minutes
 description: In this section, you will learn how to use Splunk Synthetics to monitor the performance and availability of your applications.
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/1-intro/6-synthetics/

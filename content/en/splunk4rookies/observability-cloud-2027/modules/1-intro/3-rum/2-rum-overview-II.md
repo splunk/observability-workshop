@@ -2,7 +2,6 @@
 title: Explore your Store data
 linkTitle: 2. Explore your Store
 weight: 2
-time: 5 minutes
 ---
 
 {{< notice tip >}}

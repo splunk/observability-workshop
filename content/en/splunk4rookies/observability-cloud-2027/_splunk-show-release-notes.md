@@ -19,19 +19,18 @@ New modular rookies workshop. Lab app is Astronomy Shop (OTel Demo), not Online 
 
 *Live modules (what Hugo shows attendees)*
 • Introduction to Observability Cloud — 60 min (shop, login, RUM, APM, logs, Synthetics)
-• Finding the needle in the Logs — 45 min (log-first triage)
+• Beat social media to the issue (DEM: RUM & Synthetics) — 60 min
 • Application Security — 45 min
 • Digital Experience Analytics — 45–60 min
 
 *Not ready — do not schedule*
-AI, APM deep-dive, DEM, DB-mon, and Pathways (still hidden). IM is a **draft** (`hugo server -D` only) — four Flagd K8s scenarios, still needs Astronomy Shop **2.0.9+** with `k8s-scenario-controller` and a screenshot pass.
+AI, APM deep-dive, Logs ("The silent revenue leak"), and Pathways (still hidden). IM and DB-mon are **drafts** (`hugo server -D` only) — IM has four Flagd K8s scenarios, still needs Astronomy Shop **2.0.9+** with `k8s-scenario-controller` and a screenshot pass.
 
 *Show operators*
 • Boot the Show instance ~30 min early (EC2 build after boot)
 • Feature flags: current rec is for *Intro* — on `/Feature`, disable all demos except paymentFailure @ 50%
 • Other modules may need a different Feature config — check the Presenter notes at the start of each workshop
 • IM (when scheduled on 2.0.9+): enable `S-*` flags **in order**, one per scenario; leave S-TEST-shelltester off. Cluster filter is `[NAME OF WORKSHOP]-k3d-cluster`
-• Logs Scenario 2 is still TBD in the nav — stop after Scenario 1
 
 *Presenter mode (needed to see those notes)*
 Three ways to toggle, after unlock:
