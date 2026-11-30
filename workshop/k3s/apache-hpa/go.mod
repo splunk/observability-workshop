@@ -1,3 +1,3 @@
 module apache-hpa
 
-go 1.24
+go 1.27
