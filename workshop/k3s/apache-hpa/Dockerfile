@@ -6,7 +6,8 @@ RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /cpu-burn .
 FROM httpd:2.4-alpine
 COPY --from=builder /cpu-burn /usr/local/apache2/cgi-bin/cpu-burn
 COPY httpd-hpa.conf /usr/local/apache2/conf/extra/httpd-hpa.conf
-RUN chmod 755 /usr/local/apache2/cgi-bin/cpu-burn && \
+RUN apk upgrade --no-cache && \
+    chmod 755 /usr/local/apache2/cgi-bin/cpu-burn && \
     echo "Include conf/extra/httpd-hpa.conf" >> /usr/local/apache2/conf/httpd.conf
 
 EXPOSE 80
