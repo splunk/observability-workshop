@@ -44,10 +44,10 @@ spec:
         resources:
           limits:
             cpu: "8"
-            memory: "6Mi"
+            memory: "4Mi"
           requests:
             cpu: "6"
-            memory: "4Mi"
+            memory: "2Mi"
 
 ---
 apiVersion: v1

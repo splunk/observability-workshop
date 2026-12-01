@@ -65,22 +65,22 @@ Open the **Workloads** or **Node Detail** tab in Kubernetes Navigator and watch 
 
 ## 2. Increase the HPA replica count
 
-{{% exercise title="Raise maxReplicas to 8 and observe cluster limits" %}}
+{{% exercise title="Raise maxReplicas to 24 and observe HPA stabilization" %}}
 
-Edit the HPA and increase `maxReplicas` from `4` to `8`:
+Edit the HPA and increase `maxReplicas` from `4` to `24`:
 
 ```bash
 kubectl edit hpa apache-hpa -n apache
 ```
 
-Save and exit (`Esc`, then `:wq!`). After a minute, check the pods in the `apache` namespace (`kubectl get pods -n apache`) and in Kubernetes Navigator.
+Save and exit (`Esc`, then `:wq!`). Wait 2–3 minutes for the HPA to scale out and for metrics to update in Splunk Observability Cloud, then check `kubectl get hpa -n apache`, `kubectl get pods -n apache`, and the **HPA** view in Kubernetes Navigator.
 
-{{< quiz question="After raising maxReplicas to 8, why do some of the newly created apache-hpa pods stay in Pending?" >}}
-{{< quiz-option >}}StatefulSets cannot scale beyond 4 replicas.{{< /quiz-option >}}
-{{< quiz-option correct=true >}}Each pod requests 500m CPU, and the cluster node runs out of allocatable CPU before all 8 replicas can be scheduled.{{< /quiz-option >}}
+{{< quiz question="After raising maxReplicas to 24, why does the HPA stop scaling before reaching all 24 replicas?" >}}
+{{< quiz-option >}}StatefulSets cannot scale beyond 16 replicas.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}Adding more replicas spreads the load across more pods until average CPU utilization drops back to the 50% target (or until the cluster runs out of allocatable CPU, leaving extra pods Pending).{{< /quiz-option >}}
 {{< quiz-option >}}The HPA only scales pods up to the number of loadgen replicas.{{< /quiz-option >}}
 {{< quiz-feedback >}}
-The HPA can request up to 8 replicas, but Kubernetes still cannot schedule pods once the node's allocatable CPU is exhausted by existing workloads and `apache-hpa` CPU requests (`500m` each). Those extra pods stay `Pending` until capacity is added or load drops.
+As the HPA adds replicas, the fixed load from `loadgen` is distributed across more `apache-hpa` pods until average CPU utilization settles near the `50%` target — so the HPA stops scaling once demand is met instead of blindly consuming all `24` replicas. On a smaller cluster with less allocatable CPU, pods beyond what the nodes can fit remain in `Pending` until capacity is added or load drops.
 {{< /quiz-feedback >}}
 {{< /quiz >}}
 
