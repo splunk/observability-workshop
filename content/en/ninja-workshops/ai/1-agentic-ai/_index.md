@@ -9,6 +9,8 @@ description: Instrument a LangChain-based agentic AI app with OpenTelemetry and 
 aliases:
   - /ninja-workshops/18-agentic-ai/
 product: "Observability Cloud"
+draft: false
+hidden: true
 ---
 
 **Splunk Observability for AI** monitors the performance, quality, security, and cost of AI application stack. It includes the following:
