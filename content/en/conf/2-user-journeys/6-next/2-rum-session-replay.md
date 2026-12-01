@@ -148,7 +148,7 @@ SplunkRum.init({
 
 The safest design is to avoid placing PII in URLs, DOM identifiers, custom attributes, or user metadata in the first place. RUM does not automatically identify users; only add user identifiers when there is a clear operational need and the value has been approved for collection.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 1. Open the example `index.html` and enable **Basic RUM**. Use your browser's developer tools to confirm the agent loads before the application script.
 2. Serve the example over HTTPS, open it in a private browser window, and interact with the product and checkout form.
@@ -156,6 +156,6 @@ The safest design is to avoid placing PII in URLs, DOM identifiers, custom attri
 4. Confirm that product names are visible, the email is masked, and the payment form is excluded from the replay.
 5. Add a sample `?token=do-not-ship-this` query parameter and verify the RUM attribute sanitizer would redact it before export.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 For the complete list of recorder options, see the [Splunk RUM browser session configuration examples](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/real-user-monitoring/replay-user-sessions/record-browser-sessions/browser-session-configuration-examples) and [controls for sensitive data in Splunk RUM](https://help.splunk.com/en/splunk-observability-cloud/manage-data/manage-sensitive-data/use-controls-for-sensitive-data-in-splunk-rum).

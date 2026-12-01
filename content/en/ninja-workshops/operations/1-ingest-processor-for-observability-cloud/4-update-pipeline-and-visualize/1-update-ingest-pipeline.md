@@ -4,7 +4,7 @@ linkTitle: 4.1 Update Ingest Pipeline
 weight: 2
 ---
 
-{{% notice title="Exercise: Update Ingest Pipeline" style="green" icon="running" %}}
+{{% exercise title="Update Ingest Pipeline" %}}
 
 **1.** Navigate back to the configuration page for the Ingest Pipeline you created in the previous step.
 
@@ -64,4 +64,4 @@ Because this pipeline is already active, the changes you made will take effect i
 In the next step you will create a visualization using different dimensions from the Kubernetes audit events.
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

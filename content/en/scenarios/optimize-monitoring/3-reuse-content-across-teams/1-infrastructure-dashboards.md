@@ -17,7 +17,7 @@ Splunk Infrastructure Monitoring (IM) is a market-leading monitoring and observa
 
 ![Infrastructure Overview](../../images/infra-overview.png)
 
-{{% notice title="Exercise: Find your Kubernetes Cluster" style="green" icon="running" %}}
+{{% exercise title="Find your Kubernetes Cluster" %}}
 
 * From the **Splunk Observability Cloud** homepage, click the ![Infrastructure](../../images/infra-button.png?height=20px&classes=inline) button -> **Kubernetes** -> **K8s nodes**
 * First, use the ![k8s filter](../../images/k8s-add-filter.png?classes=inline) option to pick your cluster.
@@ -31,4 +31,4 @@ Splunk Infrastructure Monitoring (IM) is a market-leading monitoring and observa
 * Here we can see all of the different components of the cluster (Nodes, Pods, etc), each of which has relevant metrics associated with it. On the right side, you can also see what services are running in the cluster.
 
 **Before moving to the next section, take some time to explore the Kubernetes Navigator to see the data that is available Out of the Box.**
-{{% /notice %}}
+{{% /exercise %}}

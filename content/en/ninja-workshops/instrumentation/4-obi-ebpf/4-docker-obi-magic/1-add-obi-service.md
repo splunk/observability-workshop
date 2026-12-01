@@ -5,7 +5,7 @@ weight: 1
 
 ## Add OBI to docker-compose.yaml
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 Open `docker-compose.yaml` in your editor:
 
@@ -34,7 +34,7 @@ Scroll to the very bottom of the file you'll see a comment block that says `PHAS
 
 Save the file.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="Tip" style="primary" icon="lightbulb" %}}
 Make sure `obi:` is indented 2 spaces (same level as `frontend:`, `load-generator:`, etc.). If it's at the far left with no indentation, Docker Compose will reject it with `Additional property obi is not allowed`. It must be **inside** the `services:` block.

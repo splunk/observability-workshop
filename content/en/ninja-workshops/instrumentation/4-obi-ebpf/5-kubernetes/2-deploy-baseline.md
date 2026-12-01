@@ -138,8 +138,8 @@ curl -s http://localhost:30000/create-order | jq
 
 ## Confirm APM is Empty
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 Check Splunk APM, filtering by environment `<INSTANCE>-ebpf`. You should see infrastructure metrics from the collector, but **no NEW application traces** yet. The services are running but uninstrumented.
 
-{{% /notice %}}
+{{% /exercise %}}

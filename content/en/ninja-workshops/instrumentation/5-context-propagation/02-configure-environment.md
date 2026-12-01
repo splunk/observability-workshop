@@ -42,7 +42,7 @@ RUM_APP_NAME=workshop-$INSTANCE
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% notice title="[Optional] Exercise" style="green" icon="running" %}}
+{{% exercise title="Optional" %}}
 **If these values do not exist in your instance you can configure them as follows**:
 
 ```bash
@@ -53,7 +53,7 @@ export DEPLOYMENT_ENV="workshop-${INSTANCE}"
 export RUM_APP_NAME="workshop-${INSTANCE}"
 export CLUSTER_NAME="workshop-cluster-${INSTANCE}"
 ```
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="Note" style="info" %}}
 Your instructor will provide you with all the required login credentials and environment details

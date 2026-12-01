@@ -6,7 +6,7 @@ weight: 3
 
 Now that you have added the dimensions to your pipeline, you will chart the metric to see how you can use these dimensions for grouping and filtering. Then you will use Metrics Pipeline Management to aggregate the metric and drop the noisy `auditID` dimension, reducing your cardinality without making any changes to the Ingest Processor Pipeline.
 
-{{% notice title="Exercise: Review the New Dimensions" style="green" icon="running" %}}
+{{% exercise title="Review the New Dimensions" %}}
 
 **1.** If you closed the chart you created in the previous section, in the upper-right corner, click the **+** Icon → **Chart** to create a new chart.
 
@@ -22,9 +22,9 @@ Now that you have added the dimensions to your pipeline, you will chart the metr
 This is a common situation in real environments. A team adds a convenient identifier as a dimension, and their MTS count climbs far faster than expected. In the next exercise you will use Metrics Pipeline Management to bring that cardinality back under control, all from the Splunk Observability Cloud UI and without touching the Ingest Processor Pipeline or the systems sending the data.
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}
 
-{{% notice title="Exercise: Aggregate and Drop the auditID Dimension" style="green" icon="running" %}}
+{{% exercise title="Aggregate and Drop the auditID Dimension" %}}
 
 You will now use **Metrics Pipeline Management** to create an aggregation rule that rolls your metric up into a new, lower-cardinality metric that no longer includes the unique `auditID` dimension. You will then drop the raw, high-cardinality metric that you no longer need.
 
@@ -78,4 +78,4 @@ You have now aggregated your metric into a new, lower-cardinality metric and dro
 In the next step you will create a visualization using the aggregated metric.
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

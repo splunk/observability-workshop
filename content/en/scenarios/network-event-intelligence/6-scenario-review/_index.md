@@ -6,7 +6,6 @@ time: 10 minutes
 authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 ---
 
-
 ## Scenario: Network Issue at a Retail Store
 
 Our scenario involves an organization that has campus, branch, and store locations. When a networking issue occurs, the Operations team needs to quickly understand exactly which sites are impacted and which components of the network are unhealthy. This scenario walkthrough shows how ITSI uses device health data from Cisco Catalyst Center and correlates it with alerts from other tools (in this case, Solarwinds) to provide a complete picture of the issue in minutes.
@@ -17,78 +16,69 @@ ITSI addresses this challenge by understanding network health by site and networ
 
 ## Scenario Flow: Root Cause Analysis with Catalyst Center
 
-{{% notice title="Scenario Review" style="primary" icon="play" %}}
+### 1. Investigate site health in Service Analyzer
 
-**1.** Open the **Service Analyzer** in ITSI. Notice that the **Access Points** KPI is showing a degraded health status
+{{% exercise title="Explore Store-SJC12 in Service Analyzer" %}}
 
-{{% notice style="Info" %}}
-The Service Analyzer provides a high-level view of all imported Catalyst Center site services and their current health
+1. Open the **Service Analyzer** in ITSI. Notice that the **Access Points** KPI is showing a degraded health status. The Service Analyzer provides a high-level view of all imported Catalyst Center site services and their current health.
 
-![Service Analyzer](../images/service-analyzer.png?width=40vw)
-{{% / notice %}}
+   ![Service Analyzer](../images/service-analyzer.png?width=40vw)
 
-**2.** Select **Tree** on the right to view the **Service Tree**
+2. Select **Tree** on the right to view the **Service Tree**.
 
-**3.** Select the **Store-SJC12** service to expand its KPIs. Notice that the **Access Points** KPI is unhealthy, which indicates there is a wireless issue at this location
+3. Select the **Store-SJC12** service to expand its KPIs. Notice that the **Access Points** KPI is unhealthy, which indicates there is a wireless issue at this location.
 
-**4.** Select the **Access Points** KPI to drill into the entity details. You should see that this issue is impacting **Floor-1** at this location
+4. Select the **Access Points** KPI to drill into the entity details. You should see that this issue is impacting **Floor-1** at this location. Selecting a service reveals its individual KPIs, and the Access Points KPI health score shows a degraded state.
 
-{{% notice style="Info" %}}
-Selecting a service reveals its individual KPIs. The Access Points KPI health score shows a degraded state
+   ![Store-SJC12 Access Points KPI](../images/service-kpis.png?width=40vw)
 
-![Store-SJC12 Access Points KPI](../images/service-kpis.png?width=40vw)
-{{% / notice %}}
+{{% /exercise %}}
 
-{{% notice title="Bonus" style="primary" icon="lightbulb" %}}
+{{% exercise title="Bonus: Drill into Site Health Summary" %}}
+
 Drill down into the entity using the **Site Health Summary** link to see the health of the wireless access points at this store in more detail. This dashboard provides a granular view of individual device health scores sourced directly from Catalyst Center.
 
-The Site Health Summary dashboard shows individual access point health scores for the selected location
+The Site Health Summary dashboard shows individual access point health scores for the selected location:
 
 ![Site Health Summary](../images/site-health.png?width=40vw)
 
-{{% / notice %}}
+{{% /exercise %}}
 
-**5.** Check the **Episode Review** section located below the KPI health details. If there are any **High** or **Critical** episodes currently open for this site, they will appear here.
+### 2. Review correlated episodes and root cause
 
-{{% notice style="info" %}}
-This scenario starts at a **Medium** severity and escalates to **High** as additional alerts are generated. Depending on where you are in the 30-minute break cycle, there may not be any episodes in this list yet. If you don't see any, continue to the next step and check the full Alerts and Episodes view.
-{{% / notice %}}
+{{% exercise title="Trace the incident in Alerts and Episodes" %}}
 
-If no episodes are currently **High** or **Critical**, navigate to **Alerts and Episodes** to review the full list of episodes. Depending on how long the scenario has been running, you may see previously resolved episodes for this site. This demonstrates how ITSI can automatically close open episodes and set their status to **Resolved** when the underlying issue clears
+1. Check the **Episode Review** section located below the KPI health details. If there are any **High** or **Critical** episodes currently open for this site, they will appear here.
 
-**6.** If there is an ongoing episode, select it. If not, select one of the recently resolved episodes to review
+   {{% notice title="Note" style="info" %}}
+   This scenario starts at a **Medium** severity and escalates to **High** as additional alerts are generated. Depending on where you are in the 30-minute break cycle, there may not be any episodes in this list yet. If you don't see any, continue to the next step and check the full Alerts and Episodes view.
+   {{% /notice %}}
 
-**7.** Review the **impacted services and KPIs** in the episode detail. This view shows exactly which services and KPIs were affected during this episode.
+   If no episodes are currently **High** or **Critical**, navigate to **Alerts and Episodes** to review the full list of episodes. Depending on how long the scenario has been running, you may see previously resolved episodes for this site. This demonstrates how ITSI can automatically close open episodes and set their status to **Resolved** when the underlying issue clears.
 
-{{% notice style="Info" %}}
-The episode detail ties the alerts back to the affected services and KPIs, giving you a complete picture of the business impact
+2. If there is an ongoing episode, select it. If not, select one of the recently resolved episodes to review.
 
-![Episode Review under KPI](../images/ongoing-episode-overview.png?width=40vw)
-{{% / notice %}}
+3. Review the **impacted services and KPIs** in the episode detail. This view shows exactly which services and KPIs were affected during this episode, tying the alerts back to the affected services and KPIs to give you a complete picture of the business impact.
 
-**8.** Select the **Events Timeline** tab to review the order in which the events occurred
+   ![Episode Review under KPI](../images/ongoing-episode-overview.png?width=40vw)
 
-**9.** From the **Sort** dropdown, select **Root cause analysis** to reorder the events chronologically
+4. Select the **Events Timeline** tab to review the order in which the events occurred.
 
-{{% notice style="Info" %}}
-The Events Timeline sorted by Root Cause Analysis reveals the order in which alerts fired, showing the progression from initial fault to cascading impact
+5. From the **Sort** dropdown, select **Root cause analysis** to reorder the events chronologically. Sorting the Events Timeline by Root Cause Analysis reveals the order in which alerts fired, showing the progression from initial fault to cascading impact.
 
-![Episode Detail](../images/ongoing-episode.png?width=40vw)
-{{% / notice %}}
+   ![Episode Detail](../images/ongoing-episode.png?width=40vw)
 
-**10.** Review the individual alerts by selecting them from the list. Notice that this episode includes alerts from both **Solarwinds** and **Catalyst Center**. This is because the episode is using the **Network Events by Location NEAP** you created in the previous section, which groups all alerts for a given site regardless of their source
+6. Review the individual alerts by selecting them from the list. Notice that this episode includes alerts from both **Solarwinds** and **Catalyst Center**. This is because the episode is using the **Network Events by Location NEAP** you created in the previous section, which groups all alerts for a given site regardless of their source — cross-vendor alert correlation in a single episode.
 
-{{% notice style="Info" %}}
-Cross-vendor alert correlation in a single episode. Both Catalyst Center and Solarwinds alerts are grouped together by location
+   ![Alert Detail](../images/ongoing-episode-event-view.png?width=40vw)
 
-![Alert Detail](../images/ongoing-episode-event-view.png?width=40vw)
-{{% / notice %}}
+{{% /exercise %}}
 
 You are now able to see alerts in context, understand when they occurred, and track severity changes as the situation evolves. When a clearing event is received from either Catalyst Center or Solarwinds, the alert severity will automatically change to **Normal**. The action rule you configured in the NEAP will then automatically resolve the episode once all contributing alerts have returned to normal, closing the loop without any manual intervention.
 
-{{% notice style="Primary" title="Workshop Complete!" %}}
+## Workshop Complete
 
-**Why This Matters**
+### Why This Matters
 
 Throughout this workshop you configured ITSI to provide **location-based network visibility** using Catalyst Center topology data, ingested and normalized alerts from **two independent monitoring tools**, and built a custom aggregation policy that correlates those alerts into a **single actionable episode per site**.
 
@@ -98,8 +88,4 @@ By automating episode creation and resolution, ITSI reduces mean time to resolut
 
 ### Happy Splunking
 
-![Dancing Buttercup](../../../ninja-workshops/11-ingest-processor-for-observability-cloud/images/Splunk-dancing-buttercup-GIF-103.gif?width=40vw)
-
-{{% / notice %}}
-
-{{% /notice %}}
+![Dancing Buttercup](../../../ninja-workshops/operations/1-ingest-processor-for-observability-cloud/images/Splunk-dancing-buttercup-GIF-103.gif?width=40vw)

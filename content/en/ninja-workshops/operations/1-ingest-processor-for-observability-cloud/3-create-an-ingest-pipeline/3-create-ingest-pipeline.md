@@ -6,7 +6,7 @@ weight: 4
 
 In this section you will create an Ingest Pipeline which will convert Kubernetes Audit Logs to metrics which are sent to the Splunk Observability Cloud workshop organization.
 
-{{% notice title="Exercise: Create Ingest Pipeline" style="green" icon="running" %}}
+{{% exercise title="Create Ingest Pipeline" %}}
 
 **1.** Open the **Ingest Processor SCS Tenant** using the connection details provided in the Splunk Show event.
 
@@ -109,4 +109,4 @@ The Ingest Pipeline should now be sending metrics to Splunk Observability Cloud.
 In the next step you'll confirm the pipeline is working by viewing the metrics you just created in Splunk Observability Cloud.
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

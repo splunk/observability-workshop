@@ -8,7 +8,7 @@ authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 
 With ITSI 4.21 manual import processes are replaced by a guided workflow and pre-built data integrations. The content pack includes service import modules that discover and build the service hierarchy for Meraki and Catalyst Center automatically.
 
-{{% notice title="Exercise: Import Services and Configure Alerts" style="primary" icon="running" %}}
+{{% exercise title="Import Services and Configure Alerts" %}}
 
 {{% notice title="Tip" style="primary" icon="lightbulb" %}}
 To get back to the Import Services page for Catalyst Center, navigate to **Configuration** > **Data Integrations** > **Content Library** > **Cisco Enterprise Networks**.
@@ -80,4 +80,4 @@ You just imported all of the Catalyst Center services without having to create a
 Continue to the next section to validate your configuration is working correctly.
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

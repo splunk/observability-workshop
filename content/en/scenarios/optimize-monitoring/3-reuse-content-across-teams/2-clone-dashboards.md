@@ -11,7 +11,7 @@ ITOps teams responsible for monitoring fleets of infrastructure frequently find 
 
 To address this, you can use the out-of-the-box dashboards available in **Splunk Observability Cloud** for each and every integration. These dashboards are filterable and can be used for ad hoc troubleshooting or as a templated approach to getting users the information they need without having to start from scratch. Not only do the out-of-the-box dashboards provide rich visibility into the infrastructure that is being monitored they can also be cloned.
 
-{{% notice title="Exercise: Create a Mirrored Dashboard" style="green" icon="running" %}}
+{{% exercise title="Create a Mirrored Dashboard" %}}
 
 1. In **Splunk Observability Cloud**, click the Global Search ![Search](../../images/search.png?height=20px&classes=inline) button. (Global Search can be used to quickly find content)
 2. Search for **Pods** and select **K8s pods (Kubernetes)**
@@ -31,4 +31,4 @@ After saving, you will be taken to the newly created dashboard in the Dashboard 
 
 Custom dashboards are meant to be used by multiple people and usually represent a curated set of charts that you want to make accessible to a broad cross-section of your organization. They are typically organized by service, team, or environment.
 
-{{% /notice %}}
+{{% /exercise %}}

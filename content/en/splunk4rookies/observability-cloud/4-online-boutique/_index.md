@@ -18,12 +18,12 @@ The application will already be deployed for you and your instructor will provid
 
 * **http://<s4r-workshop-i-xxx.splunk>.show:81/**. The application is also running on ports **80** & **443** if you prefer to use those or port **81** is unreachable.
 
-{{% notice style="green" icon="running" title="Exercise - Let's go shopping" %}}
+{{% exercise title="Let's go shopping" %}}
 
 * Once you have the link to the Online Boutique, have a browse through a few items, add them to your cart and then, finally, do a checkout.
 * Repeat this exercise a few times and if possible use different browsers, mobile devices or tablets as this will generate more data for you to explore.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice style="primary" icon="lightbulb" title="Tip" %}}
 
@@ -31,12 +31,12 @@ While you are waiting for pages to load, please move your mouse cursor around th
 
 {{% /notice %}}
 
-{{% notice style="green" icon="running" title="Exercise (cont.)" %}}
+{{% exercise title="Continued" %}}
 
 * Did you notice anything about the checkout process? Did it seem to take a while to complete, but it did ultimately complete? When this happens please copy the **Order Confirmation ID** and save it locally somewhere as we will need it later.
 * Close the browser sessions you used to shop.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 This is what a poor user experience can feel like and since this is a potential customer satisfaction issue we had better jump on this and troubleshoot.
 

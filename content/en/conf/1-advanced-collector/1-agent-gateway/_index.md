@@ -16,7 +16,7 @@ Throughout the workshop, you’ll work with multiple terminal windows. To keep t
 We will refer to these terminals as: **Agent**, **Gateway**, **Loadgen**, and **Test**.
 {{% /notice %}}
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 1. Create your first terminal window and name it **Agent**. Navigate to the directory for the first exercise `[WORKSHOP]/1-agent-gateway` and verify that the required files have been generated:
 
@@ -131,7 +131,7 @@ We will refer to these terminals as: **Agent**, **Gateway**, **Loadgen**, and **
           - otlphttp
     ```
 -->
-{{% /notice %}}
+{{% /exercise %}}
 
 ### Understanding the Agent configuration
 

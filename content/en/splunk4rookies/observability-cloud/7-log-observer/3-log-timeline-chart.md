@@ -7,7 +7,7 @@ Once you have a specific view in Log Observer, it is very useful to be able to u
 
 Let's look at creating a **Log Timeline** chart. The Log Timeline chart is used for visualizing log messages over time. It is a great way to see the frequency of log messages and to identify patterns. It is also a great way to see the distribution of log messages across your environment. These charts can be saved to a custom dashboard.
 
-{{% notice title="Info" style="green" title="Exercise" icon="running" %}}
+{{% exercise %}}
 
 First, we will reduce the amount of information to only the columns we are interested in:
 
@@ -26,6 +26,6 @@ First, we will reduce the amount of information to only the columns we are inter
   ![log timeline](../images/log-timeline.webp?classes=left&width=25vw)
 * Click the {{% button %}}Save{{% /button %}} button (**do not** click **Save and goto dashboard** at this time).
 
-{{% /notice %}}
+{{% /exercise %}}
 
 Next, we will create a **Log View** chart.

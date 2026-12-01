@@ -18,18 +18,18 @@ After you have registered and logged into Splunk Observability Cloud you will be
 
 Let's start with our first exercise:
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 * Expand the Main Menu and click on **Settings**.
 * Check in the **Org Switcher** if you have access to more than one Organization.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="Tip" style="primary"  icon="lightbulb" %}}
 If you have used Splunk Observability before, you may be placed in an Organization you have used previously. Make sure you are in the correct workshop organization. Verify this with your instructor if you have access to multiple Organizations.
 {{% /notice %}}
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 * Click **Onboarding Guidance** (Here you can toggle the visibility of the onboarding panes. This is useful if you know the product well enough, and can use the space to show more information).
 * Hide the Onboarding Content for the **Home Page**.
@@ -37,6 +37,6 @@ If you have used Splunk Observability before, you may be placed in an Organizati
 * Did you also notice this is where the **Sign Out** option is? Please don't 😊 !
 * Click **<** to get back to the main menu.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 Next, let's check out **Splunk Real User Monitoring (RUM)**.

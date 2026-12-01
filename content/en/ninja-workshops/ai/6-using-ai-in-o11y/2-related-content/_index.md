@@ -36,7 +36,7 @@ Related Content appears in several places throughout the platform:
 
 ## Hands-On Exercise
 
-{{% notice title="Exercise" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### Explore Related Content in APM
 
@@ -51,7 +51,7 @@ Related Content appears in several places throughout the platform:
 5. Click on one of the suggested items and observe how the context changes
 6. Check the Related Content in the new view - notice how it adapts to your current context
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Understanding the Recommendations
 

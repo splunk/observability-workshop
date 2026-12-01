@@ -5,7 +5,7 @@ weight: 1
 
 ## Add Your Splunk Credentials
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 **Note:** obtain your `ACCESS_TOKEN`, `REALM`, and `INSTANCE` in your environment. You will need to paste them into configs.
 
@@ -32,7 +32,7 @@ Find the `splunk-otel-collector` service and replace the four placeholder values
 
 Save the file.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="Tip" style="primary" icon="lightbulb" %}}
 **Why `WORKSHOP_HOST_NAME` and `WORKSHOP_ENVIRONMENT`?** Everyone in the workshop sends telemetry to the same Splunk org. These values become the `host.name` and `deployment.environment` attributes on all your metrics and traces, so you can filter to **your** data in Splunk.

@@ -10,7 +10,7 @@ By centralizing telemetry traffic, the gateway enables advanced features such as
 
 This makes your observability pipeline easier to manage, scale, and analyze—especially in complex, multi-service environments.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 Open or create your second terminal window and name it **Gateway**. Navigate to the first exercise directory `[WORKSHOP]/1-agent-gateway`
 then check the contents of the `gateway.yaml` file.
@@ -107,7 +107,7 @@ service:                          # Service configuration
       - file/logs
 ```
 -->
-{{% /notice %}}
+{{% /exercise %}}
 
 ### Understanding the Gateway Configuration
 

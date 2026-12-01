@@ -33,6 +33,6 @@ To validate the test before saving, scroll to the top and change the location as
 
 When the validation is successful, click on {{< button style="blue" >}}< Return to test{{< /button >}} to return to the test configuration page. And then click {{< button style="blue" >}}Save{{< /button >}} to save the API test.
 
-{{% notice title="Extra credit" style="green" icon="running" %}}
+{{% exercise title="Extra credit" %}}
 Have more time to work on this test? Take a look at the Response Body in one of your run results. What additional steps would make this test more thorough? Edit the test, and use the {{< button >}}Try now{{< /button >}} feature to validate any changes you make before you save the test.
-{{% /notice %}}
+{{% /exercise %}}
