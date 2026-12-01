@@ -10,7 +10,7 @@ ITSI 4.21 includes native data integrations for Cisco Meraki and Catalyst Center
 
 In this section you'll customize the alert so that you can correlate events across locations as well as update the status mapping so that episodes can automatically resolve when the service health returns to normal.
 
-{{% notice title="Exercise: Configure Alert Integrations" style="primary" icon="running" %}}
+{{% exercise title="Configure Alert Integrations" %}}
 
 **1.** In ITSI, navigate to **Configuration** > **Data Integrations**.
 
@@ -111,4 +111,4 @@ Catalyst Center alerts are now flowing into ITSI as normalized notable events li
 In the next section you'll add SolarWinds as a second alert source so ITSI can correlate events from both vendors.
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

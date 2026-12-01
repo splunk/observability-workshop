@@ -8,7 +8,7 @@ authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 
 In this section you will install and configure the SolarWinds Content Pack to ingest SolarWinds alerts into ITSI, completing the two-source alert pipeline needed for cross-vendor correlation.
 
-{{% notice title="Exercise: Install the Solarwinds Content Pack" style="primary" icon="running" %}}
+{{% exercise title="Install the Solarwinds Content Pack" %}}
 
 **1.** In ITSI, navigate to **Configuration** > **Data Integrations**.
 
@@ -108,4 +108,4 @@ SolarWinds alerts are now flowing into ITSI alongside Catalyst Center events. Bo
 In the next section you will build a custom NEAP to group alerts from both vendors into a single episode per site.
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

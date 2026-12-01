@@ -69,7 +69,7 @@ AI Assistant features may vary by Splunk Observability Cloud version and entitle
 
 ## Hands-On Exercise: Using AI-Powered APM Features
 
-{{% notice title="Exercise" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### Step 1: Explore Service Insights
 
@@ -112,7 +112,7 @@ AI Assistant features may vary by Splunk Observability Cloud version and entitle
    - Statistical comparison
 4. Identify the anomalous component
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Intelligent Trace Features
 

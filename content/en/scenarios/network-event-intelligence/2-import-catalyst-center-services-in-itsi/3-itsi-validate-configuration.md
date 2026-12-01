@@ -8,7 +8,7 @@ authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 
 Confirm that the imported services and KPIs are calculating correctly, and that the alert pipeline from Catalyst Center is active before moving on.
 
-{{% notice title="Exercise: Validate the Configuration" style="primary" icon="running" %}}
+{{% exercise title="Validate the Configuration" %}}
 
 **1.** Navigate to the **Service Analyzer** > **Default Service Analyzer**.
 
@@ -38,4 +38,4 @@ Your Catalyst Center services are live in ITSI!
 In the next section you'll configure the **Inbound Notification Service** which will automatically create notable events in ITSI when a Catalyst Center Issue occurs indicating degraded network performance.
 {{% / notice %}}
 
-{{% / notice %}}
+{{% /exercise %}}

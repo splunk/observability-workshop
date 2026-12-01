@@ -5,7 +5,7 @@ weight: 2
 
 ## Hit the Frontend
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 Use curl to generate traffic:
 
@@ -13,7 +13,7 @@ Use curl to generate traffic:
 curl -s http://localhost:3000/create-order | jq
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 You should see a JSON response like:
 
@@ -34,7 +34,7 @@ The request flowed through all three services. But right now, nobody is watching
 
 Take a moment to inspect the source code and confirm there is zero instrumentation:
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 ``` bash
 grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/frontend/
@@ -42,6 +42,6 @@ grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/
 grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/payment-service/
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 All three commands return nothing. There are **zero tracing headers, zero SDKs, zero instrumentation** anywhere in the application code.

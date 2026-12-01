@@ -72,6 +72,6 @@ In the screen shot you can see we have a critical alert for the *RUM Aggregated 
 ![alert](../images/click-alert.png)
 
 ---
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 Please take a few minutes to experiment with the RUM Application Summary Dashboard  and the underlying chart and dashboards before going on to the next section.
-{{% /notice %}}
+{{% /exercise %}}

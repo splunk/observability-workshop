@@ -8,7 +8,7 @@ authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 
 In this section you will review the services and episodes created by the content packs and alert integrations configured in the previous steps, confirming the full end-to-end pipeline is working correctly.
 
-{{% notice title="Exercise: Review Services and Episodes" style="primary" icon="running" %}}
+{{% exercise title="Review Services and Episodes" %}}
 
 {{% notice style="info" %}}
 Service Insights in IT Service Intelligence (ITSI) represents the mapping and monitoring of business and technical services within your organization. Within ITSI, a service is a set of interconnected applications and hosts configured to offer a specific service to the organization. ITSI Service Insights helps you map these service dependencies based on a connection between devices and applications, so you can immediately see the impact of a problematic object on the rest of the service operation.
@@ -56,4 +56,4 @@ The full pipeline is confirmed. Services and their dependencies are configured, 
 Continue to the next section to walkthrough this scenario.
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

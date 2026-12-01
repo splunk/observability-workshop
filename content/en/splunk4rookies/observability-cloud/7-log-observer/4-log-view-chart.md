@@ -7,7 +7,7 @@ The next chart type that can be used with logs is the **Log View** chart type. T
 
 As with the previous Log Timeline chart, we will add a version of this chart to our Customer Health Service Dashboard:
 
-{{% notice title="Info" style="green" title="Exercise" icon="running" %}}
+{{% exercise %}}
 
 * After the previous exercise make sure you are still in **Log Observer**.
 * The filters should be the same as the previous exercise, with the time picker set to the **Last 15 minutes** and filtering on severity=error, `service.name=paymentservice` and `sf_environment=[WORKSHOPNAME]`.
@@ -29,6 +29,6 @@ As with the previous Log Timeline chart, we will add a version of this chart to 
   ![linking](../images/linking.webp)
 * In the following **Link to teams** dialog box, find the Workshop team that your instructor will have provided for you and click {{% button style="blue" %}}Done{{% /button %}}.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 In the next session, we will look at Splunk Synthetics and see how we can automate the testing of web-based applications.

@@ -6,7 +6,7 @@ weight: 1
 
 In this exercise, you will configure the **Routing Connector** in the `gateway.yaml`. The Routing Connector can route metrics, traces, and logs based on any attributes, we will focus exclusively on trace routing based on the `deployment.environment` attribute (though any span/log/metirc attribute can be used).
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 **Add new `file` exporters**: The `routing` connector requires different targets for routing. Create two new file exporters, `file/traces/route1-regular` and `file/traces/route2-security`, to ensure data is directed correctly in the `exporters` section of the `gateway.yaml`:
 
@@ -33,7 +33,7 @@ In the **Gateway terminal** window, edit `gateway.yaml` and  find and uncomment 
         pipelines: [traces/route2-security]     # Security target pipeline 
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 The default pipeline in the configuration file works as a catch-all. It will be the routing target for any data (spans in our case) that do not match a rule in the routing rules table. In this table you find the pipeline that is the target for any span that matches the following rule: `["deployment.environment"] == "security-applications"`
 

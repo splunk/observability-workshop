@@ -33,7 +33,7 @@ Successfully installed flask-3.x.x ...
 
 Export your credentials as environment variables. Replace each placeholder with your actual values:
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 Your environment should have values for `ACCESS_TOKEN`, `REALM`, and `INSTANCE` when you type `env`
 
 **If they do not exist export them as follows**
@@ -44,7 +44,7 @@ export REALM="<YOUR_REALM>"
 export INSTANCE="<YOUR_IDENTIFIER>"
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Run the App
 

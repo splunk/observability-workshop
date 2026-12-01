@@ -6,7 +6,7 @@ weight: 4
 
 Now that you have added dimensions, aggregated your metric, and dropped the noisy `auditID` dimension, you will create a chart showing the health of different Kubernetes actions using the aggregated metric.
 
-{{% notice title="Exercise: Visualize Kubernetes Audit Event Metrics" style="green" icon="running" %}}
+{{% exercise title="Visualize Kubernetes Audit Event Metrics" %}}
 
 **1.** In the upper-right corner, click the **+** Icon → **Chart** to create a new chart. In the **Plot Editor** enter `k8s_audit_UNIQUE_ID.without.auditID.agg` in the metric name field. Notice that you're using the newly created aggregated metric for this chart.
 
@@ -72,9 +72,9 @@ Click **Save** and close
 
 ![Save and close chart](../../images/save_and_close_chart.png)
 
-{{% /notice %}}
+{{% /exercise %}}
 
-{{% notice title="Optional Exercise: Create a detector based on Kubernetes Audit Logs" style="green" icon="running" %}}
+{{% exercise title="Optional: Create a detector based on Kubernetes Audit Logs" %}}
 
 On your Conflicts by Namespace chart click the little bell icon and New detector from chart
 
@@ -104,9 +104,9 @@ Navigate back to your dashboard and you will see a detector associated with the 
 
 ![Detector bell icon on chart](../../images/detector_bell_icon_on_chart.png?width=40vw)
 
-{{% /notice %}}
+{{% /exercise %}}
 
-{{% notice title="Optional Exercise: Visualize your time series data in Splunk Cloud - Dashboard Studio" style="green" icon="running" %}}
+{{% exercise title="Optional: Visualize your time series data in Splunk Cloud - Dashboard Studio" %}}
 
 Now that we have our time series metrics ingested to the Splunk Observability Cloud data store we can easily visualize these time series metrics in Splunk Cloud!
 
@@ -170,4 +170,4 @@ You will be told you are navigating back to Splunk Observability. Click **Contin
 
 You've now navigated back to your corresponding Splunk Observability dashboard from Splunk Cloud.
 
-{{% /notice %}}
+{{% /exercise %}}
