@@ -1,6 +1,7 @@
 ---
-title: 9. Conclusion
-weight: 9
+title: 11. Conclusion
+weight: 11
+
 ---
 
 ## Workshop Recap
@@ -23,8 +24,10 @@ In this workshop, we covered how to move from fragmented application security to
 | **Maintaining Visibility** | Overview, Service Map, and per-service Application Security workspaces |
 | **Prioritizing Known Threats** | CVSS plus Threat Risk Score for operational triage |
 | **Investigating Vulnerabilities** | Remediation guidance, blast radius, and service library context |
+| **Lifecycle Management** | Review vulnerability risk against organizational policies|
 | **Investigating Attacks** | Exploit forensics and code-level stack traces |
 | **Eliminating Risk & Tech Debt** | Status lifecycle and org-wide library hygiene |
+| **Validate Breaking Changes** | Review impact of applying fixes before rolling out to production |
 | **Integrated Defenses** | SIEM notifications and detect-to-enforce roadmap |
 
 {{% notice title="CONGRATULATIONS" style="info" %}}
