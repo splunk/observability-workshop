@@ -74,6 +74,7 @@ Without `--dry-run` or `--yes`, the script asks for confirmation. Non-interactiv
 | `--keep` | Leave the original PNG in place after a successful convert. |
 | `--force` | Reconvert even when a `.webp` file already exists. |
 | `--referenced-only` | Convert only PNGs referenced by Markdown. Unused PNG and WebP files are still listed. |
+| `--delete-unused` | Delete PNG and WebP files not referenced by any Markdown file (preview with `--dry-run`). |
 | `--markdown-root DIR` | Tree used to find Markdown references. Default: `content/`. |
 | `--jobs N`, `-j N` | Parallel `cwebp` workers. Default: all CPU cores. Use `1` for sequential. |
 
@@ -99,6 +100,7 @@ Every run lists PNG and WebP files under the scan path that no Markdown file ref
 
 - Default: unused PNGs are converted as well, and still appear under **Unused PNGs**. Unused WebPs are listed only.
 - `--referenced-only`: unused PNGs are listed and not converted. Unused WebPs are still listed.
+- `--delete-unused`: unused PNGs and WebPs are deleted instead of converted or renamed (use `--dry-run` first to preview).
 
 ## Report
 

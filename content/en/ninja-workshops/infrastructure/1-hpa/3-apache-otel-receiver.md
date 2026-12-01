@@ -26,8 +26,6 @@ agent:
             rule: type == "port" && pod.name matches "apache" && port == 80
             config:
               endpoint: http://apache-hpa-svc.apache.svc.cluster.local/server-status?auto
-              extraDimensions:
-                service.name: apache-hpa
 ```
 
 {{% /exercise %}}
@@ -48,7 +46,7 @@ Upgrade the existing Splunk OpenTelemetry Collector Helm release to include `ote
 {{% tab title="Helm Upgrade" %}}
 
 ```bash
-helm upgrade splunk-otel-collector --version {{< legacy-otel-version >}} \
+helm upgrade splunk-otel-collector --version {{< latest-otel-version >}} \
 --set="splunkObservability.realm=$REALM" \
 --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
 --set="clusterName=$INSTANCE-k3s-cluster" \
