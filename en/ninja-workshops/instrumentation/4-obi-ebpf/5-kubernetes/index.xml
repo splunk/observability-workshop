@@ -109,8 +109,17 @@
  &lt;span class="heading-text"&gt;Upgrade the Collector with OBI Enabled&lt;/span&gt;
  &lt;a class="heading-anchor" href="#upgrade-the-collector-with-obi-enabled" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;div class="code-block"&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
@@ -122,8 +131,22 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;clusterName=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nv"&gt;INSTANCE&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;-k8s&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;environment=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nv"&gt;INSTANCE&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;-ebpf&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;obi.enabled=true&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;That single &lt;code&gt;--set=&amp;quot;obi.enabled=true&amp;quot;&lt;/code&gt; is the only change. The Helm chart handles everything else:&lt;/p&gt;</description></item><item><title>4. How This Scales</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/4-obi-ebpf/5-kubernetes/4-how-this-scales/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/4-obi-ebpf/5-kubernetes/4-how-this-scales/</guid><description>&lt;h2 id="the-pattern-across-environments"&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;p&gt;That single &lt;code&gt;--set=&amp;quot;obi.enabled=true&amp;quot;&lt;/code&gt; is the only change. The Helm chart handles everything else:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Deploys the &lt;strong&gt;OBI DaemonSet&lt;/strong&gt; (one pod per node)&lt;/li&gt;
+&lt;li&gt;Configures RBAC (ServiceAccount, ClusterRole, ClusterRoleBinding)&lt;/li&gt;
+&lt;li&gt;Points OBI at the collector automatically&lt;/li&gt;
+&lt;li&gt;Grants the required Linux capabilities for eBPF&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="what-does-obi-need"&gt;
+ &lt;span class="heading-text"&gt;What Does OBI Need?&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#what-does-obi-need" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;The OBI pods run with elevated privileges because eBPF operates at the kernel level:&lt;/p&gt;</description></item><item><title>4. How This Scales</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/4-obi-ebpf/5-kubernetes/4-how-this-scales/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/4-obi-ebpf/5-kubernetes/4-how-this-scales/</guid><description>&lt;h2 id="the-pattern-across-environments"&gt;
  &lt;span class="heading-text"&gt;The Pattern Across Environments&lt;/span&gt;
  &lt;a class="heading-anchor" href="#the-pattern-across-environments" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;

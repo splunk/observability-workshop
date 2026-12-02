@@ -6,11 +6,22 @@
  &lt;/div&gt;
  
 &lt;/figure&gt;
-&lt;/p&gt;</description></item><item><title>3. APM Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</guid><description>&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;ul&gt;
+&lt;/p&gt;</description></item><item><title>3. APM Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
 &lt;li&gt;To view the tags for the &lt;strong&gt;wire-transfer-service&lt;/strong&gt; click on the &lt;strong&gt;wire-transfer-service&lt;/strong&gt; and then click on &lt;strong&gt;Tag Spotlight&lt;/strong&gt; in the right-hand side functions pane (you may need to scroll down depending upon your screen resolution).* Once in &lt;strong&gt;Tag Spotlight&lt;/strong&gt; ensure the toggle &lt;strong&gt;Show tags with no values&lt;/strong&gt; is off.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
  &lt;img src="../images/apm-tag-spotlight.webp" alt="APM Tag Spotlight" loading="lazy" decoding="async"&gt;
@@ -18,8 +29,17 @@
  
 &lt;/figure&gt;
 &lt;/p&gt;
-&lt;p&gt;The views in &lt;strong&gt;Tag Spotlight&lt;/strong&gt; are configurable for both the chart and cards. The view defaults to &lt;strong&gt;Requests &amp;amp; Errors&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>4. APM Service Breakdown</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</guid><description>&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;ul&gt;
+&lt;p&gt;The views in &lt;strong&gt;Tag Spotlight&lt;/strong&gt; are configurable for both the chart and cards. The view defaults to &lt;strong&gt;Requests &amp;amp; Errors&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>4. APM Service Breakdown</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
 &lt;li&gt;Select the &lt;strong&gt;wire-transfer-service&lt;/strong&gt; in the Service Map.&lt;/li&gt;
 &lt;li&gt;In the right-hand pane click on the &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt;.&lt;/li&gt;
 &lt;li&gt;Select &lt;code&gt;tenant.level&lt;/code&gt; in the list.&lt;/li&gt;
@@ -29,8 +49,31 @@
 &lt;/ul&gt;
 &lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;&lt;p class="quiz__question"&gt;What can you conclude from what you are seeing?&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;As Splunk APM provides a &lt;strong&gt;NoSample&lt;/strong&gt; end-to-end visibility of every service Splunk APM captures every trace. For this workshop, the wire transfer &lt;strong&gt;orderId&lt;/strong&gt; is available as a tag. This means that we can use this to search for the exact trace of the poor user experience encountered by users.&lt;/p&gt;
 &lt;div class="callout callout--info"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;line x1="12" y1="16" x2="12" y2="12"/&gt;&lt;line x1="12" y1="8" x2="12.01" y2="8"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Trace Analyzer&lt;/p&gt;&lt;div class="callout__body"&gt;Splunk Observability Cloud provides several tools for exploring application monitoring data. &lt;strong&gt;Trace Analyzer&lt;/strong&gt; is suited to scenarios where you have high-cardinality, high-granularity searches and explorations to research unknown or new issues.&lt;/div&gt;&lt;/div&gt;
-&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;</description></item><item><title>6. APM Waterfall</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;We have arrived at the &lt;strong&gt;Trace Waterfall&lt;/strong&gt; from the &lt;strong&gt;Trace Analyzer&lt;/strong&gt;. A trace is a collection of spans that share the same trace ID, representing a unique transaction handled by your application and its constituent services.&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;With the outer box of the &lt;strong&gt;wire-transfer-service&lt;/strong&gt; selected, in the right-hand pane, click on &lt;strong&gt;Traces&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Set &lt;strong&gt;Time Range&lt;/strong&gt; to &lt;strong&gt;Last 15 minutes&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Ensure the &lt;strong&gt;Sample Ratio&lt;/strong&gt; is set to &lt;code&gt;1:1&lt;/code&gt; and &lt;strong&gt;not&lt;/strong&gt; &lt;code&gt;1:10&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/apm-trace-analyzer.webp" alt="APM Trace Analyzer" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;</description></item><item><title>6. APM Waterfall</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;We have arrived at the &lt;strong&gt;Trace Waterfall&lt;/strong&gt; from the &lt;strong&gt;Trace Analyzer&lt;/strong&gt;. A trace is a collection of spans that share the same trace ID, representing a unique transaction handled by your application and its constituent services.&lt;/p&gt;
 &lt;p&gt;Each span in Splunk APM captures a single operation. Splunk APM considers a span to be an error span if the operation that the span captures results in an error.&lt;/p&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
@@ -39,5 +82,17 @@
  
 &lt;/figure&gt;
 &lt;/p&gt;
-&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;</description></item></channel></rss>
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;Click on the &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: #d4341f"&gt;&lt;span&gt;!&lt;/span&gt;&lt;/button&gt; next to any of the &lt;code&gt;wire-transfer-service&lt;/code&gt; spans in the waterfall.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item></channel></rss>
