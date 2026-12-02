@@ -7,6 +7,14 @@ assignees: ''
 
 ---
 
+<!--
+===============================================================================
+WARNING: THIS IS A PUBLIC REPOSITORY.
+Do NOT paste Splunk Show passwords, SSH credentials, access tokens, API keys,
+or other sensitive information in this issue or in screenshots.
+===============================================================================
+-->
+
 **Describe the bug**
 A clear and concise description of what the bug is. Include which module and section you were following.
 
@@ -24,7 +32,7 @@ A clear and concise description of what you expected to happen.
 If applicable, add screenshots to help explain your problem.
 
 **Environment (please complete the following information):**
-- Workshop VM/Cloud Instance details: CPU, Disk, Memory.
+- Workshop VM/Cloud Instance details: CPU, Disk, Memory (do NOT include SSH passwords, access tokens, or credentials).
 - OS: [e.g. OSX]
  - Browser [e.g. Chrome, Safari]
  - Version [e.g. 22]
