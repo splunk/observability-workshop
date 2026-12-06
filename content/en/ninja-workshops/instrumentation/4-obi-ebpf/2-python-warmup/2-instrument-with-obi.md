@@ -35,7 +35,7 @@ obi-v0.6.0-linux-amd64.tar.gz: OK
 
 ## Run OBI
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 In a **separate terminal**, run OBI with `sudo`. Replace the three placeholders with your realm, token, and hostname from the previous step (this may take a minute or two to complete):
 
@@ -69,7 +69,7 @@ time=2026-02-27T19:29:58.278Z level=INFO msg="Launching p.Tracer" component=gene
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ### What Do These Variables Do?
 

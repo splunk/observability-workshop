@@ -9,7 +9,7 @@ draft: false
 
 In this section, we'll dive into the seamless correlation of metrics and logs facilitated by the robust naming standards offered by **OpenTelemetry**. By harnessing the power of OpenTelemetry within **Splunk Observability Cloud**, we'll demonstrate how troubleshooting issues becomes significantly more efficient for Site Reliability Engineers (SREs) and operators. With this integration, contextualizing data across various telemetry sources no longer demands manual effort to correlate information. Instead, SREs and operators gain immediate access to the pertinent context they need, allowing them to swiftly pinpoint and resolve issues, improving system reliability and performance.
 
-{{% notice title="Exercise: View pod logs" style="green" icon="running" %}}
+{{% exercise title="View pod logs" %}}
 The **Kubernetes Pods Dashboard** you created in the previous section already includes a chart that contains all of the pod logs for your Kubernetes Cluster. The log entries are split by container in this stacked bar chart. To view specific log entries perform the following steps:
 
 1. On the **Kubernetes Pods Dashboard** click on one of the bar charts. A modal will open with the most recent log entries for the container you've selected.
@@ -36,4 +36,4 @@ The **Kubernetes Pods Dashboard** you created in the previous section already in
 
 This will take us to **Log Observer**. In the next section, you'll create a chart based on log events and add it to the **K8s Pod Dashboard** you cloned in section [3.2 Dashboard Cloning](../../3-reuse-content-across-teams/2-clone-dashboards). You'll also see how this new chart is automatically added to the mirrored dashboard you created in section [3.3 Dashboard Mirroring](../../3-reuse-content-across-teams/3-mirror-dashboards).
 
-{{% /notice %}}
+{{% /exercise %}}

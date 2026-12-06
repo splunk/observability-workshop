@@ -37,7 +37,7 @@ The AI engine:
 
 ## Hands-On Exercise: Explore Log Patterns
 
-{{% notice title="Exercise" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### Step 1: Access Log Observer
 
@@ -67,7 +67,7 @@ Review the pattern list:
 3. Compare with baseline/normal patterns
 4. Determine if it indicates an issue
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Log Anomaly Detection
 

@@ -9,7 +9,7 @@ draft: false
 
 Splunk Observability Cloud provides detectors, events, alerts, and notifications to keep you informed when certain criteria are met. There are a number of pre-built **AutoDetect Detectors** that automatically surface when common problem patterns occur, such as when an EC2 instance’s CPU utilization is expected to reach its limit. Additionally, you can also create custom detectors if you want something more optimized or specific. For example, you want a message sent to a Slack channel or to an email address for the Ops team that manages this Kubernetes cluster when Memory Utilization on their pods has reached 85%.
 
-{{% notice title="Exercise: Create Custom Detector" style="green" icon="running" %}}
+{{% exercise title="Create Custom Detector" %}}
 In this section you'll create a detector on **Pod Memory Utilization** which will trigger if utilization surpasses 85%
 
 1. On the **Kubernetes Pods Dashboard** you cloned in section [3.2 Dashboard Cloning](../../3-reuse-content-across-teams/2-clone-dashboards), click the **Get Alerts** button (bell icon) for the **Memory usage (%)** chart -> Click **New detector from chart**.
@@ -76,4 +76,4 @@ The detector status and any triggered alerts will automatically be included in t
 
 **Congratulations! You've successfully created a detector that will trigger if pod memory utilization exceeds 85%. After a few minutes, the detector should trigger some alerts. You can click the detector name in the chart to view the triggered alerts.**
 
-{{% /notice %}}
+{{% /exercise %}}

@@ -40,13 +40,13 @@ level=INFO msg="instrumenting process" cmd=node service=frontend
 
 Wait 30-60 seconds for traces to flow, then check Splunk APM.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 1. **Service Map**: Navigate to APM and filter by your environment. You should now see three services: `frontend` -> `order-processor` -> `payment-service`.
 2. **Traces**: Click into any trace. You'll see the full distributed trace spanning all three services with timing for each hop.
 3. **Compare to Phase 1**: The APM dashboard that was completely empty a few minutes ago now shows a full service topology.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 **You added ONE container to your compose file. You changed ZERO lines of application code. You now have full distributed tracing.**
 

@@ -9,20 +9,20 @@ The APM Service Map displays the dependencies and connections among your instrum
 
 You can see the services involved in any of your APM user workflows by clicking into the **Service Map**. When you select a service in the **Service Map**, the charts in the **Business Workflow** sidepane are updated to show metrics for the selected service. The **Service Map** and any indicators are syncronized with the time picker and chart data displayed.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 * Click on the **wire-transfer-service** in the Service Map.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ![APM Explore](../images/apm-business-workflow.webp)
 
 Splunk APM also provides built-in **Service Centric Views** to help you see problems occurring in real time and quickly determine whether the problem is associated with a service, a specific endpoint, or the underlying infrastructure. Let's have a closer look.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 * In the right hand pane, click on **wire-transfer-service** in blue.
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ![APM Service](../images/apm-service.webp)

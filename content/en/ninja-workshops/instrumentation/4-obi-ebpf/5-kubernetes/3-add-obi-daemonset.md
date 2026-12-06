@@ -7,7 +7,7 @@ Now add tracing to the entire cluster without changing any application code just
 
 ## Upgrade the Collector with OBI Enabled
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 ``` bash
 helm -n obi-workshop  upgrade splunk-otel-collector \
@@ -19,7 +19,7 @@ helm -n obi-workshop  upgrade splunk-otel-collector \
   --set="obi.enabled=true"
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 That single `--set="obi.enabled=true"` is the only change. The Helm chart handles everything else:
 
@@ -78,10 +78,10 @@ curl -s http://localhost:30000/create-order | jq
 
 Wait 30-60 seconds for traces to flow.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 1. **Service Map**: You should now see three services: `frontend` -> `order-processor` -> `payment-service`.
 2. **Traces**: Click into any trace. You'll see the full distributed trace spanning all three services with timing for each hop.
 3. **Same story as Phase 2**: Zero code changes. One `helm upgrade` with a single flag.
 
-{{% /notice %}}
+{{% /exercise %}}

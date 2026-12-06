@@ -5,6 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
+        > [!CAUTION]
+        > **This is a public repository.** Do **not** include Splunk Show passwords, SSH credentials, access tokens, API keys, or other sensitive information in your report or screenshots.
+
         Thanks for reporting this. The page link and title are filled in from the page you were on. Fill in the sections below so we can find and fix the problem.
   - type: input
     id: page
@@ -41,4 +44,12 @@ body:
     id: screenshots
     attributes:
       label: Screenshots
-      description: Paste or drag images here if they help show the problem.
+      description: Paste or drag images here if they help show the problem. Make sure passwords and tokens are masked or cropped out.
+  - type: checkboxes
+    id: credentials-check
+    attributes:
+      label: Privacy and security check
+      description: This repository is public. Please confirm no sensitive information is included before submitting.
+      options:
+        - label: I have removed any Splunk Show passwords, SSH credentials, access tokens, and API keys from this report and any screenshots.
+          required: true

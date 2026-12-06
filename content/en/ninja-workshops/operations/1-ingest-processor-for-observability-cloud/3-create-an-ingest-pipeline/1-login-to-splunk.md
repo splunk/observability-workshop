@@ -6,7 +6,7 @@ weight: 2
 
 In this section you will create an Ingest Pipeline which will convert Kubernetes Audit Logs to metrics which are sent to the Splunk Observability Cloud workshop organization. Before getting started you will need to access the Splunk Cloud and Ingest Processor SCS Tenant environments provided in the Splunk Show event details.
 
-{{% notice title="Pre-requisite: Login to Splunk Enterprise Cloud" style="green" icon="running" %}}
+{{% exercise title="Pre-requisite: Login to Splunk Enterprise Cloud" %}}
 
 **1.** Open the **Ingest Processor Cloud Stack** URL provided in the Splunk Show event details.
 
@@ -35,4 +35,4 @@ In this section you will create an Ingest Pipeline which will convert Kubernetes
 Single Sign-on (SSO) is configured between the Splunk Data Management service (‘SCS Tenant’) and Splunk Cloud environments, so if you already logged in to your Splunk Cloud stack you should automatically be logged in to Splunk Data Management service. If you are prompted for credentials, use the credentials provided in the Splunk Cloud Stack on Splunk Show event (listed under the ‘Splunk Cloud Stack’ section.)
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

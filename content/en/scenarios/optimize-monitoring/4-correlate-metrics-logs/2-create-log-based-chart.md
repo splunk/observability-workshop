@@ -11,7 +11,7 @@ In Log Observer, you can perform codeless queries on logs to detect the source o
 
 In this section, you'll create a chart filtered to logs that include errors which will be added to the **K8s Pod Dashboard** you cloned in section [3.2 Dashboard Cloning](../../3-reuse-content-across-teams/2-clone-dashboards).
 
-{{% notice title="Exercise: Create Log-based Chart" style="green" icon="running" %}}
+{{% exercise title="Create Log-based Chart" %}}
 Because you drilled into **Log Observer** from the **K8s Pod Dashboard** in the previous section, the dashboard will already be filtered to your cluster and store location using the `k8s.cluster.name` and `store.location` fields and the bar chart is split by `k8s.pod.name`. To filter the dashboard to only logs that contain errors complete the following steps:
 
 **Log Observer** can be filtered using Keywords or specific key-value pairs.
@@ -53,4 +53,4 @@ Because you updated the original **Kubernetes Pods Dashboard**, your mirrored da
 
 **Now that you've seen how data can be reused across teams by cloning the dashboard, creating dashboard mirrors and how metrics can easily be correlated with logs, let's take a look at how to create alerts so your teams can be notified when there is an issue with their infrastructure, services, or applications.**
 
-{{% /notice %}}
+{{% /exercise %}}

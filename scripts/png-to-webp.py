@@ -136,6 +136,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
   %(prog)s --quality 85 --yes modules/4-im
   %(prog)s --jobs 8 --dry-run content/en
   %(prog)s --referenced-only --keep content/en
+  %(prog)s --delete-unused --dry-run content/en
 """,
     )
     parser.add_argument(
@@ -183,6 +184,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Convert only PNGs that are referenced by a Markdown file. "
         "Unused PNG and WebP files are still listed in the report.",
+    )
+    parser.add_argument(
+        "--delete-unused",
+        action="store_true",
+        help="Delete PNG and WebP files that are not referenced by any Markdown file.",
     )
     parser.add_argument(
         "--markdown-root",
@@ -424,7 +430,7 @@ def rel_to_repo(path: Path) -> Path:
         return path
 
 
-def confirm(convert_count: int, rename_count: int) -> bool:
+def confirm(convert_count: int, rename_count: int, delete_count: int = 0) -> bool:
     if not sys.stdin.isatty():
         raise SystemExit("refusing to apply without a TTY; pass --yes or --dry-run")
     parts: list[str] = []
@@ -432,24 +438,38 @@ def confirm(convert_count: int, rename_count: int) -> bool:
         parts.append(f"convert {convert_count} PNG file(s)")
     if rename_count:
         parts.append(f"lowercase {rename_count} image name(s)")
+    if delete_count:
+        parts.append(f"delete {delete_count} unused image(s)")
     if not parts:
         return True
-    label = " and ".join(parts)
+    label = ", ".join(parts[:-1]) + f" and {parts[-1]}" if len(parts) > 1 else parts[0]
     answer = input(f"{label[0].upper()}{label[1:]}? [y/N] ").strip().lower()
     return answer in {"y", "yes"}
 
 
-def _print_unused(title: str, unused: list[Path]) -> int:
+def _print_unused(
+    title: str,
+    unused: list[Path],
+    sizes: dict[Path, int],
+    delete_unused: bool,
+    dry_run: bool,
+) -> int:
     unused_bytes = 0
     print()
     print(color(title, "1"))
     if not unused:
         print("  none")
         return 0
+    if delete_unused and not dry_run:
+        tag = color("  deleted    ", "31")
+    elif delete_unused:
+        tag = color("  would del  ", "33")
+    else:
+        tag = color("  unused     ", "33")
     for image in unused:
-        size = image.stat().st_size if image.exists() else 0
+        size = sizes.get(image, image.stat().st_size if image.exists() else 0)
         unused_bytes += size
-        print(color("  unused     ", "33") + f"{rel_to_repo(image)}  {human(size)}")
+        print(tag + f"{rel_to_repo(image)}  {human(size)}")
     return unused_bytes
 
 
@@ -457,9 +477,11 @@ def print_report(
     rows: list[Conversion],
     unused: list[Path],
     unused_webp: list[Path],
+    unused_sizes: dict[Path, int],
     renames: list[Rename],
     dry_run: bool,
     keep: bool,
+    delete_unused: bool,
     jobs: int,
 ) -> None:
     converted = [r for r in rows if r.status == "converted"]
@@ -519,8 +541,8 @@ def print_report(
             else:
                 print(color("  failed     ", "31") + f"{rel_src}  {row.detail}")
 
-    unused_bytes = _print_unused("Unused PNGs", unused)
-    unused_webp_bytes = _print_unused("Unused WebPs", unused_webp)
+    unused_bytes = _print_unused("Unused PNGs", unused, unused_sizes, delete_unused, dry_run)
+    unused_webp_bytes = _print_unused("Unused WebPs", unused_webp, unused_sizes, delete_unused, dry_run)
 
     png_total = sum(r.png_bytes for r in converted)
     webp_total = sum(r.webp_bytes for r in converted)
@@ -537,6 +559,10 @@ def print_report(
     print(f"  failed:          {len(failed)}")
     print(f"  unused pngs:     {len(unused)} ({human(unused_bytes)})")
     print(f"  unused webps:    {len(unused_webp)} ({human(unused_webp_bytes)})")
+    if delete_unused and not dry_run:
+        print(f"  unused deleted:  {len(unused) + len(unused_webp)} ({human(unused_bytes + unused_webp_bytes)})")
+    elif delete_unused and dry_run:
+        print(f"  unused to del:   {len(unused) + len(unused_webp)} ({human(unused_bytes + unused_webp_bytes)})")
     print(f"  lowercased:      {len([r for r in case_only if r.status == 'renamed'])}")
     print(f"  markdown files:  {len(updated_md)}")
     if not keep and not dry_run:
@@ -564,16 +590,26 @@ def main(argv: list[str] | None = None) -> int:
     refs = index_references(md_files)
     unused = [png for png in found_pngs if png not in refs]
     unused_webp = [webp for webp in found_webps if webp not in refs]
-    pngs = [png for png in found_pngs if png in refs] if args.referenced_only else found_pngs
-    renames = collect_renames([*found_pngs, *found_webps], refs)
+    pngs = (
+        [png for png in found_pngs if png in refs]
+        if (args.referenced_only or args.delete_unused)
+        else found_pngs
+    )
+    rename_candidates = (
+        [img for img in [*found_pngs, *found_webps] if img in refs]
+        if args.delete_unused
+        else [*found_pngs, *found_webps]
+    )
+    renames = collect_renames(rename_candidates, refs)
     pending_renames = [row for row in renames if not row.detail]
+    delete_count = len(unused) + len(unused_webp) if args.delete_unused else 0
 
     if not pngs and not unused and not unused_webp and not found_webps and not renames:
         print("No PNG or WebP files found.")
         return 0
 
     apply = not args.dry_run
-    if apply and not args.yes and not confirm(len(pngs), len(pending_renames)):
+    if apply and not args.yes and not confirm(len(pngs), len(pending_renames), delete_count):
         print("Aborted.")
         return 1
 
@@ -631,12 +667,6 @@ def main(argv: list[str] | None = None) -> int:
                 dest = Path(tmp_dir.name) / f"{index}-{row.png.stem}.webp"
             pending.append((index, dest))
         workers = min(args.jobs, max(1, len(pending))) if pending else args.jobs
-    elif not pending_renames:
-        print("No PNG files to convert.")
-        print_report(
-            [], unused, unused_webp, renames, args.dry_run, args.keep, args.jobs
-        )
-        return 0
     else:
         print("No PNG files to convert.")
 
@@ -689,13 +719,23 @@ def main(argv: list[str] | None = None) -> int:
             if row.status == "converted" and row.png.exists():
                 row.png.unlink()
 
+    unused_sizes = {
+        img: img.stat().st_size for img in [*unused, *unused_webp] if img.exists()
+    }
+    if apply and args.delete_unused:
+        for img in [*unused, *unused_webp]:
+            if img.exists():
+                img.unlink()
+
     print_report(
         rows,
         unused,
         unused_webp,
+        unused_sizes,
         renames,
         args.dry_run,
         args.keep,
+        args.delete_unused,
         workers if pending else args.jobs,
     )
     return 1 if any(row.status == "failed" for row in rows) or any(

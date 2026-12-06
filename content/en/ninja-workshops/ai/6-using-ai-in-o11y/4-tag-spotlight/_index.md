@@ -45,7 +45,7 @@ Tag Spotlight is available in two main areas:
 
 ## Hands-On Exercise: Using Tag Spotlight
 
-{{% notice title="Exercise" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### Step 1: Access Tag Spotlight in APM
 
@@ -77,7 +77,7 @@ Look for:
 3. Compare with well-performing tag values
 4. Identify the root cause (code, infrastructure, configuration)
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Understanding Tag Spotlight Results
 

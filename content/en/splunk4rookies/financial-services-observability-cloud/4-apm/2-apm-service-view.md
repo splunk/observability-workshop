@@ -10,7 +10,7 @@ As a service owners you can use the service view in Splunk APM to get a complete
 
 ![Service Dashboard](../images/apm-service-dashboard.webp)
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 * In the **Time** box change the timeframe to **-1h**. Note how the charts update.
 * These charts are very useful to quickly identify performance issues. You can use this dashboard to keep an eye on the health of your service.
@@ -18,11 +18,11 @@ As a service owners you can use the service view in Splunk APM to get a complete
 * **Runtime Metrics** are not available as profiling data is not available for services written in Node.js.
 * Now let's go back to the explore view, you can hit the back button in your Browser
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ![APM Explore](../images/apm-business-workflow.webp)
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 {{< quiz question="In the Service Map, hover over the wire-transfer-service. What can you conclude from the popup service chart?" >}}
 {{< quiz-option correct=true >}}The error percentage is very high.{{< /quiz-option >}}
@@ -32,7 +32,7 @@ As a service owners you can use the service view in Splunk APM to get a complete
 **The error percentage is very high.**
 {{< /quiz-feedback >}}
 {{< /quiz >}}
-{{% /notice %}}
+{{% /exercise %}}
 
 ![APM Service Chart](../images/apm-service-popup-chart.webp)
 

@@ -33,7 +33,7 @@ Pre-configured ML detectors for common infrastructure resources (CPU, Memory, Di
 
 ## Hands-On Exercise: Create an AutoDetect Detector
 
-{{% notice title="Exercise" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### Step 1: Navigate to Detector Creation
 
@@ -63,7 +63,7 @@ Pre-configured ML detectors for common infrastructure resources (CPU, Memory, Di
 3. Customize the alert message
 4. Review and activate the detector
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Understanding ML Detector Behavior
 

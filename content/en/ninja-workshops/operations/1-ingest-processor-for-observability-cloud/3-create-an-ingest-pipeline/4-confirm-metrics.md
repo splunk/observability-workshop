@@ -6,7 +6,7 @@ weight: 5
 
 Now that an Ingest Pipeline has been configured to convert Kubernetes Audit Logs into metrics and send them to Splunk Observability Cloud the metrics should be available. To confirm the metrics are being collected complete the following steps:
 
-{{% notice title="Exercise: Confirm Metrics in Splunk Observability Cloud" style="green" icon="running" %}}
+{{% exercise title="Confirm Metrics in Splunk Observability Cloud" %}}
 
 **1.** Login to the **Splunk Observability Cloud** organization you were invited for the workshop. In the upper-right corner, click the **+** Icon → **Chart** to create a new chart.
 
@@ -22,4 +22,4 @@ You should see the metric you created in the Ingest Pipeline. Keep this tab open
 In the next step you will update the ingest pipeline to add dimensions to the metric, so you have additional context for alerting and troubleshooting.
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

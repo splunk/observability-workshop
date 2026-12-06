@@ -15,9 +15,9 @@ Let's say we want to know about an issue in production without waiting for a tic
 
 1. Change the alert severity and add a recipient if you'd like, and click {{% button style="blue" %}}Activate{{% /button %}} to save the Detector.
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 Now, your workshop instructor will change something on the website. How do you find out about the issue, and how do you investigate it?
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="Tip" style="primary"  icon="lightbulb" %}}
 Wait a few minutes, and take a look at the online store homepage in your browser. How is the experience in an incognito browser window? How is it different when you refresh the page?

@@ -8,7 +8,7 @@ authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 
 Because you configured the inbound notification rules for Catalyst Center and Solarwinds in the previous step, you should soon see episodes being generated for those sources. You may notice ITSI is applying the default aggregation policy, which provides quick aggregation value by grouping alerts by source. However, for this dataset we want episodes grouped by location. This enables correlation between Catalyst Center and SolarWinds alerts, a differentiating feature of ITSI event management.
 
-{{% notice title="Exercise: Create a Custom NEAP" style="primary" icon="running" %}}
+{{% exercise title="Create a Custom NEAP" %}}
 
 **1.** Navigate to **Alerts and Episodes**. Review any recently created episodes. Notice that they are using the **Default Aggregation Policy** to group the alerts. As the break scenario in this environment is on a 30 minute cycle (15 minutes healthy, 15 minutes unhealthy), it may take up to 15 minutes before you see episodes.
 
@@ -94,4 +94,4 @@ Your custom NEAP is now active. Catalyst Center and SolarWinds alerts that share
 Continue to the next section to validate the full end-to-end configuration.
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

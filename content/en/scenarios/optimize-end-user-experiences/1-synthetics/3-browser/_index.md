@@ -35,8 +35,8 @@ A page where your users commonly "land" is a good choice to start with a single 
 8. You can edit the Device and Frequency or leave them at their default values for now. Click {{% button style="blue" %}}Submit{{% /button %}} at the bottom of the form to save the test and start running it.<p></p>
 ![browser test submit button](../_img/browser-submit.png)
 
-{{% notice title="Bonus Exercise" style="green" icon="running" %}}
+{{% exercise title="Bonus" %}}
 Have a few spare seconds? Copy this test and change just the title and device type, and save. Now you have visibility into the end user experience on another device and connection speed!
-{{% /notice %}}
+{{% /exercise %}}
 
 While our Synthetic tests are running, let's see how RUM is instrumented to start getting data from our real users.
