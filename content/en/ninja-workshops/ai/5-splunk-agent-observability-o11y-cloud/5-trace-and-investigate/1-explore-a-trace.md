@@ -33,7 +33,7 @@ the name of your Project and Agent Stream below.
 
 **4.** Select the agent stream that matches the Instance ID you found above (such as `shw-9787`). 
 
-![Project and agent stream selection](../../images/sao-project.png?width=750px)
+![Project and agent stream selection](../../images/sao-project.webp?width=750px)
 
 {{< /step >}}
 
@@ -43,7 +43,7 @@ Review the list of recent traces, one per message you sent. Note the high-level 
 available at a glance, such as number of input tokens, output tokens, and spans.
 
 
-![Trace list](../../images/galileo-traces.png?width=750px)
+![Trace list](../../images/galileo-traces.webp?width=750px)
 
 {{< /step >}}
 
@@ -54,7 +54,7 @@ Open the trace for the Lisinopril dosage question. You should see a single trace
 nested **LLM span** for the chatbot node and a **tool span** for `search_medicine_qa`
 (retrieval). Expand the tree to follow the agent's path end to end.
 
-![Trace detail with nested spans](../../images/galileo-trace-view.png?width=750px)
+![Trace detail with nested spans](../../images/galileo-trace-view.webp?width=750px)
 
 {{< /step >}}
 
@@ -64,7 +64,7 @@ Select the **`chat gpt-4.1-mini`** span and confirm it captured the **system and
 the **Output**, **Token Counts**, **Latency**, and **Agent Cost**. This
 is the detail that lets you explain *why* the agent answered the way it did.
 
-![Span detail](../../images/galileo-llm-span.png?width=750px)
+![Span detail](../../images/galileo-llm-span.webp?width=750px)
 
 {{< /step >}}
 
@@ -73,7 +73,7 @@ is the detail that lets you explain *why* the agent answered the way it did.
 Next, click on the **`Trace graph`** tab, which provides a visual, step-by-step view of how 
 this specific interaction executed across the system. 
 
-![Trace Graph](../../images/galileo-trace-graph.png?width=750px)
+![Trace Graph](../../images/galileo-trace-graph.webp?width=750px)
 
 {{< /step >}}
 

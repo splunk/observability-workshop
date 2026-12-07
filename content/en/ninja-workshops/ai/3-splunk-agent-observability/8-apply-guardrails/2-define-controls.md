@@ -20,7 +20,7 @@ Open the same project and agent stream as before.
 
 Then click on the **Controls** tab.
 
-![Log Stream Controls](../../images/galileo-log-stream-controls.png?width=750px)
+![Log Stream Controls](../../images/galileo-log-stream-controls.webp?width=750px)
 
 {{< /step >}}
 
@@ -30,7 +30,7 @@ Click the `Add control` button to add a control to your agent stream.
 You'll be presented with a list of controls to clone and attach to your agent stream, 
 as well as the option to create a new control. 
 
-![Log Stream Add Controls](../../images/galileo-log-stream-add-controls.png?width=750px)
+![Log Stream Add Controls](../../images/galileo-log-stream-add-controls.webp?width=750px)
 
 {{< /step >}}
 
@@ -39,11 +39,11 @@ as well as the option to create a new control.
 Next, let's add an existing control called `Block-harmful-sql` to our agent stream. 
 To do this, click the `Clone and attach` button beside the `Block-harmful-sql` control: 
 
-![Create a blocking control](../../images/galileo-agent-control-block.png?width=750px)
+![Create a blocking control](../../images/galileo-agent-control-block.webp?width=750px)
 
 Click on the control name to see the details of the control: 
 
-![Block Control Details](../../images/galileo-block-control-details.png?width=750px)
+![Block Control Details](../../images/galileo-block-control-details.webp?width=750px)
 
 This control is used to detect and block any `DELETE` SQL operations. It's executed 
 **before** the associated tool call, to prevent the agent from deleting patient 
@@ -63,7 +63,7 @@ To do this, click on the `Add control` button and then click `Clone and attach` 
 
 Click on the control name to see the details of the control:
 
-![Steer Control Details](../../images/galileo-steer-control-details.png?width=750px)
+![Steer Control Details](../../images/galileo-steer-control-details.webp?width=750px)
 
 This control runs **after** LLM calls, and when a phone number or address are detected in the LLM response, 
 the agent is "steered" towards removing these fields from the final response. 

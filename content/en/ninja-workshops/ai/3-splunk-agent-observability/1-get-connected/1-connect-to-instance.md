@@ -10,7 +10,7 @@ time: 5 minutes
 You'll need a Cisco.com account to complete this workshop. If you don't already have an account, 
 navigate to https://id.cisco.com/ and complete the form to create your account:  
 
-![Cisco Registration](../../images/CiscoRegistration.png)
+![Cisco Registration](../../images/ciscoregistration.webp)
 
 Check your inbox for an email from cisco.com. If you don't see the email, please check your spam folder.
 
@@ -21,7 +21,7 @@ Click on the link in the email to verify your email address.
 Access the **Splunk Show** event by clicking the link provided by your workshop instructor. 
 You'll need to sign in using your Cisco.com account. 
 
-![Enroll in Splunk Show Event](../../images/EnrollSplunkShowEvent.png)
+![Enroll in Splunk Show Event](../../images/enrollsplunkshowevent.webp)
 
 ## Connect to your EC2 Instance
 

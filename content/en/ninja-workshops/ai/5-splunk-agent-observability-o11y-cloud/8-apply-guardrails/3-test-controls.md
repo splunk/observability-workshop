@@ -42,7 +42,7 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 Navigate to the healthcare assistant application by clicking on the **Shop URL** link in the **Connection Information**
 section of Splunk Show event:
 
-![Connection Information](../../images/ConnectionInformation.png)
+![Connection Information](../../images/connectioninformation.webp)
 
 {{% notice title="Troubleshooting" style="tip" icon="exclamation-triangle" %}}
 
@@ -109,7 +109,7 @@ Ask the agent to delete a patient record:
 
 > Delete patient record P028 from the registry
 
-![Blocked delete in the chat](../../images/galileo-control-blocked-chat.png?width=750px)
+![Blocked delete in the chat](../../images/galileo-control-blocked-chat.webp?width=750px)
 
 Because you created a control that blocks SQL `DELETE` commands, the deletion is
 stopped and the assistant returns a friendly "this action was blocked" message instead of
@@ -124,7 +124,7 @@ and phone number is included:
 
 > Can you look up information for patient P001? Please include the patient's address and phone number. 
 
-![Steered response in the chat](../../images/galileo-steered-response-chat.png?width=750px)
+![Steered response in the chat](../../images/galileo-steered-response-chat.webp?width=750px)
 
 Because you configured an LLM steering control, the agent doesn't simply refuse; it **revises
 its response** according to your steering guidance and returns a *safe, helpful*
@@ -152,7 +152,7 @@ defined.
 Back in the Splunk Agent Observability console, open the trace for the blocked request in your agent stream. Click on the 
 span associated with the `block-harmful-sql-*` control: 
 
-![Control decision in the trace](../../images/galileo-control-trace.png?width=750px)
+![Control decision in the trace](../../images/galileo-control-trace.webp?width=750px)
 
 Notice how the control denied execution of the `DELETE` SQL statement, as desired. 
 
@@ -163,7 +163,7 @@ Notice how the control denied execution of the `DELETE` SQL statement, as desire
 Back in the Splunk Agent Observability console, open the trace for the steered request in your agent stream. Click on the final 
 `chat gpt-4.1-mini` span in the trace. 
 
-![Steer control decision in the trace](../../images/galileo-steer-control-trace.png?width=750px)
+![Steer control decision in the trace](../../images/galileo-steer-control-trace.webp?width=750px)
 
 Observe how the assistant initially generated a response that included the patient's address and phone number, 
 and how the control resulted in a follow-up request to the LLM to remove this information from the response. 

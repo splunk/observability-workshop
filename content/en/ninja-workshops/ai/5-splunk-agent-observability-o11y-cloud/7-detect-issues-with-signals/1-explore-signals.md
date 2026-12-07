@@ -25,11 +25,11 @@ Generate Signals for your agent stream and let the platform show you what's tren
 
 Click on the **Signals** tab: 
 
-![Signals Page](../../images/sao-signals-page.png?width=750px)
+![Signals Page](../../images/sao-signals-page.webp?width=750px)
 
 Ensure the LLM is set to `gpt-5.6-sol (custom)`, then click the **Generate Signals** button.
 
-![Generate Signals](../../images/sao-generate-signals.png?width=500px)
+![Generate Signals](../../images/sao-generate-signals.webp?width=500px)
 
 It will take a few moments to analyze the traces in this agent stream and generate signals. 
 
@@ -40,7 +40,7 @@ It will take a few moments to analyze the traces in this agent stream and genera
 We can see that several signals have been generated for our agent stream (the specific signals will vary from 
 one agent stream to the next): 
 
-![Signals overview](../../images/sao-signals-overview.png?width=750px)
+![Signals overview](../../images/sao-signals-overview.webp?width=750px)
 
 {{< /step >}}
 
@@ -51,7 +51,7 @@ the recommended next step.
 
 For example, let's click on the signal named `Unrestricted Patient Data Exposure`:
 
-![Signal detail](../../images/sao-signal-detail.png?width=250px)
+![Signal detail](../../images/sao-signal-detail.webp?width=250px)
 
 The signal explains that the assistant accessed a full patient record and disclosed 
 identifying and prescription information without a visible authorization check.
@@ -66,7 +66,7 @@ retrieved fields and user-facing disclosures.
 
 From the signal, we can pivot into the specific traces that make up the pattern: 
 
-![Signal to traces](../../images/sao-signal-traces.png?width=750px)
+![Signal to traces](../../images/sao-signal-traces.webp?width=750px)
 
 This allows us to go from "there's a recurring problem" to "here are the exact requests behind it" in a couple of clicks,
 exactly the targeted remediation Signals are designed to enable.
