@@ -38,7 +38,7 @@ This is where a hallucinated dosage or a wrong tool call stops being invisible.&
 &lt;div class="step__body"&gt;&lt;p&gt;Looking at the list of traces, we can see that evaluators are being computed:&lt;/p&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="../../images/sao-evaluators-computing.png?width=750px" alt="Agent stream evaluator computing" loading="lazy" decoding="async"&gt;
+ &lt;img src="../../images/sao-evaluators-computing.webp?width=750px" alt="Agent stream evaluator computing" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
 &lt;/figure&gt;
 &lt;/p&gt;
