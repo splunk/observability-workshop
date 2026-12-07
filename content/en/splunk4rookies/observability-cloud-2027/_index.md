@@ -10,7 +10,7 @@ aliases:
   - /splunk4rookies/o11y-rookies-26/
 params:
   images:
-    - images/card-hero.png
+    - images/card-hero.webp
 difficulty: Rookie
 ---
 

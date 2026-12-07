@@ -46,11 +46,11 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 To access the application, click on the **Shop URL** link in the **Connection Information**
 section of Splunk Show event:
 
-![Connection Information](../../images/ConnectionInformation.png)
+![Connection Information](../../images/connectioninformation.webp)
 
 The application will look like the following: 
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-ui.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-ui.webp?width=750px)
 
 {{< /step >}}
 
@@ -63,7 +63,7 @@ Click the example button (or type) for the medicine question:
 The agent calls the `search_medicine_qa` tool, which retrieves matching chunks from
 pgvector, and returns a grounded answer.
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-dosage.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-dosage.webp?width=750px)
 
 {{< /step >}}
 
@@ -76,7 +76,7 @@ Now ask the patient-lookup question:
 The agent calls `get_patient_info`, which generates SQL against the `healthcare_patient`
 table and returns the patient's details.
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-patient.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-patient.webp?width=750px)
 
 {{< /step >}}
 

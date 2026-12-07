@@ -24,7 +24,7 @@ Open the same project and agent stream as before.
 
 Click on the **Signals** tab: 
 
-![Signals Page](../../images/sao-generate-signals.png?width=250px)
+![Signals Page](../../images/sao-generate-signals.webp?width=250px)
 
 Ensure the LLM is set to `gpt-5.6-sol (custom)`, then click the **Generate Signals** button.
 
@@ -37,7 +37,7 @@ It will take a few moments to analyze the traces in this agent stream and genera
 We can see that several signals have been generated for our agent stream (the specific signals will vary from 
 one agent stream to the next): 
 
-![Signals overview](../../images/sao-signals-overview.png?width=750px)
+![Signals overview](../../images/sao-signals-overview.webp?width=750px)
 
 {{< /step >}}
 
@@ -48,7 +48,7 @@ the recommended next step.
 
 For example, let's click on the signal named `PII in tool outputs`:
 
-![Signal detail](../../images/sao-signal-detail.png?width=250px)
+![Signal detail](../../images/sao-signal-detail.webp?width=250px)
 
 This signal explains that the `get_patient_info` tool response contains full patient PII (address and phone) 
 and database/SQL metadata, even though the assistant response to the user only exposes limited fields 
@@ -65,7 +65,7 @@ to prevent sensitive data exposure.
 
 From the signal, we can pivot into the specific traces that make up the pattern: 
 
-![Signal to traces](../../images/sao-signal-traces.png?width=750px)
+![Signal to traces](../../images/sao-signal-traces.webp?width=750px)
 
 This allows us to go from "there's a recurring problem" to "here are the exact requests behind it" in a couple of clicks,
 exactly the targeted remediation Signals are designed to enable.

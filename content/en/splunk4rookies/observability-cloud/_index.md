@@ -1,5 +1,5 @@
 ---
-title: Observability Cloud (2 hours)
+title: Observability Cloud (2 hrs)
 weight: 3 
 authors: ["Robert Castley", "Pieter Hagen"]
 time: 2 hours
@@ -9,7 +9,7 @@ description: "Explore the full stack in two hours, from user experience to infra
 badge: "Deprecated"
 params:
   images:
-    - /images/card-hero.png
+    - images/card-hero.webp
 ---
 
 In this workshop, we'll demonstrate how Splunk Observability Cloud delivers instant visibility into the user experience—covering everything from front-end applications to back-end services. You’ll have the opportunity to explore some of the platform’s most powerful features, which set it apart from other observability solutions:

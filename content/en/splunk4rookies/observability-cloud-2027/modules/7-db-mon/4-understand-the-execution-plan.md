@@ -12,7 +12,7 @@ A **normalized query** replaces literal values with placeholders such as `?`, ma
 2. Inspect the **JOIN** condition. How are the tables related?
 3. Open the **Explain plans** tab, select the plan if needed, and switch between the **List** and **Graph** views. Which nodes account for most of the plan cost?
 
-![Normalized query and execution-plan List view showing row estimates and a high-cost Sort above a Nested Loop](../images/execution-plan.png)
+![Normalized query and execution-plan List view showing row estimates and a high-cost Sort above a Nested Loop](../images/execution-plan.webp)
 
 {{% /exercise %}}
 
