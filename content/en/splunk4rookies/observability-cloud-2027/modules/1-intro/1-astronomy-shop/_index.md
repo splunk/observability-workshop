@@ -24,6 +24,7 @@ Explore and interact with the shop as a real customer would:
 * Add a variety of items to your cart.
 * Proceed to checkout and complete a purchase.
 * Repeat this process **three to five times**, purchasing different items each time. These interactions will generate the telemetry data used throughout the workshop.
+* Optional, if your session includes Agent Observability: open **`/chatbot/`** on the same shop URL and ask `Show all available products in the store.` That is the shop assistant, not the product-page **Ask AI** chips.
 * If possible, also access the shop using a mobile phone or tablet. Using different devices helps generate more varied and interesting telemetry data.
 
 ![ui](images/1-shop.webp)
