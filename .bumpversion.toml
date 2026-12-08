@@ -1,5 +1,5 @@
 [tool.bumpversion]
-current_version = "6.153"
+current_version = "6.154"
 commit = true
 tag = false
 parse = '''v?(?P<major>\d+)\.(?P<minor>\d+)'''

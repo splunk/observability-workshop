@@ -15,5 +15,5 @@ Use the credentials provided by the workshop organizer to sign in.
 After signing in, ensure that the `Observability Workshop AMER` org is selected.  Then, you should see a screen 
 similar to the following example: 
 
-![Splunk Observability Cloud Initial Screen](../../images/SplunkObservabilityCloud.png)
+![Splunk Observability Cloud Initial Screen](../../images/splunkobservabilitycloud.webp)
 

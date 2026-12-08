@@ -43,7 +43,7 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 To access the application, click on the **Shop URL** link in the **Connection Information** 
 section of Splunk Show event: 
 
-![Connection Information](../../images/ConnectionInformation.png)
+![Connection Information](../../images/connectioninformation.webp)
 
 {{< /step >}}
 
