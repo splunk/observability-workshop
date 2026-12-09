@@ -1,8 +1,7 @@
 ---
 title: Validate coverage before the SLO
-linkTitle: Metric Explorer
+linkTitle: Don’t SLO a lie
 weight: 10
-layout: chapter
 time: 60 minutes
 authors: ["Diana Omuoyo"]
 description: Validate a service SLO and split mute entities from reporting ones using Metric Explorer in Splunk Observability Cloud.
@@ -10,6 +9,10 @@ aliases:
   - /observability-cloud-2027/10-metric-explorer/
   - /o11y-rookies-26/10-metric-explorer/
   - /splunk4rookies/o11y-rookies-26/modules/10-metric-explorer/
+product:
+  - ["O11Y", "Observability Cloud", "pink"]
+  - ["APM", "Application Monitoring", "indigo"]
+  - ["Metrics", "Metric Explorer", "orange"]
 params:
   images:
     - images/metric-showcase.webp

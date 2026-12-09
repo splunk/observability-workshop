@@ -5,49 +5,53 @@ weight: 6
 
 ## Why Coverage should be its own detector
 
-When a latency detector on `service.request` **never fires for mute pods** - there is no series to exceed a threshold. Splunk’s **Heartbeat Check** is the built-in condition for “this MTS should keep reporting.” We will now use this to attach it to signals with **verified 100% population**, not to the partial SLI.
+Splunk’s **Heartbeat Check** is the built-in condition for “this MTS should keep reporting” and that is useful for ensuring all entities are emitting metrics.
+
+In this module, we will attach it to signals with **verified 100% population** because **Coverage detectors** belong on a metric you expect at ~100% ( e.g. `container.cpu.usage` or `k8s.container.ready`).
+
+{{% notice title="Note" style="info" %}}
+A **Heartbeat** on a metric that **some pods never emit** will fire forever for the mute class. For this module, will not attach Heartbeat to `service.request` as a coverage check since population is already 50%. 
+{{% /notice %}}
 
 > [!NOTE]
-Missing telemetry is a different failure mode and is not covered in this workshop. 
+Missing telemetry from reporting entities is a different failure mode and is not covered in this workshop. 
 
 ### Create a heartbeat on container CPU
 
 {{% notice title="Exercise" style="green" icon="running" %}}
 
 1. On the clipboard, leave **`container.cpu.usage`** selected (checkout pod filters still applied). Select **Create detector**.
-
 ![metric-explorer](../images/06-clipboard-create.webp)
-
-2. On **Alert signal**, confirm the metric is `container.cpu.usage` and that filters include `sf_environment` / `astronomy-shop-*` and checkout (`service.name`).
-
-3. On **Alert condition**, choose **Heartbeat Check** (has not reported for …).
-
-4. On **Alert settings**, set **Hasn’t reported for** to **15 minutes**. Preview the chart.
-
-5. On **Alert message**, severity **Minor**. In the message body, paste the **Explorer URL** (from module 5). Add a tip: `Mute pods: confirm k8s.container.ready and service.request population before treating this as an app outage.`
-
-6. **Recipients**: skip or add a workshop channel. **Mute** the detector unless the facilitator activates.
-
-7. Name the rule `checkout-coverage-cpu-heartbeat-15m`. Activate **only if the facilitator says to**.
-
-![metric-explorer](../images/06-heartbeat.png)
+2. This will load the New Alert Rule wizard. On **Alert signal**, confirm the metric is `container.cpu.usage` and that filters include `sf_environment` / `astronomy-shop-*` and checkout (`service.name`).
+![metric-explorer](../images/06-clipboard-signal.webp)
+3. On **Alert condition**, choose `Heartbeat Check`.
+![metric-explorer](../images/06-clipboard-cond.webp)
+4. On **Alert settings**, set **Hasn’t reported for** to `15 minutes`. Preview the chart.
+![metric-explorer](../images/06-clipboard-sett.webp)
+5. On **Alert message**, severity `Minor`. In the message body, paste the **Explorer URL** (from module 5). 
+6. (Optional) - Add a tip: `Mute pods: confirm k8s.container.ready and service.request population before treating this as an app outage.` Click 'Done Editing' to continue.
+![metric-explorer](../images/06-clipboard-msg.webp)
+7. **Recipients**: skip or add a workshop channel provided by your facilitator.
+8. Name the rule `checkout-coverage-cpu-heartbeat-15m` and click 'Activate..'
+![metric-explorer](../images/06-clipboard-nm.webp)
+9. Next **Mute** the detector to reduce alert noise. Activate **only if the facilitator says to**.
+![metric-explorer](../images/06-clipboard-mute.webp)
 
 {{% /notice %}}
 
 ### Clone severities and add a ready signal
+Let us now create our second detector for a different severity.
 
 {{% notice title="Exercise" style="green" icon="running" %}}
 
-1. On the detector **Alert Rules** tab, **Clone** the 15-minute rule. Set the clone to **30 minutes**, severity **Major**, name `checkout-coverage-cpu-heartbeat-30m`.
-
-2. Clone again: **60 minutes**, **Critical**, `checkout-coverage-cpu-heartbeat-60m`.
-
+1. On the detector **Alert Rules** tab, **Clone** the 15-minute rule. 
+![metric-explorer](../images/06-clipboard-clone.webp)
+2. Click 'Edit' and Set the 'Hasn't reported for' to `30 minutes`, 'Severity' to  `Major`, name to `checkout-coverage-cpu-heartbeat-30m`.
+![metric-explorer](../images/06-clipboard-30m.webp)
+2. Clone again: and Set the 'Hasn't reported for' `60 minutes`, 'Severity' to `Critical`, name to `checkout-coverage-cpu-heartbeat-60m`.
+![metric-explorer](../images/06-clipboard-all.webp)
 3. Optional if time remains: **Create detector** again from clipboard metric **`k8s.container.ready`**, Heartbeat or a threshold when ready is 0. Name `checkout-coverage-container-ready`.
 
-{{% /notice %}}
-
-{{% notice title="Note" style="info" %}}
-Do not attach Heartbeat to `service.request` as your only coverage check if population is already 50%. Heartbeat on a metric that **some pods never emit** will fire forever for the mute class. Coverage detectors belong on a metric you expect at ~100% ( e.g. `container.cpu.usage` or `k8s.container.ready`).
 {{% /notice %}}
 
 #### Knowledge Check
@@ -55,7 +59,9 @@ Do not attach Heartbeat to `service.request` as your only coverage check if popu
 Why is Heartbeat on `container.cpu.usage` the Coverage detector, while a threshold on `service.request` is not?
 
 {{< details summary="Click here to see the answer" >}}
-`service.request` is missing on mute pods, so a latency/error threshold cannot see them. `container.cpu.usage` ont he other hand, is the exported container CPU signal that exists for every selected pod.
+`service.request` is missing on mute pods, so a latency/error detector on will **never fire for mute pods** because there is no metric series to exceed a threshold - and requires a dedicated coverage detector. 
+
+`container.cpu.usage` on the other hand, is the exported container CPU signal that exists for every selected pod.
 {{< /details >}}
 
 ### What you learned
