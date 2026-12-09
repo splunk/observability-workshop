@@ -45,7 +45,9 @@ When provisioning your instances, keep the following in mind:
 
 ### Event Types
 
-You can use any of these event types depending on your requirements:
+For any user-oriented workshops, the event type is not as critical, as SWIPE will be handling getting users logged in.
+
+For workshops that require each user having their own instance, you can use any of these event types depending on your requirements:
 
 - **Public** will be available to anyone who finds it on the Splunk Show site. Users enroll for an event and are given an instance.
 - **Private** will only be available to those you invite, or you can open it up to anyone with the link. Users enroll for an event and are given an instance.
