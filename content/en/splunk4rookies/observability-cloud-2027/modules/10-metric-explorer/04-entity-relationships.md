@@ -1,5 +1,5 @@
 ---
-title: 4. Map Relationships
+title: 4. Entity Relationships
 weight: 4
 ---
 
@@ -14,7 +14,7 @@ We saw that some useful metrics are **not** being emitted by all the checkout se
 1. We will reset **Entitie type** -> **Pod** and re-use the Coverage fleet from module 2 with the selected **checkout pod** that we suspect is under-instrumented.
 2. We can also re-confirm the pod metrics list includes `container.cpu.usage` and `k8s.container.restarts`
 3. Open the **Relationships** tab.
-4. Here we can easily identify the related **cluster**, **namespace**, **node**, **container(s)**, **service** and **service instances**.
+4. Here we can easily identify the related **`cluster`**, **`namespace`**, **`node`**, **`container(s)`**, **`service`** and **`service instances`**.
 5. The relationship details default to the active entity - which in this case is the `pod` - marked by the 'Current' indicator. 
 6. Verify that the details on this view reflect that. If not, expand the 'Pod' tile and click **'make current'**.
 ![metric-explorer](../images/04-relationships.webp)
@@ -23,11 +23,11 @@ We saw that some useful metrics are **not** being emitted by all the checkout se
 
 ### Isolate service instances to find metrics that never reported
 
-Let's now explore the relationshipt further to determine which service instances are un-instrumented or problematic.
+Let's now explore the relationshipt to determine which service instances are un-instrumented or problematic.
 
 {{% notice title="Exercise" style="green" icon="running" %}}
 
-1. Click the related **Service** tile.
+1. Click the related **`Service`** tile.
 2. Select the first Service Instance on the list.
 3. In the service’s metric list on the right panel, find the following and note down if available:
    - `container.cpu.usage`
@@ -37,7 +37,10 @@ Let's now explore the relationshipt further to determine which service instances
 4. Repeat for all the other service instances, noting the availability of the same metrics.
 ![metric-explorer](../images/04-rel-instance2.webp)
 ![metric-explorer](../images/04-rel-instance2b.webp)
-5. This mapping step has helped us identify the instance that is **not** sending the `service.request` metric which validates our coverage checks from module 3.
+5. In our example, the second service instance has both metrics which infers that it is the **emitting instance** while the first one is the **mute instance**
+
+> [!NOTE]
+This relationship mapping exercise has helped us easily identify the instance that is **not** sending the `service.request` metric which validates our coverage checks from module 3.
 
 {{% /notice %}}
 

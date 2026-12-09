@@ -5,11 +5,11 @@ weight: 3
 
 ## Importance of coverage on charts, detectors and SLOs
 
-Coverage is critical because to ensure the SLOs are comprehensively computed. If for example only 70% of selected checkout pods emit the `service.request` metric, it means that a 99.9% latency SLO is reflective of only the instrumented minority. 
+Coverage is critical because it ensures that the SLOs are comprehensively computed. If for example only 70% of selected checkout pods emit the `service.request` metric, it means that a 99.9% latency SLO is reflective of only the emitting minority. That split is the **`coverage check`** that is read from the **Population** insights. 
 
-That split is the **coverage check** that is read from the **Population** insights. We will review two entity types for this exercise for coverage.
-- APM service instances - `service.request` metrics 
-- Kubernetes pods - `container.cpu.usage` metrics
+We will review two entity types for this exercise for coverage.
+- APM service instances - `service.request` 
+- Kubernetes pods - `container.cpu.usage`
 
 ### 1. Read infra population on Kubernetes pods
 
@@ -54,7 +54,7 @@ Now that we know how many pods we have for this service (in our example we have 
 
 From the exercises above we saw that the `service.request` population was **1/2 or 50%** and the Pod entity count for the `container.cpu.usage` was **2**. This  shows that both instances of the service containers are reporting `container.cpu.usage` metrics but only **1** of them is emitting `service.request` metrics. 
 
-Now, we need to identify which service instance is not instrumented and|or sending the `service.request` metrics. We will do this in the next module.
+We now need to identify which service instance is not instrumented and|or sending the `service.request` metrics. We will do this in the next module.
 
 #### Knowledge Check
 

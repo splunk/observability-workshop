@@ -1,5 +1,5 @@
 ---
-title: 7. Build the Performance Assets
+title: 7. Track 2 - Performance Plan
 weight: 7
 ---
 

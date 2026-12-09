@@ -22,7 +22,7 @@ This workshop will look to answer *"Are we setting the right SLO for the fleet w
 2. Confirm you land on the **Splunk Observability Cloud** home page.
 3. From the left navigation, select **Metrics → Metric Explorer**. 
 4. Confirm you see two tabs: **Metrics** and **Entities**.
-5. Note the environment you will filter on: `astronomy-shop-*` using dimension `sf_environment`:`astronomy-shop-*`.
+5. Note the environment you will filter on: `astronomy-shop-*` using dimension `sf_environment:astronomy-shop-*`.
 
 ![metric-explorer](../images/01-home.webp)
 
@@ -32,10 +32,8 @@ This workshop will look to answer *"Are we setting the right SLO for the fleet w
 
 {{% notice title="Exercise" style="green" icon="running" %}}
 
-1. Stay on the **Metrics** tab. In the search bar, type `service.request` and press Search / Apply.
+1. Stay on the **Metrics** tab. In the search bar, type `service.request` and press Search / Apply. Confirm results.
 2. Clear the search. Type `container.cpu.usage` and confirm results.
-3. Clear the search. Type `service.request` and confirm results.
-
 ![metric-explorer](../images/01-metric-roster.webp)
 
 {{% /notice %}}

@@ -1,5 +1,5 @@
 ---
-title: 6. Build Coverage Detectors
+title: 6. Track 1 - Coverage Detectors
 weight: 6
 ---
 
