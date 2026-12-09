@@ -1,4 +1,4 @@
-pypdf>=7.0.0
+pypdf>=7.0.1
 langchain_community==0.3.27
 langchain-nvidia-ai-endpoints==1.4.2
 langchain-weaviate==0.0.5
