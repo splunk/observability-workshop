@@ -43,6 +43,18 @@ When provisioning your instances, keep the following in mind:
 
 4. Select the appropriate event type: **Normal Workshop**, **Private Event**, or **Public Event**.
 
+### Event Types
+
+You can use any of these event types depending on your requirements:
+
+- **Public** will be available to anyone who finds it on the Splunk Show site. Users enroll for an event and are given an instance.
+- **Private** will only be available to those you invite, or you can open it up to anyone with the link. Users enroll for an event and are given an instance.
+- **Normal** will not provide an event. You can download a csv, but handing out instances will be your responsibility.
+
+For Public and Private events a Cisco account (which anyone can get) is needed to enroll. However there is an option for allowing anonymous enrollment via a Passcode. Be sure to click that option to enable it for users.
+
+See details below for the latest [Splunk Show documentation](https://splunk.show/userguide), as the process may change.
+
 ---
 
 ### Additional Resources
