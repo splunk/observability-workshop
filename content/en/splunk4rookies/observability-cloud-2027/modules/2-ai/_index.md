@@ -48,7 +48,3 @@ In about **15 minutes** you will:
 - Open **Agent Observability** for this workshop (project = your instance, stream = **Astronomy-Shop**).
 - Read one conversation: prompt → LLM → tool → answer.
 - Contrast that view with APM, so you know when to use which.
-
-{{% notice title="This is not the AI Assistant" style="info" %}}
-This module uses **Splunk Agent Observability** (conversations, prompts, tool calls). It is not the in-product AI Assistant / troubleshooting agent in the right-hand toolbar.
-{{% /notice %}}
