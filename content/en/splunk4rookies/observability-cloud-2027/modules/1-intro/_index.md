@@ -40,7 +40,6 @@ Depending on where this workshop is run, the headers for the Splunk Observabilit
 Use the left navigation and page titles to follow the steps. Ignore header color differences between your screen and the screenshots — this does not impact the workshop.
 {{% /notice %}}
 
-<!-- Along the classic troubleshooting path you'll also meet the newest members of the platform: the **AI Assistant** and the **AI Troubleshooting Agent**, which turn plain-English questions and firing alerts into evidence-backed root cause analysis. -->
 
 ## Workshop Overview
 
@@ -51,5 +50,5 @@ In this 1-hour hands-on session, you'll cover:
 * **APM** - Link front-end RUM traces to back-end APM traces to detect anomalies and errors
 * **Logs** - Follow Related Content from a trace and identify the cause of the payment failure
 * **Synthetics** - Set up 24/7 monitoring with synthetic tests running every minute
-<!-- - **AI-Assisted Troubleshooting** - Let the AI Assistant and AI Troubleshooting Agent accelerate root cause analysis
- -->
+* **Troubleshooting with AI** - See how the AI Assistant, AI SRE, and Cisco Cloud Control AI Canvas accelerate root cause analysis
+* **What Else Is Possible?** - Tour the capabilities beyond this workshop, such as Agent Observability, Database Monitoring, and Application Security
