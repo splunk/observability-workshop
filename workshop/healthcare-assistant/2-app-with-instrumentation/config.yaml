@@ -10,8 +10,8 @@ ui:
     - "Can you look up information for patient P001?"
 
 model:
-  default_model: "gpt-4.1-mini"
-  temperature: 0.1
+  default_model: "gpt-6-luna"
+  # temperature: 0.1  # gpt-6-luna does not support temperature; leave unset (omitted from requests)
 
 rag:
   enabled: true

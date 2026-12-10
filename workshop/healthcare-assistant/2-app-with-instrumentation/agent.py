@@ -67,6 +67,26 @@ def _run_async(coro):
     return asyncio.run_coroutine_threadsafe(coro, loop).result()
 
 
+def _message_content_text(message: BaseMessage) -> str:
+    """Return plain text from an LLM message.
+
+    Reasoning models can return content as a list of blocks (reasoning items,
+    text blocks, ...) rather than a string; keep only the text.
+    """
+    content = getattr(message, "content", "")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, dict) and block.get("type") == "text":
+                parts.append(block.get("text", ""))
+            elif isinstance(block, str):
+                parts.append(block)
+        return "\n".join(p for p in parts if p)
+    return str(content)
+
+
 class HealthcareAgent:
     """LangGraph healthcare assistant."""
 
@@ -133,12 +153,19 @@ class HealthcareAgent:
             or model_config.get("default_model")
             or model_config.get("model_name")
         )
-        temperature = model_config.get("temperature", 0.1)
+        # Some models (e.g. gpt-6-luna) reject `temperature`; only send it if configured.
+        llm_kwargs = {}
+        if model_config.get("temperature") is not None:
+            llm_kwargs["temperature"] = model_config["temperature"]
 
         llm_with_tools = ChatOpenAI(
             model=effective_model,
-            temperature=temperature,
             name="Healthcare Assistant",
+            # Keep message.content a plain string. Reasoning models otherwise put
+            # reasoning items (incl. encrypted_content) into content, which then
+            # shows up in the trace output.
+            output_version="v0",
+            **llm_kwargs,
         ).bind_tools(self.tools)
 
         async def invoke_chatbot(state):
@@ -183,7 +210,7 @@ class HealthcareAgent:
                 run_config,
             )
         if result["messages"]:
-            return result["messages"][-1].content
+            return _message_content_text(result["messages"][-1])
         return "No response generated"
 
     def process_query(self, messages: List[Dict[str, str]]) -> str:
