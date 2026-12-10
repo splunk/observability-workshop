@@ -52,7 +52,7 @@ variable "tagging_workshop" {
 variable "wsversion" {
   description = "Workshop version"
   type        = string
-  default     = "6.154"
+  default     = "6.155"
 }
 
 variable "user_data_tpl" {

@@ -10,6 +10,6 @@ tagging_workshop = false
 pub_key = ""
 
 # Advanced
-wsversion = "6.154"
+wsversion = "6.155"
 user_data_tpl = "userdata.yaml"
 architecture = "arm64" # amd64 or arm64
