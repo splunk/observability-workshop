@@ -21,9 +21,9 @@ map directly to this workshop's agenda.
 
 {{% /notice %}}
 
-Traces are organized by **project** and **agent stream**. A project is a container, and an agent stream 
-is a named destination within it. This workshop will use project names like `project-1`, and `project-2`, and 
-an agent stream name of `default`. This is where you'll view traces and enable evaluators.
+Traces are organized by **project** and **agent stream**. A project is a container, and an agent stream
+is a named destination within it. For this workshop, each participant will have their own agent stream, and
+will view traces and enable evaluators at the agent stream level.
 
 ## Evaluators: evaluating quality at scale
 

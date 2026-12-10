@@ -81,7 +81,7 @@ The initial definition of `_process_query_async` is as follows:
             self.langgraph_config,
         )
         if result["messages"]:
-            return result["messages"][-1].content
+            return _message_content_text(result["messages"][-1])
         return "No response generated"
 ```
 

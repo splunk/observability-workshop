@@ -49,9 +49,7 @@ infrastructure, APM, and log data: one platform for the whole stack.
 
 ## References
 
-* [Galileo documentation](https://docs.galileo.ai/)
-* [Galileo Quickstart](https://docs.galileo.ai/getting-started/quickstart)
-* [Galileo LangChain integration](https://docs.galileo.ai/sdk-api/third-party-integrations/langchain/langchain)
+* [Splunk Agent Observability documentation](https://agent-observability-docs.splunk.com/what-is-splunk-agent-observability)
 
 ![Congratulations on completing the workshop](../images/Splunk-dancing-buttercup-GIF-103.gif?width=30vw)
 
