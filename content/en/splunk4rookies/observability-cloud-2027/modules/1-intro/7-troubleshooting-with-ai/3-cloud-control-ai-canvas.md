@@ -17,7 +17,9 @@ For Splunk Observability Cloud users, Cloud Control provides:
 * **Network App Impact**, an application that combines **Splunk APM** service data with **ThousandEyes** network measurements. It helps you see application health and network health side by side.
 * **AI-assisted root cause analysis** for alerts. From the **Actions** tab, selecting a supported alert compares the incident window with an earlier healthy period. The analysis then reports whether the evidence is more consistent with a **network issue**, an **application issue**, or an **inconclusive** result.
 
-Think back to the Astronomy Shop: users reported slow checkouts. You proved it was an application problem, an invalid API token in `v350.10`, by working through RUM, APM, and Logs. In Cloud Control, a network engineer could reach the same conclusion from the other direction. The network evidence (DNS, connection time, TLS handshake, latency, loss, and jitter) is unchanged from the healthy baseline, while application errors and latency increased. That points to the application, so the network team can hand the incident to the application team.
+Think back to the Astronomy Shop: users reported slow checkouts. You proved it was an application problem, an invalid API token in `v350.10`, by working through RUM, APM, and Logs.
+
+In Cloud Control, a network engineer could reach the same conclusion from the other direction. The network evidence (DNS, connection time, TLS handshake, latency, loss, and jitter) is unchanged from the healthy baseline, while application errors and latency increased. That points to the application, so the network team can hand the incident to the application team.
 
 ## AI Canvas
 
@@ -46,8 +48,10 @@ AI Canvas changes the shape of an investigation:
 | People collect the evidence | Agents collect evidence in parallel, and people review and decide |
 | A war room of people | A small team plus specialized AI agents |
 
-{{% notice title="Early days" style="warning" icon="seedling" %}}
-Cisco Cloud Control and AI Canvas are new and evolving quickly. At the time of writing, they are available to U.S. commercial customers, and the Splunk Observability Cloud integrations are still expanding. Expect the experience, the available agents, and the supported data sources to change. Check the [Splunk Observability Cloud and Cisco Cloud Control documentation](https://help.splunk.com/en/splunk-observability-cloud/splunk-observability-in-cisco-cloud-control/use-splunk-observability-cloud-with-cisco-cloud-control) for the latest information.
+{{% notice title="The Future is Bright" style="info" icon="seedling" %}}
+Cisco Cloud Control and AI Canvas are new and evolving quickly.
+
+Check the [Splunk Observability Cloud and Cisco Cloud Control documentation](https://help.splunk.com/en/splunk-observability-cloud/splunk-observability-in-cisco-cloud-control/use-splunk-observability-cloud-with-cisco-cloud-control) for the latest information.
 {{% /notice %}}
 
 {{< quiz question="In the Astronomy Shop scenario, what would AI-assisted root cause analysis in Cloud Control most likely conclude?" >}}
