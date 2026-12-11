@@ -5,7 +5,8 @@ weight: 3
 time: 4 hours
 authors: ["Eli Rodriguez"]
 description: Build a three-node Splunk AppDynamics Virtual Appliance (VA 26.7) cluster, install the Controller, EUM, AIOps, Transaction Diagnostics and Secure Application, then monitor a sample e-commerce application end to end.
-product: "AppDynamics"
+product:
+  - ["APPD", "AppDynamics", "green"]
 draft: false
 hidden: true
 ---
