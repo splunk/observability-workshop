@@ -1,0 +1,114 @@
+---
+title: 3. Build and Run
+weight: 3
+description: Download the Java agent, build ShopEasy, start the services, and start the simulated shoppers.
+draft: false
+---
+
+Run everything here from `~/observability-workshop/workshop/appd-ova/shopeasy` on the utility server.
+
+## Set up
+
+`bin/setup.sh` does the one-time work. It takes about three minutes.
+
+- Downloads the AppDynamics Java agent 25.6 and unpacks it into `agent/`. Agents should be the same version as the Controller or older, and the Controller here is 26.7.
+- Trusts the Controller's self-signed certificate. It reads the certificate from `APPD_CONTROLLER_HOST` on port 443 and adds it to a truststore for the agent.
+- Builds the four services with Maven.
+- Creates the Python environment for the load driver.
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+bin/setup.sh
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+Downloading Java agent 25.6.0.37159
+Trusting the certificate served by 54.81.60.36.nip.io:443
+Certificate was added to keystore
+Imported 1 Controller certificate(s) into /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/agent/conf/cacerts.jks
+Building services
+Creating the load driver's Python environment
+Setup complete. Next: bin/start.sh, then bin/load-start.sh
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+## Start the services
+
+`bin/start.sh` starts the four services with the Java agent, then waits until the web store answers on port 8080.
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+bin/start.sh
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+Started catalog-service (pid 800186)
+Started payment-service (pid 800229)
+Started order-service (pid 800289)
+Started web-store (pid 800337)
+Waiting for the web store on :8080......................... - up
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+## Start the shoppers
+
+`bin/load-start.sh` starts three headless Chrome shoppers in the background. Each one runs a new journey every few seconds: browse, search, purchase, abandoned cart, declined card, big-ticket purchase, or the product page with a JavaScript error.
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+bin/load-start.sh
+bin/status.sh
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+Load driver started (pid 800815, 3 shoppers); log: /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/logs/load-driver.log
+catalog-service  running (pid 800186)     :8081 HTTP 404
+payment-service  running (pid 800229)     :8083 HTTP 404
+order-service    running (pid 800289)     :8082 HTTP 404
+web-store        running (pid 800337)     :8080 HTTP 200
+load-driver      running (pid 800815)
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+The three backend services only serve API paths, so `HTTP 404` on `/` is expected. The web store should show `HTTP 200`.
+
+Follow the shoppers with `tail -f logs/load-driver.log`. Each service writes its own log in `logs/` too.
+
+## Check the Controller
+
+After two or three minutes, open **Applications > ShopEasy** in the Controller. The flow map shows the four tiers, one node each, and the two H2 databases.
+
+![ShopEasy application flow map](images/shopeasy-flow-map.png)
+
+Browser data takes a few more minutes. Under **User Experience > Browser Apps**, `ShopEasy-Web` starts counting requests.
+
+## Stop and start again
+
+| Command | What it does |
+|---|---|
+| `bin/load-stop.sh` | Stops the shoppers |
+| `bin/stop.sh` | Stops the shoppers and the services |
+| `bin/start.sh && bin/load-start.sh` | Starts everything again |
+
+The services don't restart on their own after the utility server reboots. Run `bin/start.sh && bin/load-start.sh` again.

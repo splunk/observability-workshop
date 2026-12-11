@@ -1,0 +1,44 @@
+---
+title: 4. Update the Application
+weight: 4
+description: Pull the latest ShopEasy code from GitHub and restart it.
+draft: false
+---
+
+ShopEasy comes from GitHub, not from the Splunk Show image, so it can change between workshops. When your instructor asks you to update, stop it, pull the latest code, rebuild, and start it again:
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+cd ~/observability-workshop/workshop/appd-ova/shopeasy
+bin/stop.sh
+git pull
+bin/setup.sh
+bin/start.sh && bin/load-start.sh
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+Stopped load-driver
+Stopped catalog-service
+Stopped payment-service
+Stopped order-service
+Stopped web-store
+Already up to date.
+Trusting the certificate served by 54.81.60.36.nip.io:443
+Certificate was added to keystore
+Imported 1 Controller certificate(s) into /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/agent/conf/cacerts.jks
+Building services
+Creating the load driver's Python environment
+Setup complete. Next: bin/start.sh, then bin/load-start.sh
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+Your `config/shopeasy.env` and the downloaded agent stay in place, because Git doesn't track them. `bin/setup.sh` skips the agent download when the agent is already there. It trusts the Controller certificate again and rebuilds the services.
+
+The node names stay the same, so the Controller keeps the same tiers and nodes after an update.

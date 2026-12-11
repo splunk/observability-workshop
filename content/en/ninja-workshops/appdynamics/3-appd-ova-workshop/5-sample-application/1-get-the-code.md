@@ -1,0 +1,83 @@
+---
+title: 1. Get the Code
+weight: 1
+description: Log in to the utility server, install the prerequisites, and download ShopEasy from GitHub.
+draft: false
+---
+
+## Log in to the utility server
+
+Connect to the utility server as `splunk` on port 2222. The password is on your Splunk Show event page.
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+ssh -p 2222 splunk@<UTIL_PUBLIC_IP>
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+splunk@<UTIL_PUBLIC_IP>'s password:
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.8.0-137-generic x86_64)
+splunk@show-demo-i-0cff2997f0aa30e60:~$
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+If port 2222 is blocked on your network, open the **Web SSH** terminal at `https://i-<util-instance-id>.splunk.show:7469` instead.
+
+## Download ShopEasy
+
+ShopEasy lives in the workshop's GitHub repository under `workshop/appd-ova/shopeasy`. Clone only that folder:
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+cd ~
+git clone --depth 1 --filter=blob:none --sparse https://github.com/splunk/observability-workshop.git
+cd observability-workshop
+git sparse-checkout set workshop/appd-ova/shopeasy
+cd workshop/appd-ova/shopeasy
+ls
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+README.md  bin  catalog-service  config  load-driver  order-service  payment-service  pom.xml  web-store
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+The rest of this chapter runs from this folder, `~/observability-workshop/workshop/appd-ova/shopeasy`.
+
+## Install the prerequisites
+
+ShopEasy needs Java 17 and Maven to build, and Python with Google Chrome for the load driver. `bin/install-prereqs.sh` installs them with `sudo`. It takes about two minutes.
+
+{{< tabs >}}
+{{% tab title="Command" %}}
+
+``` bash
+bin/install-prereqs.sh
+```
+
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+openjdk version "17.0.21.1" 2026-11-17
+Apache Maven 3.8.7
+Google Chrome 158.0.8127.107
+Prerequisites installed. Next: configure config/shopeasy.env, then bin/setup.sh
+```
+
+{{% /tab %}}
+{{< /tabs >}}
