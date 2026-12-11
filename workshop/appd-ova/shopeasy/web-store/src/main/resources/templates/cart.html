@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Cart')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1>Your cart</h1>
+  <p id="cart-empty" th:if="${cart.empty}">Your cart is empty.</p>
+  <table class="cart" th:unless="${cart.empty}">
+    <tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr>
+    <tr class="cart-line" th:each="l : ${cart.lines}">
+      <td th:text="${l.name()}">Item</td>
+      <td th:text="${l.qty()}">1</td>
+      <td th:text="${'$' + #numbers.formatDecimal(l.subtotal(), 1, 2)}">$0.00</td>
+      <td>
+        <form action="/cart/remove" method="post">
+          <input type="hidden" name="productId" th:value="${l.productId()}">
+          <button class="remove" type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    <tr><td colspan="2"><strong>Total</strong></td>
+      <td id="cart-total" th:text="${'$' + #numbers.formatDecimal(cart.total, 1, 2)}">$0.00</td><td></td></tr>
+  </table>
+  <a id="checkout-button" class="button" href="/checkout" th:unless="${cart.empty}">Proceed to checkout</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

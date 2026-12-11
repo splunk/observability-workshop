@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${product.name()})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="product" th:attr="data-product-id=${product.id()},data-category=${product.category()}">
+  <h1 id="product-name" th:text="${product.name()}">Product</h1>
+  <p class="sku" th:text="'SKU ' + ${product.sku()}">SKU</p>
+  <p th:text="${product.description()}">Description</p>
+  <p class="price" id="product-price" th:text="${'$' + #numbers.formatDecimal(product.price(), 1, 2)}">$0.00</p>
+  <label>Quantity
+    <select id="qty">
+      <option>1</option><option>2</option><option>3</option>
+    </select>
+  </label>
+  <button id="add-to-cart" type="button">Add to cart</button>
+  <p id="cart-message" class="message" aria-live="polite"></p>
+  <section>
+    <h2>You may also like</h2>
+    <ul id="recommendations"></ul>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

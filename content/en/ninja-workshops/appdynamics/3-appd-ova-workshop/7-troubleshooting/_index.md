@@ -5,10 +5,12 @@ weight: 7
 archetype: chapter
 time: 5 minutes
 description: Known issues in the VA 26.7 workshop image and how to fix them.
-draft: true
+draft: false
 ---
 
-<!-- Outline, to be written (one entry per issue: symptom, cause, fix):
+Come back here when a step fails. Each page covers one known issue: what you see, why it happens, and how to fix it.
+
+<!-- Still to be written (one entry per issue: symptom, cause, fix):
 - appdctl show cluster lists a NotReady node: chapter 2, step 1
 - cluster init fails reaching peers / ssh "Permission denied" reading config: chapter 2, step 2 (chmod 644)
 - cert-manager ImagePullBackOff, "Failed to start Kubernetes operators": node 1 registry pod fix

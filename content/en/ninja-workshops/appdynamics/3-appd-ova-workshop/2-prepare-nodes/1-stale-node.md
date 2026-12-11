@@ -2,7 +2,7 @@
 title: 1. Remove the Stale Node Record
 weight: 1
 description: Delete the leftover image-build node from each VA node before forming the cluster.
-draft: true
+draft: false
 ---
 
 Each node's Kubernetes cluster still lists the machine the image was built from, as a node that's **not ready**. Check it:

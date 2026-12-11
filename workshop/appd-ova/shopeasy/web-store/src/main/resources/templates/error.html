@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Something went wrong')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1 id="error-title">Sorry, something went wrong</h1>
+  <p>Status <span id="error-status" th:text="${status}">500</span>: <span th:text="${error}">Error</span></p>
+  <a class="button" href="/">Back to the home page</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

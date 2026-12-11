@@ -5,7 +5,7 @@ weight: 1
 archetype: chapter
 time: 15 minutes
 description: Your workshop environment, how to reach it, and first login on each server.
-draft: true
+draft: false
 ---
 
 ## Your environment
@@ -52,7 +52,7 @@ If your network blocks port 2222, use the browser-based **Web SSH** for the util
 
 ## First login on the VA nodes
 
-The first time you log in as `appduser`, the password is `changeme` and you must change it immediately. Do this on **all three** nodes.
+The first time you log in as `appduser`, the password is `changeme` and you must change it immediately. After the change, the session ends and you are logged off, so log in again with the new password. Do this on **all three** nodes.
 
 The nodes enforce a strict password policy, even for `sudo`:
 
@@ -61,10 +61,10 @@ The nodes enforce a strict password policy, even for `sudo`:
 - No more than **3** repeated or sequential characters in a row (`aaaa` or `1234` are rejected).
 
 {{% notice title="Tip" style="primary" icon="lightbulb" %}}
-Use the same new password on all three nodes. `appdctl cluster init` asks for it several times.
+A password that meets the policy is `V4ult#K8s-Lab26`. Use it, or one of your own, and use the same password on all three nodes. `appdctl cluster init` asks for it several times.
 {{% /notice %}}
 
-## Find each node's private IP
+## Find each node's private IP {#private-ip}
 
 Run this on each VA node and note the result:
 
@@ -89,8 +89,34 @@ hostname -I | awk '{print $1}'
 
 On each node, confirm the appliance's boot tasks finished:
 
+{{< tabs >}}
+{{% tab title="Command" %}}
+
 ``` bash
 appdctl show boot
 ```
 
-Every task should show `Succeeded`.
+{{% /tab %}}
+{{% tab title="Example Output" %}}
+
+``` text
+ NAME             | STATUS    | ERROR
+------------------+-----------+-------
+ firewall-setup   | Succeeded | --
+ hostname         | Succeeded | --
+ microk8s-setup   | Succeeded | --
+ ssh-setup        | Succeeded | --
+ storage-setup    | Succeeded | --
+ cert-setup       | Succeeded | --
+ enable-time-sync | Succeeded | --
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+Every task should show `Succeeded`. The rows can appear in a different order.
+
+{{% notice title="microk8s-setup failed" style="warning" icon="exclamation-triangle" %}}
+If `microk8s-setup` shows `Failed`, the setup's 60 second wait for containerd timed out. Fix it in [microk8s-setup timed out]({{< relref "../7-troubleshooting/1-microk8s-setup.md" >}}) before you continue.
+{{% /notice %}}
+

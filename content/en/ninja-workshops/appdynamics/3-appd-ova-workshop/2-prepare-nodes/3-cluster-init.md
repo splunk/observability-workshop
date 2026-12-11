@@ -2,10 +2,12 @@
 title: 3. Form the Cluster
 weight: 3
 description: Run appdctl cluster init from node 1 to join nodes 2 and 3.
-draft: true
+draft: false
 ---
 
 On **node 1 only**, run `cluster init` with the **private IPs** of nodes 2 and 3. It takes about 2 minutes.
+
+`<NODE2_PRIVATE_IP>` and `<NODE3_PRIVATE_IP>` are the addresses you wrote down on nodes 2 and 3 in [Find each node's private IP](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/1-getting-started/#private-ip), from `hostname -I | awk '{print $1}'`.
 
 You'll be asked for a password three times: once for `ssh-copy-id` to each peer, and once for `sudo`. Each time, enter your `appduser` password.
 
@@ -60,7 +62,9 @@ All three nodes should be `voter` and `READY` set to `true`.
 
 ## Fix node 1's registry pod
 
-Node 1's container registry pod came with the image and has a network address the other nodes can't route to. If you skip this, the platform install fails pulling images. On **node 1**, after `cluster init`:
+This step is an artifact of the Splunk Show template. You would not do this on a real system.
+
+Node 1's container registry pod was captured in the template and has a network address the other nodes can't route to. If you skip this here, the platform install fails pulling images. On **node 1**, after `cluster init`:
 
 {{< tabs >}}
 {{% tab title="Command" %}}

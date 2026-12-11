@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <section class="hero">
+    <h1>Everything you need, delivered fast</h1>
+    <p>Free shipping on orders over $50.</p>
+  </section>
+  <section>
+    <h2>Shop by category</h2>
+    <ul class="categories">
+      <li th:each="c : ${categories}"><a class="category-link" th:href="@{/category(name=${c})}" th:text="${c}">Category</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Featured</h2>
+    <div class="grid">
+      <div class="card" th:each="p : ${featured}">
+        <a class="product-link" th:href="@{/product(id=${p.id()})}" th:text="${p.name()}">Product</a>
+        <div class="price" th:text="${'$' + #numbers.formatDecimal(p.price(), 1, 2)}">$0.00</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

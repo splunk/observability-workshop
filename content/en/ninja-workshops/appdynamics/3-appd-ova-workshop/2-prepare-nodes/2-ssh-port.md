@@ -1,11 +1,13 @@
 ---
 title: 2. Set the SSH Client Port
 weight: 2
-description: Make node-to-node SSH use port 2222 so appdctl cluster init can reach the other nodes.
-draft: true
+description: Point node-to-node SSH at port 2222. Needed only on Splunk Show, which serves SSH on 2222 instead of 22.
+draft: false
 ---
 
-`sshd` on the nodes listens only on port 2222. `appdctl cluster init` calls `ssh`, `scp` and `ssh-copy-id` without a port, so without this step it tries port 22 and fails.
+This step is only needed in the Splunk Show environment. Splunk Show runs SSH on port **2222** instead of port 22. On an install where SSH listens on port 22, skip this page.
+
+`appdctl cluster init` calls `ssh`, `scp` and `ssh-copy-id` without a port, so it tries port 22. On these nodes that port is closed, and cluster init cannot reach the other nodes until the SSH client is pointed at 2222.
 
 Run this on **each of the three nodes**. `sudo` asks for your `appduser` password.
 

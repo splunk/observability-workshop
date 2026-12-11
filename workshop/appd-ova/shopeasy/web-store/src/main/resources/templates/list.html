@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${title})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1 th:text="${title}">Products</h1>
+  <p id="no-results" th:if="${#lists.isEmpty(products)}">No products matched. Try another search.</p>
+  <div class="grid">
+    <div class="card" th:each="p : ${products}">
+      <a class="product-link" th:href="@{/product(id=${p.id()})}" th:text="${p.name()}">Product</a>
+      <div class="category" th:text="${p.category()}">Category</div>
+      <div class="price" th:text="${'$' + #numbers.formatDecimal(p.price(), 1, 2)}">$0.00</div>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

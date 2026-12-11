@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1>Checkout</h1>
+  <p id="checkout-error" class="error" th:if="${checkoutError != null}" th:text="${checkoutError}">Error</p>
+  <p>Order total: <strong id="checkout-total" th:text="${'$' + #numbers.formatDecimal(cart.total, 1, 2)}">$0.00</strong></p>
+  <form id="checkout-form" action="/checkout" method="post" class="checkout">
+    <label>Name <input id="name" name="name" required
+                       th:value="${form != null ? form.name : (customer != null ? customer.name() : '')}"></label>
+    <label>Email <input id="email" name="email" type="email" required
+                        th:value="${form != null ? form.email : (customer != null ? customer.email() : '')}"></label>
+    <label>Shipping address <input id="address" name="address" required
+                                   th:value="${form != null ? form.address : (customer != null ? customer.address() : '')}"></label>
+    <label>Card number <input id="card-number" name="cardNumber" required placeholder="4111 1111 1111 1111"></label>
+    <button id="place-order" type="submit">Place order</button>
+  </form>
+  <p class="hint">Test cards: 4111 1111 1111 1111 is approved, 4000 0000 0000 0002 is declined.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

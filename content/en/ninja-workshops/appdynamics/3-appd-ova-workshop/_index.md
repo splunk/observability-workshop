@@ -6,7 +6,8 @@ time: 4 hours
 authors: ["Eli Rodriguez"]
 description: Build a three-node Splunk AppDynamics Virtual Appliance (VA 26.7) cluster, install the Controller, EUM, AIOps, Transaction Diagnostics and Secure Application, then monitor a sample e-commerce application end to end.
 product: "AppDynamics"
-draft: true
+draft: false
+hidden: true
 ---
 
 ## Introduction
@@ -18,8 +19,7 @@ The Splunk AppDynamics Virtual Appliance (VA) packages the on-premises AppDynami
 Each attendee gets four Splunk Show instances: one **utility server** and three **VA nodes**. In this workshop you will:
 
 - Prepare the three VA nodes and form a cluster with `appdctl`.
-- Configure and install the AppDynamics platform with `appdcli`.
-- Apply licenses for the Controller and EUM.
+- Configure and install the AppDynamics platform with `appdcli`. A license file already on the nodes is applied to the Controller and EUM as the services start.
 - Install the add-on services, including Secure Application and its vulnerability feed.
 - Deploy **ShopEasy**, a sample Java e-commerce application with browser monitoring and a Selenium load generator, on the utility server.
 - Explore APM, EUM with browser-to-server correlation, AD/RCA, ATD and Secure Application findings in the Controller.

@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Liberation Sans", Arial, sans-serif; color: #1d1d1f; background: #f5f6f8; }
+a { color: #0b5cad; }
+main { max-width: 1000px; margin: 24px auto; padding: 24px; background: #fff; border-radius: 8px; }
+.site-header { display: flex; align-items: center; gap: 24px; padding: 12px 32px; background: #1b2a49; color: #fff; }
+.site-header a { color: #fff; text-decoration: none; }
+.brand { font-size: 22px; font-weight: bold; }
+.search { flex: 1; display: flex; gap: 8px; }
+.search input { flex: 1; padding: 8px; border-radius: 4px; border: 0; }
+nav { display: flex; gap: 16px; align-items: center; }
+button, .button { padding: 8px 16px; border: 0; border-radius: 4px; background: #f28c28; color: #fff;
+  cursor: pointer; text-decoration: none; display: inline-block; }
+.hero { padding: 24px; background: #e8eef9; border-radius: 8px; }
+.categories { display: flex; gap: 16px; list-style: none; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.card { padding: 16px; border: 1px solid #e1e4e8; border-radius: 6px; }
+.price { font-weight: bold; margin-top: 8px; }
+.category, .sku, .hint { color: #6a737d; font-size: 13px; }
+.message.added { color: #22863a; }
+.message.error, .error { color: #cb2431; }
+.cart { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.cart th, .cart td { text-align: left; padding: 8px; border-bottom: 1px solid #e1e4e8; }
+.checkout label { display: block; margin: 12px 0; }
+.checkout input { display: block; width: 100%; padding: 8px; margin-top: 4px; }
+.site-footer { text-align: center; color: #6a737d; padding: 24px; font-size: 13px; }

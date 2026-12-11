@@ -1,0 +1,8 @@
+config/shopeasy.env
+agent/
+downloads/
+logs/
+run/
+target/
+load-driver/.venv/
+__pycache__/

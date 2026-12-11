@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Order confirmed')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+  <h1>Thank you for your order!</h1>
+  <p>Order reference: <strong id="order-ref" th:text="${order.orderRef}">SE-0000</strong></p>
+  <p>Total charged: <strong th:text="${'$' + order.total}">$0.00</strong></p>
+  <a class="button" href="/" id="continue-shopping">Continue shopping</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

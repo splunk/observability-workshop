@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | ShopEasy'">ShopEasy</title>
+  <th:block th:if="${eum != null and eum.enabled}">
+    <script th:inline="javascript" charset="UTF-8">
+      window['adrum-start-time'] = new Date().getTime();
+      (function (config) {
+        var user = /*[[${eumUser}]]*/ {};
+        config.appKey = /*[[${eum.appKey}]]*/ '';
+        config.adrumExtUrlHttp = /*[[${eum.extUrl}]]*/ '';
+        config.adrumExtUrlHttps = /*[[${eum.extUrl}]]*/ '';
+        config.beaconUrlHttp = /*[[${eum.beaconUrl}]]*/ '';
+        config.beaconUrlHttps = /*[[${eum.beaconUrl}]]*/ '';
+        config.resTiming = { bufSize: 200, clearResTimingOnBeaconSend: true };
+        config.maxUrlLength = 512;
+        config.userEventInfo = {
+          PageView: function () { return { userData: user.data, userDataDouble: user.doubles }; },
+          Ajax: function () { return { userData: user.data }; },
+          VPageView: function () { return { userData: user.data }; }
+        };
+      })(window['adrum-config'] || (window['adrum-config'] = {}));
+    </script>
+    <script th:src="${eum.scriptUrl}" type="text/javascript" charset="UTF-8"></script>
+  </th:block>
+  <link rel="stylesheet" th:href="@{/css/store.css}">
+  <script th:src="@{/js/store.js}" defer></script>
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+  <a class="brand" href="/" id="home-link">ShopEasy</a>
+  <form class="search" action="/search" method="get">
+    <input id="search-input" type="search" name="q" placeholder="Search products" th:value="${query}">
+    <button id="search-button" type="submit">Search</button>
+  </form>
+  <nav>
+    <span class="customer" th:if="${customer != null}" th:text="'Hi, ' + ${customer.name()}">Hi</span>
+    <a href="/cart" id="cart-link">Cart (<span id="cart-count" th:text="${cart != null ? cart.count : 0}">0</span>)</a>
+  </nav>
+</header>
+<footer th:fragment="footer" class="site-footer">
+  ShopEasy sample store, instrumented with Splunk AppDynamics.
+</footer>
+</body>
+</html>
