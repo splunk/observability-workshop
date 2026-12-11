@@ -40,11 +40,21 @@ Each journey uses a new browser, so it is a new EUM session. Customers are `C100
 
 ## Setup
 
-1. `cp config/shopeasy.env.example config/shopeasy.env && chmod 600 config/shopeasy.env`, then fill in
-   `APPD_ACCESS_KEY` and `SHOPEASY_EUM_APP_KEY`.
-2. Put the Java agent zip at `downloads/AppServerAgent.zip`.
-3. `bin/setup.sh`: unpacks the agent, trusts the Controller's certificate, builds the services and creates
-   the load driver's Python environment. Needs Java 17, Maven, Python 3 venv and Google Chrome.
+1. `bin/install-prereqs.sh` (Ubuntu 24.04, uses sudo): Java 17, Maven, Python 3 venv and Google Chrome.
+2. `cp config/shopeasy.env.example config/shopeasy.env && chmod 600 config/shopeasy.env`, then fill in
+   the Controller host, `APPD_ACCESS_KEY`, `SHOPEASY_EUM_APP_KEY` and the EUM beacon URL.
+3. `bin/setup.sh`: downloads and unpacks the Java agent (25.6 by default; set `APPD_AGENT_VERSION` or put a
+   zip at `downloads/AppServerAgent.zip` to use another), trusts the Controller's certificate, builds the
+   services and creates the load driver's Python environment.
+
+## Updating
+
+```bash
+bin/stop.sh
+git pull
+bin/setup.sh
+bin/start.sh && bin/load-start.sh
+```
 
 ## Running
 

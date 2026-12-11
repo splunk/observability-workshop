@@ -6,8 +6,16 @@ set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
 AGENT_ZIP="${1:-$APP_HOME/downloads/AppServerAgent.zip}"
+# Keep the agent at or below the Controller version (VA 26.7).
+AGENT_VERSION="${APPD_AGENT_VERSION:-25.6.0.37159}"
+AGENT_URL="https://download-files.appdynamics.com/download-file/java-jdk8/${AGENT_VERSION}/AppServerAgent-1.8-${AGENT_VERSION}.zip"
 
 if [[ ! -f "$AGENT_DIR/javaagent.jar" ]]; then
+  if [[ ! -f "$AGENT_ZIP" ]]; then
+    echo "Downloading Java agent ${AGENT_VERSION}"
+    mkdir -p "$(dirname "$AGENT_ZIP")"
+    curl -fsSL -o "$AGENT_ZIP" "$AGENT_URL" || { rm -f "$AGENT_ZIP"; echo "Agent download failed: $AGENT_URL" >&2; }
+  fi
   if [[ -f "$AGENT_ZIP" ]]; then
     echo "Unpacking Java agent from $AGENT_ZIP"
     mkdir -p "$AGENT_DIR"
