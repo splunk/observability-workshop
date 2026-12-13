@@ -20,6 +20,8 @@ Turn it on as soon as ShopEasy is reporting. The models need **24 to 48 hours** 
 
 You can also get there from inside the application. Open **Applications > ShopEasy**, or the browser app under **User Experience**, select **Alert & Respond** in the application's left menu, then **Anomaly Detection**. The page opens with that application already selected.
 
+![Alert & Respond opened from inside ShopEasy](images/ad-from-app.png)
+
 ## Watch the models train
 
 The **Model Training** tab lists every business transaction and server ShopEasy reports, with its training status.
