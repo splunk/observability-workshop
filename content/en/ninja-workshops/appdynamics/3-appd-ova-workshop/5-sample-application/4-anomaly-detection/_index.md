@@ -18,6 +18,8 @@ Turn it on as soon as ShopEasy is reporting. The models need **24 to 48 hours** 
 
 3. Set the switch to **ON**. The sensitivity shows **Medium**, the default.
 
+You can also get there from inside the application. Open **Applications > ShopEasy**, or the browser app under **User Experience**, select **Alert & Respond** in the application's left menu, then **Anomaly Detection**. The page opens with that application already selected.
+
 ## Watch the models train
 
 The **Model Training** tab lists every business transaction and server ShopEasy reports, with its training status.
@@ -49,5 +51,5 @@ Once rows are **Ready**, anomalies appear on the **Anomalies** tab, and on the b
 Neither setting shortens training. Sensitivity only changes how many anomalies are reported after the models are ready. Leave both at their defaults for ShopEasy; three shoppers produce enough traffic for the regular models.
 
 {{% notice title="Browser app" style="info" icon="info-circle" %}}
-Anomaly Detection for the browser app is a separate switch. To turn it on for `ShopEasy-Web`, choose **User Experience: Browser Apps > ShopEasy-Web** in the same **Select...** menu and set it to **ON**.
+Anomaly Detection for the browser app is a separate switch. To turn it on for `ShopEasy-Web`, choose **User Experience: Browser Apps > ShopEasy-Web** in the same **Select...** menu, or open the browser app and select **Alert & Respond > Anomaly Detection** in its left menu. Then set it to **ON**.
 {{% /notice %}}
