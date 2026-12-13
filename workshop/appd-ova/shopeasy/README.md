@@ -8,8 +8,8 @@ browser-to-backend correlation, with a Selenium driver that plays customer journ
 | Tier | Port | What it does |
 |---|---|---|
 | `web-store` | 8080 | Spring Boot + Thymeleaf pages, the session cart, Ajax endpoints, and the browser agent snippet |
-| `catalog-service` | 8081 | Products, categories, search and stock (H2 in-memory database) |
-| `order-service` | 8082 | Places orders: reserves stock in the catalog, authorizes payment, saves the order (H2) |
+| `catalog-service` | 8081 | Products, categories, search and stock (MySQL database `shopeasy_catalog`) |
+| `order-service` | 8082 | Places orders: reserves stock in the catalog, authorizes payment, saves the order (MySQL database `shopeasy_orders`) |
 | `payment-service` | 8083 | Card authorization |
 | `load-driver` | | Python + Selenium, headless Chrome shoppers |
 
@@ -40,7 +40,10 @@ Each journey uses a new browser, so it is a new EUM session. Customers are `C100
 
 ## Setup
 
-1. `bin/install-prereqs.sh` (Ubuntu 24.04, uses sudo): Java 17, Maven, Python 3 venv and Google Chrome.
+1. `bin/install-prereqs.sh` (Ubuntu 24.04, uses sudo): Java 17, Maven, MySQL, Python 3 venv and Google Chrome.
+   It also creates the two databases and a local-only `shopeasy` user (password `shopeasy`). To point the
+   services at another database, set `SHOPEASY_CATALOG_DB_URL`, `SHOPEASY_ORDERS_DB_URL`, `SHOPEASY_DB_USER`
+   and `SHOPEASY_DB_PASSWORD` in `config/shopeasy.env`.
 2. `cp config/shopeasy.env.example config/shopeasy.env && chmod 600 config/shopeasy.env`, then fill in
    the Controller host, `APPD_ACCESS_KEY`, `SHOPEASY_EUM_APP_KEY` and the EUM beacon URL.
 3. `bin/setup.sh`: downloads and unpacks the Java agent (25.6 by default; set `APPD_AGENT_VERSION` or put a
@@ -49,9 +52,12 @@ Each journey uses a new browser, so it is a new EUM session. Customers are `C100
 
 ## Updating
 
+`install-prereqs.sh` is safe to run again and picks up anything new, such as the MySQL databases.
+
 ```bash
 bin/stop.sh
 git pull
+bin/install-prereqs.sh
 bin/setup.sh
 bin/start.sh && bin/load-start.sh
 ```

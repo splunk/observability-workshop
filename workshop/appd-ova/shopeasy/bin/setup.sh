@@ -5,6 +5,11 @@
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
+if ! systemctl is-active --quiet mysql; then
+  echo "MySQL isn't running. Run bin/install-prereqs.sh first." >&2
+  exit 1
+fi
+
 AGENT_ZIP="${1:-$APP_HOME/downloads/AppServerAgent.zip}"
 # Keep the agent at or below the Controller version (VA 26.7).
 AGENT_VERSION="${APPD_AGENT_VERSION:-25.6.0.37159}"

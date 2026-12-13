@@ -3,6 +3,7 @@
 set -uo pipefail
 source "$(dirname "$0")/common.sh"
 
+printf '%-16s %s\n' mysql "$(systemctl is-active mysql 2>/dev/null || true)"
 declare -A PORTS=([web-store]=8080 [catalog-service]=8081 [order-service]=8082 [payment-service]=8083)
 for name in "${SERVICES[@]}" load-driver; do
   if is_running "$name"; then

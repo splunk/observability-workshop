@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
-# One-time OS packages for Ubuntu 24.04: Java 17, Maven, Python venv and Google Chrome for the load driver.
+# OS packages for Ubuntu 24.04: Java 17, Maven, MySQL, Python venv and Google Chrome for the load driver.
+# Safe to run again; it also creates the ShopEasy databases if they are missing.
 # Usage: bin/install-prereqs.sh   (uses sudo)
 set -euo pipefail
 
 sudo apt-get update -q
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q \
-  openjdk-17-jdk-headless maven python3-venv python3-pip fonts-liberation curl unzip
+  openjdk-17-jdk-headless maven mysql-server python3-venv python3-pip fonts-liberation curl unzip
+
+# MySQL listens on localhost only (the Ubuntu default), so the lab password never leaves the server.
+sudo systemctl enable --now mysql
+sudo mysql <<'SQL'
+CREATE DATABASE IF NOT EXISTS shopeasy_catalog;
+CREATE DATABASE IF NOT EXISTS shopeasy_orders;
+CREATE USER IF NOT EXISTS 'shopeasy'@'localhost' IDENTIFIED BY 'shopeasy';
+GRANT ALL PRIVILEGES ON shopeasy_catalog.* TO 'shopeasy'@'localhost';
+GRANT ALL PRIVILEGES ON shopeasy_orders.* TO 'shopeasy'@'localhost';
+SQL
 
 if ! command -v google-chrome >/dev/null 2>&1; then
   echo "Installing Google Chrome"
@@ -17,4 +28,5 @@ fi
 java -version 2>&1 | head -n 1
 mvn -v 2>/dev/null | head -n 1
 google-chrome --version
+mysql --version
 echo "Prerequisites installed. Next: configure config/shopeasy.env, then bin/setup.sh"
