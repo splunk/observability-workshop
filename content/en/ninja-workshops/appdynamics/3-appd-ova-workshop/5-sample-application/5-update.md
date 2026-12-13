@@ -1,6 +1,6 @@
 ---
-title: 4. Update the Application
-weight: 4
+title: 5. Update the Application
+weight: 5
 description: Pull the latest ShopEasy code from GitHub and restart it.
 draft: false
 ---

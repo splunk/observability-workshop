@@ -24,4 +24,5 @@ Everything in this chapter runs on the **utility server** as the `splunk` user, 
 | [Get the code](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/1-get-the-code/) | Utility server | Downloads ShopEasy from GitHub and installs Java, Maven, and Chrome |
 | [Connect it to the Controller](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/2-controller-keys/) | Controller UI, utility server | Copies the access key and the browser app key into the ShopEasy config |
 | [Build and run](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/3-build-and-run/) | Utility server | Builds the services, starts them with the agent, and starts the shoppers |
-| [Update the application](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/4-update/) | Utility server | Pulls the latest ShopEasy code when your instructor asks you to |
+| [Turn on Anomaly Detection](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/4-anomaly-detection/) | Controller UI | Starts training the machine learning models on ShopEasy's traffic |
+| [Update the application](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/5-sample-application/5-update/) | Utility server | Pulls the latest ShopEasy code when your instructor asks you to |
