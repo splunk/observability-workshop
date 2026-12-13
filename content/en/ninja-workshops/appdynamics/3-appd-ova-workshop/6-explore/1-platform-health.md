@@ -37,6 +37,8 @@ Open `https://<NODE1_PUBLIC_IP>.nip.io:8443/on-premise-health-dashboard/` in you
 
 The login page asks only for an **Admin Password**. Enter the `appduser` Linux password for the node, the one you use for SSH. The Controller `admin` password doesn't work here.
 
+The dashboard uses the node's own `appduser` account because the platform UI runs on the node itself as a system service, independent of every AppDynamics service and of Kubernetes. It doesn't rely on the Controller's users, so you can still log in and check the system when services are stopped, or even when microk8s is down.
+
 The **On Premise Health Dashboard** refreshes every 30 seconds and has four panels:
 
 | Panel | What it shows |
