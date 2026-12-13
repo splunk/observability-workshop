@@ -25,6 +25,8 @@ Each attendee gets four Splunk Show instances: one **utility server** and three 
 - Deploy **ShopEasy**, a sample Java e-commerce application with browser monitoring and a Selenium load generator, on the utility server.
 - Explore APM, EUM with browser-to-server correlation, AD/RCA, ATD and Secure Application findings in the Controller.
 
+ShopEasy is there so you have an application reporting to your new Controller right away, without setting one up somewhere else. It is small and simple on purpose, with shoppers and a few problems already built in, so you can quickly test what each feature shows.
+
 ## Prerequisites
 
 - A laptop with a modern browser and an SSH client.
