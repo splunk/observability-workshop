@@ -14,6 +14,7 @@ ShopEasy comes from GitHub, not from the Splunk Show image, so it can change bet
 cd ~/observability-workshop/workshop/appd-ova/shopeasy
 bin/stop.sh
 git pull
+bin/install-prereqs.sh
 bin/setup.sh
 bin/start.sh && bin/load-start.sh
 ```
@@ -39,6 +40,6 @@ Setup complete. Next: bin/start.sh, then bin/load-start.sh
 {{% /tab %}}
 {{< /tabs >}}
 
-Your `config/shopeasy.env` and the downloaded agent stay in place, because Git doesn't track them. `bin/setup.sh` skips the agent download when the agent is already there. It trusts the Controller certificate again and rebuilds the services.
+`bin/install-prereqs.sh` is safe to run again. It installs anything a new version needs, such as MySQL, and leaves the rest alone. Your `config/shopeasy.env` and the downloaded agent stay in place, because Git doesn't track them. `bin/setup.sh` skips the agent download when the agent is already there. It trusts the Controller certificate again and rebuilds the services.
 
 The node names stay the same, so the Controller keeps the same tiers and nodes after an update.

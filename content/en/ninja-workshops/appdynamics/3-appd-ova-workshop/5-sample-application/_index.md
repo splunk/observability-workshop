@@ -13,8 +13,8 @@ draft: false
 | Service | Port | What it does |
 |---|---|---|
 | `web-store` | 8080 | The store's pages, the session cart, and the AJAX calls |
-| `catalog-service` | 8081 | Products, search, and stock |
-| `order-service` | 8082 | Places orders: reserves stock, authorizes payment, saves the order |
+| `catalog-service` | 8081 | Products, search, and stock, stored in MySQL |
+| `order-service` | 8082 | Places orders: reserves stock, authorizes payment, saves the order in MySQL |
 | `payment-service` | 8083 | Card authorization |
 
 Everything in this chapter runs on the **utility server** as the `splunk` user, except the two keys you copy from the Controller UI.

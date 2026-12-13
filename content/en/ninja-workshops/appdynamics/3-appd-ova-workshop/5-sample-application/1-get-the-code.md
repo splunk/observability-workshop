@@ -60,7 +60,7 @@ The rest of this chapter runs from this folder, `~/observability-workshop/worksh
 
 ## Install the prerequisites
 
-ShopEasy needs Java 17 and Maven to build, and Python with Google Chrome for the load driver. `bin/install-prereqs.sh` installs them with `sudo`. It takes about two minutes.
+ShopEasy needs Java 17 and Maven to build, MySQL for its catalog and orders, and Python with Google Chrome for the load driver. `bin/install-prereqs.sh` installs them with `sudo`, and creates the two ShopEasy databases with a `shopeasy` user that can only connect from the server itself. It takes about two minutes.
 
 {{< tabs >}}
 {{% tab title="Command" %}}

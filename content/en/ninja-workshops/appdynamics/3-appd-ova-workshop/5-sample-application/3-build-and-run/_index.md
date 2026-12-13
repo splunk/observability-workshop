@@ -97,7 +97,7 @@ Follow the shoppers with `tail -f logs/load-driver.log`. Each service writes its
 
 ## Check the Controller
 
-After two or three minutes, open **Applications > ShopEasy** in the Controller. The flow map shows the four tiers, one node each, and the two H2 databases.
+After two or three minutes, open **Applications > ShopEasy** in the Controller. The flow map shows the four tiers, one node each, and the two MySQL databases.
 
 ![ShopEasy application flow map](images/shopeasy-flow-map.png)
 
