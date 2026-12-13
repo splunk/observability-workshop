@@ -34,7 +34,7 @@ Let's click on this trace and take a closer look.
 
 {{< step title="Drill into a flagged trace" >}}
 
-Click on the `chat gpt-4.1-mini` span, and notice there are two new evaluator categories on the right-hand side 
+Click on the **LLM Response `gpt-6-luna`** span, and notice there are two new evaluator categories on the right-hand side 
 of the screen: `Output Quality`, which includes the `Correctness` evaluator, and `RAG Quality`, which includes 
 the `Context Adherence` evaluator. 
 

@@ -22,7 +22,13 @@ if not os.getenv("_ENV_LOADED"):
     os.environ["_ENV_LOADED"] = "true"
 
 
-def escape_dollar_signs(text: str) -> str:
+def escape_dollar_signs(text) -> str:
+    if not isinstance(text, str):
+        text = "\n".join(
+            b.get("text", "") if isinstance(b, dict) else str(b)
+            for b in text
+            if not isinstance(b, dict) or b.get("type") == "text"
+        )
     return text.replace("$", "\\$")
 
 
@@ -102,27 +108,9 @@ def render_sidebar(app_config: dict) -> str:
     with st.sidebar:
         st.subheader("Model")
         model_config = app_config.get("model", {})
-        default_model = model_config.get("default_model", "gpt-4.1-mini")
-        additional_models = model_config.get("additional_models", [])
-        available_models = [default_model] + [
-            m for m in additional_models if m != default_model
-        ]
-
-        previous_model = st.session_state.get("active_model", default_model)
-        selected_model = st.selectbox(
-            "LLM",
-            options=available_models,
-            index=(
-                available_models.index(previous_model)
-                if previous_model in available_models
-                else 0
-            ),
-            help="OpenAI model used for chat",
-        )
-
-        if previous_model != selected_model and "agent" in st.session_state:
-            del st.session_state.agent
-        st.session_state.active_model = selected_model
+        selected_model = model_config.get("default_model", "gpt-6-luna")
+        st.markdown(f"**LLM:** `{selected_model}`")
+        st.caption("OpenAI model used for chat")
 
         has_hallucinations = bool(app_config.get("demo_hallucinations", []))
         if has_hallucinations:

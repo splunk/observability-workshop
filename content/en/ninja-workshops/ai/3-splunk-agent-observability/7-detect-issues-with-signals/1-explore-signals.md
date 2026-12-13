@@ -26,7 +26,19 @@ Click on the **Signals** tab:
 
 ![Signals Page](../../images/sao-generate-signals.webp?width=250px)
 
-Ensure the LLM is set to `gpt-5.6-sol (custom)`, then click the **Generate Signals** button.
+Click on the **Set default model** button, then select `mistral-large-4-latest (custom)` as 
+the reasoning model. Click the **Save configuration** button to save the changes. 
+
+![Signals Set Model](../../images/sao-set-signals-model.webp?width=250px)
+
+Click the **Back to signals** button, then click the **Scan now** button: 
+
+![Signals Scan Now](../../images/sao-signals-scan-now.webp?width=250px)
+
+Accept the default settings then click the **Start scan** button to generate signals: 
+
+![Signals Start Scan](../../images/sao-signals-start-scan.webp?width=150px)
+
 
 It will take a few moments to analyze the traces in this agent stream and generate signals. 
 

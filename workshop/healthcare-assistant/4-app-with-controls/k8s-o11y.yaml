@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: healthcare-assistant
-          image: ghcr.io/splunk/healthcare-assistant:app-with-controls-v5
+          image: ghcr.io/splunk/healthcare-assistant:app-with-controls-v6
           imagePullPolicy: Always
           ports:
             - containerPort: 8501

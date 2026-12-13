@@ -72,11 +72,6 @@ disableKinds = ["taxonomy", "term"]
   # and still need the theme's compatibility redirect.
   legacyLatestRedirect = true
 
-  # Opt into the official Splunk font instead of the theme's Inter default.
-  splunkDataSansPro = true
-  fontDisplay = "'Splunk Data Sans Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-  fontBody    = "'Splunk Data Sans Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-
   # Wider than the theme's 720px default.
   contentMaxWidth = "880px"
 

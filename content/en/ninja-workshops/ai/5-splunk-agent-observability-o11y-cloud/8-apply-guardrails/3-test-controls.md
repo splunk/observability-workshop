@@ -161,7 +161,7 @@ Notice how the control denied execution of the `DELETE` SQL statement, as desire
 {{< step title="Observe the control decisions for the steered request" >}}
 
 Back in the Splunk Agent Observability console, open the trace for the steered request in your agent stream. Click on the final 
-`chat gpt-4.1-mini` span in the trace. 
+**Healthcare Assistant `gpt-6-luna`** span in the trace. 
 
 ![Steer control decision in the trace](../../images/galileo-steer-control-trace.webp?width=750px)
 

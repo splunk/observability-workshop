@@ -227,12 +227,19 @@ class HealthcareAgent:
             or model_config.get("default_model")
             or model_config.get("model_name")
         )
-        temperature = model_config.get("temperature", 0.1)
+        # Some models (e.g. gpt-6-luna) reject `temperature`; only send it if configured.
+        llm_kwargs = {}
+        if model_config.get("temperature") is not None:
+            llm_kwargs["temperature"] = model_config["temperature"]
 
         llm_with_tools = ChatOpenAI(
             model=effective_model,
-            temperature=temperature,
             name=LLM_STEP_NAME,
+            # Keep message.content a plain string. Reasoning models otherwise put
+            # reasoning items (incl. encrypted_content) into content, which then
+            # shows up in the trace output and in what Agent Control evaluates.
+            output_version="v0",
+            **llm_kwargs,
         ).bind_tools(self.tools)
 
         last_llm_output: Dict[str, Any] = {"message": None}
@@ -249,8 +256,9 @@ class HealthcareAgent:
                 llm_call_ctx["msgs"], llm_call_ctx["config"]
             )
             last_llm_output["message"] = result
-            content = result.content
-            text = content if isinstance(content, str) else json.dumps(content, default=str)
+            # Text only: reasoning blocks / ids / encrypted blobs in list content
+            # would otherwise be evaluated (and can trip regex controls).
+            text = _message_content_text(result)
             if not text.strip():
                 # Tool-call turns have no text content. SLM evaluators fail on an
                 # empty output, so report the tool calls as the output instead.
@@ -277,7 +285,7 @@ class HealthcareAgent:
                     llm_call_ctx["config"] = config
                     prompt_text = next(
                         (
-                            m.content if isinstance(m.content, str) else str(m.content)
+                            _message_content_text(m)
                             for m in reversed(llm_messages)
                             if isinstance(m, (HumanMessage, ToolMessage))
                         ),
@@ -378,7 +386,7 @@ class HealthcareAgent:
                     splunk_ao_logger=splunk_ao_logger,
                 )
                 if result["messages"]:
-                    response = result["messages"][-1].content
+                    response = _message_content_text(result["messages"][-1])
                 return response
             finally:
                 finalize_trace(splunk_ao_logger, response)
@@ -399,7 +407,7 @@ class HealthcareAgent:
                         splunk_ao_logger=splunk_ao_logger,
                     )
                     if result["messages"]:
-                        response = result["messages"][-1].content
+                        response = _message_content_text(result["messages"][-1])
                     return response
                 finally:
                     finalize_trace(splunk_ao_logger, response)

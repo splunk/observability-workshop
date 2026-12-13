@@ -58,7 +58,7 @@ This reads `dataset.csv` and creates a dataset named **Healthcare Assistant Data
 python experiments/run_experiment.py
 
 # Custom name and model
-python experiments/run_experiment.py --experiment-name "lisinopril-eval" --model gpt-4o-mini
+python experiments/run_experiment.py --experiment-name "lisinopril-eval" --model gpt-6-luna
 ```
 
 For each row, the script:
