@@ -34,9 +34,10 @@ Log in to the Controller at `https://<NODE1_PUBLIC_IP>.nip.io/controller` as `ad
 
 ## Write the config file
 
-On the utility server, copy the example config and lock it down. It holds the access key, so only `splunk` can read it.
+On the utility server, go to the ShopEasy folder, copy the example config, and lock it down. It holds the access key, so only `splunk` can read it.
 
 ``` bash
+cd ~/observability-workshop/workshop/appd-ova/shopeasy
 cp config/shopeasy.env.example config/shopeasy.env
 chmod 600 config/shopeasy.env
 vi config/shopeasy.env
