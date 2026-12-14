@@ -46,8 +46,8 @@ agent:
       signalfx:
         send_otlp_histograms: true
     receivers:
-      filelog:
+      file_log:
         # disable storage to avoid conflicts when running multiple collectors
         storage: null
-      kubeletstats:
+      kubelet_stats:
         insecure_skip_verify: true
