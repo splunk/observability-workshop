@@ -19,8 +19,8 @@ oc apply -f ./llm-app/k8s-manifest.yaml
 >
 > ``` bash
 > cd workshop/cisco-ai-pods/llm-app
-> docker build --platform linux/amd64 -t ghcr.io/splunk/cisco-ai-pod-workshop-app:1.0 .
-> docker push ghcr.io/splunk/cisco-ai-pod-workshop-app:1.0
+> docker build --platform linux/amd64 -t ghcr.io/splunk/cisco-ai-pod-workshop-app:1.1 .
+> docker push ghcr.io/splunk/cisco-ai-pod-workshop-app:1.1
 > ```
 
 ## Test the LLM Application

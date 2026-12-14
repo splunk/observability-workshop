@@ -20,6 +20,9 @@ RUN pip uninstall -y opentelemetry-instrumentation-requests
 # Copy the application code
 COPY . /app
 
+# Ensure files are readable by the arbitrary non-root user OpenShift runs the container as
+RUN chmod -R a+rX /app
+
 # Expose the application on port 8080
 EXPOSE 8080
 

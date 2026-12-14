@@ -21,7 +21,7 @@ in our OpenShift cluster. It exposes GPU metrics that we can send to Splunk.
 To do this, let's customize the configuration of the collector by editing the
 `otel-collector-values.yaml` file that we used earlier when deploying the collector.
 
-Add the following content, just below the `kubeletstats` **receiver**:
+Add the following content, just below the `kubelet_stats` **receiver**:
 
 ``` yaml
       receiver_creator/nvidia:
@@ -64,7 +64,7 @@ Add the following code to the bottom of the file:
           processors:
             - memory_limiter
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/nvidia
@@ -205,7 +205,7 @@ Ensure the `filter/metrics_to_be_included` **processor** is included in the
             - memory_limiter
             - filter/metrics_to_be_included
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/nvidia

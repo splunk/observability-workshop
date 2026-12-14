@@ -1,7 +1,7 @@
 ---
 title: Clean Up
-linkTitle: 10. Clean Up
-weight: 10
+linkTitle: 11. Clean Up
+weight: 11
 time: 5 minutes
 ---
 

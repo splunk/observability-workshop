@@ -9,11 +9,20 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
 from langchain_weaviate import WeaviateVectorStore
+from opentelemetry import trace
+from splunk_ao import otel
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
+
+# Send traces to Splunk Agent Observability as well. The span processor reads
+# SPLUNK_AO_O11Y_TOKEN, SPLUNK_AO_REALM, SPLUNK_AO_PROJECT and SPLUNK_AO_AGENT_STREAM
+# from the environment. We add it to the tracer provider that opentelemetry-instrument
+# already created, so spans continue to go to the Splunk OpenTelemetry Collector too.
+splunk_ao_span_processor = otel.SplunkAOSpanProcessor()
+trace.get_tracer_provider().add_span_processor(splunk_ao_span_processor)
 
 # Read environment variables
 INSTRUCT_MODEL_URL = os.getenv('INSTRUCT_MODEL_URL') # i.e. http://localhost:8000/v1

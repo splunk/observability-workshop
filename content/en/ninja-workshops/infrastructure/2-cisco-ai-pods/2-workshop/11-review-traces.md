@@ -5,7 +5,7 @@ weight: 11
 time: 10 minutes
 ---
 
-## View Trace Data in Splunk Observability Cloud
+## View APM Trace Data in Splunk Observability Cloud
 
 In Splunk Observability Cloud, navigate to `APM` and then select `Service Map`.
 Ensure your environment name is selected (e.g. `ai-pod-workshop-participant-1`).  
@@ -18,6 +18,29 @@ traces. It should look like the following example:
 
 ![Trace](../../images/Trace.png)
 
+## View Splunk Agent Observability Trace Data
+
+Our application also sends traces to Splunk Agent Observability. To determine which 
+project and agent stream your traces have been sent to, execute the following commands
+on your EC2 instance:
+
+```bash
+echo $SPLUNK_AO_PROJECT
+echo $INSTANCE
+```
+
+To view the traces, navigate to `Agent Observability` -> `All Projects`. Select the project 
+that corresponds with the value of the `SPLUNK_AO_PROJECT` environment variable above. 
+
+Then, on the list of agent streams, select the agent stream that corresponds to the value of the 
+`$INSTANCE` environment variable above. 
+
+You should then see a list of traces: 
+
+![SAO Trace List](../../images/SAOTraces.png)
+
+Click on one of the traces to view the details. 
+
 The trace shows all the interactions that our application executed to return an answer
 to the users question (i.e. "How much memory does the NVIDIA H200 have?")
 
@@ -28,11 +51,6 @@ We can also see how the application created a prompt to send to the LLM, includi
 context that was retrieved from the vector database:
 
 ![Prompt Template](../../images/PromptTemplate.png)
-
-> Note: if you don't see the `chat` and `invoke_workflow` AI interactions
-> in the trace waterfall view, or you don't see the `AI details` tab on the
-> right-hand side, ask your instructor about the superpowers which need to
-> be enabled.
 
 Finally, we can see the response from the LLM, the time it took, and the number of
 input and output tokens utilized:
