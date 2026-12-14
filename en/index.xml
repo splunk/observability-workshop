@@ -1475,7 +1475,33 @@ infrastructure and APM monitoring alone.&lt;/p&gt;</description></item><item><ti
 &lt;blockquote&gt;&lt;p&gt;A metric is a measurement of a service captured at runtime. The moment of capturing a measurement is known as a metric event, which consists not only of the measurement itself, but also the time at which it was captured and associated metadata.&lt;/p&gt;</description></item><item><title>User Sessions</title><link>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/4-rum/1-rum-sessions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/4-rum/1-rum-sessions/</guid><description>&lt;p&gt;In Splunk RUM, a &lt;strong&gt;session&lt;/strong&gt; is a continuous period of user activity on your app (up to four hours, ending after inactivity or when the app closes). RUM sessions inform analyses like funnels and feature adoption timeseries.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Session details&lt;/strong&gt; show metadata, replay events, and a waterfall of spans (loads, requests, custom events, web vitals, errors). See &lt;a href="https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/real-user-monitoring/key-concepts-in-splunk-rum" target="_blank" rel="noopener"&gt;Key concepts in Splunk RUM&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
  for more info.&lt;/p&gt;</description></item><item><title>Select the RUM view for the Petclinic App</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/1-rum-tour/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/1-rum-tour/</guid><description>&lt;p&gt;Let&amp;rsquo;s start with a quick, high level tour of RUM by clicking &lt;strong&gt;Digital Experience → Real user monitoring → Overview&lt;/strong&gt; in the left-hand menu. Then change the &lt;strong&gt;Environment&lt;/strong&gt; filter &lt;strong&gt;(1)&lt;/strong&gt; to the name of your workshop instance from the dropdown box, selecting &lt;strong&gt;&lt;code&gt;&amp;lt;INSTANCE&amp;gt;-workshop&lt;/code&gt;&lt;/strong&gt; &lt;strong&gt;(1)&lt;/strong&gt; (where &lt;strong&gt;&lt;code&gt;INSTANCE&lt;/code&gt;&lt;/strong&gt; is the value from the shell script you ran earlier). Make sure it is the only instance selected.&lt;/p&gt;
-&lt;p&gt;Then change the &lt;strong&gt;App&lt;/strong&gt; &lt;strong&gt;(2)&lt;/strong&gt; dropdown box to the name of your app, it will be &lt;strong&gt;&lt;code&gt;&amp;lt;INSTANCE&amp;gt;-store&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Which journey should we test?</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/5-dem/1-real-user-pain/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/5-dem/1-real-user-pain/</guid><description>&lt;p&gt;Before we start creating tests with Synthetics, let&amp;rsquo;s look at what real users are doing to prioritize test coverage. RUM tells us which pages real end users interact with, how those pages feel, and where the experience breaks down.&lt;/p&gt;
+&lt;p&gt;Then change the &lt;strong&gt;App&lt;/strong&gt; &lt;strong&gt;(2)&lt;/strong&gt; dropdown box to the name of your app, it will be &lt;strong&gt;&lt;code&gt;&amp;lt;INSTANCE&amp;gt;-store&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>1. Verify the shop assistant</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/1-ask-the-assistant/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/1-ask-the-assistant/</guid><description>&lt;p&gt;Your workshop already has a load generator talking to the &lt;strong&gt;chatbot&lt;/strong&gt; with other sample questions (products, currencies, promotions). That background traffic is fine, but it is not this ticket. First check a &lt;strong&gt;9-year-old&lt;/strong&gt; recommendation (that one should look right), then ask the &lt;strong&gt;11-year-old&lt;/strong&gt; question so Agent Observability has the conversation support complained about.&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Verify a 9-year-old, then the 11-year-old&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;Open the Astronomy Shop URL your instructor gave you.&lt;/li&gt;
+&lt;li&gt;Open the assistant either way:
+&lt;ul&gt;
+&lt;li&gt;Click &lt;strong&gt;Chat&lt;/strong&gt; in the shop header, or&lt;/li&gt;
+&lt;li&gt;Add &lt;strong&gt;&lt;code&gt;/chatbot/&lt;/code&gt;&lt;/strong&gt; to the shop URL. Example: &lt;code&gt;https://workshop.splunko11y.com/chatbot/&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;You should see &lt;strong&gt;Astronomy Shop agent&lt;/strong&gt;, a chat box, and &lt;strong&gt;sample question&lt;/strong&gt; buttons.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="images/chatbot-empty.webp" alt="Astronomy Shop agent chatbot before you send a question" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/p&gt;</description></item><item><title>Which journey should we test?</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/5-dem/1-real-user-pain/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/5-dem/1-real-user-pain/</guid><description>&lt;p&gt;Before we start creating tests with Synthetics, let&amp;rsquo;s look at what real users are doing to prioritize test coverage. RUM tells us which pages real end users interact with, how those pages feel, and where the experience breaks down.&lt;/p&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
@@ -3498,7 +3524,29 @@ Replace &lt;code&gt;[NAME OF WORKSHOP]&lt;/code&gt; with the workshop name assig
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Walkthrough:&lt;/p&gt;</description></item><item><title>RUM trace Waterfall view &amp; linking to APM</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/2-rum-tour/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/2-rum-tour/</guid><description>&lt;p&gt;In the TAG Spotlight view, you are presented with all the tags associated with the RUM data. Tags are key-value pairs that are used to identify the data. In this case, the tags are automatically generated by the OpenTelemetry instrumentation. The tags are used to filter the data and to create the charts and tables. The Tag Spotlight view allows you detect trends in behavior and to drill down into a user session.&lt;/p&gt;</description></item><item><title>Frustration</title><link>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/2-analytics/2-frustration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/2-analytics/2-frustration/</guid><description>&lt;p&gt;Now let&amp;rsquo;s see how the same type of analysis can help us understand if our end users are experiencing friction interacting with the application.&lt;/p&gt;
+&lt;p&gt;Walkthrough:&lt;/p&gt;</description></item><item><title>2. Find the conversation</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/2-find-the-conversation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/2-find-the-conversation/</guid><description>&lt;p&gt;Agent Observability groups chats by &lt;strong&gt;project&lt;/strong&gt; and &lt;strong&gt;agent stream&lt;/strong&gt;. In this workshop:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Project&lt;/strong&gt; = your Splunk Show / shop instance (the same value as &lt;code&gt;deployment.environment&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Stream&lt;/strong&gt; = &lt;strong&gt;Astronomy-Shop&lt;/strong&gt; on every demo.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Your instructor will confirm the project name if the left nav is busy.&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Open the 11-year-old conversation&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ol&gt;
+&lt;li&gt;In Splunk Observability Cloud, open the left-hand menu → &lt;strong&gt;Agent Observability&lt;/strong&gt; → &lt;strong&gt;All projects&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Select the project that matches &lt;strong&gt;your workshop instance&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Select the agent stream &lt;strong&gt;Astronomy-Shop&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;You should see a list of recent conversations (yours plus loadgen). Open one whose prompt is &lt;strong&gt;Recommend a telescope for an 11-year-old.&lt;/strong&gt; You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;No traces yet?&lt;/p&gt;</description></item><item><title>RUM trace Waterfall view &amp; linking to APM</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/2-rum-tour/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/8-rum/2-rum-tour/</guid><description>&lt;p&gt;In the TAG Spotlight view, you are presented with all the tags associated with the RUM data. Tags are key-value pairs that are used to identify the data. In this case, the tags are automatically generated by the OpenTelemetry instrumentation. The tags are used to filter the data and to create the charts and tables. The Tag Spotlight view allows you detect trends in behavior and to drill down into a user session.&lt;/p&gt;</description></item><item><title>Frustration</title><link>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/2-analytics/2-frustration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/conf/2-user-journeys/2-analytics/2-frustration/</guid><description>&lt;p&gt;Now let&amp;rsquo;s see how the same type of analysis can help us understand if our end users are experiencing friction interacting with the application.&lt;/p&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
@@ -6197,7 +6245,19 @@ activity, and synthesizer).&lt;/p&gt;</description></item><item><title>Apache OT
  
 &lt;/figure&gt;
 &lt;/p&gt;
-&lt;p&gt;The views in &lt;strong&gt;Tag Spotlight&lt;/strong&gt; are configurable for both the chart and cards. The view defaults to &lt;strong&gt;Requests &amp;amp; Errors&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>3. Application View</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</guid><description>&lt;section class="exercise"&gt;
+&lt;p&gt;The views in &lt;strong&gt;Tag Spotlight&lt;/strong&gt; are configurable for both the chart and cards. The view defaults to &lt;strong&gt;Requests &amp;amp; Errors&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>3. APM vs Agent Observability</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</guid><description>&lt;p&gt;The assistant used &lt;strong&gt;chatbot&lt;/strong&gt;, &lt;strong&gt;agent&lt;/strong&gt;, and &lt;strong&gt;mcp&lt;/strong&gt;. Those services can look healthy on the map while a single chat is still a bad recommendation. Same platform, different question.&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Same request, two views&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;Keep the 11-year-old conversation open in Agent Observability. In another tab, open &lt;strong&gt;APM&lt;/strong&gt; → &lt;strong&gt;Explore&lt;/strong&gt; and filter to this workshop environment.&lt;/p&gt;
+&lt;p&gt;Look for services named &lt;strong&gt;chatbot&lt;/strong&gt;, &lt;strong&gt;agent&lt;/strong&gt;, and &lt;strong&gt;mcp&lt;/strong&gt;. You do not need a red circle. A healthy assistant still shows up as traffic. The Optical Tube answer was a successful &lt;code&gt;/prompt&lt;/code&gt;, not an error rate.&lt;/p&gt;</description></item><item><title>3. Application View</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
@@ -10144,9 +10204,6 @@ as expected.&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;environment=&lt;/span&gt;&lt;span class="nv"&gt;$ENVIRONMENT_NAME&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkObservability.accessToken=&lt;/span&gt;&lt;span class="nv"&gt;$ACCESS_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkObservability.realm=&lt;/span&gt;&lt;span class="nv"&gt;$REALM&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.endpoint=&lt;/span&gt;&lt;span class="nv"&gt;$HEC_URL&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.token=&lt;/span&gt;&lt;span class="nv"&gt;$HEC_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.index=&lt;/span&gt;&lt;span class="nv"&gt;$SPLUNK_INDEX&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -f ./otel-collector-values.yaml &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -n &lt;span class="nv"&gt;$USER_NAME&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; splunk-otel-collector-chart/splunk-otel-collector&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -10592,7 +10649,7 @@ installed with &lt;code&gt;pip install&lt;/code&gt;):&lt;/p&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;splunk-opentelemetry==2.8.0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;splunk-opentelemetry==2.14.0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;We also added the following to the &lt;code&gt;Dockerfile&lt;/code&gt; used to build the
 container image for this application, to install additional OpenTelemetry
 instrumentation packages:&lt;/p&gt;</description></item><item><title>Deploy the Portworx Metrics Endpoint</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/9-deploy-portworx-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/9-deploy-portworx-service/</guid><description>&lt;p&gt;In this step, we&amp;rsquo;ll deploy a Python service that mimics the Portworx metrics endpoint.
@@ -10633,27 +10690,7 @@ This will be used in the workshop to configure monitoring for Pure Storage.&lt;/
 &lt;p&gt;Think about how user behavior analytics relate to the success of our applications and our business.&lt;/p&gt;</description></item><item><title>Add AI Defense Instrumentation</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;This section of the workshop requires changes to multiple files.
 If you&amp;rsquo;re not sure where to make the changes, or your application is no
 longer working, please refer to the expected solution for this section
-which is in the &lt;code&gt;~/workshop/agentic-ai/app-with-ai-defense&lt;/code&gt; folder.&lt;/p&gt;</description></item><item><title>Clean Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-cleanup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-cleanup/</guid><description>&lt;h2 id="clean-up-steps"&gt;
- &lt;span class="heading-text"&gt;Clean Up Steps&lt;/span&gt;
- &lt;a class="heading-anchor" href="#clean-up-steps" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
-&lt;/h2&gt;
-&lt;p&gt;Once the workshop is complete, follow the steps in this section to uninstall the OpenShift cluster.&lt;/p&gt;
-&lt;p&gt;Get the cluster ID, the Amazon Resource Names (ARNs) for the cluster-specific Operator roles,
-and the endpoint URL for the OIDC provider by running the following command:&lt;/p&gt;
-&lt;div class="code-block"&gt;
- &lt;div class="code-block__header"&gt;
- &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
- &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rosa describe cluster --cluster&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nv"&gt;$CLUSTER_NAME&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;Delete the cluster using the following command&lt;/p&gt;
-&lt;div class="code-block"&gt;
- &lt;div class="code-block__header"&gt;
- &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
- &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rosa delete cluster --cluster&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nv"&gt;$CLUSTER_NAME&lt;/span&gt; --watch&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;Delete the cluster-specific Operator IAM roles:&lt;/p&gt;</description></item><item><title>Deploy the LLM Application</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</guid><description>&lt;h2 id="deploy-the-llm-application"&gt;
+which is in the &lt;code&gt;~/workshop/agentic-ai/app-with-ai-defense&lt;/code&gt; folder.&lt;/p&gt;</description></item><item><title>Deploy the LLM Application</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</guid><description>&lt;h2 id="deploy-the-llm-application"&gt;
  &lt;span class="heading-text"&gt;Deploy the LLM Application&lt;/span&gt;
  &lt;a class="heading-anchor" href="#deploy-the-llm-application" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -10675,7 +10712,14 @@ and the endpoint URL for the OIDC provider by running the following command:&lt;
  &lt;span class="heading-text"&gt;Connect with SecOps via SIEM integration&lt;/span&gt;
  &lt;a class="heading-anchor" href="#connect-with-secops-via-siem-integration" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h3&gt;
-&lt;p&gt;We can engage SecOps teams by creating a Notification Rule that streams vulnerability &amp;amp; exploit events to SIEM &amp;amp; Security Tools → seamlessly feeding Observability findings into the SOC story in real-time.&lt;/p&gt;</description></item><item><title>Troubleshoot OpenTelemetry Collector Issues</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;In the previous section, we added the debug exporter to the collector configuration,
+&lt;p&gt;We can engage SecOps teams by creating a Notification Rule that streams vulnerability &amp;amp; exploit events to SIEM &amp;amp; Security Tools → seamlessly feeding Observability findings into the SOC story in real-time.&lt;/p&gt;</description></item><item><title>Provision Workshop EC2 Instances</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</guid><description>&lt;h2 id="provision-workshop-instances"&gt;
+ &lt;span class="heading-text"&gt;Provision Workshop Instances&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#provision-workshop-instances" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;At this point, you&amp;rsquo;re ready to provision EC2 instances for workshop participants.
+Follow the instructions in the &lt;a href="https://cisco.sharepoint.com/:f:/s/spk_splunkshowcontentrepo/IgDTLipXNasjTaObxOgI2VfeAXPZCWBcOc5do_OlYQyzkNM" target="_blank" rel="noopener"&gt;Setup Guide&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+
+to do so.&lt;/p&gt;</description></item><item><title>Troubleshoot OpenTelemetry Collector Issues</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;In the previous section, we added the debug exporter to the collector configuration,
 and made it part of the pipeline for traces and logs. We see the debug output
 written to the agent collector logs as expected.&lt;/p&gt;
 &lt;p&gt;However, traces are no longer sent to o11y cloud. Let&amp;rsquo;s figure out why and fix it.&lt;/p&gt;
@@ -10743,7 +10787,27 @@ so the values that is used for the configuration need to be:&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;The bad configuration highlights how doing the opposite of the recommendations of configuration practices impacts the usability
 of the component. It doesn&amp;rsquo;t make it clear what field values should be, it includes features that can be pushed to existing processors,
-and the field naming is not consistent with other components that exist in the collector.&lt;/p&gt;</description></item><item><title>11. Conclusion</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/8-secure-application/11-conclusion/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/8-secure-application/11-conclusion/</guid><description>&lt;h2 id="workshop-recap"&gt;
+and the field naming is not consistent with other components that exist in the collector.&lt;/p&gt;</description></item><item><title>Clean Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/11-cleanup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/11-cleanup/</guid><description>&lt;h2 id="clean-up-steps"&gt;
+ &lt;span class="heading-text"&gt;Clean Up Steps&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#clean-up-steps" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Once the workshop is complete, follow the steps in this section to uninstall the OpenShift cluster.&lt;/p&gt;
+&lt;p&gt;Get the cluster ID, the Amazon Resource Names (ARNs) for the cluster-specific Operator roles,
+and the endpoint URL for the OIDC provider by running the following command:&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rosa describe cluster --cluster&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nv"&gt;$CLUSTER_NAME&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;Delete the cluster using the following command&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rosa delete cluster --cluster&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nv"&gt;$CLUSTER_NAME&lt;/span&gt; --watch&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;Delete the cluster-specific Operator IAM roles:&lt;/p&gt;</description></item><item><title>11. Conclusion</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/8-secure-application/11-conclusion/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/8-secure-application/11-conclusion/</guid><description>&lt;h2 id="workshop-recap"&gt;
  &lt;span class="heading-text"&gt;Workshop Recap&lt;/span&gt;
  &lt;a class="heading-anchor" href="#workshop-recap" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -10754,9 +10818,9 @@ longer working, please refer to the model solution for this section
 which is in the &lt;code&gt;~/workshop/agentic-ai/app-with-security-risk&lt;/code&gt; folder.&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;In an earlier section, we added a wrapper to inject quality issues in
 the output from one of the application agents.&lt;/p&gt;
-&lt;p&gt;In this section, we&amp;rsquo;ll perform a similar exercise to create a security risk.&lt;/p&gt;</description></item><item><title>Review Metrics, Traces, and Logs</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</guid><description>&lt;h2 id="view-trace-data-in-splunk-observability-cloud"&gt;
- &lt;span class="heading-text"&gt;View Trace Data in Splunk Observability Cloud&lt;/span&gt;
- &lt;a class="heading-anchor" href="#view-trace-data-in-splunk-observability-cloud" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;p&gt;In this section, we&amp;rsquo;ll perform a similar exercise to create a security risk.&lt;/p&gt;</description></item><item><title>Review Metrics, Traces, and Logs</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</guid><description>&lt;h2 id="view-apm-trace-data-in-splunk-observability-cloud"&gt;
+ &lt;span class="heading-text"&gt;View APM Trace Data in Splunk Observability Cloud&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#view-apm-trace-data-in-splunk-observability-cloud" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;In Splunk Observability Cloud, navigate to &lt;code&gt;APM&lt;/code&gt; and then select &lt;code&gt;Service Map&lt;/code&gt;.
 Ensure your environment name is selected (e.g. &lt;code&gt;ai-pod-workshop-participant-1&lt;/code&gt;).&lt;br&gt;
@@ -10777,8 +10841,13 @@ traces. It should look like the following example:&lt;/p&gt;
  
 &lt;/figure&gt;
 &lt;/p&gt;
-&lt;p&gt;The trace shows all the interactions that our application executed to return an answer
-to the users question (i.e. &amp;ldquo;How much memory does the NVIDIA H200 have?&amp;rdquo;)&lt;/p&gt;</description></item><item><title>Summary</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</guid><description>&lt;p&gt;This workshop provided hands-on experience with the following concepts:&lt;/p&gt;
+&lt;h2 id="view-splunk-agent-observability-trace-data"&gt;
+ &lt;span class="heading-text"&gt;View Splunk Agent Observability Trace Data&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#view-splunk-agent-observability-trace-data" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Our application also sends traces to Splunk Agent Observability. To determine which
+project and agent stream your traces have been sent to, execute the following commands
+on your EC2 instance:&lt;/p&gt;</description></item><item><title>Summary</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</guid><description>&lt;p&gt;This workshop provided hands-on experience with the following concepts:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;How to deploy the &lt;strong&gt;Splunk Distribution of the OpenTelemetry Collector&lt;/strong&gt; on a Linux host.&lt;/li&gt;
 &lt;li&gt;How to instrument a .NET application with the &lt;strong&gt;Splunk Distribution of OpenTelemetry .NET&lt;/strong&gt;.&lt;/li&gt;

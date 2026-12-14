@@ -153,9 +153,6 @@ as expected.&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;environment=&lt;/span&gt;&lt;span class="nv"&gt;$ENVIRONMENT_NAME&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkObservability.accessToken=&lt;/span&gt;&lt;span class="nv"&gt;$ACCESS_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkObservability.realm=&lt;/span&gt;&lt;span class="nv"&gt;$REALM&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.endpoint=&lt;/span&gt;&lt;span class="nv"&gt;$HEC_URL&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.token=&lt;/span&gt;&lt;span class="nv"&gt;$HEC_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; --set&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;splunkPlatform.index=&lt;/span&gt;&lt;span class="nv"&gt;$SPLUNK_INDEX&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -f ./otel-collector-values.yaml &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -n &lt;span class="nv"&gt;$USER_NAME&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; splunk-otel-collector-chart/splunk-otel-collector&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -186,7 +183,7 @@ installed with &lt;code&gt;pip install&lt;/code&gt;):&lt;/p&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
  &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;splunk-opentelemetry==2.8.0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;splunk-opentelemetry==2.14.0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;We also added the following to the &lt;code&gt;Dockerfile&lt;/code&gt; used to build the
 container image for this application, to install additional OpenTelemetry
 instrumentation packages:&lt;/p&gt;</description></item><item><title>Deploy the LLM Application</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</guid><description>&lt;h2 id="deploy-the-llm-application"&gt;
@@ -201,9 +198,9 @@ instrumentation packages:&lt;/p&gt;</description></item><item><title>Deploy the 
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/cisco-ai-pods
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;oc apply -f ./llm-app/k8s-manifest.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;To build a Docker image for this Python application, we executed the following commands:&lt;/p&gt;</description></item><item><title>Review Metrics, Traces, and Logs</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</guid><description>&lt;h2 id="view-trace-data-in-splunk-observability-cloud"&gt;
- &lt;span class="heading-text"&gt;View Trace Data in Splunk Observability Cloud&lt;/span&gt;
- &lt;a class="heading-anchor" href="#view-trace-data-in-splunk-observability-cloud" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+ &lt;/div&gt;&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;To build a Docker image for this Python application, we executed the following commands:&lt;/p&gt;</description></item><item><title>Review Metrics, Traces, and Logs</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/11-review-traces/</guid><description>&lt;h2 id="view-apm-trace-data-in-splunk-observability-cloud"&gt;
+ &lt;span class="heading-text"&gt;View APM Trace Data in Splunk Observability Cloud&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#view-apm-trace-data-in-splunk-observability-cloud" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;In Splunk Observability Cloud, navigate to &lt;code&gt;APM&lt;/code&gt; and then select &lt;code&gt;Service Map&lt;/code&gt;.
 Ensure your environment name is selected (e.g. &lt;code&gt;ai-pod-workshop-participant-1&lt;/code&gt;).&lt;br&gt;
@@ -224,8 +221,13 @@ traces. It should look like the following example:&lt;/p&gt;
  
 &lt;/figure&gt;
 &lt;/p&gt;
-&lt;p&gt;The trace shows all the interactions that our application executed to return an answer
-to the users question (i.e. &amp;ldquo;How much memory does the NVIDIA H200 have?&amp;rdquo;)&lt;/p&gt;</description></item><item><title>Wrap-Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/12-wrapup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/12-wrapup/</guid><description>&lt;h2 id="wrap-up"&gt;
+&lt;h2 id="view-splunk-agent-observability-trace-data"&gt;
+ &lt;span class="heading-text"&gt;View Splunk Agent Observability Trace Data&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#view-splunk-agent-observability-trace-data" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Our application also sends traces to Splunk Agent Observability. To determine which
+project and agent stream your traces have been sent to, execute the following commands
+on your EC2 instance:&lt;/p&gt;</description></item><item><title>Wrap-Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/12-wrapup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/12-wrapup/</guid><description>&lt;h2 id="wrap-up"&gt;
  &lt;span class="heading-text"&gt;Wrap-Up&lt;/span&gt;
  &lt;a class="heading-anchor" href="#wrap-up" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;

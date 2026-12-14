@@ -139,7 +139,14 @@ This will be used in the workshop to configure monitoring for Pure Storage.&lt;/
  &lt;span class="heading-text"&gt;Test the Portworx Metrics Endpoint&lt;/span&gt;
  &lt;a class="heading-anchor" href="#test-the-portworx-metrics-endpoint" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Let&amp;rsquo;s ensure the Portworx metrics endpoint is working as expected.&lt;/p&gt;</description></item><item><title>Clean Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-cleanup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-cleanup/</guid><description>&lt;h2 id="clean-up-steps"&gt;
+&lt;p&gt;Let&amp;rsquo;s ensure the Portworx metrics endpoint is working as expected.&lt;/p&gt;</description></item><item><title>Provision Workshop EC2 Instances</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</guid><description>&lt;h2 id="provision-workshop-instances"&gt;
+ &lt;span class="heading-text"&gt;Provision Workshop Instances&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#provision-workshop-instances" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;At this point, you&amp;rsquo;re ready to provision EC2 instances for workshop participants.
+Follow the instructions in the &lt;a href="https://cisco.sharepoint.com/:f:/s/spk_splunkshowcontentrepo/IgDTLipXNasjTaObxOgI2VfeAXPZCWBcOc5do_OlYQyzkNM" target="_blank" rel="noopener"&gt;Setup Guide&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+
+to do so.&lt;/p&gt;</description></item><item><title>Clean Up</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/11-cleanup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/11-cleanup/</guid><description>&lt;h2 id="clean-up-steps"&gt;
  &lt;span class="heading-text"&gt;Clean Up Steps&lt;/span&gt;
  &lt;a class="heading-anchor" href="#clean-up-steps" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
