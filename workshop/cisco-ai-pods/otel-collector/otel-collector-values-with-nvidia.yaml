@@ -130,7 +130,7 @@ agent:
               - request_prompt_tokens
               - request_generation_tokens
     receivers:
-      kubeletstats:
+      kubelet_stats:
         insecure_skip_verify: true
       receiver_creator/nvidia:
         # Name of the extensions to watch for endpoints to start and stop.
@@ -166,7 +166,7 @@ agent:
             - memory_limiter
             - filter/metrics_to_be_included
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/nvidia

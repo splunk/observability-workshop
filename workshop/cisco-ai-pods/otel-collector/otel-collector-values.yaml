@@ -54,5 +54,5 @@ agent:
       signalfx:
         send_otlp_histograms: true
     receivers:
-      kubeletstats:
+      kubelet_stats:
         insecure_skip_verify: true

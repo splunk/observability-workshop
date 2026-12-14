@@ -48,6 +48,27 @@ Run the following command to allow Weaviate to run a privileged container:
 oc adm policy add-scc-to-user privileged -z default -n weaviate
 ```
 
+Docker Hub limits anonymous image pulls to 100 per 6 hours per IP address, and all
+of the nodes in the cluster share one address. If you've already deployed several
+components, you may hit this limit and see `ImagePullBackOff` errors with a
+`toomanyrequests` message. To avoid this, create a pull secret using a free Docker Hub account
+and an access token (created in Docker Hub under Account Settings > Personal access tokens),
+then link it to the default service account:
+
+> [!NOTE]
+> The pull secret applies to the registry named in the image. Our values file pulls
+> Weaviate from `docker.io` for this reason.
+
+``` bash
+oc create secret docker-registry dockerhub-creds \
+  --docker-server=docker.io \
+  --docker-username=<your Docker Hub username> \
+  --docker-password=<your Docker Hub access token> \
+  -n weaviate
+
+oc secrets link default dockerhub-creds --for=pull -n weaviate
+```
+
 Then deploy Weaviate:
 
 ``` bash
@@ -80,6 +101,22 @@ A Kubernetes Job is used rather than a Pod to ensure that this process runs only
 
 ``` bash
 oc create namespace llm-app
+```
+
+The load-embeddings image is also pulled from Docker Hub, so if you created a pull
+secret earlier, create and link it in the `llm-app` namespace as well:
+
+``` bash
+oc create secret docker-registry dockerhub-creds \
+  --docker-server=docker.io \
+  --docker-username=<your Docker Hub username> \
+  --docker-password=<your Docker Hub access token> \
+  -n llm-app
+
+oc secrets link default dockerhub-creds --for=pull -n llm-app
+```
+
+``` bash
 oc apply -f ./load-embeddings/k8s-job.yaml
 ```
 
@@ -88,6 +125,6 @@ oc apply -f ./load-embeddings/k8s-job.yaml
 >
 > ``` bash
 > cd workshop/cisco-ai-pods/load-embeddings
-> docker build --platform linux/amd64 -t derekmitchell399/load-embeddings:1.0 .
-> docker push derekmitchell399/load-embeddings:1.0
+> docker build --platform linux/amd64 -t ghcr.io/splunk/load-embeddings:1.0 .
+> docker push ghcr.io/splunk/load-embeddings:1.0
 > ```
