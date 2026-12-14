@@ -8,9 +8,7 @@ description: Understand user behavior, friction, and conversion in Astronomy Sho
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/9-dxa/
 product:
-  - ["O11Y", "Observability Cloud", "pink"]
-  - ["DEM", "Digital Experience Monitoring", "green"]
-  - ["DXA", "Digital Experience Analytics", "magenta"]
+  - ["Digital Experience Analytics", "Digital Experience Analytics", "navy"]
 params:
   images:
     - images/funnel.webp

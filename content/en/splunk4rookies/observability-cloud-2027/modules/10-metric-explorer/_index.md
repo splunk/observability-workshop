@@ -10,8 +10,7 @@ aliases:
   - /o11y-rookies-26/10-metric-explorer/
   - /splunk4rookies/o11y-rookies-26/modules/10-metric-explorer/
 product:
-  - ["O11Y", "Observability Cloud", "pink"]
-  - ["Metrics", "Metric Explorer", "orange"]
+  - ["Metric Explorer", "Metric Explorer", "orange"]
 params:
   images:
     - images/metric-showcase.webp
