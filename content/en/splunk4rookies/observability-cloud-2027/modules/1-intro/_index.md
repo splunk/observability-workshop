@@ -8,6 +8,11 @@ description: In one hour, we take you through hands-on troubleshooting against a
 badge: "New"
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/1-intro/
+product:
+  - ["APM", "Application Monitoring", "pink"]
+  - ["RUM", "Real User Monitoring", "blue"]
+  - ["LOGS", "Observability Logs", "magenta"]
+  - ["Synthetics", "Synthetic Monitoring", "purple"]
 params:
   images:
     - images/featured-o11y.webp

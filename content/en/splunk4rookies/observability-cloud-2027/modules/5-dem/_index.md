@@ -5,6 +5,8 @@ layout: chapter
 time: 60 minutes
 authors: ["Sarah Ware"]
 description: Monitor real user experiences and set up proactive tests so you catch problems before your users complain online.
+product:
+  - ["Synthetics", "Synthetic Monitoring", "purple"]
 params:
   images:
     - images/rum.webp
