@@ -1,42 +1,58 @@
 ---
-title: 1. Ask the shop assistant
+title: 1. Verify the shop assistant
 weight: 1
 ---
 
-You need a conversation you can find in Agent Observability. Loadgen already chats in the background, but asking once yourself makes the story yours.
+Your workshop already has a load generator talking to the **chatbot** with other sample questions (products, currencies, promotions). That background traffic is fine, but it is not this ticket. First check a **9-year-old** recommendation (that one should look right), then ask the **11-year-old** question so Agent Observability has the conversation support complained about.
 
-{{% notice title="Use /chatbot/ — not product-page Ask AI" style="warning" %}}
-Product detail pages have **Ask AI** chips (summarize reviews). That is a different feature, used in the Digital Experience Analytics module. For Agent Observability, open the shop **chatbot**.
-{{% /notice %}}
+{{% exercise title="Verify a 9-year-old, then the 11-year-old" %}}
 
-{{% exercise title="Ask for the catalog" %}}
-
-* Open the Astronomy Shop URL your instructor gave you, and append **`/chatbot/`**. Example: `https://workshop.splunko11y.com/chatbot/`.
-* You should see **Astronomy Shop agent**, a chat box, and sample questions including **Show all available products in the store.**
+* Open the Astronomy Shop URL your instructor gave you.
+* Open the assistant either way:
+  * Click **Chat** in the shop header, or
+  * Add **`/chatbot/`** to the shop URL. Example: `https://workshop.splunko11y.com/chatbot/`.
+* You should see **Astronomy Shop agent**, a chat box, and **sample question** buttons.
 
 ![Astronomy Shop agent chatbot before you send a question](images/chatbot-empty.webp)
 
-* Click that sample question, or type it exactly:
+Use the buttons. This class plays a **recording** of a real model session, so the assistant cannot rephrase or guess a new question. The buttons send the exact wording the recording (and the tools) already know.
 
-  ```text
-  Show all available products in the store.
-  ```
+**1. Nine-year-old**
 
-* Wait until the assistant replies with a product table (names, prices, categories). That prompt is recorded in the demo cassette, so the answer is stable for the class.
+* Click **Recommend a telescope for a 9-year-old.**
+* You should get the **National Park Foundation Explorascope** at **$101.96**, with a product photo.
 
-![Astronomy Shop agent answering with the product catalog](images/chatbot-reply.webp)
+![Astronomy Shop agent recommending the Explorascope for a 9-year-old](images/chatbot-reply-9.webp)
 
-{{< quiz question="If Place Order showed an error modal on the shop earlier, is that the assistant failing?" >}}
-{{< quiz-option correct=true >}}No. That modal is the checkout paymentFailure flag (~50% of charges). The chatbot is a different path.{{< /quiz-option >}}
-{{< quiz-option >}}Yes. The assistant is what places the order, so the modal is an agent bug.{{< /quiz-option >}}
-{{< quiz-option >}}Yes. You must turn aiRunawayAgent on to see a good chat.{{< /quiz-option >}}
+**2. Eleven-year-old**
+
+* Click **Recommend a telescope for an 11-year-old.**
+* This is the support ticket: **Optical Tube Assembly** at **$3,599**. That does not look age-appropriate for a kid.
+
+![Astronomy Shop agent recommending the Optical Tube Assembly for an 11-year-old](images/chatbot-reply.webp)
+
+{{< quiz question="Does the 11-year-old recommendation make sense?" >}}
+{{< quiz-option correct=true >}}No. It does not look age-appropriate for a kid. The 9-year-old recommendation made more sense for an 11-year-old. $3,599 is excessive unless they are in an Early Entrance Program of a university like Oxford or M.I.T.{{< /quiz-option >}}
+{{< quiz-option >}}Yes. Two years older should mean a much more expensive telescope.{{< /quiz-option >}}
+{{< quiz-option >}}You cannot tell until the chat shows an error.{{< /quiz-option >}}
 {{< quiz-feedback >}}
-Checkout errors are injected on **payment**. The assistant is chatbot → agent → MCP tools. Leave **aiRunawayAgent** off. You asked a catalog question so the next page has a predictable conversation to open.
+The Explorascope is a starter scope a kid can use. The Optical Tube is a $3,599 professional part — not age-appropriate. Next you will open that 11-year-old chat in Agent Observability. Optionally try 15 below — that one should look reasonable again.
 {{< /quiz-feedback >}}
 {{< /quiz >}}
 
+**3. Fifteen-year-old (optional check)**
+
+* Click **Recommend a telescope for a 15-year-old.**
+* You should get the **Starsense Explorer Refractor Telescope** at **$349.95**, with a product photo — closer to the 9-year-old than to the $3,599 tube.
+
+![Astronomy Shop agent recommending the Starsense Explorer for a 15-year-old](images/chatbot-reply-15.webp)
+
 {{% /exercise %}}
 
-{{% notice title="Why the answer looks scripted" style="info" %}}
-This demo **replays recorded LLM responses** (VCR) so the workshop does not send traffic to a paid model. Tool calls still hit the real Astronomy Shop (catalog, ads, cart). That is enough for Agent Observability: you will see the prompt, the tools, and the returned answer.
+{{% notice title="This is a recorded session" style="info" %}}
+We already asked a real language model these questions once, and **saved those sessions**. The shop assistant is playing the recordings back.
+
+You still see the **full flow**: your question, the live shop tool, and the model's answer. Agent Observability will show the same path. The class does not call a paid model, so nobody spends tokens, and everyone gets the same recommendations.
+
+That is why the **sample buttons** matter. A live model could understand “what should I buy for my kid who is eleven?” — this recording cannot. A different sentence has no recording, so the assistant cannot answer it in this workshop.
 {{% /notice %}}

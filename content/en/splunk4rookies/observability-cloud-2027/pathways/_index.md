@@ -19,6 +19,6 @@ Investigate infrastructure, logs, and databases to understand the health of the 
 Understand real user experiences, proactively test critical journeys, and analyze customer behavior.
 {{< /card >}}
 {{< card title="AI Monitoring" href="/splunk4rookies/observability-cloud-2027/pathways/ai-monitoring/" hero-icon="sparkles" >}}
-See what the shop assistant did in Splunk Agent Observability, then use APM for service health.
+Investigate a bad 11-year-old telescope recommendation in Splunk Agent Observability, then use APM for service health.
 {{< /card >}}
 {{< /cards >}}

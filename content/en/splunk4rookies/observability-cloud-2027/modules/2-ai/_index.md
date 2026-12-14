@@ -1,10 +1,10 @@
 ---
-title: What did the shop assistant do?
+title: "Agent Observability: the $3,599 kids' telescope"
 weight: 2
 layout: chapter
 time: 15 minutes
 authors: ["Pieter Hagen"]
-description: Open the Astronomy Shop chatbot, then use Splunk Agent Observability to see the prompt, tool calls, and answer for one conversation.
+description: Support says a customer got a bad telescope recommendation for an 11-year-old. Ask the same question, then use Splunk Agent Observability to see the prompt, tool call, and answer.
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/2-ai/
 params:
@@ -15,36 +15,39 @@ params:
 {{< presenter >}}
 Before this module:
 
-* Confirm **Agent Observability → All projects** shows a project named after the workshop instance (`deployment.environment` / Splunk Show instance). Open stream **Astronomy-Shop**. You should already see conversations from loadgen; students do not need a green `/prompt` rate to start.
-* Leave **aiRunawayAgent** off. Leave **paymentFailure** at 50% (intro checkout story). A Place Order error modal is checkout, not the chatbot.
-* This is **not** the product-page **Ask AI** chips (those belong to DXA). Students must use `{shop}/chatbot/`.
-* Chatbot screenshots in this module are from `https://workshop.splunko11y.com/chatbot/`. Agent Observability UI shots still need a logged-in session in the **Observability Workshop** org (project **workshop**, stream **Astronomy-Shop**). Do not reuse the ninja healthcare-assistant images.
+* On the shop **`/Feature`** page, **turn payment errors off**. Set **paymentFailure** to **0%** (disabled). Disable the other fault demos as well (**paymentUnreachable**, **promoDiscountBug**, and so on). Leave **aiRunawayAgent** off. Wait a couple of minutes so the APM map is no longer red from the intro 50% checkout flag. Restore **paymentFailure = 50%** only when you leave this module for Intro / DEM / logs.
+* Confirm **Agent Observability → All projects** shows a project named after the workshop instance (`deployment.environment` / Splunk Show instance). Open stream **Astronomy-Shop**. Loadgen already chats; students do not need a green `/prompt` rate to start.
+* Org access token needs **`agent_observability_user`**. Share the custom LLM integration **`lite-llm-integration`** (Viewer) with that token if you want **Context Adherence** scores. The SLM judge may flag the 11-year-old Optical Tube as an incorrect product — that is the intended bug, not a platform failure.
+* Students open the assistant with the shop header **Chat** link or `{shop}/chatbot/`. Exercise order: **9-year-old** (Explorascope) → **11-year-old** (Optical Tube, the ticket) → optional **15-year-old** (Starsense) after the quiz. Exact sample-button strings only. Replay-only VCR: other wording has no cassette row and `/prompt` 500s. Do not call this “scripted fake AI” — it is a **recording of a real model session**, played back so the class sees prompt → tool → answer without spending tokens. Product-page **Ask AI** chips are DXA, not this module.
+* Chatbot screenshots in this module are from `https://workshop.splunko11y.com/chatbot/`. Replace **`images/apm-assistant-services.webp`** with a clean APM map (paymentFailure off) that shows **chatbot**, **agent**, and **mcp**. Agent Observability UI shots still need a logged-in session in the **Observability Workshop** org (project **workshop**, stream **Astronomy-Shop**). Do not reuse the ninja healthcare-assistant images.
 {{< /presenter >}}
 
 {{< persona role="Shop support engineer" >}}
-{{< persona-situation >}}A customer says the Astronomy Shop assistant recommended the wrong product. Checkout errors are a different ticket. You need to see what the assistant actually did.{{< /persona-situation >}}
-{{< persona-goal >}}Ask the shop assistant one question, then open that conversation in Agent Observability and read the prompt, tools, and answer.{{< /persona-goal >}}
+{{< persona-situation >}}Customer support says a shopper asked the Astronomy Shop assistant for a telescope for an 11-year-old and got a bad recommendation. You need to see what the assistant actually did.{{< /persona-situation >}}
+{{< persona-goal >}}Ask the same 11-year-old question, then open that conversation in Agent Observability and read the prompt, the tool, and the answer.{{< /persona-goal >}}
 {{< /persona >}}
 
-The Astronomy Shop has a **chat assistant**. It is not the payment service, and it is not the product-page Ask AI widget. A customer types a question; the **chatbot** sends it to the **agent**; the agent may call **MCP tools** (list products, ads, cart, checkout) against the real shop APIs; the model answer is replayed from a cassette so this class does not call a paid LLM.
-
-**APM** still shows those services as circles on the map. **Splunk Agent Observability** shows the conversation: the user prompt, the model, the tools, the tokens, and the answer.
+The Astronomy Shop has a **chat assistant**. A customer types a question; the **chatbot** sends it to the **agent**; the agent can call **shop tools**. For this class, the model's reply is a **recording of a real session** we captured once — same prompt, tool call, and answer you would see live, without spending tokens.
 
 {{< webex chat="Pieter Hagen" date="Today • 02/01/2027" seenby="RC" >}}
 {{< webex-msg from="PH" name="Pieter Hagen" time="10:12" color="#571bc0" >}}
-Support says the shop assistant told someone the wrong catalog. Payment is still the 50% checkout flag — don't chase that. Can you open Agent Observability and see what the assistant actually called?
+Support says the shop assistant recommended the wrong telescope for an 11-year-old. Can you ask it the same question and open Agent Observability so we can see what it actually called?
 {{< /webex-msg >}}
 
 {{< webex-msg me=true time="10:12" >}}
-On it. I'll ask it for the product list first so we have a known conversation, then open the stream. 👍
+On it. I'll reproduce it on /chatbot/, then open the stream. 👍
 {{< /webex-msg >}}
 {{< /webex >}}
+
+**APM** still shows those services as circles on the map. **Splunk Agent Observability** shows the conversation: the user prompt, the model, the tools, the tokens, and the answer.
+
+![PLACEHOLDER: APM service map with chatbot, agent, and mcp — capture with paymentFailure off](images/apm-assistant-services.webp)
 
 ## What you will do
 
 In about **15 minutes** you will:
 
-- Ask the shop assistant a cassette-safe question and get a product list back.
+- Verify the shop assistant: a **9-year-old** should look reasonable, then ask for an **11-year-old** and see if that one makes sense.
 - Open **Agent Observability** for this workshop (project = your instance, stream = **Astronomy-Shop**).
-- Read one conversation: prompt → LLM → tool → answer.
+- Read that conversation: prompt → LLM → `get_telescope_for_age` → answer.
 - Contrast that view with APM, so you know when to use which.

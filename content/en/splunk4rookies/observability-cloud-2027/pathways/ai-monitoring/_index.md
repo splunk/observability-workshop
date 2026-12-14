@@ -11,10 +11,10 @@ aliases:
 Complete these modules in the recommended order:
 
 {{< cards target="_blank" >}}
-{{< card title="What did the shop assistant do?" href="/splunk4rookies/observability-cloud-2027/modules/2-ai/" show-time="true" >}}
-Ask the Astronomy Shop chatbot a question, then open Splunk Agent Observability to read the prompt, tool calls, and answer.
+{{< card title="Agent Observability: the $3,599 kids' telescope" href="/splunk4rookies/observability-cloud-2027/modules/2-ai/" show-time="true" >}}
+Reproduce the 11-year-old telescope recommendation, then open Splunk Agent Observability to read the prompt, tool call, and answer.
 {{< /card >}}
 {{< card title="Application Performance Monitoring (APM)" href="/splunk4rookies/observability-cloud-2027/modules/1-intro/4-apm/" show-time="true" >}}
-Use the service map when the question is which backend service is slow or failing — including payment, not the assistant.
+Use the service map when the question is whether chatbot, agent, or mcp is down or slow — not what the assistant said.
 {{< /card >}}
 {{< /cards >}}
