@@ -1,3 +1,4 @@
+#!/bin/bash
 # 1. Install the apache2-utils package, which provides the htpasswd command
 
 sudo apt install apache2-utils

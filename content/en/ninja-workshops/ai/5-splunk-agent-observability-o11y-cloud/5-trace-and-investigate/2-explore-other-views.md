@@ -21,7 +21,7 @@ Click on the **`Agent graph`** tab, which aggregates agent behavior
 across all traces in the agent stream. It shows the most common execution paths, along with latency and frequency patterns,
 so you can quickly see how the agent is behaving with actual users.
 
-![Agent Graph](../../images/galileo-agent-graph.png?width=750px)
+![Agent Graph](../../images/galileo-agent-graph.webp?width=750px)
 
 {{< /step >}}
 
@@ -30,7 +30,7 @@ so you can quickly see how the agent is behaving with actual users.
 We can also switch to the **`Trends`** tab to understand how the system is performing over time. For example, we can
 see how the overall latency and token usage trends across requests.
 
-![Trends](../../images/galileo-trends.png?width=750px)
+![Trends](../../images/galileo-trends.webp?width=750px)
 
 {{< /step >}}
 

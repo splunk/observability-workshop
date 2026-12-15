@@ -65,7 +65,6 @@ the collector to send data to:
 export USER_NAME=workshop-participant-$PARTICIPANT_NUMBER
 export CLUSTER_NAME=ai-pod-$USER_NAME
 export ENVIRONMENT_NAME=ai-pod-$USER_NAME
-export SPLUNK_INDEX=splunk4rookies-workshop
 ```
 
 Confirm that the environment name is set:
@@ -107,9 +106,6 @@ Then install the collector in your namespace using the following command:
   --set="environment=$ENVIRONMENT_NAME" \
   --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
   --set="splunkObservability.realm=$REALM" \
-  --set="splunkPlatform.endpoint=$HEC_URL" \
-  --set="splunkPlatform.token=$HEC_TOKEN" \
-  --set="splunkPlatform.index=$SPLUNK_INDEX" \
   -f ./otel-collector/otel-collector-values.yaml \
   -n $USER_NAME \
   splunk-otel-collector-chart/splunk-otel-collector
@@ -124,7 +120,6 @@ Then install the collector in your namespace using the following command:
 > export USER_NAME=workshop-participant-$PARTICIPANT_NUMBER
 > export CLUSTER_NAME=ai-pod-$USER_NAME
 > export ENVIRONMENT_NAME=ai-pod-$USER_NAME
-> export SPLUNK_INDEX=splunk4rookies-workshop
 > ```
 
 Run the following command to confirm that the collector pods are running:
@@ -143,7 +138,10 @@ splunk-otel-collector-agent-8dndr                             1/1     Running   
 ### Review Collector Data in Splunk Observability Cloud
 
 Confirm that you can see your cluster in **Splunk Observability Cloud** by navigating to
-**Infrastructure Monitoring** -> **Kubernetes** -> **Kubernetes Clusters** and then
-adding a filter on `k8s.cluster.name` with your cluster name (i.e. `ai-pod-workshop-participant-1`):
+**Infrastructure** -> **Kubernetes Entities** and then select **Pods** from the left-hand menu. 
+
+Set the **Cluster Name** filter to `ai-pod-workshop-admin`, then
+set the **Namespace name** filter to your cluster name (i.e. `ai-pod-workshop-participant-1`). 
+Two collector agent pods should appear as follows:
 
 ![Kubernetes Pods](../../images/KubernetesPods.png)

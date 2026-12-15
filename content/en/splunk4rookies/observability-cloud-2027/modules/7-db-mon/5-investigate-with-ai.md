@@ -11,7 +11,7 @@ Use AI assistance to explain the query and develop a remediation proposal. Compa
 1. In **Query statement**, select **Summarize**.
 2. Read the **Query summarization** panel. Explain in your own words what the query is intended to return: products, tags, and relevance scores filtered by category and tag, ordered for recommendations.
 
-   ![Query summarization describing the product recommendation statement](../images/query-summary.png)
+   ![Query summarization describing the product recommendation statement](../images/query-summary.webp)
 
 3. Close the summary panel and select the **AI recommendations** tab. If prompted, select **Generate recommendations** and allow it to load.
 4. Expand **Suggested query** if needed and compare **Original SQL query** with **Optimized SQL query**.
@@ -21,12 +21,12 @@ Use AI assistance to explain the query and develop a remediation proposal. Compa
    ON p.product_id = pt.product_id
    ```
 
-   ![AI recommendations comparing the original query with a rewrite joining on product_id](../images/ai-recommendations.png)
+   ![AI recommendations comparing the original query with a rewrite joining on product_id](../images/ai-recommendations.webp)
 
 6. Expand **Recommendations**. Identify the finding about the **JOIN predicate**, then read any additional suggestions about indexes, parameter types, and database statistics.
 7. Explain which finding addresses the root cause and which suggestions require further evaluation with the database owner.
 
-   ![Expanded recommendations describing the missing JOIN predicate and additional tuning suggestions](../images/recommendation-details.png)
+   ![Expanded recommendations describing the missing JOIN predicate and additional tuning suggestions](../images/recommendation-details.webp)
 
 {{% /exercise %}}
 

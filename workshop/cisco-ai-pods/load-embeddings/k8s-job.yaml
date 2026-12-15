@@ -9,12 +9,12 @@ spec:
     spec:
       containers:
         - name: load-embeddings
-          image: "derekmitchell399/load-embeddings:1.0"
+          image: "ghcr.io/splunk/load-embeddings:1.0"
           imagePullPolicy: Always
           command: ["python", "app.py"]
           env:
             - name: DOCUMENT_URL
-              value: "https://nvdam.widen.net/content/udc6mzrk7a/original/hpc-datasheet-sc23-h200-datasheet-3002446.pdf"
+              value: "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf"
             - name: EMBEDDINGS_MODEL_URL
               value: "http://llama-32-nv-embedqa-1b-v2.nim-service:8000/v1"
             - name: WEAVIATE_HTTP_HOST

@@ -22,5 +22,5 @@ Use these credentials to sign in to Splunk Agent Observability.
 After signing in, ensure that the `workshop` org is selected.  Then, you should see a screen 
 similar to the following example: 
 
-![Splunk Agent Observability Initial Screen](../../images/SplunkAgentObservability.png)
+![Splunk Agent Observability Initial Screen](../../images/splunkagentobservability.webp)
 

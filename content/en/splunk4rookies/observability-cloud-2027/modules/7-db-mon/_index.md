@@ -9,7 +9,7 @@ aliases:
   - /splunk4rookies/o11y-rookies-26/modules/7-db-mon/
 params:
   images:
-    - images/slow-recommendations.png
+    - images/slow-recommendations.webp
 ---
 
 <!-- Adapted from the Splunk DB-Mon demo. -->

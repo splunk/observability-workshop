@@ -10,7 +10,7 @@ aliases:
   - /splunk4rookies/o11y-rookies-26/
 params:
   images:
-    - images/card-hero.png
+    - images/card-hero.webp
 difficulty: Rookie
 ---
 
@@ -35,7 +35,7 @@ Synthetics.
 After that, pick what matches your session:
 
 - A **path** if you want a guided route (infrastructure, digital experience, or
-  AI monitoring).
+  the shop assistant in Agent Observability).
 - Individual **modules** if you only need one topic, such as logs, databases,
   application security, or digital experience analytics.
 

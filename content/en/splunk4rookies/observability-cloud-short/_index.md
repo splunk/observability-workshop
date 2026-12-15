@@ -1,5 +1,5 @@
 ---
-title: Observability Cloud (1 hour)
+title: Observability Cloud (1 hr)
 weight: 2 
 authors: ["Robert Castley", "Pieter Hagen"]
 time: 1 hour 
@@ -8,7 +8,7 @@ show_toc: false
 badge: "Deprecated"
 params:
   images:
-    - images/card-hero.png
+    - images/card-hero.webp
 difficulty: Rookie
 ---
 

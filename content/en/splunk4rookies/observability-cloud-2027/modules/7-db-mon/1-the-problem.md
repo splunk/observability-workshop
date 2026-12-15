@@ -8,7 +8,7 @@ draft: true
 
 Customers can browse the Astronomy Shop, but product recommendations sometimes take several seconds to appear. The page eventually returns results, and the requests may show no errors. From the customer's perspective, though, the shop feels slow.
 
-![Illustration of a shopper waiting for recommendations while an application request encounters a slow database](../images/slow-recommendations.png)
+![Illustration of a shopper waiting for recommendations while an application request encounters a slow database](../images/slow-recommendations.webp)
 
 The recommendation service retrieves product information from PostgreSQL. Somewhere along that path, a request is doing more work than expected. A successful response tells us the request completed; it does not tell us whether the database handled it efficiently.
 

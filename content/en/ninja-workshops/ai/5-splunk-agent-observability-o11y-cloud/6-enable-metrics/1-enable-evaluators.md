@@ -21,7 +21,7 @@ assistant.
 
 Click the `Configure Evaluators` button to open its evaluator configuration.
 
-![Agent stream evaluators configuration](../../images/sao-enable-evaluators.png?width=750px)
+![Agent stream evaluators configuration](../../images/sao-enable-evaluators.webp?width=750px)
 
 {{< /step >}}
 
@@ -33,7 +33,7 @@ Enable the following out-of-the-box evaluators for your agent stream:
   the "double the dose" style hallucination)
 * **Correctness**: is the answer factually right?
 
-![Agent stream enable evaluators](../../images/sao-enable-two-evaluators.png?width=750px)
+![Agent stream enable evaluators](../../images/sao-enable-two-evaluators.webp?width=750px)
 
 Save the configuration. From now on, new traces in this agent stream are scored automatically.
 
@@ -44,7 +44,7 @@ Save the configuration. From now on, new traces in this agent stream are scored 
 Click `Apply` to apply the changes. We have the option to exercise evaluators for traces that were already captured. 
 Select the default option of `Last 1 day`: 
 
-![Compute metrics](../../images/sao-compute-metrics.png?width=350px)
+![Compute metrics](../../images/sao-compute-metrics.webp?width=350px)
 
 Click the `Compute` button to exercise evaluators on existing traces. 
 

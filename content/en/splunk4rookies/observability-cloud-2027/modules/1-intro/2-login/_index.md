@@ -24,8 +24,3 @@ We are going to examine the real user data provided by the telemetry received fr
 * You will land on the home page of Splunk Observability Cloud.
 
 {{% /exercise %}}
-
-<!-- {{% notice title="AI feature availability" style="note" icon="robot" %}}
-Later in this lesson we use the **AI Assistant** (✨ icon, right-hand toolbar) and the **AI Troubleshooting Agent**. Availability can vary by realm — the AI Troubleshooting Agent rolled out first in **us1**. If your workshop org doesn't have a given feature enabled, your instructor will demo it live; the concepts still apply.
-{{% /notice %}}
- -->

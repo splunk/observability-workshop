@@ -43,7 +43,7 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 To access the application, click on the **Shop URL** link in the **Connection Information** 
 section of Splunk Show event: 
 
-![Connection Information](../../images/ConnectionInformation.png)
+![Connection Information](../../images/connectioninformation.webp)
 
 {{< /step >}}
 
@@ -124,14 +124,14 @@ Then rebuild the Docker image:
 
 ```bash
 cd ~/workshop/healthcare-assistant
-docker build -f 2-app-with-instrumentation/Dockerfile -t localhost:9999/healthcare-assistant:app-with-instrumentation-v4 .
-docker push localhost:9999/healthcare-assistant:app-with-instrumentation-v4
+docker build -f 2-app-with-instrumentation/Dockerfile -t localhost:9999/healthcare-assistant:app-with-instrumentation-v5 .
+docker push localhost:9999/healthcare-assistant:app-with-instrumentation-v5
 ```
 
 Update the `~/workshop/healthcare-assistant/2-app-with-instrumentation/k8s.yaml` file to reference the local image instead: 
 
 ````
-image: localhost:9999/healthcare-assistant:app-with-instrumentation-v4
+image: localhost:9999/healthcare-assistant:app-with-instrumentation-v5
 ````
 
 And redeploy the application: 

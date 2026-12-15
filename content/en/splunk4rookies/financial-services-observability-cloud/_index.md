@@ -8,7 +8,7 @@ aliases:
 description: "Investigate a wire transfer app with real-time insights into services, infrastructure, and logs."
 params:
   images:
-    - /images/card-hero.png
+    - images/card-hero.webp
 difficulty: Rookie
 badge: Deprecated
 ---

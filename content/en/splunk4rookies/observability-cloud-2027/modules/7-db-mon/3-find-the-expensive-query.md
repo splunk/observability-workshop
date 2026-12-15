@@ -20,7 +20,7 @@ Database Monitoring lets you move from an instance-level view to the queries res
 
 5. Note its average duration and execution count, then select the query to open its details.
 
-![Queries table highlighting the product recommendation query and its multi-second average duration](../images/queries.png)
+![Queries table highlighting the product recommendation query and its multi-second average duration](../images/queries.webp)
 
 {{< quiz question="Why compare average duration with execution count and total duration?" >}}
 {{< quiz-option correct=true >}}A frequently executed fast query can consume substantial total time, while an infrequent slow query can explain individual slow requests.{{< /quiz-option >}}
