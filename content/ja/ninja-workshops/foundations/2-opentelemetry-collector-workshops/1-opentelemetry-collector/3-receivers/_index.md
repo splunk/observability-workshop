@@ -4,9 +4,9 @@ linkTitle: 3. Receivers
 weight: 3
 ---
 
-ワークショップの Receiver セクションへようこそ！ここは OpenTelemetry Collector のデータパイプラインの出発点です。早速始めましょう。
+ワークショップのレシーバーのセクションへようこそ！ここはOpenTelemetry Collectorのデータパイプラインの出発点です。早速始めましょう。
 
-Receiver は、プッシュベースまたはプルベースであり、データを Collector に取り込む方法です。Receiver は1つ以上のデータソースをサポートできます。一般的に、Receiver は指定された形式でデータを受け取り、内部形式に変換してから、該当するパイプラインで定義された Processor と Exporter に渡します。
+レシーバーは、プッシュベースまたはプルベースであり、データをCollectorに取り込む方法です。レシーバーは1つ以上のデータソースをサポートできます。一般的に、レシーバーは指定された形式でデータを受け取り、内部形式に変換してから、該当するパイプラインで定義されたプロセッサーとエクスポーターに渡します。
 
 {{< mermaid >}}
 %%{
@@ -23,9 +23,9 @@ Receiver は、プッシュベースまたはプルベースであり、デー�
 flowchart LR;
     style M fill:#e20082,stroke:#333,stroke-width:4px,color:#fff
     subgraph Collector
-    A[OTLP] --> M(Receivers)
-    B[JAEGER] --> M(Receivers)
-    C[Prometheus] --> M(Receivers)
+    A[OTLP]--> M(Receivers)
+    B[JAEGER]--> M(Receivers)
+    C[Prometheus]--> M(Receivers)
     end
     subgraph Processors
     M(Receivers) --> H(Filters, Attributes, etc)

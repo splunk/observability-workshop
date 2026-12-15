@@ -4,19 +4,21 @@ linkTitle: 6. ロードジェネレーターのデプロイ
 weight: 6
 ---
 
-それでは、`php-apache` Podに負荷をかけてみましょう。これを行うには、クライアントとして動作する別のPodを起動する必要があります。クライアントPod内のコンテナは無限ループで実行され、`php-apache` サービスにHTTP GETを送信し続けます。
+それでは、`apache-hpa` Podに負荷をかけてみましょう。これを行うには、クライアントとして動作する別のPodを起動します。このPodは無限ループで実行され、`apache-hpa-svc` サービスにHTTP `GET` リクエストを送信し続けます。
 
 ## 1. loadgen YAML の確認
 
-YAMLファイル `~/workshop/k3s/loadgen.yaml` を確認し、以下のコマンドで内容を検証します:
+{{% exercise title="ロードジェネレーターの確認とデプロイ" %}}
 
-``` bash
+`~/workshop/k3s/loadgen.yaml` を確認します
+
+```bash
 cat ~/workshop/k3s/loadgen.yaml
 ```
 
-このファイルには、ロードジェネレーターの設定が含まれており、ロードジェネレーターイメージの2つのレプリカを持つ新しいReplicaSetを作成します。
+このマニフェストは、`busybox` の2つのレプリカを持つ `ReplicaSet` を作成します。各レプリカは `apache-hpa-svc` にHTTPリクエストを送信し続けます
 
-``` yaml
+```yaml
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
@@ -40,49 +42,53 @@ spec:
         command:
         - /bin/sh
         - -c
-        - "while true; do wget -q -O- http://php-apache-svc.apache.svc.cluster.local; done"
+        - "while true; do wget -q -O- http://apache-hpa-svc.apache.svc.cluster.local; done"
 ```
 
-## 2. 新しい Namespace の作成
+`loadgen` Namespaceを作成し、ロードジェネレーターをデプロイします
 
-``` text
+```bash
 kubectl create namespace loadgen
-```
-
-## 3. loadgen YAML のデプロイ
-
-``` text
 kubectl apply -f ~/workshop/k3s/loadgen.yaml --namespace loadgen
 ```
 
-ロードジェネレーターをデプロイすると、`loadgen` NamespaceでPodが実行されているのを確認できます。以前と同様のコマンドを使用して、コマンドラインからPodのステータスを確認してください。
+`loadgen` NamespaceでPodが実行されていることを確認します
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
-Apache Navigatorでどのメトリクスが大幅に増加しましたか？
-{{% /notice %}}
+```bash
+kubectl get pods -n loadgen
+```
 
-## 4. ロードジェネレーターのスケール
+{{< quiz question="loadgenを開始すると、Apache Navigatorのどのメトリクスが大幅に増加しますか？" >}}
+{{< quiz-option correct=true >}}リクエストレート（requests/sec）、アクティブなワーカー数、PodのCPU使用率。{{< /quiz-option >}}
+{{< quiz-option >}}メモリ使用量のみ。リクエストは単純なHTTP GETなので、CPUは横ばいのままです。{{< /quiz-option >}}
+{{< quiz-option >}}Podの再起動回数。Apacheが負荷によってクラッシュするためです。{{< /quiz-option >}}
+{{< quiz-feedback >}}
+`GET /` リクエストのたびに `apache-hpa` のCPUを消費するCGIハンドラーが実行されるため、リクエストのスループット、ビジー状態のワーカー数、コンテナのCPU使用量が増加します。
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-ReplicaSetは、Podの複数のインスタンスを実行し、指定された数のPodを一定に保つプロセスです。その目的は、Podが失敗したりアクセスできなくなったりした場合でも、ユーザーがアプリケーションにアクセスできなくならないように、クラスター内で指定された数のPodインスタンスが常に実行されている状態を維持することです。
+{{% /exercise %}}
 
-ReplicaSetは、既存のPodが失敗した場合に新しいインスタンスを起動し、実行中のインスタンスが指定された数に達していない場合にスケールアップし、同じラベルを持つ別のインスタンスが作成された場合にPodをスケールダウンまたは削除するのに役立ちます。ReplicaSetは、指定された数のPodレプリカが継続的に実行されることを保証し、リソース使用量が増加した場合の負荷分散に役立ちます。
+## 2. ロードジェネレーターのスケール
 
-以下のコマンドを使用して、ReplicaSetを4レプリカにスケールしましょう:
+`ReplicaSet` は、指定された数の同一のPodレプリカを常に維持します。Podが失敗すると新しいPodを作成し、希望するレプリカ数を増やすとスケールアップし、減らすとスケールダウンします。
 
-``` text
+{{% exercise title="loadgenを4レプリカにスケール" %}}
+
+`loadgen` ReplicaSetを4レプリカにスケールします
+
+```bash
 kubectl scale replicaset/loadgen --replicas 4 -n loadgen
 ```
 
-コマンドラインとSplunk Observability Cloudの両方からレプリカが実行されていることを確認します:
+コマンドラインとSplunk Observability Cloudの両方からレプリカが実行されていることを確認します
 
-``` text
+```bash
 kubectl get replicaset loadgen -n loadgen
 ```
 
 ![ReplicaSet](../images/k8s-workload-replicaset.webp)
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
-Apache Navigatorでどのような影響が見られますか？
-{{% /notice %}}
+ロードジェネレーターを2〜3分間実行し、**Kubernetes Navigator** と **Apache Navigator** でCPUとリクエストのメトリクスへの影響を観察します。
 
-ロードジェネレーターを約2〜3分間実行し、Kubernetes NavigatorとApache Navigatorでメトリクスを観察し続けてください。
+{{% /exercise %}}

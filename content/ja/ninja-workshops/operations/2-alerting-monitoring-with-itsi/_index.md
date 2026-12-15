@@ -1,22 +1,22 @@
 ---
-title: Splunk IT Service Intelligence によるアラートと監視
-linkTitle: Splunk IT Service Intelligence によるアラートと監視
+title: アラートと監視
+linkTitle: アラートと監視
 weight: 2
 type: chapter
 authors: ["Doug Erkkila"]
 time: 90 minutes
-description: シナリオの説明
+description: Splunk Enterprise、AppDynamics、Observability Cloud、ITSI を組み合わせて、基本的なアラートからディテクター起点の ITSI エピソードまで、エンドツーエンドのアラートとサービスレベルの監視を実現します。
 hidden: false
 aliases:
   - /ninja-workshops/12-alerting-monitoring-with-itsi/
 product: "ITSI"
 ---
 
-# ワークショップ: Splunk IT Service Intelligence による監視とアラート
+## ワークショップ: Splunk IT Service Intelligence による監視とアラート
 
 このハンズオンワークショップは、Splunk Enterprise、AppDynamics、Splunk Observability Cloud、およびSplunk IT Service Intelligence (ITSI) の統合されたパワーを効果的にデモンストレーションし、ポジショニングしたい方を対象に設計されています。参加者は、潜在的なクライアントに響く実世界のシナリオとユースケースに焦点を当てながら、これらのプラットフォームを統合する実践的な経験を得ることができます。このワークショップは、技術的な機能をビジネス価値に変換することを重視し、ソリューションアーキテクトが重要な顧客課題にどのように対応するかを自信を持ってデモンストレーションできるようにします。
 
-## イントロダクションと概要
+### イントロダクションと概要
 
 今日の複雑なIT環境において、アプリケーションとサービスのパフォーマンスと可用性を確保することは最も重要です。このワークショップでは、包括的な監視とアラート機能を提供するために連携する強力なツールの組み合わせ、すなわちSplunk、AppDynamics、Splunk Observability Cloud、およびSplunk IT Service Intelligence (ITSI) をご紹介します。
 
@@ -26,7 +26,7 @@ product: "ITSI"
 
 ### ソリューション: 統合されたオブザーバビリティ
 
-包括的なオブザーバビリティ戦略には、さまざまなソースからのデータを統合し、実用的なインサイトを得るために相関させることが必要です。このワークショップでは、Splunk、AppDynamics、Splunk Observability Cloud、およびITSIがどのように連携してこれを実現するかをデモンストレーションします:
+包括的なオブザーバビリティ戦略には、さまざまなソースからのデータを統合し、実用的なインサイトを得るために相関させることが必要です。このワークショップでは、Splunk、AppDynamics、Splunk Observability Cloud、およびITSIがどのように連携してこれを実現するかをデモンストレーションします
 
 * **AppDynamics:** 詳細なApplication Performance Monitoring (APM) を提供します。アプリケーションを計装して、トランザクショントレース、コードレベルの診断、ユーザーエクスペリエンスデータを含む詳細なパフォーマンスメトリクスをキャプチャします。AppDynamicsは、アプリケーション*内部*のパフォーマンスボトルネックの特定に優れています。
 
@@ -38,7 +38,7 @@ product: "ITSI"
 
 ## ワークショップの目標
 
-このワークショップの終了時には、参加者は以下のことができるようになります:
+このワークショップの終了時には、参加者は以下のことができるようになります
 
 * 包括的なオブザーバビリティ戦略におけるSplunk、AppDynamics、Splunk Observability Cloud、およびSplunk IT Service Intelligenceの相互補完的な価値提案を明確に説明する。
 * データフローと相関機能を強調しながら、これらのプラットフォーム間の統合ポイントを自信を持ってデモンストレーションする。
@@ -46,11 +46,3 @@ product: "ITSI"
 * サービス中心の監視を強調しながら、Splunk ITSIでのKey Performance Indicator (KPI) の作成とアラートの説得力のあるデモンストレーションを構築および提示する。
 * インシデント管理の改善とMTTRの短縮のためのSplunk ITSIにおけるエピソードの価値を説明およびデモンストレーションする。
 * ROIに焦点を当て、特定の顧客の課題に対処しながら、技術的な機能をビジネス成果に変換する。
-
-{{% notice title="Tip" style="primary"  icon="lightbulb" %}}
-このワークショップを最も簡単にナビゲートする方法は以下の通りです:
-
-* このページの右上にある左右の矢印 (**<** | **>**) を使用する
-* キーボードの左 (◀️) および右 (▶️) カーソルキーを使用する
-  {{% /notice %}}
-  

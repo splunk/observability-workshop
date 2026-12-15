@@ -95,7 +95,7 @@ Once they are all running, the application will take a few minutes to fully star
 
 #### Verify the local Private Registry
 
-Later on, when we test our **automatic discovery and configuration** we are going to build new containers to highlight some of the additional features of Splunk Observability Cloud.
+後ほど **自動ディスカバリーおよび設定** をテストする際には、Splunk Observability Cloud の追加機能を紹介するために新しいコンテナをビルドします。
 
 As configuration files and source code will be changed, the containers will need to be built and stored in a local private registry (which has already been enabled for you).
 

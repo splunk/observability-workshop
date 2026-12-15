@@ -5,7 +5,7 @@ weight: 4
 time: 10 minutes
 ---
 
-インストールが完了したら、**Splunk Observability Cloud** にログインして、Kubernetes クラスターからメトリクスが流入していることを確認できます。
+インストールが完了したら、**Splunk Observability Cloud** にログインして、Kubernetesクラスターからメトリクスが流入していることを確認できます。
 
 左側のメニューから **Infrastructure** をクリックし、**Kubernetes overview** を選択します。少なくとも1つのフィルターを適用するよう求められます。**k8s.cluster.name** フィールドの中をクリックし、`<INSTANCE>-k3s-cluster`（`<INSTANCE>` は先ほどメモした値に置き換えてください）を選択します。**Apply Filters** をクリックします。
 
@@ -15,7 +15,7 @@ time: 10 minutes
 
 ![K8s Overview](../images/k8s-overview.png)
 
-次に、**Kubernetes entities** パネルで、最も多くの Pod をホストしているノードを選択します。名前は `k3d-<INSTANCE>-cluster-server-0` またはそれに類似したものになります。
+次に、**Kubernetes entities** パネルで、最も多くのPodをホストしているノードを選択します。名前は `k3d-<INSTANCE>-cluster-server-0` またはそれに類似したものになります。
 
 ![K8s Node List](../images/k8s-node-list.png)
 

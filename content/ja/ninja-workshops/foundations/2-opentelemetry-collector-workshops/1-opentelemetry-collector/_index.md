@@ -9,15 +9,15 @@ time: 1 hour
 
 ## 概要
 
-OpenTelemetry を始めたばかりの組織では、まずオブザーバビリティバックエンドに直接データを送信することから始めることが多いでしょう。これは初期テストには有効ですが、OpenTelemetry Collector をオブザーバビリティアーキテクチャの一部として使用することで多くのメリットがあり、本番環境へのデプロイには推奨されています。
+OpenTelemetryを始めたばかりの組織では、まずオブザーバビリティバックエンドに直接データを送信することから始めることが多いでしょう。これは初期テストには有効ですが、OpenTelemetry Collectorをオブザーバビリティアーキテクチャの一部として使用することで多くのメリットがあり、本番環境へのデプロイには推奨されています。
 
-このワークショップでは、OpenTelemetry Collector の使用に焦点を当て、Splunk Observability Cloud で使用するための Receiver、Processor、Exporter の設定の基本から始めます。参加者は初心者から、分散プラットフォームのビジネスオブザーバビリティニーズを解決するためのカスタムコンポーネントを追加できるレベルまで到達します。
+このワークショップでは、OpenTelemetry Collectorの使用に焦点を当て、Splunk Observability Cloudで使用するためのレシーバー、プロセッサー、エクスポーターの設定の基本から始めます。参加者は初心者から、分散プラットフォームのビジネスオブザーバビリティニーズを解決するためのカスタムコンポーネントを追加できるレベルまで到達します。
 
 ### Ninja セクション
 
 ワークショップを通じて、展開可能な {{% badge style=primary icon=star %}}**Ninja** セクション{{% /badge %}} があります。これらはより実践的で、ワークショップ中または自分の時間に探求できる詳細な技術情報を提供します。
 
-OpenTelemetry プロジェクトは頻繁に開発が行われているため、これらのセクションの内容が古くなる可能性があることに注意してください。詳細が同期していない場合はリンクが提供されます。更新が必要な箇所を見つけた場合はお知らせください。
+OpenTelemetryプロジェクトは頻繁に開発が行われているため、これらのセクションの内容が古くなる可能性があることに注意してください。詳細が同期していない場合はリンクが提供されます。更新が必要な箇所を見つけた場合はお知らせください。
 
 ---
 
@@ -29,22 +29,22 @@ OpenTelemetry プロジェクトは頻繁に開発が行われているため、
 
 ## 対象者
 
-このインタラクティブなワークショップは、OpenTelemetry Collector のアーキテクチャとデプロイについて詳しく学びたい開発者およびシステム管理者を対象としています。
+このインタラクティブなワークショップは、OpenTelemetry Collectorのアーキテクチャとデプロイについて詳しく学びたい開発者およびシステム管理者を対象としています。
 
 ## 前提条件
 
 - データ収集の基本的な理解があること
-- コマンドラインと vim/vi の経験があること
-- Ubuntu 20.04 LTS または 22.04 LTS を実行しているインスタンス/ホスト/VM があること
-  - 最小要件は AWS/EC2 t2.micro（1 CPU、1GB RAM、8GB ストレージ）です
+- コマンドラインとvim/viの経験があること
+- Ubuntu 20.04 LTSまたは22.04 LTSを実行しているインスタンス/ホスト/VMがあること
+  - 最小要件はAWS/EC2 t2.micro（1 CPU、1GB RAM、8GBストレージ）です
 
 ## 学習目標
 
 このワークショップを終えると、参加者は以下ができるようになります
 
-- OpenTelemetry のコンポーネントを理解する
-- Receiver、Processor、Exporter を使用してデータを収集・分析する
-- OpenTelemetry を使用するメリットを理解する
+- OpenTelemetryのコンポーネントを理解する
+- レシーバー、プロセッサー、エクスポーターを使用してデータを収集・分析する
+- OpenTelemetryを使用するメリットを理解する
 - ビジネスニーズを解決するカスタムコンポーネントを構築する
 
 ## OpenTelemetry アーキテクチャ
@@ -63,9 +63,9 @@ OpenTelemetry プロジェクトは頻繁に開発が行われているため、
 
 flowchart LR;
     subgraph Collector
-    A[OTLP] --> M(Receivers)
-    B[JAEGER] --> M(Receivers)
-    C[Prometheus] --> M(Receivers)
+    A[OTLP]--> M(Receivers)
+    B[JAEGER]--> M(Receivers)
+    C[Prometheus]--> M(Receivers)
     end
     subgraph Processors
     M(Receivers) --> H(Filters, Attributes, etc)

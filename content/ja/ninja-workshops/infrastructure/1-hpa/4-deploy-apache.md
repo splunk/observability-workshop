@@ -4,91 +4,93 @@ linkTitle: 4. Apache のデプロイ
 weight: 4
 ---
 
-## 1. PHP/Apache デプロイメント YAML の確認
+## 1. Apache デプロイメント YAML の確認
 
-YAMLファイル `~/workshop/k3s/php-apache.yaml` を確認し、以下のコマンドで内容を検証します:
+{{% exercise title="apache-hpa.yamlの確認" %}}
 
-``` bash
-cat ~/workshop/k3s/php-apache.yaml
+YAMLファイル `~/workshop/k3s/apache-hpa.yaml` を確認し、以下のコマンドで内容を検証します
+
+```bash
+cat ~/workshop/k3s/apache-hpa.yaml
 ```
 
-このファイルには、PHP/Apacheデプロイメントの設定が含まれており、PHP/Apacheイメージの単一レプリカを持つ新しいStatefulSetを作成します。
+このファイルは、`ghcr.io/splunk/apache-hpa` イメージ（`mod_status` を有効にした軽量なApache `httpd` サーバーと、リクエストごとにCPUを消費する小さなGo CGIエンドポイントを含むもの）の単一レプリカを持つ `StatefulSet` と、ポート80を公開する `Service` を定義しています。
 
-ステートレスアプリケーションは、どのネットワークを使用しているかを気にせず、永続ストレージを必要としません。ステートレスアプリの例としては、Apache、Nginx、TomcatなどのWebサーバーがあります。
+ApacheのようなWebサーバーは通常ステートレス（永続ストレージを必要としない）ですが、このワークロードを `StatefulSet` としてデプロイすると、各レプリカに予測可能な連番のPod名（`apache-hpa-0`、`apache-hpa-1` など）が付けられるため、ワークショップ中にスケーリングの様子を追いやすくなります。
 
 ```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: php-apache
+  name: apache-hpa
 spec:
   updateStrategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      run: php-apache
-  serviceName: "php-apache-svc"
+      run: apache-hpa
+  serviceName: "apache-hpa-svc"
   replicas: 1
   template:
     metadata:
       labels:
-        run: php-apache
+        run: apache-hpa
     spec:
       containers:
-      - name: php-apache
-        image: ghcr.io/splunk/php-apache:latest
+      - name: apache-hpa
+        image: ghcr.io/splunk/apache-hpa:latest
         ports:
         - containerPort: 80
         resources:
           limits:
             cpu: "8"
-            memory: "8Mi"
+            memory: "4Mi"
           requests:
             cpu: "6"
-            memory: "4Mi"
+            memory: "2Mi"
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: php-apache-svc
+  name: apache-hpa-svc
   labels:
-    run: php-apache
+    run: apache-hpa
 spec:
   ports:
   - port: 80
   selector:
-    run: php-apache
+    run: apache-hpa
 ```
 
-## 2. PHP/Apache のデプロイ
+{{% /exercise %}}
 
-`apache` Namespaceを作成し、PHP/Apacheアプリケーションをクラスターにデプロイします。
+## 2. Apache のデプロイ
 
-`apache` Namespaceを作成します:
+{{% exercise title="apache Namespaceの作成とapache-hpaのデプロイ" %}}
 
-``` bash
+`apache` Namespaceを作成し、Apacheアプリケーションをクラスターにデプロイします
+
+```bash
 kubectl create namespace apache
+kubectl apply -f ~/workshop/k3s/apache-hpa.yaml -n apache
 ```
 
-PHP/Apacheアプリケーションをデプロイします:
+StatefulSetが作成されたことを確認します
 
-``` bash
-kubectl apply -f ~/workshop/k3s/php-apache.yaml -n apache
-```
-
-デプロイメントが作成されたことを確認します:
-
-``` bash
+```bash
 kubectl get statefulset -n apache
 ```
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
-**Apache web servers (OTel) Navigator** で、Apacheインスタンスのどのメトリクスが報告されていますか？
-{{% /notice %}}
+Splunk Observability Cloudで **Apache web servers (OTel) Navigator** と **Log Observer** を確認します。Log Observerでは、`k8s.namespace.name = apache` と `k8s.cluster.name = <your_cluster>` でフィルタリングします。
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
-Log Observerを使用して、PHP/Apacheデプロイメントの問題は何ですか？
+{{< quiz question="Apache web servers (OTel) Navigatorにまだメトリクスが表示されないのはなぜですか？" >}}
+{{< quiz-option >}}Apache OTelレシーバーのルールが誤ったポートを指しているため。{{< /quiz-option >}}
+{{< quiz-option correct=true >}}クラスターに6 CPUのリクエストを満たすだけのCPUがないため、apache-hpa-0 PodがPendingのままになっているため。{{< /quiz-option >}}
+{{< quiz-option >}}apache NamespaceがOpenTelemetry Collectorの対象から除外されているため。{{< /quiz-option >}}
+{{< quiz-feedback >}}
+Log Observer（および `kubectl describe pod apache-hpa-0 -n apache`）には `FailedScheduling` が表示されます。このPodは `6` CPUをリクエストしていますが、これはワークショップのノードで利用可能なCPUを超えているため、Podは起動せず、Apacheのメトリクスも報告されません。
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-**ヒント:** フィルターを調整して、`k8s.namespace.name = apache` および `k8s.cluster.name = <your_cluster>` を使用してください。
-{{% /notice %}}
+{{% /exercise %}}

@@ -5,7 +5,7 @@ weight: 6
 time: 5 minutes
 ---
 
-このセクションでは、ワークショップの各参加者用にユーザーを作成し、それぞれに Namespace とリソースクォータを割り当てます。
+このセクションでは、ワークショップの各参加者用にユーザーを作成し、それぞれにNamespaceとリソースクォータを割り当てます。
 
 ## ユーザーの Namespace とリソースクォータの作成
 
@@ -16,7 +16,7 @@ cd user-setup
 
 ## ユーザーの作成
 
-参加者の認証情報を含む HTPasswd ファイルを作成し、ROSA が管理する HTPasswd IdP をカスタムのものに置き換えます。
+参加者の認証情報を含むHTPasswdファイルを作成し、ROSAが管理するHTPasswd IdPをカスタムのものに置き換えます。
 
 ``` bash
 ./create-users.sh
@@ -24,7 +24,7 @@ cd user-setup
 
 ## cluster-admin ユーザーの再作成と再ログイン
 
-cluster-admin ユーザーを再作成し、再度ログインします。
+cluster-adminユーザーを再作成し、再度ログインします。
 
 ``` bash
 rosa create admin -c rosa-test
@@ -33,13 +33,14 @@ oc login <Cluster API URL> --username cluster-admin --password <cluster admin pa
 
 ## ユーザーへのロールの追加
 
-各ユーザーに自分の Namespace のみへのアクセス権を付与します。
+各ユーザーに自分のNamespaceのみへのアクセス権を付与します。
 
 ``` bash
 ./add-role-to-users.sh
 ```
 
 注意: 以下のようなエラーが表示された場合、安全に無視できます。
+
 ````
 Warning: User 'participant1' not found
 clusterrole.rbac.authorization.k8s.io/admin added: "participant1"
@@ -49,9 +50,9 @@ clusterrole.rbac.authorization.k8s.io/admin added: "participant1"
 
 ### OpenShift CLI のインストール
 
-ローカルマシンからログインをテストするには、OpenShift CLI をインストールする必要があります。
+ローカルマシンからログインをテストするには、OpenShift CLIをインストールする必要があります。
 
-MacOS の場合、Homebrew パッケージマネージャーを使用して OpenShift CLI をインストールできます。
+MacOSの場合、Homebrewパッケージマネージャーを使用してOpenShift CLIをインストールできます。
 
 ``` bash
 brew install openshift-cli
@@ -77,9 +78,9 @@ You have one project on this server: "workshop-participant-1"
 
 ### LLM へのアクセスの確認
 
-ワークショップユーザーアカウントから LLM にアクセスできることを確認します。
+ワークショップユーザーアカウントからLLMにアクセスできることを確認します。
 
-curl コマンドを使用できる Pod を起動します。
+curlコマンドを使用できるPodを起動します。
 
 ``` bash
 oc run curl --rm -it --image=curlimages/curl:latest \
@@ -106,7 +107,7 @@ oc run curl --rm -it --image=curlimages/curl:latest \
   }'
 ```
 
-次に、以下のコマンドを実行して LLM にプロンプトを送信します。
+次に、以下のコマンドを実行してLLMにプロンプトを送信します。
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}

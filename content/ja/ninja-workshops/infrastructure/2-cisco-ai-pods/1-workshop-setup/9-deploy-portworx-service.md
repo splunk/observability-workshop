@@ -5,12 +5,12 @@ weight: 9
 time: 10 minutes
 ---
 
-このステップでは、Portworx メトリクスエンドポイントを模倣する Python サービスをデプロイします。
-これはワークショップで Pure Storage のモニタリングを設定する際に使用します。
+このステップでは、Portworxメトリクスエンドポイントを模倣するPythonサービスをデプロイします。
+これはワークショップでPure Storageのモニタリングを設定する際に使用します。
 
 ## Portworx メトリクスエンドポイントのデプロイ
 
-以下のコマンドを実行して、Portworx メトリクスエンドポイントサービスをデプロイします。
+以下のコマンドを実行して、Portworxメトリクスエンドポイントサービスをデプロイします。
 
 ``` bash
 oc new-project portworx
@@ -19,9 +19,9 @@ oc apply -f ./portworx/k8s.yaml -n portworx
 
 ## Portworx メトリクスエンドポイントのテスト
 
-Portworx メトリクスエンドポイントが期待通りに動作していることを確認します。
+Portworxメトリクスエンドポイントが期待通りに動作していることを確認します。
 
-curl コマンドを使用できる Pod を起動します。
+curlコマンドを使用できるPodを起動します。
 
 ``` bash
 oc run --rm -it -n default curl --image=curlimages/curl:latest -- sh

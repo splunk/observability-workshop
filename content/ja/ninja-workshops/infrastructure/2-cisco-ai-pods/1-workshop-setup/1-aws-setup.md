@@ -21,7 +21,7 @@ Red Hatクラスターをデプロイするために使用するEC2インスタ�
 
 ## GitHubリポジトリのクローン
 
-GitHubリポジトリをEC2インスタンスにクローンします：
+GitHubリポジトリをEC2インスタンスにクローンします
 
 ``` bash
 git clone https://github.com/splunk/observability-workshop.git

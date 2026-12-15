@@ -6,7 +6,7 @@ weight: 5
 
 ## OTLP HTTP Exporter
 
-ワークショップの Exporters セクションで、メトリクスを Splunk Observability Cloud に送信するための `otlphttp` exporter を設定しました。ここで、metrics パイプラインでこれを有効にする必要があります。
+ワークショップのExportersセクションで、メトリクスをSplunk Observability Cloudに送信するための `otlphttp` エクスポーターを設定しました。ここで、metricsパイプラインでこれを有効にする必要があります。
 
 `metrics` パイプラインの `exporters` セクションに `otlphttp/splunk` を含めるように更新します
 
@@ -28,22 +28,22 @@ service:
 
 ---
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** Collector の内部を観察する{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** Collectorの内部を観察する{{% /badge %}}" %}}
 
-Collector は、実行中のコンポーネントからの追加シグナルを含む、自身の動作に関する内部シグナルをキャプチャします。
+Collectorは、実行中のコンポーネントからの追加シグナルを含む、自身の動作に関する内部シグナルをキャプチャします。
 これは、データフローに関する判断を行うコンポーネントが、その情報をメトリクスまたはトレースとして公開する方法を必要とするためです。
 
 ## なぜ Collector を監視するのか？
 
-これは「監視者を誰が監視するのか？」という、鶏と卵のような問題ですが、この情報を公開できることは重要です。Collector の歴史において興味深い点は、Go メトリクス SDK が安定版と見なされる前から存在していたため、当面の間、Collector はこの機能を提供するために Prometheus エンドポイントを公開しているということです。
+これは「監視者を誰が監視するのか？」という、鶏と卵のような問題ですが、この情報を公開できることは重要です。Collectorの歴史において興味深い点は、GoメトリクスSDKが安定版と見なされる前から存在していたため、当面の間、Collectorはこの機能を提供するためにPrometheusエンドポイントを公開しているということです。
 
 ## 考慮事項
 
-組織内で実行中の各 Collector の内部使用状況を監視すると、大量の新しい Metric Time Series (MTS) が発生する可能性があります。Splunk ディストリビューションでは、これらのメトリクスが厳選されており、予想される増加を予測するのに役立ちます。
+組織内で実行中の各Collectorの内部使用状況を監視すると、大量の新しいMetric Time Series (MTS) が発生する可能性があります。Splunkディストリビューションでは、これらのメトリクスが厳選されており、予想される増加を予測するのに役立ちます。
 
-## Ninja Zone
+## Ninja ゾーン
 
-Collector の内部オブザーバビリティを公開するために、いくつかの追加設定を調整できます
+Collectorの内部オブザーバビリティを公開するために、いくつかの追加設定を調整できます
 
 {{< tabs >}}
 {{% tab title="telemetry schema" %}}
@@ -73,14 +73,14 @@ service:
 ```yaml
 service:
   telemetry:
-    logs:
+    logs: 
       level: info
       encoding: json
       disable_stacktrace: true
       initial_fields:
         instance.name: ${env:INSTANCE}
     metrics:
-      address: localhost:8888
+      address: localhost:8888 
 ```
 
 {{% /tab %}}
@@ -92,13 +92,10 @@ service:
 
 {{% /expand %}}
 
----
-
 ## 最終設定
 
----
+{{% expand title="最終設定を確認する" %}}
 
-{{% expand title="{{% badge icon=check color=green title=**Check-in** %}}最終設定を確認する{{% /badge %}}" %}}
 {{< tabs >}}
 {{% tab title="config.yaml" %}}
 
@@ -218,20 +215,18 @@ service:
 
 {{% /expand %}}
 
----
-
 {{% notice style="tip" %}}
-Collector を再起動する前に、設定ファイルを検証することをお勧めします。`config.yaml` ファイルの内容を **[otelbin.io](https://www.otelbin.io/)** に貼り付けることで検証できます。
+Collectorを再起動する前に、設定ファイルを検証することをお勧めします。`config.yaml` ファイルの内容を **[otelbin.io](https://www.otelbin.io/)** に貼り付けることで検証できます。
 
-{{% expand title="{{% badge color=green title=**Screenshot** %}}OTelBin{{% /badge %}}" %}}
+{{% expand title="**スクリーンショット**: OTelBin" %}}
 ![otelbin-validator](../../images/otelbin.png)
 {{% /expand %}}
 
 {{% /notice %}}
 
-これで動作する設定ができたので、Collector を起動して [zPages](../2-extensions/#zpages) が何を報告しているか確認しましょう。
+これで動作する設定ができたので、Collectorを起動して [zPages](../2-extensions/#zpages) が何を報告しているか確認しましょう。
 
-{{% tab title="Command" %}}
+{{% tab title="コマンド" %}}
 
 ``` bash
 otelcol-contrib --config=file:/etc/otelcol-contrib/config.yaml
@@ -239,5 +234,5 @@ otelcol-contrib --config=file:/etc/otelcol-contrib/config.yaml
 
 {{% /tab %}}
 
-ブラウザで zPages を開きます：[**http://localhost:55679/debug/pipelinez**](http://localhost:55679/debug/pipelinez)（`localhost` を自分の環境に合わせて変更してください）。
+ブラウザでzPagesを開きます：[**http://localhost:55679/debug/pipelinez**](http://localhost:55679/debug/pipelinez)（`localhost` を自分の環境に合わせて変更してください）。
 ![pipelinez-full-config](../../images/pipelinez-full-config.png)

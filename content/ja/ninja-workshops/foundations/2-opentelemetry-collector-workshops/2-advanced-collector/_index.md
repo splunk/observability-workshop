@@ -1,6 +1,6 @@
 ---
 title: Advanced OpenTelemetry Collector
-description: OpenTelemetry Collector の設定をゼロから行う練習を行い、いくつかの高度な設定シナリオを体験します。
+description: ホストにインストールしたOpenTelemetry Collectorの設定を確認し、変更する練習をします。
 weight: 2
 type: chapter
 authors: ["Robert Castley", "Charity Anderson", "Pieter Hagen", "Geoff Higginbottom", "Kyle Wang", "Antoine Toulme"]
@@ -9,29 +9,17 @@ aliases:
   - /conf/3-obs1184/
 ---
 
-このワークショップの目的は、OpenTelemetry Collector の設定ファイルを作成・変更する際の自信を深めることです。最小限の `agent.yaml` と `gateway.yaml` ファイルから始め、いくつかの高度な実際のシナリオに対応できるよう段階的に構築していきます。
-
-このワークショップの重要なポイントは、テレメトリーデータをサードパーティベンダーのバックエンドに送信するのではなく、ローカルに保存するよう OpenTelemetry Collector を設定する方法を学ぶことです。このアプローチはデバッグやトラブルシューティングを簡素化するだけでなく、本番システムへのデータ送信を避けたいテストや開発環境にも最適です。
-
-このワークショップを最大限に活用するために、以下の知識が必要です
-
-- OpenTelemetry Collector とその設定ファイル構造の基本的な理解
-- YAML ファイルの編集スキル
-
-このワークショップのすべての内容はローカルで実行できるよう設計されており、実践的でアクセスしやすい学習体験を提供します。それでは、構築を始めましょう！
+このワークショップでは、LinuxホストまたはApple silicon Macで、Splunk Distribution of the OpenTelemetry Collectorを1つ **エージェントモード** で実行します。Collectorはサンプルのトレースを受信し、サンプルのログを読み取り、ホストメトリクスを収集します。次に、OTel Collector Config Builderを使って、データがCollectorから送信される前にデータを改善します。
 
 ## ワークショップの概要
 
-このワークショップでは、以下のトピックを取り上げます
+このワークショップでは、次のことを行います。
 
-- **Agent と Gateway をローカルでセットアップ**: メトリクス、トレース、ログが Agent 経由で Gateway に送られることをテストします。
-- **Agent の耐障害性を強化**: フォールトトレランスのための基本設定を行います。
-- **Processor の設定**:
-  - 特定のスパン（例：ヘルスチェック）をドロップしてノイズをフィルタリングします。
-  - 不要なタグを削除し、機密データを処理します。
-  - エクスポート前にパイプラインで OTTL（OpenTelemetry Transformation Language）を使用してデータを変換します。
-- **Connector の設定**:
-  - 受信した値に基づいて、データを異なるエンドポイントにルーティングします。
-  <!--- Convert log and span data to metrics.-->
+- バージョン `0.161.0` のCollectorを、1つのCollectorプロセスとして実行します。
+- トレースとログを生成し、ホストメトリクスを収集します。
+- 3つのシグナルすべてをローカルで確認し、利用できる場合はSplunk Observability Cloudでも確認します。
+- `agent_config.yaml` をアップロードし、OTel Collector Config Builderで確認します。
+- ノイズとなるスパンをフィルタリングし、機密性の高い属性を保護し、ログを変換します。
+- 完成した設定をダウンロードしてCollectorに適用し、結果を確認します。
 
-このワークショップを終了すると、さまざまな実際のユースケースに対応する OpenTelemetry Collector の設定に精通しているでしょう。
+第6章では、ワークショップの後も学習を続けるための方法をさらに紹介しています。

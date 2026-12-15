@@ -6,32 +6,32 @@ weight: 3
 
 ## zPages
 
-[**zPages**](https://github.com/open-telemetry/opentelemetry-collector/blob/main/extension/zpagesextension/README.md) は、外部エクスポーターの代わりにインプロセスで使用できる機能です。組み込まれると、バックグラウンドでトレースとメトリクス情報を収集・集約し、リクエストされたときにウェブページでこのデータを提供します。zPages は、Collector が期待どおりに動作していることを確認するための非常に便利な診断機能です。
+[**zPages**](https://github.com/open-telemetry/opentelemetry-collector/blob/main/extension/zpagesextension/README.md) は、外部エクスポーターの代わりにインプロセスで使用できる機能です。組み込まれると、バックグラウンドでトレースとメトリクス情報を収集・集約し、リクエストされたときにウェブページでこのデータを提供します。zPagesは、Collectorが期待どおりに動作していることを確認するための非常に便利な診断機能です。
 
 {{< tabs >}}
 {{% tab title="ServiceZ" %}}
 
-**ServiceZ** は、Collector サービスの概要と、pipelinez、extensionz、featurez の各 zPages へのクイックアクセスを提供します。このページには、ビルド情報とランタイム情報も表示されます。
+**ServiceZ** は、Collectorサービスの概要と、pipelinez、extensionz、featurezの各zPagesへのクイックアクセスを提供します。このページには、ビルド情報とランタイム情報も表示されます。
 
-サンプル URL: [**http://localhost:55679/debug/servicez**](http://localhost:55679/debug/servicez)（`localhost` をご自身の環境に合わせて変更してください）。
+サンプルURL: [**http://localhost:55679/debug/servicez**](http://localhost:55679/debug/servicez)（`localhost` をご自身の環境に合わせて変更してください）。
 
 ![ServiceZ](../../images/servicez.png)
 
 {{% /tab %}}
 {{% tab title="PipelineZ" %}}
 
-**PipelineZ** は、Collector で実行されているパイプラインに関する洞察を提供します。タイプ、データが変更されるかどうかの情報を確認でき、各パイプラインで使用されているレシーバー、プロセッサー、エクスポーターの情報も確認できます。
+**PipelineZ** は、Collectorで実行されているパイプラインに関する洞察を提供します。タイプ、データが変更されるかどうかの情報を確認でき、各パイプラインで使用されているレシーバー、プロセッサー、エクスポーターの情報も確認できます。
 
-サンプル URL: [**http://localhost:55679/debug/pipelinez**](http://localhost:55679/debug/pipelinez)（`localhost` をご自身の環境に合わせて変更してください）。
+サンプルURL: [**http://localhost:55679/debug/pipelinez**](http://localhost:55679/debug/pipelinez)（`localhost` をご自身の環境に合わせて変更してください）。
 
 ![PipelineZ](../../images/pipelinez.png)
 
 {{% /tab %}}
 {{% tab title="ExtensionZ" %}}
 
-**ExtensionZ** は、Collector でアクティブな拡張機能を表示します。
+**ExtensionZ** は、Collectorでアクティブな拡張機能を表示します。
 
-サンプル URL: [**http://localhost:55679/debug/extensionz**](http://localhost:55679/debug/extensionz)（`localhost` をご自身の環境に合わせて変更してください）。
+サンプルURL: [**http://localhost:55679/debug/extensionz**](http://localhost:55679/debug/extensionz)（`localhost` をご自身の環境に合わせて変更してください）。
 
 ![ExtensionZ](../../images/extensionz.png)
 
@@ -40,7 +40,7 @@ weight: 3
 
 ---
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** storage 拡張機能でデータの耐久性を向上させる{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** storage拡張機能でデータの耐久性を向上させる{{% /badge %}}" %}}
 
 このためには、使用しているディストリビューションに `file_storage` 拡張機能がインストールされていることを確認する必要があります。これは、`otelcol-contrib components` コマンドを実行することで確認でき、以下のような結果が表示されるはずです
 
@@ -230,7 +230,7 @@ extensions:
 
 この拡張機能は、エクスポーターが設定されたエンドポイントにデータを送信できない場合に、エクスポーターがデータをディスクにキューイングする機能を提供します。
 
-拡張機能を設定するには、以下の情報を含めるように設定を更新する必要があります。まず、/tmp/otel-data ディレクトリを作成し、読み書き権限を付与してください
+拡張機能を設定するには、以下の情報を含めるように設定を更新する必要があります。まず、/tmp/otel-dataディレクトリを作成し、読み書き権限を付与してください
 
 ```yaml
 extensions:
@@ -253,7 +253,7 @@ service:
 
 ## なぜデータをディスクにキューイングするのか？
 
-これにより、Collector はネットワークの中断（さらには Collector の再起動）を乗り越えて、データがアップストリームプロバイダーに送信されることを保証できます。
+これにより、Collectorはネットワークの中断（さらにはCollectorの再起動）を乗り越えて、データがアップストリームプロバイダーに送信されることを保証できます。
 
 ## データをディスクにキューイングする際の考慮事項
 
@@ -358,6 +358,6 @@ service:
 
 ---
 
-拡張機能について確認したので、次はワークショップのデータパイプライン部分に進みましょう。パイプラインは、Collector 内でデータが辿る経路を定義し、受信から始まり、さらなる処理や変更を経て、最終的にエクスポーターを通じて Collector を出ていきます。
+拡張機能について確認したので、次はワークショップのデータパイプライン部分に進みましょう。パイプラインは、Collector内でデータが辿る経路を定義し、受信から始まり、さらなる処理や変更を経て、最終的にエクスポーターを通じてCollectorを出ていきます。
 
-OpenTelemetry Collector のデータパイプラインは、**レシーバー**、**プロセッサー**、**エクスポーター**で構成されています。まずはレシーバーから始めます。
+OpenTelemetry Collectorのデータパイプラインは、**レシーバー**、**プロセッサー**、**エクスポーター**で構成されています。まずはレシーバーから始めます。

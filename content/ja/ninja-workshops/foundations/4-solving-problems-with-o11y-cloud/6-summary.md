@@ -5,7 +5,7 @@ weight: 6
 time: 2 minutes
 ---
 
-このワークショップでは、以下の概念についてハンズオン形式で学びました：
+このワークショップでは、以下の概念についてハンズオン形式で学びました
 
 * Helmを使用して **Splunk Distribution of the OpenTelemetry Collector** をデプロイする方法
 * [**OpenTelemetry**](https://opentelemetry.io) でアプリケーションを計装する方法
@@ -20,6 +20,6 @@ time: 2 minutes
 また、他の言語や環境がOpenTelemetryでどのように計装されているかを確認するには、
 [Splunk OpenTelemetry Examples GitHub リポジトリ](https://github.com/signalfx/splunk-opentelemetry-examples)を参照してください。
 
-{{% notice title="Tip for Workshop Facilitator(s)" style="primary"  icon="lightbulb" %}}
+{{% notice title="ワークショップのファシリテーター向けヒント" style="primary"  icon="lightbulb" %}}
 ワークショップが完了したら、以前に `credit.score.category` タグ用に作成したAPM MetricSetを削除することを忘れないでください。
 {{% /notice %}}

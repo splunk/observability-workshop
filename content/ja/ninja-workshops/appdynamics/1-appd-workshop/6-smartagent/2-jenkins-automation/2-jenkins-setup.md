@@ -6,7 +6,7 @@ time: 10 minutes
 
 ## 前提条件
 
-開始する前に、以下を準備してください:
+開始する前に、以下を準備してください
 
 - Jenkinsサーバー（バージョン2.300以降）
 - ターゲットEC2インスタンスと同じAWS VPC内のJenkinsエージェント
@@ -16,14 +16,14 @@ time: 10 minutes
 
 ## 必要な Jenkins プラグイン
 
-**Manage Jenkins → Plugins → Available Plugins** から以下のプラグインをインストールします:
+**Manage Jenkins → Plugins → Available Plugins** から以下のプラグインをインストールします
 
 1. **Pipeline**（コアプラグイン、通常はプリインストール済み）
 2. **SSH Agent Plugin**
 3. **Credentials Plugin**（通常はプリインストール済み）
 4. **Git Plugin**（SCMを使用する場合）
 
-インストール手順:
+インストール手順
 
 1. **Manage Jenkins → Plugins** に移動します
 2. **Available** タブをクリックします
@@ -32,24 +32,24 @@ time: 10 minutes
 
 ## Jenkins Agent の設定
 
-JenkinsエージェントはプライベートIP経由でターゲットEC2インスタンスに到達できる必要があります。主に2つの方法があります:
+JenkinsエージェントはプライベートIP経由でターゲットEC2インスタンスに到達できる必要があります。主に2つの方法があります
 
 ### オプション A: EC2 インスタンスをエージェントとして使用
 
 1. ターゲットホストと **同じ VPC に EC2 インスタンスを起動** します
 
-2. **Java をインストール** します（Jenkinsに必要）:
+2. **Java をインストール** します（Jenkinsに必要）
 
    ```bash
    sudo apt-get update
    sudo apt-get install -y openjdk-11-jdk
    ```
 
-3. **Jenkins にエージェントを追加** します:
+3. **Jenkins にエージェントを追加** します
    - **Manage Jenkins → Nodes → New Node** に移動します
    - 名前: `aws-vpc-agent`（または任意の名前）
    - タイプ: **Permanent Agent**
-   - 設定:
+   - 設定
      - **Remote root directory**: `/home/ubuntu/jenkins`
      - **Labels**: `linux`（パイプラインのエージェントラベルと一致させる必要があります）
      - **Launch method**: Launch agent via SSH
@@ -68,7 +68,7 @@ JenkinsエージェントはプライベートIP経由でターゲットEC2イ�
 このワークショップのすべてのパイプラインは `linux` ラベルを使用します。エージェントにこのラベルが設定されていることを確認してください。
 {{% /notice %}}
 
-ラベルを設定または変更するには:
+ラベルを設定または変更するには
 
 1. **Manage Jenkins → Nodes** に移動します
 2. エージェントをクリックします
@@ -91,14 +91,14 @@ JenkinsエージェントはプライベートIP経由でターゲットEC2イ�
 - **ID**: `ssh-private-key`（正確に一致させる必要があります）
 - **Description**: `SSH key for EC2 target hosts`
 - **Username**: `ubuntu`（または使用するSSHユーザー）
-- **Private Key**: 以下のいずれかを選択:
+- **Private Key**: 以下のいずれかを選択
   - **Enter directly**: PEMファイルの内容を貼り付け
   - **From file**: PEMファイルをアップロード
   - **From Jenkins master**: パスを指定
 
 **フォーマット例**:
 
-```text
+```
 -----BEGIN RSA PRIVATE KEY-----
 MIIEpAIBAAKCAQEA...
 ...
@@ -117,7 +117,7 @@ MIIEpAIBAAKCAQEA...
 
 **例**:
 
-```text
+```
 172.31.1.243
 172.31.1.48
 172.31.1.5
@@ -153,14 +153,14 @@ AppDynamicsのアクセスキーは、Controllerの **Settings → License → A
 
 ## 認証情報のセキュリティベストプラクティス
 
-認証情報管理のベストプラクティスに従ってください:
+認証情報管理のベストプラクティスに従ってください
 
-- Jenkinsの認証情報暗号化を使用する（組み込み機能）
-- Jenkinsのロールベース認可でアクセスを制限する
-- SSH鍵を定期的にローテーションする
-- EC2インスタンスに最小権限のIAMロールを使用する
-- 認証情報アクセスの監査ログを有効にする
-- 認証情報をバージョン管理にコミットしない
+- ✅ Jenkinsの認証情報暗号化を使用する（組み込み機能）
+- ✅ Jenkinsのロールベース認可でアクセスを制限する
+- ✅ SSH鍵を定期的にローテーションする
+- ✅ EC2インスタンスに最小権限のIAMロールを使用する
+- ✅ 認証情報アクセスの監査ログを有効にする
+- ✅ 認証情報をバージョン管理にコミットしない
 
 ## Smart Agent パッケージのセットアップ
 
@@ -169,11 +169,11 @@ Smart AgentのZIPファイルは、Jenkinsからアクセス可能な場所に�
 ### Smart Agent のダウンロード
 
 ```bash
-# AppDynamics からダウンロード
+# Download from AppDynamics
 curl -o appdsmartagent_64_linux.zip \
   "https://download.appdynamics.com/download/prox/download-file/smart-agent/latest/appdsmartagent_64_linux.zip"
 
-# ダウンロードを確認
+# Verify the download
 ls -lh appdsmartagent_64_linux.zip
 ```
 
@@ -181,14 +181,14 @@ ls -lh appdsmartagent_64_linux.zip
 
 パイプラインはSmart Agent ZIPを `/var/jenkins_home/smartagent/appdsmartagent.zip` で参照します。
 
-以下のいずれかの方法で対応できます:
+以下のいずれかの方法で対応できます
 
 1. この場所にZIPファイルを正確に配置する
 2. パイプラインパラメータ `SMARTAGENT_ZIP_PATH` をZIPファイルの場所に変更する
 
 ## 設定の確認
 
-パイプライン作成に進む前に、セットアップを確認します:
+パイプライン作成に進む前に、セットアップを確認します
 
 ### 1. エージェントの状態確認
 
@@ -198,7 +198,7 @@ ls -lh appdsmartagent_64_linux.zip
 
 ### 2. SSH 接続のテスト
 
-SSHが動作することを確認するための簡単なテストパイプラインを作成します:
+SSHが動作することを確認するための簡単なテストパイプラインを作成します
 
 ```groovy
 pipeline {
@@ -207,8 +207,8 @@ pipeline {
         stage('Test SSH') {
             steps {
                 withCredentials([
-                    sshUserPrivateKey(credentialsId: 'ssh-private-key',
-                                     keyFileVariable: 'SSH_KEY',
+                    sshUserPrivateKey(credentialsId: 'ssh-private-key', 
+                                     keyFileVariable: 'SSH_KEY', 
                                      usernameVariable: 'SSH_USER'),
                     string(credentialsId: 'deployment-hosts', variable: 'HOSTS')
                 ]) {
@@ -232,7 +232,7 @@ pipeline {
 ### 3. 認証情報の存在確認
 
 1. **Manage Jenkins → Credentials** に移動します
-2. 以下の3つの認証情報がリストに表示されていることを確認します:
+2. 以下の3つの認証情報がリストに表示されていることを確認します
    - `ssh-private-key`
    - `deployment-hosts`
    - `account-access-key`
@@ -257,11 +257,11 @@ pipeline {
 **解決策**:
 
 ```bash
-# Jenkins エージェントマシンからテスト
+# Test from Jenkins agent machine
 ssh -i /path/to/key ubuntu@172.31.1.243 -o ConnectTimeout=10
 
-# セキュリティグループがエージェントからの SSH を許可していることを確認
-# 秘密鍵がターゲットの公開鍵と一致していることを確認
+# Check security group allows SSH from agent
+# Verify private key matches public key on target
 ```
 
 ### 認証情報が見つからない
@@ -270,7 +270,7 @@ ssh -i /path/to/key ubuntu@172.31.1.243 -o ConnectTimeout=10
 
 **解決策**:
 
-- 認証情報のIDが正確に一致していることを確認します:
+- 認証情報のIDが正確に一致していることを確認します
   - `ssh-private-key`
   - `deployment-hosts`
   - `account-access-key`
@@ -283,9 +283,9 @@ ssh -i /path/to/key ubuntu@172.31.1.243 -o ConnectTimeout=10
 **解決策**:
 
 ```bash
-# ターゲットホストで、ユーザーが sudoers に含まれていることを確認
+# On target host, verify user is in sudoers
 sudo visudo
-# 以下の行を追加:
+# Add line:
 ubuntu ALL=(ALL) NOPASSWD: ALL
 ```
 

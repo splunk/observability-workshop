@@ -4,7 +4,7 @@ linkTitle: 2. Extensions
 weight: 2
 ---
 
-OpenTelemetry Collector がインストールできたので、OpenTelemetry Collector の拡張機能について見ていきましょう。拡張機能はオプションであり、主にテレメトリデータの処理を伴わないタスクに使用されます。拡張機能の例としては、ヘルスモニタリング、サービスディスカバリ、データ転送などがあります。
+OpenTelemetry Collectorがインストールできたので、OpenTelemetry Collectorの拡張機能について見ていきましょう。拡張機能はオプションであり、主にテレメトリデータの処理を伴わないタスクに使用されます。拡張機能の例としては、ヘルスモニタリング、サービスディスカバリ、データ転送などがあります。
 
 {{< mermaid >}}
 %%{
@@ -20,9 +20,9 @@ OpenTelemetry Collector がインストールできたので、OpenTelemetry Col
 flowchart LR;
     style E fill:#e20082,stroke:#333,stroke-width:4px,color:#fff
     subgraph Collector
-    A[OTLP] --> M(Receivers)
-    B[JAEGER] --> M(Receivers)
-    C[Prometheus] --> M(Receivers)
+    A[OTLP]--> M(Receivers)
+    B[JAEGER]--> M(Receivers)
+    C[Prometheus]--> M(Receivers)
     end
     subgraph Processors
     M(Receivers) --> H(Filters, Attributes, etc)

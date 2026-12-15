@@ -5,14 +5,14 @@ weight: 3
 time: 10 minutes
 ---
 
-このセクションでは、OpenShift の Namespace に OpenTelemetry Collector をデプロイします。
-Collector は、クラスター内で動作するインフラストラクチャとアプリケーションからメトリクス、ログ、トレースを収集し、結果のデータを Splunk Observability Cloud に送信します。
+このセクションでは、OpenShiftのNamespaceにOpenTelemetry Collectorをデプロイします。
+Collectorは、クラスター内で動作するインフラストラクチャとアプリケーションからメトリクス、ログ、トレースを収集し、結果のデータをSplunk Observability Cloudに送信します。
 
 ## OpenTelemetry Collector のデプロイ
 
 ### Helm がインストールされていることを確認する
 
-以下のコマンドを実行して、Helm がインストールされていることを確認します。
+以下のコマンドを実行して、Helmがインストールされていることを確認します。
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}
@@ -43,7 +43,7 @@ sudo apt-get install helm
 
 ### Splunk OpenTelemetry Collector Helm Chart の追加
 
-Splunk OpenTelemetry Collector for Kubernetes の Helm chart リポジトリを追加します。
+Splunk OpenTelemetry Collector for KubernetesのHelm chartリポジトリを追加します。
 
 ```bash
 helm repo add splunk-otel-collector-chart https://signalfx.github.io/splunk-otel-collector-chart
@@ -57,16 +57,15 @@ helm repo update
 
 ### 環境変数の設定
 
-Collector がデータを送信する Splunk 環境を設定するための環境変数を設定します。
+Collectorがデータを送信するSplunk環境を設定するための環境変数を設定します。
 
 ``` bash
 export USER_NAME=workshop-participant-$PARTICIPANT_NUMBER
 export CLUSTER_NAME=ai-pod-$USER_NAME
 export ENVIRONMENT_NAME=ai-pod-$USER_NAME
-export SPLUNK_INDEX=splunk4rookies-workshop
 ```
 
-環境名が設定されていることを確認します：
+環境名が設定されていることを確認します
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}
@@ -93,7 +92,7 @@ ai-pod-workshop-participant-1
 cd ~/workshop/cisco-ai-pods
 ```
 
-以下のコマンドを使用して、自分の Namespace に Collector をインストールします。
+以下のコマンドを使用して、自分のNamespaceにCollectorをインストールします。
 
 ```bash
 { [ -z "$CLUSTER_NAME" ] || \
@@ -105,24 +104,22 @@ cd ~/workshop/cisco-ai-pods
   --set="environment=$ENVIRONMENT_NAME" \
   --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
   --set="splunkObservability.realm=$REALM" \
-  --set="splunkPlatform.endpoint=$HEC_URL" \
-  --set="splunkPlatform.token=$HEC_TOKEN" \
-  --set="splunkPlatform.index=$SPLUNK_INDEX" \
   -f ./otel-collector/otel-collector-values.yaml \
   -n $USER_NAME \
   splunk-otel-collector-chart/splunk-otel-collector
 ```
 
-> 注意: `Missing variables` というエラーが表示された場合は、環境変数を再度定義する必要があります。以下のコマンドを実行する前に、参加者番号を追加してください:
+> 注意: `Missing variables` というエラーが表示された場合は、環境変数を再度定義する必要があります。以下のコマンドを実行する前に、参加者番号を追加してください
+>
+>
 > ``` bash
 > export PARTICIPANT_NUMBER=<your participant number>
 > export USER_NAME=workshop-participant-$PARTICIPANT_NUMBER
 > export CLUSTER_NAME=ai-pod-$USER_NAME
 > export ENVIRONMENT_NAME=ai-pod-$USER_NAME
-> export SPLUNK_INDEX=splunk4rookies-workshop
 > ```
 
-以下のコマンドを実行して、Collector の Pod が実行中であることを確認します。
+以下のコマンドを実行して、CollectorのPodが実行中であることを確認します。
 
 ````
 watch -n 1 oc get pods
@@ -136,6 +133,9 @@ splunk-otel-collector-agent-8dndr                             1/1     Running   
 
 ### Splunk Observability Cloud で Collector データを確認する
 
-**Splunk Observability Cloud** で自分のクラスターが表示されることを確認します。**Infrastructure Monitoring** -> **Kubernetes** -> **Kubernetes Clusters** に移動し、`k8s.cluster.name` にクラスター名（例: `ai-pod-workshop-participant-1`）でフィルターを追加します。
+**Splunk Observability Cloud** で自分のクラスターが表示されることを確認します。**Infrastructure** -> **Kubernetes Entities** に移動し、左側のメニューから **Pods** を選択します。
+
+**Cluster Name** フィルターを `ai-pod-workshop-admin` に設定し、次に **Namespace name** フィルターを自分のクラスター名（例: `ai-pod-workshop-participant-1`）に設定します。
+以下のように、2つのCollectorエージェントPodが表示されるはずです。
 
 ![Kubernetes Pods](../../images/KubernetesPods.png)

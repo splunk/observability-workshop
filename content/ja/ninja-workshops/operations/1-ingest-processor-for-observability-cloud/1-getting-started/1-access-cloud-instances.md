@@ -11,7 +11,7 @@ weight: 2
 
 ## 1. Splunk Cloud インスタンス
 
-このワークショップ全体で使用される3つのインスタンスが、すでにプロビジョニングされています：
+このワークショップ全体で使用される3つのインスタンスが、すでにプロビジョニングされています
 
 1. Splunk Enterprise Cloud
 2. Splunk Ingest Processor (SCS Tenant)
