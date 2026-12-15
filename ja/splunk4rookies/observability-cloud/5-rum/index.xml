@@ -12,7 +12,7 @@
 &lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="../images/rum-session.png" alt="RUMセッション" loading="lazy" decoding="async"&gt;
+ &lt;img src="../images/rum-session.webp" alt="RUMセッション" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
  
 &lt;/figure&gt;
@@ -26,7 +26,7 @@
 &lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="../images/rum-waterfall.png" alt="RUMセッション" loading="lazy" decoding="async"&gt;
+ &lt;img src="../images/rum-waterfall.webp" alt="RUMセッション" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
  
 &lt;/figure&gt;

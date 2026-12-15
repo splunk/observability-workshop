@@ -6,11 +6,7 @@
  &lt;span class="heading-text"&gt;1. Kubernetes における Namespaces&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-kubernetes-%e3%81%ab%e3%81%8a%e3%81%91%e3%82%8b-namespaces" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;多くのお客様は、Kubernetesを実行するために何らかのプライベートまたはパブリッククラウドサービスを利用しています。一元管理が容易であるため、少数の大規模なKubernetesクラスターのみを持つことを選択することが多いです。&lt;/p&gt;</description></item><item><title>Kubernetes Navigator のツアー</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/kubernetes-navigator/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/kubernetes-navigator/</guid><description>&lt;h2 id="1-クラスタービューとワークロードビュー"&gt;
- &lt;span class="heading-text"&gt;1. クラスタービューとワークロードビュー&lt;/span&gt;
- &lt;a class="heading-anchor" href="#1-%e3%82%af%e3%83%a9%e3%82%b9%e3%82%bf%e3%83%bc%e3%83%93%e3%83%a5%e3%83%bc%e3%81%a8%e3%83%af%e3%83%bc%e3%82%af%e3%83%ad%e3%83%bc%e3%83%89%e3%83%93%e3%83%a5%e3%83%bc" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
-&lt;/h2&gt;
-&lt;p&gt;Kubernetes Navigatorは、Kubernetesデータを表示するための2つの異なるユースケースを提供します。&lt;/p&gt;</description></item><item><title>Apache OTel Receiver</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</guid><description>&lt;h2 id="1-phpapache-用の-otel-receiver-の確認"&gt;
+&lt;p&gt;多くのお客様は、Kubernetesを実行するために何らかのプライベートまたはパブリッククラウドサービスを利用しています。一元管理が容易であるため、少数の大規模なKubernetesクラスターのみを持つことを選択することが多いです。&lt;/p&gt;</description></item><item><title>Apache OTel Receiver</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/3-apache-otel-receiver/</guid><description>&lt;h2 id="1-phpapache-用の-otel-receiver-の確認"&gt;
  &lt;span class="heading-text"&gt;1. PHP/Apache 用の OTel Receiver の確認&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-phpapache-%e7%94%a8%e3%81%ae-otel-receiver-%e3%81%ae%e7%a2%ba%e8%aa%8d" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;

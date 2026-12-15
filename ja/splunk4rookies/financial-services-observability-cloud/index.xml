@@ -25,7 +25,7 @@
 &lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;</description></item><item><title>Infrastructure Exercise - Part 2</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/30-im-exercise/2-im-exercise/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/30-im-exercise/2-im-exercise/</guid><description>&lt;p&gt;これは Infrastructure Monitoring 演習のパート 2 です。ここまでで単一のクラスターが表示されているはずです。&lt;/p&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="../images/k8s-cluster.png" alt="Alt Cluster" loading="lazy" decoding="async"&gt;
+ &lt;img src="../images/k8s-cluster.webp" alt="Alt Cluster" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
  
 &lt;/figure&gt;
