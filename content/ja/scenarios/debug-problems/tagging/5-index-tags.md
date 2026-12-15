@@ -11,7 +11,7 @@ time: 5 minutes
 
 これを行うには、**Settings** -> **APM & RUM MetricSets** に移動します。**APM** タブが選択されていることを確認してください（**RUM** ではありません）。**Add MetricSet Configuration** ボタンをクリックし、**Add Custom MetricSet** を選択します。
 
-以下の詳細を入力して `credit.score.category` タグをインデックス化しましょう（**注意**: ワークショップの参加者全員が同じ組織を使用しているため、このステップはインストラクターが代わりに実施します）:
+以下の詳細を入力して `credit.score.category` タグをインデックス化しましょう（**注意**: ワークショップの参加者全員が同じ組織を使用しているため、このステップはインストラクターが代わりに実施します）
 
 ![Create Troubleshooting MetricSet](../images/create_troubleshooting_metric_set.png)
 
@@ -29,7 +29,7 @@ time: 5 minutes
 
 なぜ `credit.score.category` タグをインデックス化し、他のタグはインデックス化しなかったのでしょうか？
 
-これを理解するために、タグの主なユースケースを確認しましょう:
+これを理解するために、タグの主なユースケースを確認しましょう
 
 * フィルタリング
 * グルーピング
@@ -62,4 +62,4 @@ time: 5 minutes
 
 このタグをインデックス化するために、**Troubleshooting MetricSet** と呼ばれるものを作成したことにお気づきかもしれません。Troubleshooting MetricSet（TMS）は、**Tag Spotlight** などの機能を使用してこのタグに関する問題をトラブルシューティングできるため、このように名付けられています。
 
-また、今回選択しなかった **Monitoring MetricSet**（MMS）というオプションがあることにもお気づきかもしれません。Monitoring MetricSet はトラブルシューティングを超えて、タグをアラートやダッシュボードに使用できるようにします。この概念については、ワークショップの後半で探っていきます。
+また、今回選択しなかった **Monitoring MetricSet**（MMS）というオプションがあることにもお気づきかもしれません。Monitoring MetricSetはトラブルシューティングを超えて、タグをアラートやダッシュボードに使用できるようにします。この概念については、ワークショップの後半で探っていきます。

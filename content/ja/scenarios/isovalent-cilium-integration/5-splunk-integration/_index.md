@@ -1,5 +1,5 @@
 ---
-title: Splunk Integration
+title: Splunk 統合
 weight: 5
 ---
 
@@ -8,7 +8,7 @@ weight: 5
 Splunk OpenTelemetry Collectorは、Prometheusレシーバーを使用してすべてのIsovalentコンポーネントからメトリクスをスクレイプします。各コンポーネントは異なるポートでメトリクスを公開しており、CiliumとHubbleは同じPodを共有しています（ポートが異なるだけです）。そのため、Podアノテーションに依存するのではなく、各コンポーネントに対して個別のレシーバーを設定します。
 
 | コンポーネント | ポート | 提供する情報 |
-|-----------|------|------------------|
+| ----------- | ------ | ------------------ |
 | Cilium Agent | 9962 | eBPF データパス、ポリシー適用、IPAM、BPF マップ統計 |
 | Cilium Envoy | 9964 | L7 プロキシメトリクス（HTTP、gRPC） |
 | Cilium Operator | 9963 | クラスター全体のアイデンティティとエンドポイント管理 |
@@ -269,13 +269,13 @@ certmanager:
   enabled: true
 ```
 
-**重要:** 以下を置き換えてください:
+**重要:** 以下を置き換えてください
 
 - `<YOUR-SPLUNK-ACCESS-TOKEN>` をSplunk Observability Cloudのアクセストークンに
 - `<YOUR-SPLUNK-REALM>` をレルム（例: us1、us2、eu0）に
 
 {{% notice title="厳格なメトリクス許可リストを使用する理由" style="info" %}}
-Ciliumは、ワークロード、名前空間、プロトコルの詳細に関するすべてのラベルの組み合わせを考慮すると、数千のユニークなメトリクスシリーズを出力する可能性があります。`filter/includemetrics` 許可リストがないと、負荷の高いクラスターでは50,000以上のアクティブシリーズが簡単に生成され、Splunkのインジェストに過負荷をかける可能性があります。上記のリストは、CiliumとHubbleのダッシュボードを動作させるために必要なメトリクスと、Network Explorerに必要なTetragonソケット統計を正確に含むようにキュレートされています。後で新しいダッシュボードを追加する場合は、このリストにメトリクスを追加できます。
+Ciliumは、ワークロード、namespace、プロトコルの詳細に関するすべてのラベルの組み合わせを考慮すると、数千のユニークなメトリクスシリーズを出力する可能性があります。`filter/includemetrics` 許可リストがないと、負荷の高いクラスターでは50,000以上のアクティブシリーズが簡単に生成され、Splunkのインジェストに過負荷をかける可能性があります。上記のリストは、CiliumとHubbleのダッシュボードを動作させるために必要なメトリクスと、Network Explorerに必要なTetragonソケット統計だけを厳選して含めています。後で新しいダッシュボードを追加する場合は、このリストにメトリクスを追加できます。
 {{% /notice %}}
 
 {{% notice title="Tetragonソケット統計で可能になること" style="info" %}}
@@ -284,7 +284,7 @@ Ciliumは、ワークロード、名前空間、プロトコルの詳細に関�
 
 ## ステップ 2: Splunk OpenTelemetry Collector のインストール
 
-コレクターをインストールします:
+コレクターをインストールします
 
 ```bash
 helm upgrade --install splunk-otel-collector \
@@ -293,7 +293,7 @@ helm upgrade --install splunk-otel-collector \
   -f splunk-otel-isovalent.yaml
 ```
 
-ロールアウトが完了するまで待ちます:
+ロールアウトが完了するまで待ちます
 
 ```bash
 kubectl rollout status daemonset/splunk-otel-collector-agent -n otel-splunk --timeout=60s
@@ -301,7 +301,7 @@ kubectl rollout status daemonset/splunk-otel-collector-agent -n otel-splunk --ti
 
 ## ステップ 3: メトリクス収集の確認
 
-コレクターがメトリクスをスクレイプしていることを確認します:
+コレクターがメトリクスをスクレイプしていることを確認します
 
 ```bash
 kubectl logs -n otel-splunk -l app=splunk-otel-collector --tail=100 | grep -i "cilium\|hubble\|tetragon"
@@ -309,6 +309,4 @@ kubectl logs -n otel-splunk -l app=splunk-otel-collector --tail=100 | grep -i "c
 
 各コンポーネントのスクレイプが成功していることを示すログエントリが表示されるはずです。
 
-{{% notice title="次のステップ" style="success" %}}
-メトリクスがSplunk Observability Cloudに送信されています！ダッシュボードを確認するには、検証に進んでください。
-{{% /notice %}}
+{{< checkpoint "メトリクスがSplunk Observability Cloudに送信されています！ダッシュボードを確認するには、検証に進んでください。" >}}

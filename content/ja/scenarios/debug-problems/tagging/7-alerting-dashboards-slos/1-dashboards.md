@@ -7,13 +7,13 @@ time: 5 minutes
 
 ### ダッシュボード
 
-**Metric Finder** に移動し、タグの名前である `credit_score_category` を入力します（Monitoring MetricSet が作成された際に、タグ名のドットがアンダースコアに置換されたことを思い出してください）。このタグをディメンションとして含む複数のメトリクスが表示されます
+**Metric Finder** に移動し、タグの名前である `credit_score_category` を入力します（Monitoring MetricSetが作成された際に、タグ名のドットがアンダースコアに置換されたことを思い出してください）。このタグをディメンションとして含む複数のメトリクスが表示されます
 
 ![Metric Finder](../../images/metric_finder.png)
 
 デフォルトでは、**Splunk Observability Cloud** は受信したトレースデータを使用していくつかのメトリクスを計算します。詳細については [Learn about MetricSets in APM](https://docs.splunk.com/observability/en/apm/span-tags/metricsets.html) を参照してください。
 
-MMS を作成することで、`credit_score_category` がこれらのメトリクスにディメンションとして追加されました。これにより、このディメンションをアラートやダッシュボードに使用できるようになります。
+MMSを作成することで、`credit_score_category` がこれらのメトリクスにディメンションとして追加されました。これにより、このディメンションをアラートやダッシュボードに使用できるようになります。
 
 その方法を確認するために、`service.request.duration.ns.p99` という名前のメトリクスをクリックしてみましょう。次のチャートが表示されます
 

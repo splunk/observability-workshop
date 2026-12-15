@@ -14,22 +14,22 @@ description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、�
 
 このワークショップを完了すると、以下のことができるようになります
 
-- ThousandEyes Enterprise Agent をコンテナ化されたワークロードとして Kubernetes にデプロイする
-- 付属の Spring PetClinic アプリケーションを内部 Kubernetes テストターゲットとしてデプロイする
-- OpenTelemetry を使用して ThousandEyes メトリクスを Splunk Observability Cloud と統合する
-- ThousandEyes と Splunk APM が同じリクエストにリンクできるように分散トレーシングを設定する
-- 内部 Kubernetes サービスおよび外部依存関係に対するシンセティックテストを作成する
-- Splunk Observability Cloud ダッシュボードでテスト結果を監視する
-- ThousandEyes から Splunk APM トレースに移動し、元の ThousandEyes テストに戻る
+- ThousandEyes Enterprise Agentをコンテナ化されたワークロードとしてKubernetesにデプロイする
+- 付属のSpring PetClinicアプリケーションを内部Kubernetesテストターゲットとしてデプロイする
+- OpenTelemetryを使用してThousandEyesメトリクスをSplunk Observability Cloudと統合する
+- ThousandEyesとSplunk APMが同じリクエストにリンクできるように分散トレーシングを設定する
+- 内部Kubernetesサービスおよび外部依存関係に対するシンセティックテストを作成する
+- Splunk Observability Cloudダッシュボードでテスト結果を監視する
+- ThousandEyesからSplunk APMトレースに移動し、元のThousandEyesテストに戻る
 
 ## セクション
 
 ### コアパス
 
-- [概要](/scenarios/thousandeyes-integration/1-overview/) - ThousandEyes のエージェントタイプとアーキテクチャを理解する
-- [デプロイメント](/scenarios/thousandeyes-integration/2-deployment/) - Kubernetes に Enterprise Agent をデプロイする
-- [Splunk 統合](/scenarios/thousandeyes-integration/3-splunk-integration/) - ThousandEyes メトリクスを Splunk Observability Cloud にストリーミングする
-- [分散トレーシング](/scenarios/thousandeyes-integration/4-distributed-tracing/) - ThousandEyes と Splunk APM 間のサポートされた双方向ドリルダウンを有効にする
+- [概要](/scenarios/thousandeyes-integration/1-overview/) - ThousandEyesのエージェントタイプとアーキテクチャを理解する
+- [デプロイメント](/scenarios/thousandeyes-integration/2-deployment/) - KubernetesにEnterprise Agentをデプロイする
+- [Splunk 統合](/scenarios/thousandeyes-integration/3-splunk-integration/) - ThousandEyesメトリクスをSplunk Observability Cloudにストリーミングする
+- [分散トレーシング](/scenarios/thousandeyes-integration/4-distributed-tracing/) - ThousandEyesとSplunk APM間のサポートされた双方向ドリルダウンを有効にする
 
 ### シナリオ拡張
 
@@ -41,23 +41,23 @@ description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、�
 - [トラブルシューティング](/scenarios/thousandeyes-integration/7-troubleshooting/) - よくある問題と解決策
 
 {{% notice title="Tip" style="primary" icon="lightbulb" %}}
-このシナリオは2つの連携した統合と考えてください：OpenTelemetry ストリームが ThousandEyes メトリクスを Splunk に取り込み、分散トレーシングが Splunk APM から ThousandEyes への逆方向のパスを提供します。
+このシナリオは2つの連携した統合と考えてください：OpenTelemetryストリームがThousandEyesメトリクスをSplunkに取り込み、分散トレーシングがSplunk APMからThousandEyesへの逆方向のパスを提供します。
 {{% /notice %}}
 
 ## 前提条件
 
-- Kubernetes クラスター（v1.16+）
-- 選択した namespace にリソースをデプロイするための RBAC 権限（注：このワークショップでは default namespace を使用します）
-- Enterprise Agent トークンへのアクセス権を持つ ThousandEyes アカウント
-- インジェストトークンへのアクセス権と APM ルックアップ用の API トークンを作成する権限を持つ Splunk Observability Cloud アカウント
+- Kubernetesクラスター（v1.16+）
+- 選択したnamespaceにリソースをデプロイするためのRBAC権限（注：このワークショップではdefault namespaceを使用します）
+- Enterprise Agentトークンへのアクセス権を持つThousandEyesアカウント
+- インジェストトークンへのアクセス権とAPMルックアップ用のAPIトークンを作成する権限を持つSplunk Observability Cloudアカウント
 
 ## 統合のメリット
 
-ThousandEyes を Splunk Observability Cloud に接続することで、以下のメリットが得られます
+ThousandEyesをSplunk Observability Cloudに接続することで、以下のメリットが得られます
 
-- 🔗 **統一的な可視性**：シンセティックテスト結果を RUM、APM トレース、インフラストラクチャメトリクスと相関させる
-- 📊 **強化されたダッシュボード**：既存の Splunk オブザーバビリティメトリクスと並べて ThousandEyes データを可視化する
-- 🔄 **双方向ドリルダウン**：ThousandEyes Service Map から Splunk トレースに移動し、Splunk APM からリクエストを生成した ThousandEyes テストに戻る
-- 🚨 **一元化されたアラート**：Splunk 内で ThousandEyes テスト結果に基づいてアラートを設定する
+- 🔗 **統一的な可視性**：シンセティックテスト結果をRUM、APMトレース、インフラストラクチャメトリクスと相関させる
+- 📊 **強化されたダッシュボード**：既存のSplunkオブザーバビリティメトリクスと並べてThousandEyesデータを可視化する
+- 🔄 **双方向ドリルダウン**：ThousandEyes Service MapからSplunkトレースに移動し、Splunk APMからリクエストを生成したThousandEyesテストに戻る
+- 🚨 **一元化されたアラート**：Splunk内でThousandEyesテスト結果に基づいてアラートを設定する
 - 🔍 **根本原因分析**：問題がネットワーク関連（ThousandEyes）かアプリケーション関連（APM）かを迅速に特定する
-- 📈 **包括的な分析**：Splunk の強力な分析エンジンでシンセティックモニタリングのトレンドを分析する
+- 📈 **包括的な分析**：Splunkの強力な分析エンジンでシンセティックモニタリングのトレンドを分析する

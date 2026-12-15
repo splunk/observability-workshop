@@ -6,7 +6,7 @@ time: 20 minutes
 description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、ThousandEyes Cloud に正しく登録されていることを確認します。
 ---
 
-このセクションでは、以下をデプロイします:
+このセクションでは、以下をデプロイします
 
 - ThousandEyes Agent
 - OTel Collector

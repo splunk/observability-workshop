@@ -39,13 +39,13 @@ public ResponseEntity<String> creditCheck(@RequestParam("customernum") String cu
 
 この関数は入力として**顧客番号**を受け取ることがわかります。これはトレースの一部としてキャプチャすると便利です。他に何が役立つでしょうか？
 
-`creditprocessorservice` からこの顧客に対して返される**クレジットスコア**も興味深いかもしれません（ただし、PII データをキャプチャしないように注意する必要があります）。また、**クレジットスコアカテゴリ**や**クレジットチェック結果**もキャプチャすると便利です。
+`creditprocessorservice` からこの顧客に対して返される**クレジットスコア**も興味深いかもしれません（ただし、PIIデータをキャプチャしないように注意する必要があります）。また、**クレジットスコアカテゴリ**や**クレジットチェック結果**もキャプチャすると便利です。
 
 これで、調査に役立つ4つのタグをこのサービスからキャプチャすることを特定しました。では、これらをどのようにキャプチャすればよいでしょうか？
 
 ## タグのキャプチャ
 
-まず、`CreditCheckController.java` ファイルの先頭にある以下の OpenTelemetry インポートのコメントを解除します
+まず、`CreditCheckController.java` ファイルの先頭にある以下のOpenTelemetryインポートのコメントを解除します
 
 ```java
 ...
@@ -117,7 +117,7 @@ public ResponseEntity<String> creditCheck(@RequestParam("customernum")
 
 ## サービスの再デプロイ
 
-これらの変更が完了したら、以下のスクリプトを実行して `creditcheckservice` で使用される Docker イメージを再ビルドし、Kubernetes クラスターに再デプロイします
+これらの変更が完了したら、以下のスクリプトを実行して `creditcheckservice` で使用されるDockerイメージを再ビルドし、Kubernetesクラスターに再デプロイします
 
 ``` bash
 ./5-redeploy-creditcheckservice.sh java
@@ -129,6 +129,6 @@ public ResponseEntity<String> creditCheck(@RequestParam("customernum")
 
 **![Trace with Attributes](../../images/trace_with_attributes_java.png)**
 
-お疲れ様でした。OpenTelemetry のスキルがレベルアップし、タグを使用してトレースにコンテキストを追加できるようになりました。
+お疲れ様でした。OpenTelemetryのスキルがレベルアップし、タグを使用してトレースにコンテキストを追加できるようになりました。
 
 次は、これらのタグを **Splunk Observability Cloud** でどのように活用できるかを見ていきましょう！
