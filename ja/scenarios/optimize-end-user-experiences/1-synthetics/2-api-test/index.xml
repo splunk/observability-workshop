@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>API テスト on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/</link><description>Recent content in API テスト on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/index.xml" rel="self" type="application/rss+xml"/><item><title>グローバル変数</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/1-global-variables/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/1-global-variables/</guid><description>&lt;p&gt;&lt;a href="https://docs.splunk.com/observability/en/synthetics/test-config/global-variables.html" target="_blank" rel="noopener"&gt;Global variables&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+ を使用すると、保存された文字列を複数のテストで使用できるため、1か所で更新するだけで済みます。&lt;/p&gt;
+&lt;p&gt;APIテストの実行に使用するグローバル変数を確認します。歯車アイコンの下にある &lt;strong&gt;Global Variables&lt;/strong&gt; をクリックしてください。&lt;code&gt;env.encoded_auth&lt;/code&gt; という名前のグローバル変数が、Spotify APIトランザクションの構築に使用するものです。&lt;/p&gt;</description></item><item><title>新しい API テストの作成</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/2-create-new-test/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/2-create-new-test/</guid><description>&lt;p&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: #1d5d99"&gt;&lt;span&gt;Add new test&lt;/span&gt;&lt;/button&gt; ボタンをクリックし、ドロップダウンから &lt;strong&gt;API test&lt;/strong&gt; を選択して、新しいAPIテストを作成します。テスト名には、チーム名、イニシャル、Spotify APIを含めます（例: &lt;strong&gt;[Daisy] RWC - Spotify API&lt;/strong&gt;）。&lt;/p&gt;</description></item><item><title>認証リクエスト</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/3-authentication-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/3-authentication-request/</guid><description>&lt;p&gt;&lt;button class="btn-inline" type="button"&gt;&lt;span&gt;&lt;ul&gt;
+&lt;li&gt;Add requests&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/span&gt;&lt;/button&gt; をクリックし、リクエストのステップ名を入力します（例: &lt;strong&gt;Authenticate with Spotify API&lt;/strong&gt;）。&lt;/p&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../../_img/add-request.png" alt="placeholder" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;Requestセクションを展開し、ドロップダウンからリクエストメソッドを &lt;strong&gt;POST&lt;/strong&gt; に変更して、以下のURLを入力します。&lt;/p&gt;</description></item><item><title>検索リクエスト</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/4-search-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/4-search-request/</guid><description>&lt;p&gt;&lt;button class="btn-inline" type="button"&gt;&lt;span&gt;&lt;ul&gt;
+&lt;li&gt;Add Request&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/span&gt;&lt;/button&gt; をクリックして次のステップを追加します。ステップ名を &lt;strong&gt;Search for Tracks named &amp;ldquo;Up around the bend&amp;rdquo;&lt;/strong&gt; にします。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Request&lt;/strong&gt; セクションを展開し、リクエストメソッドを &lt;strong&gt;GET&lt;/strong&gt; に変更して、以下のURLを入力します&lt;/p&gt;</description></item><item><title>結果の確認</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/5-view-results/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/1-synthetics/2-api-test/5-view-results/</guid><description>&lt;p&gt;テストがプロビジョニングされて実行されるまで数分待ちます。テストが正常に実行されたことを確認したら、その実行をクリックして結果を表示します。&lt;/p&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../../_img/api-result.png" alt="API test result" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;</description></item></channel></rss>

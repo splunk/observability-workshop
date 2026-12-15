@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RUMでユーザーセッションをモニタリングする on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/</link><description>Recent content in RUMでユーザーセッションをモニタリングする on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/index.xml" rel="self" type="application/rss+xml"/><item><title>ユーザーセッション</title><link>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/1-rum-sessions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/1-rum-sessions/</guid><description>&lt;p&gt;Splunk RUMにおける &lt;strong&gt;セッション&lt;/strong&gt; とは、アプリ上でのユーザーの連続した活動期間です（最長4時間で、一定時間操作がないか、アプリを閉じると終了します）。RUMセッションは、ファネルや機能の利用状況の時系列などの分析の基になります。&lt;/p&gt;</description></item><item><title>RUM アプリケーション概要</title><link>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/4-rum-app-view/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/4-rum-app-view/</guid><description>&lt;p&gt;セッションページの上部で、ワークショップアプリへのパンくずリンクをクリックします。または、左側の「Digital Experience」メニュー項目にカーソルを合わせ、Real User Monitoringの &lt;code&gt;Overview&lt;/code&gt; をクリックし、そのページでワークショップアプリの名前をクリックします。&lt;/p&gt;</description></item><item><title>Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/5-tag-spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/2-user-journeys/4-rum/5-tag-spotlight/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;遅いPlaceOrderセッションに絞り込む&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;このダッシュボードには、RUMデータに関連付けられたすべてのタグが表示されます。タグは、RUMの計装によって自動的に生成されるキーと値のペアです。タグはデータのフィルタリングや、チャートとテーブルの作成に使用されます。Tag Spotlightビューでは、個々のユーザーセッションまで掘り下げることができます。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/rum-tag-spotlight.png" alt="RUM Tag Spotlight" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/p&gt;</description></item></channel></rss>

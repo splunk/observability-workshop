@@ -2,4 +2,4 @@
  &lt;span class="heading-text"&gt;Collector が動作していることを確認する&lt;/span&gt;
  &lt;a class="heading-anchor" href="#collector-%e3%81%8c%e5%8b%95%e4%bd%9c%e3%81%97%e3%81%a6%e3%81%84%e3%82%8b%e3%81%93%e3%81%a8%e3%82%92%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Collector が動作しているはずです。&lt;code&gt;systemctl&lt;/code&gt; コマンドを使用して root として確認します。ステータス表示を終了するには &lt;code&gt;q&lt;/code&gt; を押してください。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;Collectorが動作しているはずです。&lt;code&gt;systemctl&lt;/code&gt; コマンドを使用してrootとして確認します。ステータス表示を終了するには &lt;code&gt;q&lt;/code&gt; を押してください。&lt;/p&gt;</description></item></channel></rss>

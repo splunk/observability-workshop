@@ -1,1 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>5. Transform Data on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/</link><description>Recent content in 5. Transform Data on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>5. データの変換 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/</link><description>Recent content in 5. データの変換 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/index.xml" rel="self" type="application/rss+xml"/><item><title>5.1 設定</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-1-configuration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-1-configuration/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;transform&lt;/code&gt; プロセッサーを追加する&lt;/strong&gt;: &lt;strong&gt;Gateway terminal&lt;/strong&gt; ウィンドウに切り替え、&lt;code&gt;gateway.yaml&lt;/code&gt; を編集して次の &lt;code&gt;transform&lt;/code&gt; プロセッサーを追加します。&lt;/p&gt;</description></item><item><title>5.2 環境のセットアップ</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-2-setup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-2-setup/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;Gateway を起動する&lt;/strong&gt;: &lt;strong&gt;Gateway terminal&lt;/strong&gt; で次のコマンドを実行します。&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../otelcol --config&lt;span class="o"&gt;=&lt;/span&gt;gateway.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;&lt;strong&gt;Agent を起動する&lt;/strong&gt;: &lt;strong&gt;Agent terminal&lt;/strong&gt; で次のコマンドを実行します。&lt;/p&gt;</description></item><item><title>5.3 Transform Processor のテスト</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-3-test-transform/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/5-transform-data/5-3-test-transform/</guid><description>&lt;p&gt;このテストでは、&lt;strong&gt;Agent&lt;/strong&gt; がエクスポートする前に、ログのリソース属性から &lt;code&gt;com.splunk/source&lt;/code&gt; と &lt;code&gt;os.type&lt;/code&gt; のメタデータが&lt;strong&gt;削除&lt;/strong&gt;されていることを確認します。さらに、次の点も確認します。&lt;/p&gt;</description></item></channel></rss>

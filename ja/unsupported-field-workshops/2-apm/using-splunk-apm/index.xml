@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2. Splunk APM の使用 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/</link><description>Recent content in 2. Splunk APM の使用 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/index.xml" rel="self" type="application/rss+xml"/><item><title>2.1 Service Map</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/service_map/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/service_map/</guid><description>&lt;h2 id="service-map"&gt;
+ &lt;span class="heading-text"&gt;Service Map&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#service-map" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;サービスマップで &lt;strong&gt;paymentservice&lt;/strong&gt; をクリックし、&lt;strong&gt;paymentservice&lt;/strong&gt; の下にある &lt;code&gt;breakdown&lt;/code&gt; ドロップダウンフィルターから &lt;strong&gt;version&lt;/strong&gt; を選択します。これにより、カスタムスパンタグ &lt;strong&gt;version&lt;/strong&gt; でサービスマップがフィルタリングされます。&lt;/p&gt;</description></item><item><title>2.2 Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/tag_spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/tag_spotlight/</guid><description>&lt;h2 id="tag-spotlight"&gt;
+ &lt;span class="heading-text"&gt;Tag Spotlight&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#tag-spotlight" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;画面の右側で &lt;strong&gt;Tag Spotlight&lt;/strong&gt; までスクロールし、ドロップダウンで &lt;strong&gt;Top Across All Indexed Tags&lt;/strong&gt; が選択されていることを確認してから、下のスクリーンショットに示すフルスクリーンボタンをクリックします。&lt;/p&gt;</description></item><item><title>2.3 トレースの例</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/example_trace/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/2-apm/using-splunk-apm/example_trace/</guid><description>&lt;h2 id="トレースの例"&gt;
+ &lt;span class="heading-text"&gt;トレースの例&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%83%88%e3%83%ac%e3%83%bc%e3%82%b9%e3%81%ae%e4%be%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../../images/example-trace.png" alt="Example Trace" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;選択したトレースの例について、トレース全体とそのスパンが表示されます。エラーのあるスパンには、横に赤い感嘆符が表示されます。グレーのボックスに &lt;strong&gt;x6&lt;/strong&gt; のような数字が表示されている場合は、それをクリックすると、まとめて表示されている &lt;code&gt;paymentservice&lt;/code&gt; のスパンが展開されます。&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>1. Collectorを確認する on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/</link><description>Recent content in 1. Collectorを確認する on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/index.xml" rel="self" type="application/rss+xml"/><item><title>1.1 Collectorの起動と確認</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-1-agent/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-1-agent/</guid><description>&lt;p&gt;Collectorはフォアグラウンドで実行され、&lt;code&gt;agent_config.yaml&lt;/code&gt; を使用します。&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Collectorを起動してヘルスを確認する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;section class="step"&gt;
+&lt;div class="step__num"&gt;1&lt;/div&gt;
+&lt;div&gt;
+&lt;header class="step__head"&gt;&lt;p class="step__title"&gt;Collectorを起動する&lt;/p&gt;</description></item><item><title>1.2 ホストメトリクスの検証</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-2-send-metrics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-2-send-metrics/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;ワークショップのメトリクスパイプラインをローカルで検証する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;Collector terminal&lt;/strong&gt; には、起動後に次のようなメトリクスのブロックが表示されます。&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Descriptor:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; Name: system.cpu.time
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NumberDataPoints: ...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;スクロールして見えなくなっている場合は、&lt;strong&gt;Command terminal&lt;/strong&gt; で次のコマンドを実行します。&lt;/p&gt;</description></item><item><title>1.3 Collectorへのトレースの送信</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-3-send-traces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-3-send-traces/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;テストトレースを送信する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Collector terminal&lt;/strong&gt; で、Collectorがまだ実行中であることを確認します。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Command terminal&lt;/strong&gt; で、5つのスパンを送信します。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="tabs" data-tabs&gt;
+&lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-0" tabindex="0" data-tab-label="Load Generatorの起動"&gt;Load Generatorの起動&lt;/button&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-1" class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-1" tabindex="-1" data-tab-label="Collectorのデバッグ出力"&gt;Collectorのデバッグ出力&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-0" data-tab-label="Load Generatorの起動"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../loadgen -count &lt;span class="m"&gt;5&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-1" hidden data-tab-label="Collectorのデバッグ出力"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Traces {&amp;#34;otelcol.component.id&amp;#34;: &amp;#34;debug&amp;#34;, &amp;#34;otelcol.component.kind&amp;#34;: &amp;#34;exporter&amp;#34;, &amp;#34;otelcol.signal&amp;#34;: &amp;#34;traces&amp;#34;, &amp;#34;resource spans&amp;#34;: 1, &amp;#34;spans&amp;#34;: 1}
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ResourceSpans #0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Resource attributes:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; service.name: Str(cinema-service)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; deployment.environment: Str(production)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; host.name: Str(workshop-instance)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; os.type: Str(linux)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; otelcol.service.mode: Str(agent)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ScopeSpans #0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;InstrumentationScope cinema.library 1.0.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;InstrumentationScope attributes:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; fintest.scope.attribute: Str(Starwars, LOTR)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Span #0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Trace ID : 97fb4e5b13400b5689e3306da7cff077
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Parent ID :
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ID : 413358465e5b4f15
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Name : /movie-validator
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Kind : Server
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Status code : Ok
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Status message : Success
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Attributes:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.name: Str(George Lucas)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.phone_number: Str(+1555-867-5309)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.email: Str(george@deathstar.email)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.password: Str(LOTR&amp;gt;StarWars1-2-3)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.visa: Str(4111 1111 1111 1111)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.amex: Str(3782 822463 10005)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.mastercard: Str(5555 5555 5555 4444)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; payment.amount: Double(87.01)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Collector terminal&lt;/strong&gt; に、5つの &lt;code&gt;/movie-validator&lt;/code&gt; スパンが表示されることを確認します。リソース検出（resource detection）によってホスト情報が追加され、&lt;code&gt;resource/add_mode&lt;/code&gt; によって &lt;code&gt;otelcol.service.mode=agent&lt;/code&gt; が追加されます。&lt;/p&gt;</description></item><item><title>1.4 ログの送信</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-4-send-logs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-4-send-logs/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;パイプラインを通してログを送信する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;Command terminal&lt;/strong&gt; で、ログ用のLoad Generatorを起動します。&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../loadgen -logs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;p&gt;このコマンドは、名言（quotes）を &lt;code&gt;quotes.log&lt;/code&gt; に途切れなく書き込みます。&lt;code&gt;file_log/quotes&lt;/code&gt; レシーバーがこのファイルを読み取り、各行をOpenTelemetryのログレコードに変換して、&lt;code&gt;logs/workshop&lt;/code&gt; を通じてCollectorのdebugエクスポーターとfileエクスポーターに送ります。&lt;/p&gt;</description></item><item><title>1.5 Splunk Observability Cloudでの検証</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-5-cloud-validation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-5-cloud-validation/</guid><description>&lt;p&gt;この任意の手順では、セットアップ時に設定したSplunk Observability Cloudの組織に、トレースとメトリクスのエクスポーターが到達できることを確認します。&lt;/p&gt;</description></item><item><title>1.6 Config Builderへの設定のアップロード</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-6-config-builder/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/1-agent/1-6-config-builder/</guid><description>&lt;p&gt;変更を加える前に &lt;code&gt;agent_config.yaml&lt;/code&gt; をアップロードして、そのコンポーネントとパイプラインを確認します。&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Config Builderでagent_config.yamlを開く&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;ブラウザを実行しているコンピューターで、&lt;code&gt;agent_config.yaml&lt;/code&gt; を使えるようにします。&lt;/p&gt;</description></item></channel></rss>

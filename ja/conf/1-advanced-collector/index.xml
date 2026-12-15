@@ -1,3 +1,25 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Advanced OpenTelemetry Collector on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/</link><description>Recent content in Advanced OpenTelemetry Collector on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/index.xml" rel="self" type="application/rss+xml"/><item><title>2.3 障害のシミュレーション</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/2-building-resilience/2-3-failure/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/2-building-resilience/2-3-failure/</guid><description>&lt;p&gt;&lt;strong&gt;Agent&lt;/strong&gt; の回復力を評価するために、一時的な &lt;strong&gt;Gateway&lt;/strong&gt; の停止をシミュレーションし、&lt;strong&gt;Agent&lt;/strong&gt; がどのように対処するかを観察します&lt;/p&gt;
-&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;Exercise&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;&lt;strong&gt;ネットワーク障害のシミュレーション&lt;/strong&gt;: &lt;strong&gt;Gateway terminal&lt;/strong&gt; で &lt;code&gt;Ctrl-C&lt;/code&gt; を使用して &lt;strong&gt;Gateway&lt;/strong&gt; を停止し、Gateway コンソールに停止が表示されるまで待ちます。&lt;strong&gt;Agent&lt;/strong&gt; は引き続き実行されますが、Gateway にデータを送信できなくなります。&lt;strong&gt;Gateway terminal&lt;/strong&gt; の出力は以下のようになります&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Advanced OpenTelemetry Collector on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/</link><description>Recent content in Advanced OpenTelemetry Collector on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/index.xml" rel="self" type="application/rss+xml"/><item><title>前提条件</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/prerequisites/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/prerequisites/</guid><description>&lt;h3 id="前提条件"&gt;
+ &lt;span class="heading-text"&gt;前提条件&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e5%89%8d%e6%8f%90%e6%9d%a1%e4%bb%b6" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;vi&lt;/code&gt;、&lt;code&gt;vim&lt;/code&gt;、&lt;code&gt;nano&lt;/code&gt;、またはお好みのテキストエディタでYAMLファイルを編集できること&lt;/li&gt;
+&lt;li&gt;サポートされている環境
+&lt;ul&gt;
+&lt;li&gt;提供されるSplunk Workshopインスタンス（推奨）。&lt;code&gt;ssh&lt;/code&gt; でアクセスするために、ポート &lt;code&gt;2222&lt;/code&gt; へのアウトバウンドアクセスが必要です。&lt;/li&gt;
+&lt;li&gt;Apple Mac（Apple Silicon）。&lt;code&gt;jq&lt;/code&gt; のインストールが必要です - &lt;a href="https://jqlang.org/download/" target="_blank" rel="noopener"&gt;&lt;strong&gt;https://jqlang.org/download/&lt;/strong&gt;&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;ディレクトリの作成&lt;/strong&gt;: 環境内に新しいディレクトリを作成し、そのディレクトリに移動します。&lt;/p&gt;</description></item></channel></rss>

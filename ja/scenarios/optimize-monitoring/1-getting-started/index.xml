@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>はじめに on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/</link><description>Recent content in はじめに on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/index.xml" rel="self" type="application/rss+xml"/><item><title>ワークショップ環境への接続方法</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/1-access-ec2/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/1-access-ec2/</guid><description>&lt;ol&gt;
+&lt;li&gt;割り当てられたAWS/EC2インスタンスのIPアドレスを確認する方法&lt;/li&gt;
+&lt;li&gt;SSH、Putty&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;、またはWebブラウザでインスタンスに接続する&lt;/li&gt;
+&lt;li&gt;AWS/EC2クラウドインスタンスへの接続を確認する&lt;/li&gt;
+&lt;li&gt;Puttyを使用する（オプション）&lt;/li&gt;
+&lt;li&gt;Multipassを使用する（オプション）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id="1-awsec2-の-ip-アドレス"&gt;
+ &lt;span class="heading-text"&gt;1. AWS/EC2 の IP アドレス&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-awsec2-%e3%81%ae-ip-%e3%82%a2%e3%83%89%e3%83%ac%e3%82%b9" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;ワークショップに備えて、SplunkはAWS/EC2にUbuntu Linuxインスタンスを用意しています。&lt;/p&gt;</description></item><item><title>OpenTelemetry Demo Applciation のデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/2-deploy-application/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-monitoring/1-getting-started/2-deploy-application/</guid><description>&lt;h2 id="はじめに"&gt;
+ &lt;span class="heading-text"&gt;はじめに&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;このワークショップでは、Kubernetes上で動作する &lt;strong&gt;OpenTelemetry Demo Application&lt;/strong&gt; を使用します。このアプリケーションはオンライン小売業者向けのもので、さまざまな言語で書かれた十数を超えるサービスで構成されています。このアプリケーションからはメトリクス、トレース、ログが収集されていますが、このワークショップでは主に、&lt;strong&gt;Splunk Observability Cloud&lt;/strong&gt; を使ってインフラストラクチャをより効率的に監視する方法に焦点を当てます。&lt;/p&gt;</description></item></channel></rss>

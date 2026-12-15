@@ -2,4 +2,36 @@
  &lt;span class="heading-text"&gt;1. namespace の作成&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-namespace-%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;他のワークショップと競合しないように、OpenTelemetry Demo を &lt;code&gt;otel-demo&lt;/code&gt; という別の namespace にデプロイします。namespace を作成するには、以下のコマンドを実行します&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;他のワークショップと競合しないように、OpenTelemetry Demoを &lt;code&gt;otel-demo&lt;/code&gt; という別のnamespaceにデプロイします。namespaceを作成するには、以下のコマンドを実行します&lt;/p&gt;</description></item><item><title>OpenTelemetry Collector のインストール</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/2-otel-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/2-otel-collector/</guid><description>&lt;h2 id="1-はじめに"&gt;
+ &lt;span class="heading-text"&gt;1. はじめに&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-%e3%81%af%e3%81%98%e3%82%81%e3%81%ab" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;div class="callout callout--warning"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/&gt;&lt;line x1="12" y1="9" x2="12" y2="13"/&gt;&lt;line x1="12" y1="17" x2="12.01" y2="17"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;既存のOpenTelemetry Collectorをすべて削除する&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;他のObservabilityワークショップを完了している場合は、続行する前に、Kubernetesで実行中のCollectorを必ず削除してください。以下のコマンドを実行して削除できます。&lt;/p&gt;
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;helm delete splunk-otel-collector&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id="2-環境変数の確認"&gt;
+ &lt;span class="heading-text"&gt;2. 環境変数の確認&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#2-%e7%92%b0%e5%a2%83%e5%a4%89%e6%95%b0%e3%81%ae%e7%a2%ba%e8%aa%8d" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;インスタンスが正しく設定されていることを確かめるため、このワークショップに必要な環境変数が正しく設定されているかを確認します。ターミナルで以下のコマンドを実行します。&lt;/p&gt;</description></item><item><title>ゼロコンフィグ - Frontend サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</guid><description>&lt;h2 id="1-frontend-サービスへのパッチ適用"&gt;
+ &lt;span class="heading-text"&gt;1. Frontend サービスへのパッチ適用&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-frontend-%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e3%81%b8%e3%81%ae%e3%83%91%e3%83%83%e3%83%81%e9%81%a9%e7%94%a8" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;まず、&lt;strong&gt;APM&lt;/strong&gt; で自分の環境が表示されることを確認します。サービスマップに &lt;code&gt;loadgenerator&lt;/code&gt; というサービスが表示されているはずです。&lt;/p&gt;</description></item><item><title>ゼロコンフィグ - Payment サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/4-payment-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/4-payment-service/</guid><description>&lt;h2 id="1-payment-サービスへのパッチ適用"&gt;
+ &lt;span class="heading-text"&gt;1. Payment サービスへのパッチ適用&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-payment-%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e3%81%b8%e3%81%ae%e3%83%91%e3%83%83%e3%83%81%e9%81%a9%e7%94%a8" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;最後に、&lt;code&gt;paymentservice&lt;/code&gt; デプロイメントにアノテーションを追加するパッチを適用し、NodeJS自動インストルメンテーションを注入します。これにより、&lt;strong&gt;APM&lt;/strong&gt; で &lt;code&gt;paymentservice&lt;/code&gt; サービスを確認できるようになります。&lt;/p&gt;</description></item><item><title>コードプロファイリング - Payment サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/5-profiling/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/5-profiling/</guid><description>&lt;h2 id="1-payment-サービスの-alwayson-profiling"&gt;
+ &lt;span class="heading-text"&gt;1. Payment サービスの AlwaysOn Profiling&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-payment-%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e3%81%ae-alwayson-profiling" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;AlwaysOn Profiling&lt;/strong&gt; はSplunk Distribution of OpenTelemetry Collectorの機能で、コードを変更することなく、サービスのCPUとメモリのプロファイリングデータを収集できます。サービスのパフォーマンス問題のトラブルシューティングに役立ちます。AlwaysOn Profilingには次のようなメリットがあります。&lt;/p&gt;</description></item><item><title>ログ - Payment サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/6-logs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/6-logs/</guid><description>&lt;h2 id="1-payment-サービスのログの表示"&gt;
+ &lt;span class="heading-text"&gt;1. Payment サービスのログの表示&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-payment-%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e3%81%ae%e3%83%ad%e3%82%b0%e3%81%ae%e8%a1%a8%e7%a4%ba" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;メインメニューからAPMに戻り、&lt;strong&gt;Services&lt;/strong&gt; の下にある &lt;code&gt;opentelemetry-demo-paymentservice&lt;/code&gt; をクリックします。&lt;code&gt;paymentservice&lt;/code&gt; サービスだけのサービスマップが開きます。&lt;/p&gt;</description></item></channel></rss>

@@ -2,5 +2,5 @@
  &lt;span class="heading-text"&gt;OTLP HTTP Exporter&lt;/span&gt;
  &lt;a class="heading-anchor" href="#otlp-http-exporter" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;HTTP 経由で Splunk Observability Cloud にメトリクスを送信するには、&lt;strong&gt;otlphttp&lt;/strong&gt; エクスポーターを設定する必要があります。&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;/etc/otelcol-contrib/config.yaml&lt;/code&gt; ファイルを編集して、&lt;strong&gt;otlphttp&lt;/strong&gt; エクスポーターを設定しましょう。以下の YAML を &lt;strong&gt;exporters&lt;/strong&gt; セクションの下に挿入してください。インデントは2スペースで揃えます。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;HTTP経由でSplunk Observability Cloudにメトリクスを送信するには、&lt;strong&gt;otlphttp&lt;/strong&gt; エクスポーターを設定する必要があります。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;/etc/otelcol-contrib/config.yaml&lt;/code&gt; ファイルを編集して、&lt;strong&gt;otlphttp&lt;/strong&gt; エクスポーターを設定しましょう。以下のYAMLを &lt;strong&gt;exporters&lt;/strong&gt; セクションの下に挿入してください。インデントは2スペースで揃えます。&lt;/p&gt;</description></item></channel></rss>

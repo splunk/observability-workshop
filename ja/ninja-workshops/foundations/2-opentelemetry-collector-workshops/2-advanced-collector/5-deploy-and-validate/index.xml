@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>5. 設定のデプロイと検証 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/</link><description>Recent content in 5. 設定のデプロイと検証 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/index.xml" rel="self" type="application/rss+xml"/><item><title>5.1 設定のデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-1-deploy-configuration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-1-deploy-configuration/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;完成した設定で起動する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;第2章から第4章までの作業中、1つのConfig Builderプロジェクトを開いたままにしていました。ここでデプロイすると、フィルター、機密データの保護、ログの変換がまとめて適用されます。再起動も1回で済むため、変更前と変更後の検証も追いやすくなります。&lt;/p&gt;</description></item><item><title>5.2 設定の検証</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-2-validate-configuration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-2-validate-configuration/</guid><description>&lt;p&gt;更新したCollectorは &lt;strong&gt;Collector terminal&lt;/strong&gt; で実行したままにします。以下の各コマンドは、すでに &lt;code&gt;[WORKSHOP]/1-agent&lt;/code&gt; にいる &lt;strong&gt;Command terminal&lt;/strong&gt; で実行します。&lt;/p&gt;
+&lt;h2 id="ローカルでの検証1-ヘルスチェックスパンのドロップ"&gt;
+ &lt;span class="heading-text"&gt;ローカルでの検証1: ヘルスチェックスパンのドロップ&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%83%ad%e3%83%bc%e3%82%ab%e3%83%ab%e3%81%a7%e3%81%ae%e6%a4%9c%e8%a8%bc1-%e3%83%98%e3%83%ab%e3%82%b9%e3%83%81%e3%82%a7%e3%83%83%e3%82%af%e3%82%b9%e3%83%91%e3%83%b3%e3%81%ae%e3%83%89%e3%83%ad%e3%83%83%e3%83%97" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;まず、Load Generatorが作成するアプリケーションスパンとヘルスチェックスパンを1つずつ、そのままの形でプレビューします。&lt;/p&gt;</description></item></channel></rss>

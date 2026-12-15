@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ディテクターを利用する on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/detectors/</link><description>Recent content in ディテクターを利用する on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/detectors/index.xml" rel="self" type="application/rss+xml"/><item><title>ミューティングルールを利用する</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/detectors/muting/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/detectors/muting/</guid><description>&lt;ul&gt;
+&lt;li&gt;ミューティングルールの設定方法を学ぶ&lt;/li&gt;
+&lt;li&gt;通知を再開する方法を学ぶ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="1-ミューティングルールの設定"&gt;
+ &lt;span class="heading-text"&gt;1. ミューティングルールの設定&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-%e3%83%9f%e3%83%a5%e3%83%bc%e3%83%86%e3%82%a3%e3%83%b3%e3%82%b0%e3%83%ab%e3%83%bc%e3%83%ab%e3%81%ae%e8%a8%ad%e5%ae%9a" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;特定の通知をミュートしたい場合があります。たとえば、サーバーやサーバー群のメンテナンスのためにダウンタイムを設定したい場合や、新しいコードや設定をテストしている場合などです。このような場合には、Splunk Observability Cloudのミューティングルールを使用できます。それでは作成してみましょう！&lt;/p&gt;</description></item></channel></rss>

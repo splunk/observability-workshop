@@ -2,4 +2,4 @@
  &lt;span class="heading-text"&gt;Splunk Observability Cloud&lt;/span&gt;
  &lt;a class="heading-anchor" href="#splunk-observability-cloud" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;OpenTelemetry Collector からメトリクスを Splunk Observability Cloud に送信する設定が完了したので、Splunk Observability Cloud でデータを確認してみましょう。Splunk Observability Cloud への招待を受け取っていない場合は、インストラクターがログイン資格情報を提供します。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;OpenTelemetry CollectorからメトリクスをSplunk Observability Cloudに送信する設定が完了したので、Splunk Observability Cloudでデータを確認してみましょう。Splunk Observability Cloudへの招待を受け取っていない場合は、インストラクターがログイン資格情報を提供します。&lt;/p&gt;</description></item></channel></rss>

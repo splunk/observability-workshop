@@ -1,5 +1,29 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>標準に基づいたデータ収集 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/</link><description>Recent content in 標準に基づいたデータ収集 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/index.xml" rel="self" type="application/rss+xml"/><item><title>Deploy Collector (Agent)</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/2-deploy-collector-agent/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/2-deploy-collector-agent/</guid><description>&lt;h2 id="collector-agent"&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>標準に基づいたデータ収集 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/</link><description>Recent content in 標準に基づいたデータ収集 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/index.xml" rel="self" type="application/rss+xml"/><item><title>ゲートウェイのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/1-deploy-gateway/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/1-deploy-gateway/</guid><description>&lt;h2 id="ゲートウェイ"&gt;
+ &lt;span class="heading-text"&gt;ゲートウェイ&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%82%b2%e3%83%bc%e3%83%88%e3%82%a6%e3%82%a7%e3%82%a4" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;まず &lt;strong&gt;OTel Gateway&lt;/strong&gt; をデプロイします。ゲートウェイはワークショップのインストラクターがデプロイしますが、2台目のインスタンスで自分でも試せるように、ここで手順を説明します。&lt;/p&gt;</description></item><item><title>Deploy Collector (Agent)</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/2-deploy-collector-agent/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/2-deploy-collector-agent/</guid><description>&lt;h2 id="collector-agent"&gt;
  &lt;span class="heading-text"&gt;Collector (Agent)&lt;/span&gt;
  &lt;a class="heading-anchor" href="#collector-agent" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;ここではコレクターをデプロイします。最初はバックエンドに直接送信する設定にしますが、後で設定を変更してゲートウェイを使用するようにコレクターを再起動します。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;ここではコレクターをデプロイします。最初はバックエンドに直接送信する設定にしますが、後で設定を変更してゲートウェイを使用するようにコレクターを再起動します。&lt;/p&gt;</description></item><item><title>コレクターの再設定</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/3-reconfigure-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/self-service-observability/2-collect-with-standards/3-reconfigure-collector/</guid><description>&lt;h2 id="コレクターの再設定"&gt;
+ &lt;span class="heading-text"&gt;コレクターの再設定&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%82%b3%e3%83%ac%e3%82%af%e3%82%bf%e3%83%bc%e3%81%ae%e5%86%8d%e8%a8%ad%e5%ae%9a" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;コレクターを再設定するには、次の変更を行います。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;agent_config.yaml&lt;/code&gt; で
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;signalfx&lt;/strong&gt; エクスポーターをゲートウェイを使うように調整します&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;otlp&lt;/strong&gt; エクスポーターはすでにあるので、そのままにします&lt;/li&gt;
+&lt;li&gt;パイプラインを &lt;strong&gt;otlp&lt;/strong&gt; を使うように変更します&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;splunk-otel-collector.conf&lt;/code&gt; で
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;SPLUNK_GATEWAY_URL&lt;/code&gt; をインストラクターから提供されたURLに設定します&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;詳細は、こちらの&lt;a href="https://docs.splunk.com/observability/en/gdi/opentelemetry/deployment-modes.html#agent-configuration" target="_blank" rel="noopener"&gt;ドキュメントページ&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+を参照してください。&lt;/p&gt;</description></item></channel></rss>

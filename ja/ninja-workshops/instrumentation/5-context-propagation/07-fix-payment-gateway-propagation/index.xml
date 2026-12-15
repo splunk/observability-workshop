@@ -3,4 +3,34 @@
  &lt;a class="heading-anchor" href="#%e4%bf%9d%e5%ad%98%e5%be%8c%e3%81%ae%e3%83%aa%e3%83%93%e3%83%ab%e3%83%89%e3%81%a8%e5%86%8d%e3%83%87%e3%83%97%e3%83%ad%e3%82%a4" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
 &lt;div class="callout callout--info"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;line x1="12" y1="16" x2="12" y2="12"/&gt;&lt;line x1="12" y1="8" x2="12.01" y2="8"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注意&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;code&gt;server.js&lt;/code&gt; を保存しただけでは、リビルドと再起動を行うまで実行中のPodは更新 &lt;strong&gt;されません&lt;/strong&gt;。&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;プロジェクトルートから実行します&lt;/p&gt;</description></item></channel></rss>
+&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/context-propagation
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash scripts/build-images.sh payment-gateway
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash scripts/import-images-k3d.sh payment-gateway
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl -n cosmic-shop rollout restart deployment/payment-gateway
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl -n cosmic-shop rollout status deployment/payment-gateway --timeout&lt;span class="o"&gt;=&lt;/span&gt;180s&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;h2 id="検証チェックリスト"&gt;
+ &lt;span class="heading-text"&gt;検証チェックリスト&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e6%a4%9c%e8%a8%bc%e3%83%81%e3%82%a7%e3%83%83%e3%82%af%e3%83%aa%e3%82%b9%e3%83%88" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;再デプロイが完了した後、以下のコマンドを実行します。&lt;/p&gt;</description></item><item><title>SplunkでAPMを確認する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/07-fix-payment-gateway-propagation/2-check-splunk-apm/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/07-fix-payment-gateway-propagation/2-check-splunk-apm/</guid><description>&lt;h2 id="splunkで確認する"&gt;
+ &lt;span class="heading-text"&gt;Splunkで確認する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#splunk%e3%81%a7%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;h4 id="1-service-mapで部分的な相関を確認する"&gt;
+ &lt;span class="heading-text"&gt;1. Service Mapで部分的な相関を確認する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-service-map%e3%81%a7%e9%83%a8%e5%88%86%e7%9a%84%e3%81%aa%e7%9b%b8%e9%96%a2%e3%82%92%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;ブラウザでアプリケーション &lt;code&gt;http://localhost:30080&lt;/code&gt; に移動します&lt;/li&gt;
+&lt;li&gt;Command + Shift + Rでブラウザのセッションを再読み込みします&lt;/li&gt;
+&lt;li&gt;新しいリクエストを2〜3件生成します&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;APM → Service Map&lt;/strong&gt; に移動します&lt;/li&gt;
+&lt;li&gt;環境でフィルタリングします: &lt;code&gt;workshop-$INSTANCE&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
+&lt;/span&gt;&lt;p class="callout__title"&gt;注意&lt;/p&gt;</description></item></channel></rss>

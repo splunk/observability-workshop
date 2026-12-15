@@ -1,1 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>6. Routing Data on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/</link><description>Recent content in 6. Routing Data on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>6. データのルーティング on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/</link><description>Recent content in 6. データのルーティング on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/index.xml" rel="self" type="application/rss+xml"/><item><title>6.1 Routing Connector の設定</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-1-connector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-1-connector/</guid><description>&lt;p&gt;この演習では、&lt;code&gt;gateway.yaml&lt;/code&gt; で &lt;strong&gt;Routing Connector&lt;/strong&gt; を設定します。Routing Connectorはメトリクス、トレース、ログを任意の属性に基づいてルーティングできますが、ここでは &lt;code&gt;deployment.environment&lt;/code&gt; 属性に基づくトレースのルーティングだけを扱います（スパン、ログ、メトリクスのどの属性でも使用できます）。&lt;/p&gt;</description></item><item><title>6.2 パイプラインの設定</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-2-pipelines/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-2-pipelines/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;&lt;strong&gt;ルーティングを使用するように元の &lt;code&gt;traces&lt;/code&gt; パイプラインを更新する&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;routing&lt;/code&gt; を有効にするには、元の &lt;code&gt;traces&lt;/code&gt; パイプラインを更新し、エクスポーターとして &lt;code&gt;routing&lt;/code&gt; だけを使用するようにします。これにより、すべてのスパンデータが &lt;strong&gt;Routing Connector&lt;/strong&gt; に送られて評価され、そこから接続先のパイプラインに転送されます。また、&lt;strong&gt;すべての&lt;/strong&gt;プロセッサーを削除して空の配列（&lt;code&gt;[]&lt;/code&gt;）に置き換えます。プロセッサーの処理は &lt;code&gt;traces/route1-regular&lt;/code&gt; パイプラインと &lt;code&gt;traces/route2-security&lt;/code&gt; パイプラインで行うようになり、ルートごとに異なる処理を適用できるためです。&lt;code&gt;traces:&lt;/code&gt; の設定は次のようになります。&lt;/p&gt;</description></item><item><title>6.3 Routing Connector のテスト</title><link>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-3-test-routing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/conf/1-advanced-collector/6-routing-data/6-3-test-routing/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;このセクションでは、&lt;strong&gt;Gateway&lt;/strong&gt; に設定した &lt;code&gt;routing&lt;/code&gt; ルールをテストします。期待される結果は、&lt;code&gt;loadgen&lt;/code&gt; が生成した &lt;code&gt;span&lt;/code&gt; のうち &lt;code&gt;[&amp;quot;deployment.environment&amp;quot;] == &amp;quot;security-applications&amp;quot;&lt;/code&gt; ルールに一致するものが、&lt;code&gt;gateway-traces-route2-security.out&lt;/code&gt; ファイルに送られることです。&lt;/p&gt;</description></item></channel></rss>

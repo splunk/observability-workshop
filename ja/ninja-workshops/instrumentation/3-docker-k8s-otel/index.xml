@@ -2,8 +2,7 @@
  &lt;span class="heading-text"&gt;EC2 インスタンスへ接続&lt;/span&gt;
  &lt;a class="heading-anchor" href="#ec2-%e3%82%a4%e3%83%b3%e3%82%b9%e3%82%bf%e3%83%b3%e3%82%b9%e3%81%b8%e6%8e%a5%e7%b6%9a" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;各参加者のために、AWS/EC2にUbuntu Linuxインスタンスを用意しました。&lt;/p&gt;
-&lt;p&gt;インストラクターから提供されたIPアドレスとパスワードを使用して、以下のいずれかの方法でEC2インスタンスに接続してください&lt;/p&gt;</description></item><item><title>OpenTelemetryコレクターのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/2-deploy-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/2-deploy-collector/</guid><description>&lt;h2 id="opentelemetry-コレクターのアンインストール"&gt;
+&lt;p&gt;各参加者のために、AWS/EC2にUbuntu Linuxインスタンスを用意しました。EC2インスタンスに接続するには、以下の手順を実行します。&lt;/p&gt;</description></item><item><title>OpenTelemetryコレクターのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/2-deploy-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/2-deploy-collector/</guid><description>&lt;h2 id="opentelemetry-コレクターのアンインストール"&gt;
  &lt;span class="heading-text"&gt;OpenTelemetry コレクターのアンインストール&lt;/span&gt;
  &lt;a class="heading-anchor" href="#opentelemetry-%e3%82%b3%e3%83%ac%e3%82%af%e3%82%bf%e3%83%bc%e3%81%ae%e3%82%a2%e3%83%b3%e3%82%a4%e3%83%b3%e3%82%b9%e3%83%88%e3%83%bc%e3%83%ab" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -69,10 +68,10 @@
 &lt;/h2&gt;
 &lt;p&gt;ここまでのワークショップで、次の内容を完了しました。&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Splunk distribution of the OpenTelemetry Collector を Linux ホストにデプロイ&lt;/li&gt;
-&lt;li&gt;トレースとメトリクスを Splunk Observability Cloud に送信するように設定&lt;/li&gt;
-&lt;li&gt;.NET アプリケーションをデプロイし、OpenTelemetry で計装&lt;/li&gt;
-&lt;li&gt;.NET アプリケーションを Docker 化し、トレースが o11y cloud に流れていることを確認&lt;/li&gt;
+&lt;li&gt;Splunk distribution of the OpenTelemetry CollectorをLinuxホストにデプロイ&lt;/li&gt;
+&lt;li&gt;トレースとメトリクスをSplunk Observability Cloudに送信するように設定&lt;/li&gt;
+&lt;li&gt;.NETアプリケーションをデプロイし、OpenTelemetryで計装&lt;/li&gt;
+&lt;li&gt;.NETアプリケーションをDocker化し、トレースがo11y cloudに流れていることを確認&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;上記のステップを&lt;strong&gt;完了していない&lt;/strong&gt;場合は、ワークショップの残りの部分に進む前に、次のコマンドを実行してください。&lt;/p&gt;</description></item><item><title>アプリケーションをK8sにデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/8-deploy-app-k8s/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/8-deploy-app-k8s/</guid><description>&lt;h2 id="dockerfile-の更新"&gt;
  &lt;span class="heading-text"&gt;Dockerfile の更新&lt;/span&gt;
@@ -80,9 +79,9 @@
 &lt;/h2&gt;
 &lt;p&gt;Kubernetesでは、環境変数は通常、Dockerイメージに組み込むのではなく &lt;code&gt;.yaml&lt;/code&gt; マニフェストファイルで管理されます。そこで、Dockerfileから以下の2つの環境変数を削除しましょう&lt;/p&gt;</description></item><item><title>OpenTelemetryコレクター設定のカスタマイズ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/9-customize-collector-config/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/9-customize-collector-config/</guid><description>&lt;p&gt;デフォルト設定を使用してK8sクラスターにSplunk Distribution of OpenTelemetryコレクターを
 デプロイしました。このセクションでは、コレクター設定をカスタマイズする方法をいくつかの例で
-説明します。&lt;/p&gt;</description></item><item><title>OpenTelemetry Collectorの問題をトラブルシュート</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;前のセクションでは、コレクター設定にdebug exporterを追加し、
-traceとlogのパイプラインの一部として設定しました。期待通り、debug出力が
-agent collectorのlogに書き込まれていることが確認できます。&lt;/p&gt;</description></item><item><title>Summary</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</guid><description>&lt;p&gt;このワークショップでは、以下の概念についてハンズオンで体験しました&lt;/p&gt;
+説明します。&lt;/p&gt;</description></item><item><title>OpenTelemetry Collectorの問題をトラブルシュート</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;前のセクションでは、コレクター設定にdebugエクスポーターを追加し、
+トレースとログのパイプラインの一部として設定しました。期待通り、debug出力が
+エージェントコレクターのログに書き込まれていることが確認できます。&lt;/p&gt;</description></item><item><title>まとめ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/11-summary/</guid><description>&lt;p&gt;このワークショップでは、以下の概念についてハンズオンで体験しました&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Linuxホストに&lt;strong&gt;Splunk Distribution of the OpenTelemetry Collector&lt;/strong&gt;をデプロイする方法。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Splunk Distribution of OpenTelemetry .NET&lt;/strong&gt;で.NETアプリケーションを計装する方法。&lt;/li&gt;

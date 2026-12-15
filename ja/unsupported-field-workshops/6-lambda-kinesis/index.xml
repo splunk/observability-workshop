@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lambda と Kinesis での分散トレースの構築 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/</link><description>Recent content in Lambda と Kinesis での分散トレースの構築 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/index.xml" rel="self" type="application/rss+xml"/><item><title>Auto-Instrumentation</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/2-auto-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/2-auto-instrumentation/</guid><description>&lt;h2 id="auto-instrumentation"&gt;
- &lt;span class="heading-text"&gt;Auto-Instrumentation&lt;/span&gt;
- &lt;a class="heading-anchor" href="#auto-instrumentation" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lambda と Kinesis での分散トレースの構築 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/</link><description>Recent content in Lambda と Kinesis での分散トレースの構築 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/index.xml" rel="self" type="application/rss+xml"/><item><title>セットアップ</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/1-setup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/1-setup/</guid><description>&lt;p&gt;このラボを終えるころには、トレーシングのスーパーヒーローになっているはずです！&lt;/p&gt;
+&lt;p&gt;このラボでは、AWS Lambda上で動作し、AWS Kinesisを介してメッセージを送受信する小規模なサーバーレスアプリケーションで、分散トレースがどのように構築されるかを学びます。&lt;/p&gt;</description></item><item><title>自動計装</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/2-auto-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/2-auto-instrumentation/</guid><description>&lt;h2 id="自動計装"&gt;
+ &lt;span class="heading-text"&gt;自動計装&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e8%87%aa%e5%8b%95%e8%a8%88%e8%a3%85" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;自動計装コードが含まれる auto ディレクトリに移動します。&lt;/p&gt;
+&lt;p&gt;自動計装コードが含まれるautoディレクトリに移動します。&lt;/p&gt;
 &lt;div class="tabs" data-tabs&gt;
 &lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-0" tabindex="0" data-tab-label="Command"&gt;Command&lt;/button&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-1" class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-1" tabindex="-1" data-tab-label="Command"&gt;Command&lt;/button&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-2" class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-2" tabindex="-1" data-tab-label="Command"&gt;Command&lt;/button&gt;
 &lt;/div&gt;
@@ -30,4 +31,116 @@
 
 &lt;/div&gt;
 
-&lt;p&gt;このディレクトリ内のファイルの内容を確認します。serverless.yml テンプレートを見てみましょう。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;このディレクトリ内のファイルの内容を確認します。serverless.ymlテンプレートを見てみましょう。&lt;/p&gt;</description></item><item><title>Splunk APM での Lambda</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/3-lambdas-in-splunk/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/3-lambdas-in-splunk/</guid><description>&lt;h2 id="splunk-apm-での-lambda"&gt;
+ &lt;span class="heading-text"&gt;Splunk APM での Lambda&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#splunk-apm-%e3%81%a7%e3%81%ae-lambda" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;それでは、LambdaのトラフィックがSplunk APMでどのように取り込まれているかを確認しましょう。&lt;/p&gt;
+&lt;h2 id="splunk-observability-cloud-に移動する"&gt;
+ &lt;span class="heading-text"&gt;Splunk Observability Cloud に移動する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#splunk-observability-cloud-%e3%81%ab%e7%a7%bb%e5%8b%95%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;メインメニューからAPMを選択し、自分のAPM Environmentを選択します。APM Environmentは &lt;code&gt;$INSTANCE-apm-lambda&lt;/code&gt; の形式になっているはずです。hostnameの値は、ラボホストの4文字の名前です（コマンドプロンプトを見るか、&lt;code&gt;echo $INSTANCE&lt;/code&gt; を実行して確認できます）。&lt;/p&gt;</description></item><item><title>手動計装</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/4-manual-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/4-manual-instrumentation/</guid><description>&lt;h2 id="手動計装"&gt;
+ &lt;span class="heading-text"&gt;手動計装&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e6%89%8b%e5%8b%95%e8%a8%88%e8%a3%85" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;手動計装したコードが含まれるmanualディレクトリに移動します。&lt;/p&gt;
+&lt;div class="tabs" data-tabs&gt;
+&lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-panel-0" tabindex="0" data-tab-label="Command"&gt;Command&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-tab-0" data-tab-label="Command"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/o11y-lambda-lab/manual&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;このディレクトリ内のファイルの内容を確認します。serverless.ymlテンプレートを見てみましょう。&lt;/p&gt;</description></item><item><title>Lambda の再デプロイ</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/5-redeploy-lambdas/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/5-redeploy-lambdas/</guid><description>&lt;h2 id="lambda-の再デプロイ"&gt;
+ &lt;span class="heading-text"&gt;Lambda の再デプロイ&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#lambda-%e3%81%ae%e5%86%8d%e3%83%87%e3%83%97%e3%83%ad%e3%82%a4" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;manualディレクトリにいる状態のまま、以下のコマンドを実行してLambda関数を再デプロイします。&lt;/p&gt;
+&lt;div class="tabs" data-tabs&gt;
+&lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-0" tabindex="0" data-tab-label="Deploy Producer Code"&gt;Deploy Producer Code&lt;/button&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-1" class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-1" tabindex="-1" data-tab-label="Expected Output"&gt;Expected Output&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-0" data-tab-label="Deploy Producer Code"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls deploy -f producer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-1" hidden data-tab-label="Expected Output"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Deploying function producer to stage dev (us-east-1)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ Function code deployed (6s)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Configuration did not change. Configuration update skipped. (6s)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class="tabs" data-tabs&gt;
+&lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-0" tabindex="0" data-tab-label="Deploy Consumer Code"&gt;Deploy Consumer Code&lt;/button&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-1" class="tabs__btn" role="tab" aria-selected="false" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-1" tabindex="-1" data-tab-label="Expected Output"&gt;Expected Output&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-0" data-tab-label="Deploy Consumer Code"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls deploy -f consumer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-1" hidden data-tab-label="Expected Output"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Deploying function consumer to stage dev (us-east-1)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ Function code deployed (6s)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Configuration did not change. Configuration update skipped. (6s)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;今回のデプロイでは、関数内のコードの変更だけが更新されることに注意してください。設定は変わりません。&lt;/p&gt;</description></item><item><title>Splunk APM で更新後の Lambda を確認する</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/6-updated-in-splunk/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/6-updated-in-splunk/</guid><description>&lt;p&gt;&lt;a href="https://app.us1.signalfx.com/#/apm" target="_blank" rel="noopener"&gt;Splunk Observabilty Cloud&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
+ のAPMに戻ります。&lt;/p&gt;
+&lt;p&gt;Service Dependency mapに戻ります。&lt;/p&gt;
+&lt;div class="callout callout--tip"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
+&lt;/span&gt;&lt;p class="callout__title"&gt;ワークショップの質問&lt;/p&gt;&lt;div class="callout__body"&gt;違いに気づきましたか？&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/6-updated-1-map.png" alt="6-updated-1-map" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;consumer-lambda&lt;/code&gt; が &lt;code&gt;producer-lambda&lt;/code&gt; とはっきりつながっていることがわかるはずです。&lt;/p&gt;</description></item><item><title>まとめ</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/7-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/6-lambda-kinesis/7-summary/</guid><description>&lt;h2 id="終了する前に"&gt;
+ &lt;span class="heading-text"&gt;終了する前に&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e7%b5%82%e4%ba%86%e3%81%99%e3%82%8b%e5%89%8d%e3%81%ab" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;以下のコマンドを使用して、ラボのリソースをクリーンアップしてください。&lt;/p&gt;
+&lt;div class="tabs" data-tabs&gt;
+&lt;div class="tabs__list" role="tablist"&gt;&lt;button id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-tab-0" class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-panel-0" tabindex="0" data-tab-label="Remove Functions"&gt;Remove Functions&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-tab-0" data-tab-label="Remove Functions"&gt;&lt;div class="code-block"&gt;
+ &lt;div class="code-block__header"&gt;
+ &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls remove&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;h2 id="結論"&gt;
+ &lt;span class="heading-text"&gt;結論&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e7%b5%90%e8%ab%96" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;ラボの完了、おめでとうございます。自動計装を手動の手順で補完し、Kinesisストリームに格納するRecordを介して &lt;code&gt;Producer&lt;/code&gt; 関数のコンテキストを &lt;code&gt;Consumer&lt;/code&gt; 関数に強制的に送信する方法を確認しました。これにより、期待どおりの分散トレースを構築できました。&lt;/p&gt;</description></item></channel></rss>

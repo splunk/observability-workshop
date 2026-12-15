@@ -21,7 +21,7 @@
 &lt;/ul&gt;
 &lt;p&gt;&lt;figure class="figure"&gt;
  &lt;div class="figure__inner"&gt;
- &lt;img src="images/chatbot-empty.webp" alt="Astronomy Shop agent chatbot before you send a question" loading="lazy" decoding="async"&gt;
+ &lt;img src="../images/chatbot-empty.webp" alt="Astronomy Shop agent chatbot before you send a question" loading="lazy" decoding="async"&gt;
  &lt;/div&gt;
 &lt;/figure&gt;
 &lt;/p&gt;</description></item><item><title>2. Find the conversation</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/2-find-the-conversation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/2-find-the-conversation/</guid><description>&lt;p&gt;Agent Observability groups chats by &lt;strong&gt;project&lt;/strong&gt; and &lt;strong&gt;agent stream&lt;/strong&gt;. In this workshop:&lt;/p&gt;
@@ -41,12 +41,8 @@
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
 &lt;ol&gt;
-&lt;li&gt;In Splunk Observability Cloud, open the left-hand menu → &lt;strong&gt;Agent Observability&lt;/strong&gt; → &lt;strong&gt;All projects&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Select the project that matches &lt;strong&gt;your workshop instance&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Select the agent stream &lt;strong&gt;Astronomy-Shop&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;You should see a list of recent conversations (yours plus loadgen). Open one whose prompt is &lt;strong&gt;Recommend a telescope for an 11-year-old.&lt;/strong&gt; You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;No traces yet?&lt;/p&gt;</description></item><item><title>3. APM vs Agent Observability</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</guid><description>&lt;p&gt;The assistant used &lt;strong&gt;chatbot&lt;/strong&gt;, &lt;strong&gt;agent&lt;/strong&gt;, and &lt;strong&gt;mcp&lt;/strong&gt;. Those services can look healthy on the map while a single chat is still a bad recommendation. Same platform, different question.&lt;/p&gt;
+&lt;li&gt;
+&lt;p&gt;In Splunk Observability Cloud, open the left-hand menu → &lt;strong&gt;Agent Observability&lt;/strong&gt; → &lt;strong&gt;All projects&lt;/strong&gt;.&lt;/p&gt;</description></item><item><title>3. APM vs Agent Observability</title><link>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/splunk4rookies/observability-cloud-2027/modules/2-ai/3-apm-vs-agent-observability/</guid><description>&lt;p&gt;The assistant used &lt;strong&gt;chatbot&lt;/strong&gt;, &lt;strong&gt;agent&lt;/strong&gt;, and &lt;strong&gt;mcp&lt;/strong&gt;. Those services can look healthy on the map while a single chat is still a bad recommendation. Same platform, different question.&lt;/p&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;

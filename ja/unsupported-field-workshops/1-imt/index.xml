@@ -1,1 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Splunk IM on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/</link><description>Recent content in Splunk IM on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Splunk IM on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/</link><description>Recent content in Splunk IM on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/index.xml" rel="self" type="application/rss+xml"/><item><title>ワークショップ環境への接続方法</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/initial-setup/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/initial-setup/</guid><description>&lt;ol&gt;
+&lt;li&gt;自分に割り当てられたAWS/EC2インスタンスのIPアドレスを確認する方法を説明します。&lt;/li&gt;
+&lt;li&gt;SSH、Putty&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;、またはWebブラウザを使用してインスタンスに接続します。&lt;/li&gt;
+&lt;li&gt;AWS/EC2クラウドインスタンスへの接続を確認します。&lt;/li&gt;
+&lt;li&gt;Puttyを使用する（オプション）&lt;/li&gt;
+&lt;li&gt;Multipassを使用する（オプション）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr&gt;
+&lt;h2 id="1-awsec2-の-ip-アドレス"&gt;
+ &lt;span class="heading-text"&gt;1. AWS/EC2 の IP アドレス&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-awsec2-%e3%81%ae-ip-%e3%82%a2%e3%83%89%e3%83%ac%e3%82%b9" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;ワークショップの準備として、SplunkはAWS/EC2上にUbuntu Linuxインスタンスを用意しています。&lt;/p&gt;</description></item></channel></rss>

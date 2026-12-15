@@ -1,1 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kubernetes への OpenTelemetry Collector のデプロイ on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/</link><description>Recent content in Kubernetes への OpenTelemetry Collector のデプロイ on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kubernetes への OpenTelemetry Collector のデプロイ on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/</link><description>Recent content in Kubernetes への OpenTelemetry Collector のデプロイ on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/index.xml" rel="self" type="application/rss+xml"/><item><title>K3s への NGINX のデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/nginx/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/1-imt/gdi/nginx/</guid><description>&lt;ul&gt;
+&lt;li&gt;NGINX ReplicaSetをK3sクラスターにデプロイし、NGINXのデプロイメントが検出されることを確認します。&lt;/li&gt;
+&lt;li&gt;負荷テストを実行してメトリクスを生成し、そのメトリクスがSplunk Observability Cloudに送信されていることを確認します！&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="1-nginx-の起動"&gt;
+ &lt;span class="heading-text"&gt;1. NGINX の起動&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#1-nginx-%e3%81%ae%e8%b5%b7%e5%8b%95" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Splunk UIで &lt;strong&gt;WORKLOADS&lt;/strong&gt; タブを選択し、実行中のPodの数を確認します。クラスター上のワークロードの概要が表示されます。&lt;/p&gt;</description></item></channel></rss>

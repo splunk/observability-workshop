@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>E2E相関 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/</link><description>Recent content in E2E相関 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/index.xml" rel="self" type="application/rss+xml"/><item><title>SplunkでRUMを確認する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/1-check-splunk-rum/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/1-check-splunk-rum/</guid><description>&lt;p&gt;このステップでは、WebアプリケーションからフルフィルメントサービスまでのE2E相関がどのように見えるかを確認します。&lt;/p&gt;
+&lt;h2 id="webアプリケーションからリクエストを生成する"&gt;
+ &lt;span class="heading-text"&gt;Webアプリケーションからリクエストを生成する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#web%e3%82%a2%e3%83%97%e3%83%aa%e3%82%b1%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3%e3%81%8b%e3%82%89%e3%83%aa%e3%82%af%e3%82%a8%e3%82%b9%e3%83%88%e3%82%92%e7%94%9f%e6%88%90%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;h3 id="新しいwebリクエストを送信する"&gt;
+ &lt;span class="heading-text"&gt;新しいWebリクエストを送信する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e6%96%b0%e3%81%97%e3%81%84web%e3%83%aa%e3%82%af%e3%82%a8%e3%82%b9%e3%83%88%e3%82%92%e9%80%81%e4%bf%a1%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;ブラウザでアプリケーション &lt;code&gt;http://localhost:30080&lt;/code&gt; に移動します&lt;/li&gt;
+&lt;li&gt;Command + Shift + Rでブラウザのセッションを再読み込みします&lt;/li&gt;
+&lt;li&gt;Buy now → Confirm &amp;amp; place orderをクリックします&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/rum-ui.png" alt="rum-ui" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;</description></item><item><title>SplunkでAPMを確認する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/2-check-splunk-apm/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/5-context-propagation/09-e2e-correlation/2-check-splunk-apm/</guid><description>&lt;p&gt;このステップでは、Splunk Observability CloudでAPMのエンドツーエンドの相関全体がどのように見えるかを確認します。&lt;/p&gt;
+&lt;h2 id="splunk-apmで確認する"&gt;
+ &lt;span class="heading-text"&gt;Splunk APMで確認する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#splunk-apm%e3%81%a7%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;h3 id="トレースを確認する"&gt;
+ &lt;span class="heading-text"&gt;トレースを確認する&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#%e3%83%88%e3%83%ac%e3%83%bc%e3%82%b9%e3%82%92%e7%a2%ba%e8%aa%8d%e3%81%99%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;RUMセッションから、RUMにリンクされたトレースを開きます
+または（&lt;code&gt;traceparent&lt;/code&gt; ヘッダー、またはUIで完了した購入リクエストのトレースIDを貼り付けます）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;前のステップのRUMセッションに移動するRUM相関のハイパーリンクが表示されます。&lt;/p&gt;</description></item></channel></rss>
