@@ -1,6 +1,6 @@
 ---
 title: エージェントの動作をトレースして調査する
-linkTitle: 5. Trace and Investigate
+linkTitle: 5. トレースと調査
 weight: 5
 time: 10 minutes
 ---
@@ -13,7 +13,7 @@ Careful Health Providerの **AIエンジニア** として、アシスタント�
 
 {{% /notice %}}
 
-> [!splunk] **即座に可視化。** Splunk Agent Observabilityは、複雑でマルチステップのエージェントワークフロー全体のエラーの根本原因を表示します。ログをつなぎ合わせる代わりに、リクエスト全体を展開・検査可能なSpanのツリーとして確認できます。
+> [!splunk] **即座に可視化。** Splunk Agent Observabilityは、複雑でマルチステップのエージェントワークフロー全体のエラーの根本原因を表示します。ログをつなぎ合わせる代わりに、リクエスト全体を展開・検査可能なスパンのツリーとして確認できます。
 
 ここで調査するトレースは、`~/workshop/healthcare-assistant/2-app-with-instrumentation` の計装済みアプリから取得されたものです（前の章で生成したトラフィック）。
 

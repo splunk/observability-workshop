@@ -53,9 +53,6 @@ def should_continue(state: PlannerState) -> str:
 
 ワークフローが実質的にリニアであるなら、なぜグラフは `add_conditional_edges` と `should_continue()` ルーターを使用しているのでしょうか？
 
-<details>
-  <summary><b>ここをクリックして回答を表示</b></summary>
-
+{{< details summary="ここをクリックして回答を表示" >}}
 ワークフローを**柔軟で拡張可能**にするためです。現在のフローはリニアですが、ルーティング関数によりグラフはステートに基づいて次のノードを動的に決定できます。これにより、グラフを再設計することなく、分岐、リトライ、異なる実行パスを後から簡単に追加できます。
-
-</details>
+{{< /details >}}

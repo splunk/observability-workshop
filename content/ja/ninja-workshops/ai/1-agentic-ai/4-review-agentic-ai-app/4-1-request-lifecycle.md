@@ -42,22 +42,19 @@ def plan():
 
 この流れを分かりやすく説明すると、次のようになります
 
-1. Flask がリクエストを受信します
+1. Flaskがリクエストを受信します
 2. `plan_travel_internal()` がワークフローの状態を構築します
-3. LangGraph がノードを実行します
+3. LangGraphがノードを実行します
 4. 各ノードが状態を更新します
-5. 最終的な旅程が JSON として返されます
+5. 最終的な旅程がJSONとして返されます
 
-### 知識チェック
+### 理解度チェック
 
-この API フローにおいて、LangGraph のワークフローは実際にどこで実行が開始されますか？
+このAPIフローにおいて、LangGraphのワークフローは実際にどこで実行が開始されますか？
 
-<details>
-  <summary><b>ここをクリックして回答を表示</b></summary>
-
-`plan_travel_internal()` の内部で開始されます。Flask のルートはリクエストの受信と
+{{< details summary="ここをクリックして回答を表示" >}}
+`plan_travel_internal()` の内部で開始されます。Flaskのルートはリクエストの受信と
 パラメータの抽出のみを行います。`plan_travel_internal()` がワークフローの状態を初期化し、
-LangGraph のグラフを呼び出します。その後、ノード（coordinator、specialist、synthesizer）が
+LangGraphのグラフを呼び出します。その後、ノード（coordinator、specialist、synthesizer）が
 状態を更新しながら実行され、最終的な旅程が生成されます。
-
-</details>
+{{< /details >}}

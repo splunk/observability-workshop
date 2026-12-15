@@ -21,7 +21,7 @@ kubectl apply -f k8s.yaml
 アプリケーションのPodが実行中であることを確認します。
 
 {{< tabs id="healthcare-app-monitor" >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ```bash
 kubectl get pods -l app=healthcare-assistant
@@ -38,11 +38,15 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 {{% /tab %}}
 {{< /tabs >}}
 
-EC2インスタンスのIPアドレスとポート81を使用して、ブラウザでヘルスケアアシスタントアプリを開きます。
+{{< /step >}}
 
-```text
-  External URL: http://98.86.181.9:81
-```
+{{< step title="アプリケーションへのアクセス" >}}
+
+アプリケーションにアクセスするには、Splunk Showイベントの **Connection Information** セクションにある **Shop URL** リンクをクリックします。
+
+![Connection Information](../../images/connectioninformation.webp)
+
+アプリケーションは次のように表示されます。
 
 ![Healthcare assistant home screen](../../images/healthcare-assistant-ui.webp?width=750px)
 
