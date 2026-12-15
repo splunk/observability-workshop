@@ -11,7 +11,7 @@ description:
 
 注文確認エラーメッセージが表示されたユーザーセッションで、リプレイの右上にある {{% button %}}Troubleshoot in RUM{{% /button %}} をクリックします。RUMユーザーセッション詳細の長い **PlaceOrder** カスタムイベントに移動します。
 
-![PlaceOrderとAPMリンクを含むRUMセッションウォーターフォール](../images/rum-waterfall-place-order.png)
+![RUM session waterfall with PlaceOrder and APM link](../images/rum-waterfall-place-order.png)
 
 {{< tabs >}}
 {{% tab title="質問" %}}
@@ -28,13 +28,13 @@ description:
 {{% /tab %}}
 {{< /tabs >}}
 
-ウォークスルー:
+ウォークスルー
 
 1. 長いPOSTリクエストの `APM` リンクにカーソルを合わせます。しばらくすると、関連するバックエンドサービスとエラー状態のサービスがポップアップで表示されます。
 1. *（オプション）* `Business Operation` リンクを新しいタブで開き、 **APM Service Map** を表示して、checkoutがダウンストリームサービス（例: **payment** サービス）にどのように接続されているかを確認します。
 1. *（オプション）* **Trace ID** リンクを新しいタブで開き、この特定のTrace、そのSpan、タグの詳細、および関連ログを確認します。
 
-![RUM内のAPMからの関連コンテンツ](../images/apm-hover.png)
+![Related content from APM within RUM](../images/apm-hover.png)
 
 {{% notice title="RUM + APM" style="primary" icon="lightbulb" %}}ブラウザからバックエンドサービスまでのトレーシングにより、誤ったサービスを追いかける時間を削減し、MTTxを短縮できます。{{% /notice %}}
 
