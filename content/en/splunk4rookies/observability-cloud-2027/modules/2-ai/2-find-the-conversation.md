@@ -25,7 +25,7 @@ Wait a minute and refresh. Loadgen asks the chatbot on a cycle; your own `/chatb
 
 5. You land on the **Messages** page. It is one chat, split into three columns:
 
-   * **Left** — the steps, in order: **session**, pane containing the **astronomy_shop_agent_workflow** that consist of a  **POST**, a few tool-list calls, then **ChatLLM.chat** (the model), then **execute_tool get_telescope…**
+   * **Left** — the steps, in order: **session**, pane containing the activities  in the  **astronomy_shop_agent_workflow** 
    * **Middle** —  The **System, Input, Tools** and **Output Segment** showing data from the slelcted **Chat.LLM.chat** activities
    * **Right** — extra numbers: **Context Adherence**, cost, latency, token counts. You can ignore those for now.
 
