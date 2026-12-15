@@ -13,20 +13,23 @@ Your instructor will confirm the project name if the left nav is busy.
 {{% exercise title="Open the 11-year-old conversation" %}}
 
 1. In Splunk Observability Cloud, open the left-hand menu → **Agent Observability** → **All projects**.
-2. Select the project that matches **your workshop instance**.
-3. Select the agent stream **Astronomy-Shop**.
-4. You should see a list of recent conversations (yours plus loadgen). Open one whose prompt is **Recommend a telescope for an 11-year-old.** You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats.
+2. Select the project that matches **your workshop instance (1)**.
+3. Select the agent stream **Astronomy-Shop (2)**.
+
+4. You should see a list of recent conversations (yours plus loadgen). **Click the line** whose prompt is **Recommend a telescope for an 11-year-old. (3)** That opens a **new page** for this **request**. You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats — do not open those.
+![workshop  and agent streams selected](../images/workshop-agent-stream.webp)
 
 {{% notice title="No traces yet?" style="note" %}}
 Wait a minute and refresh. Loadgen asks the chatbot on a cycle; your own `/chatbot/` question should appear shortly after you sent it. If the list is empty, tell the instructor — SAO export on `agent` / `chatbot` / `mcp` may not be enabled in this instance.
 {{% /notice %}}
 
-5. Expand the span tree. You are looking for a single request that contains:
+5. You land on the **Messages** page. It is one chat, split into three columns:
 
-   * the **user prompt** (telescope for an 11-year-old),
-   * an **LLM** span (model input/output, tokens, latency),
-   * a **tool** span named **`get_telescope_for_age`** (age `11`),
-   * the **assistant answer** (Optical Tube Assembly, $3,599, product ID `9SIQT8TOJO`).
+   * **Left** — the steps, in order: **session**, pane containing the **astronomy_shop_agent_workflow** that consist of a  **POST**, a few tool-list calls, then **ChatLLM.chat** (the model), then **execute_tool get_telescope…**
+   * **Middle** —  The **System, Input, Tools** and **Output Segment** showing data from the slelcted **Chat.LLM.chat** activities
+   * **Right** — extra numbers: **Context Adherence**, cost, latency, token counts. You can ignore those for now.
+
+![Messages](../images/screen-1.webp)
 
 6. Select the tool span and read the result. The tool is what named that product. Select the LLM span and confirm you can read **input**, **output**, **token counts**, and **latency**. That is the “why did it say that?” view.
 7. If the conversation shows **Context Adherence** (or similar quality scores), open the rationale. A **false** / fail on this chat is expected: the judge treats the optical tube as the wrong product for an 11-year-old. If scores are blank, you still have the prompt, tool, and answer — enough for support.
