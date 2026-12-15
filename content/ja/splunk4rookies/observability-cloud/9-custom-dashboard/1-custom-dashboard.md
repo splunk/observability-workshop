@@ -6,13 +6,13 @@ weight: 1
 
 Log Observer演習ですでにいくつかの便利なログチャートをダッシュボードに保存したので、そのダッシュボードを拡張していきます。
 
-![壁掛け](../images/wall-mount.png)
+![壁掛け](../images/wall-mount.webp)
 
 {{% notice title="演習" style="green" icon="running" %}}
 
 - 2つのログチャートがあるダッシュボードに戻るには、メインメニューから**Dashboard**をクリックすると、チームダッシュボードビューに移動します。**Dashboard**の下にある**Search Dashboard**をクリックして、あなたのサービスヘルスダッシュボードグループを検索します。
 - 名前をクリックすると、以前に保存したダッシュボードが表示されます。
-  ![ログリスト](../../7-log-observer/images/log-observer-custom-dashboard.png)
+  ![ログリスト](../../7-log-observer/images/log-observer-custom-dashboard.webp)
 - ログ情報は便利ですが、チームにとって意味のあるものにするにはさらに情報が必要なので、もう少し情報を追加しましょう。
 - 最初のステップは、ダッシュボードに説明チャートを追加することです。{{% button style="grey" %}}New text note{{% /button %}}をクリックし、ノート内のテキストを次のテキストに置き換えてから、{{% button style="blue" %}}Save and Close{{% /button %}}ボタンをクリックし、チャートに**手順**と名前をつけます。
   {{% notice title="テキストノートで使用する情報" style="grey" %}}
@@ -32,7 +32,7 @@ Log Observer演習ですでにいくつかの便利なログチャートをダ�
 - **ログタイムラインビュー**チャートを**手順**チャートの横にドラッグして追加し、ページの残りの2/3を埋めるようにリサイズして、2つのチャートの横にエラー率チャートを配置し、ページ全体を埋めるようにリサイズします。
 - 次に、**ログライン**チャートをページの幅にリサイズし、少なくとも2倍の長さになるようにリサイズします。
 - 以下のダッシュボードに似た形になっているはずです
-  ![初期ダッシュボード](../images/initial-dashboard.png)
+  ![初期ダッシュボード](../images/initial-dashboard.webp)
 
 {{% /notice %}}
 

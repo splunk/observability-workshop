@@ -25,7 +25,7 @@ weight: 4
 
 これで**paymentservice**が**gold**、**silver**、**bronze**の3つのサービスに分解されているのが確認できます。各テナントは2つのサービスに分解されており、それぞれのバージョン（`v350.10` と `v350.9`）に対応しています。
 
-![APMサービスブレイクダウン](../images/apm-service-breakdown.png)
+![APMサービスブレイクダウン](../images/apm-service-breakdown.webp)
 
 {{% notice title="スパンタグ" style="info" %}}
 

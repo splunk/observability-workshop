@@ -13,7 +13,7 @@ RUM セクションでの調査中に、**Place Order** トランザクション
 * **Performance KPIs** の下で、Time Picker を **Last 1 hour** に設定し、Enter を押します。
 * **Location** をクリックし、ドロップダウンから **Page** を選択します。次のフィルターにテストに含まれるページが表示されます。
 * **Duration** をクリックし、**Duration** の選択を解除して **First byte time** を選択します。
-  ![Transaction Filter](../images/synthetics-transaction-filter.png)
+  ![Transaction Filter](../images/synthetics-transaction-filter.webp)
 * 凡例を確認し、**First byte time - Page 4** の色を確認します。
 * **First byte time - Page 4** の最も高いデータポイントを選択します。この特定のテスト実行の **Run results** に移動します。
 {{% /exercise %}}

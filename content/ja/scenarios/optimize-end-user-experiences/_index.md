@@ -2,7 +2,7 @@
 title: エンドユーザーエクスペリエンスの最適化
 linkTitle: エンドユーザーエクスペリエンスの最適化
 weight: 4
-archetype: chapter
+type: chapter
 authors: ["Sarah Ware"]
 time: 90 minutes
 description: Splunk RUM と Synthetics を組み合わせて、実際のユーザーパフォーマンスを測定し、プロアクティブなテストを実行し、重要なフロントエンド KPI にアラートを設定します。

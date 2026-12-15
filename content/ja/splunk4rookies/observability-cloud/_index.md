@@ -1,11 +1,15 @@
 ---
 title: Observability Cloud
-weight: 1
+weight: 3 
 authors: ["Robert Castley", "Pieter Hagen"]
-time: 2 minutes
+time: 2 hours
 aliases:
-  - /ja/s4r/
+  - /s4r/observability-cloud/
 description: このワークショップでは、Splunk Observability Cloudがフロントエンドアプリケーションからバックエンドサービスまで、ユーザー体験の視点からどのように即座に可視性を提供するかをお見せします - Splunk Observability Cloudの最も魅力的な機能と差別化要因を体験していただきます。
+badge: "Deprecated"
+params:
+  images:
+    - images/card-hero.webp
 ---
 
 このワークショップでは、Splunk Observability Cloudがフロントエンドアプリケーションからバックエンドサービスまで、ユーザー体験に関する即時の可視性をどのように提供するかをデモンストレーションします。他の可観測性ソリューションと一線を画す、プラットフォームの最も強力な機能をいくつか体験していただきます
@@ -28,4 +32,4 @@ Splunk Observability Cloudのコアとなる強みの一つは、テレメトリ
 
 OpenTelemetryコミュニティは急速に成長しており、Splunk、Google、Microsoft、Amazonなどの大手企業からのサポートを受けています。現在、Cloud Native Computing Foundationにおいて、Kubernetesに次いで2番目に多くのコントリビューターを抱えています。
 
-![Full Stack](images/splunk-full-stack.png)
+![Full Stack](images/featured.webp)

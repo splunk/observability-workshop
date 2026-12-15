@@ -17,7 +17,7 @@ Splunkが主催するワークショップの場合、Workshop Orgに招待す�
 - [**https://app.eu0.signalfx.com (EMEA)**](https://app.eu0.signalfx.com)
 - [**https://app.us1.signalfx.com (APAC/AMER)**](https://app.us1.signalfx.com)
 
-![メール](images/invite-email.png?width=25vw)
+![メール](images/invite-email.webp?width=25vw)
 
 Splunk Observability Cloudを初めて使用する場合は、登録フォームが表示されます。フルネームと希望するパスワードを入力してください。パスワードの要件は次のとおりです
 
@@ -28,4 +28,4 @@ Splunk Observability Cloudを初めて使用する場合は、登録フォーム
 
 利用規約に同意するためのチェックボックスをクリックし、**SIGN IN NOW**（今すぐサインイン）ボタンをクリックします。
 
-![ユーザー設定](images/enter-password.png?width=25vw)
+![ユーザー設定](images/enter-password.webp?width=25vw)

@@ -8,6 +8,11 @@ description: In one hour, we take you through hands-on troubleshooting against a
 badge: "New"
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/1-intro/
+product:
+  - ["APM", "Application Monitoring", "pink"]
+  - ["RUM", "Real User Monitoring", "blue"]
+  - ["LOGS", "Observability Logs", "magenta"]
+  - ["Synthetics", "Synthetic Monitoring", "purple"]
 params:
   images:
     - images/featured-o11y.webp
@@ -40,6 +45,7 @@ Depending on where this workshop is run, the headers for the Splunk Observabilit
 Use the left navigation and page titles to follow the steps. Ignore header color differences between your screen and the screenshots — this does not impact the workshop.
 {{% /notice %}}
 
+<!-- Shop assistant / Agent Observability is the optional 2-ai module, not this intro hour. -->
 
 ## Workshop Overview
 

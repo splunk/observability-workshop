@@ -9,7 +9,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from config import DOMAIN, load_config
+from config import DOMAIN, llm_client_kwargs, load_config
 from helpers.pgvector_utils import collection_exists, create_pgvector_store
 from setup_env import setup_environment
 
@@ -58,7 +58,7 @@ class HealthcareRAGSystem:
                     f"Please run: python helpers/setup_vectordb.py {environment}"
                 )
 
-            embeddings = OpenAIEmbeddings(model=embedding_model)
+            embeddings = OpenAIEmbeddings(model=embedding_model, **llm_client_kwargs())
             vector_store, _ = create_pgvector_store(embeddings, DOMAIN, environment)
             retriever = vector_store.as_retriever(search_kwargs={"k": self.top_k})
 
@@ -69,6 +69,7 @@ class HealthcareRAGSystem:
                 model=llm_model,
                 name="Healthcare RAG Assistant",
                 output_version="v0",
+                **llm_client_kwargs(),
                 **llm_kwargs,
             )
 

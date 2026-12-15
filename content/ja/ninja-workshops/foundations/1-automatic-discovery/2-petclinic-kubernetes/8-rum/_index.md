@@ -3,7 +3,7 @@ title: Real User Monitoring
 linkTitle: 8. Real User Monitoring
 weight: 9
 time: 10 minutes
-archetype: chapter
+type: chapter
 ---
 
 アプリケーションにReal User Monitoring (RUM) インストルメンテーションを有効にするには、コードベースにOpen Telemetry Javascript [**https://github.com/signalfx/splunk-otel-js-web**](https://github.com/signalfx/splunk-otel-js-web) スニペットを追加する必要があります。

@@ -2,7 +2,7 @@
 title: ワークショップ概要
 linkTitle: 1. ワークショップ概要
 weight: 1
-archetype: chapter
+type: chapter
 time: 2 minutes
 description: ワークショップ概要
 ---

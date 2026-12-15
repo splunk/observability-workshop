@@ -1,9 +1,11 @@
 ---
 title: Splunk Synthetic Scripting
 description: ユーザーフロー、ビジネストランザクション、API 全体のパフォーマンス問題をプロアクティブに検出・修正し、より優れたデジタルエクスペリエンスを提供します。
-weight: 4
+weight: 1
 authors: ["Robert Castley"]
 time: 45 minutes
+aliases:
+  - /ninja-workshops/4-synthetics-scripting/
 ---
 
 問題がユーザーに影響を与える前に、Webアプリケーションのパフォーマンスをプロアクティブにモニタリングします。**Splunk Synthetic Monitoring** を使用すると、技術チームとビジネスチームは詳細なテストを作成し、開発サイクルのあらゆる段階でWebサイト、Webアプリケーション、リソースの速度と信頼性を継続的にモニタリングできます。

@@ -2,7 +2,7 @@
 title: "フェーズ 1: AppDynamics で実行する"
 linkTitle: 2. AppD で実行
 weight: 2
-archetype: chapter
+type: chapter
 time: 15 minutes
 description: ワークショップアプリをビルドし、AppDynamics Java Agent をダウンロードし、サービスを実行して、AppDynamics Controller でデータを確認します。
 ---

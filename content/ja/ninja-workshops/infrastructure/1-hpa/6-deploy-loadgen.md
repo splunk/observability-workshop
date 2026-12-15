@@ -79,7 +79,7 @@ kubectl scale replicaset/loadgen --replicas 4 -n loadgen
 kubectl get replicaset loadgen -n loadgen
 ```
 
-![ReplicaSet](../images/k8s-workload-replicaset.png)
+![ReplicaSet](../images/k8s-workload-replicaset.webp)
 
 {{% notice title="ワークショップの質問" style="tip" icon="question" %}}
 Apache Navigatorでどのような影響が見られますか？

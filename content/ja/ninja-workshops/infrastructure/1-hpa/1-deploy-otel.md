@@ -101,7 +101,7 @@ kubectl logs -l app=splunk-otel-collector -f --container otel-collector
 
 または、インストール済みの `k9s` ターミナルUIを使用します。
 
-![k9s](../images/k9s.png)
+![k9s](../images/k9s.webp)
 
 {{% notice title="失敗したインストールの削除" style="warning" %}}
 Splunk OpenTelemetry Collectorのインストールでエラーが発生した場合は、以下のコマンドを使用してインストールを削除し、やり直すことができます:

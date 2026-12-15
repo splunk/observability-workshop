@@ -2,7 +2,7 @@
 title: まとめ
 linkTitle: 5. まとめ
 weight: 5
-archetype: chapter
+type: chapter
 time: 5 minutes
 description: まとめ、クリーンアップ、次のステップ。
 ---

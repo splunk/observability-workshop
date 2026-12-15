@@ -1,6 +1,6 @@
 ---
-title: Application Security
-linkTitle: Application Security
+title: Active Defense for the AI Era
+linkTitle: Active Defense for the AI Era
 weight: 8
 layout: chapter
 time: 45 minutes
@@ -10,6 +10,8 @@ aliases:
   - /observability-cloud-2027/8-secure-application/
   - /o11y-rookies-26/8-secure-application/
   - /splunk4rookies/o11y-rookies-26/modules/8-secure-application/
+product:
+  - ["Secure Application", "Secure Application", "green"]
 params:
   images:
     - images/secureapp.webp

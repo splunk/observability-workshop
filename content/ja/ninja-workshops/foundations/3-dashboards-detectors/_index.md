@@ -1,11 +1,12 @@
 ---
 title: Dashboard Workshop
 description: Splunk Observability Cloud のチャート機能、フィルター、分析関数、SignalFlow を使用して、洞察に満ちた可視化とカスタムダッシュボードを構築する方法を学びます
-weight: 7
-archetype: chapter
+weight: 3
 authors: ["Pieter Hagen"]
 time: 45 minutes
-draft: false
+aliases:
+  - /ninja-workshops/7-dashboards-detectors/
+product: "Observability Cloud"
 ---
 Splunk Observability Cloudの **Dashboards** に関するワークショップへようこそ。このセッションでは、洞察に満ちた可視化を構築するためのハンズオン体験を提供します。
 

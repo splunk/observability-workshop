@@ -2,7 +2,7 @@
 title: Workshop Wrap-up 🎁
 linkTitle: 9. Workshop Wrap-up
 weight: 9
-archetype: chapter
+type: chapter
 description: おめでとうございます。OpenTelemetry の自動検出と設定を使用して既存の Kubernetes Java アプリケーションを最大限に活用するワークショップを完了しました。今日、既存の Kubernetes 上の Java アプリケーションにトレース、コードプロファイリング、データベースクエリパフォーマンスを追加することがいかに簡単かを学びました。これにより、アプリケーションとインフラストラクチャの可観測性を即座に向上させることができます。
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Splunk Synthetics
 linkTitle: 8. Splunk Synthetics
-archetype: chapter
+type: chapter
 weight: 8
 time: 15 minutes
 description: このセクションでは、Splunk Syntheticsを使用してアプリケーションのパフォーマンスと可用性を監視する方法を学びます。

@@ -66,7 +66,7 @@ spec:
       serviceAccountName: healthcare-demo
       containers:
         - name: healthcare-assistant
-          image: ghcr.io/splunk/healthcare-assistant:demo-v1
+          image: ghcr.io/splunk/healthcare-assistant:demo-v6
           imagePullPolicy: Always
           command: ["streamlit", "run", "app.py"]
           ports:
@@ -76,7 +76,7 @@ spec:
             # Image the orchestrator uses for back-end pods. Point this at your
             # locally built/pushed tag when testing.
             - name: BACKEND_IMAGE
-              value: ghcr.io/splunk/healthcare-assistant:demo-v1
+              value: ghcr.io/splunk/healthcare-assistant:demo-v6
             - name: BACKEND_IMAGE_PULL_POLICY
               value: Always
             # Max parallel back-ends. A new stream beyond this evicts the LRU

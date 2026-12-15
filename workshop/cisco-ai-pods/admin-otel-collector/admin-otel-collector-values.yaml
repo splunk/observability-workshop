@@ -16,9 +16,6 @@ clusterReceiver:
     limits:
       cpu: 200m
       memory: 2000Mi
-logsCollection:
-  containers:
-    useSplunkIncludeAnnotation: true
 agent:
   # Ensure hostNetwork is false
   hostNetwork: false
@@ -46,8 +43,5 @@ agent:
       signalfx:
         send_otlp_histograms: true
     receivers:
-      filelog:
-        # disable storage to avoid conflicts when running multiple collectors
-        storage: null
-      kubeletstats:
+      kubelet_stats:
         insecure_skip_verify: true

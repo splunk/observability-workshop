@@ -1,7 +1,7 @@
 ---
 title: 前提条件
 weight: 2.1
-archetype: chapter
+type: chapter
 time: 5 minutes
 ---
 

@@ -7,7 +7,7 @@ time: 10 minutes
 
 ここからは Infrastructure Monitoring 演習のパート2です。現在、単一のクラスターが表示されているはずです。
 
-![Alt Cluster](../images/k8s-cluster.png)
+![Alt Cluster](../images/k8s-cluster.webp)
 
 * Kubernetes Navigator では、クラスターは黒い線で囲まれた四角形で表されます。
 * その中にはノードまたはコンピューティングエンジンを表す1つ以上の青い四角形が含まれます。
@@ -32,10 +32,10 @@ Splunk Kubernetes Analyzer は Splunk Observability Cloud のバックグラウ�
 
 * **K8s Analyzer** は、2つの **red** Pod が類似していることを検出しているはずです（各行の後の2で示されます）。また、同じ Namespace で実行されていることがわかります。
 * K8s analyzer ビューでどの namespace かわかりますか？（ヒント: `k8s.namespace.name` を探してください）。
-* 次に、ノードレベルでも確認したいので、ノードにドリルダウンします。まず、クラスターの上にマウスをホバーし、黒いクラスターラインの内側、左上に ![blue triangle ](../images/node-blue-traingle.png?classes=inline) がある青い線がノードの周りに表示されるまで待ちます。
+* 次に、ノードレベルでも確認したいので、ノードにドリルダウンします。まず、クラスターの上にマウスをホバーし、黒いクラスターラインの内側、左上に ![blue triangle ](../images/node-blue-traingle.webp?classes=inline) がある青い線がノードの周りに表示されるまで待ちます。
 * 三角形をクリックしてください。各 Pod 内に小さなボックスが表示されるはずです。これらは実際のコードを実行するコンテナを表しています。*K8s Analyzer* は、この問題がノードレベルでも発生していることを確認するはずです。
 
-![Analyser result](../images/k8s-analyser-result.png?width=20vw)
+![Analyser result](../images/k8s-analyser-result.webp?width=20vw)
 
 * **K8s node** をクリックしてください。ノードメトリクスが表示され、チャートを確認すると、development namespace には2つの Pod しかないことがわかります。
 * Filter Pane で `k8s.namespace.name=development` でフィルターするとより見やすくなります。**# Total Pods** チャートには2つの Pod のみが表示され、**Node Workload** チャートには *test-job* のみがあり、失敗していることがわかります。

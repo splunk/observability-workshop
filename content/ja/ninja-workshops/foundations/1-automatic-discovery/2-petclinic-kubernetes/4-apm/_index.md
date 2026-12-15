@@ -2,7 +2,7 @@
 title: APMの自動検出と設定のセットアップ
 linkTitle: 4. 自動検出と設定
 weight: 5
-time: 10分
+time: 10 minutes
 ---
 
 このセクションでは、Kubernetes上で実行されているJavaサービスに対して**自動検出と設定**を有効化します。これにより、OpenTelemetry CollectorがPodアノテーションを検索し、JavaアプリケーションにSplunk OpenTelemetry Javaエージェントで計装を行う必要があることを示します。これにより、クラスター上で実行されているJavaサービスからトレース、スパン、およびプロファイリングデータを取得できるようになります。

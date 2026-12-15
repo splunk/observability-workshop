@@ -1,5 +1,7 @@
 """LangGraph agent for the healthcare assistant."""
 import asyncio
+
+import openai
 import inspect
 import json
 import threading
@@ -15,7 +17,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from config import TOOLS_DIR, load_config, load_system_prompt
+from config import TOOLS_DIR, llm_client_kwargs, load_config, load_system_prompt
 from helpers.agent_control_helpers import (
     build_agent_control_steps,
     ensure_trace_started,
@@ -235,6 +237,7 @@ class HealthcareAgent:
             # reasoning items (incl. encrypted_content) into content, which then
             # shows up in the trace output and fails Context Adherence.
             output_version="v0",
+            **llm_client_kwargs(),
             **llm_kwargs,
         ).bind_tools(self.tools)
 
@@ -393,6 +396,10 @@ class HealthcareAgent:
             return format_blocked_message(e, step_name=LLM_STEP_NAME)
         except ControlSteerError as e:
             return format_blocked_message(e, step_name=LLM_STEP_NAME, steered=True)
+        except (openai.APITimeoutError, openai.APIConnectionError):
+            # Upstream LLM endpoint (LiteLLM) unreachable/stalled: let server.py
+            # turn this into a 504 instead of a 200 with an error string.
+            raise
         except Exception as e:
             print(f"[ERROR] Error processing query: {e}")
             import traceback

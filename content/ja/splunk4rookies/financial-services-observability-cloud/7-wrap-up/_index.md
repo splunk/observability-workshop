@@ -2,7 +2,7 @@
 title: ワークショップのまとめ 🎁
 linkTitle: 7. ワークショップのまとめ
 weight: 7
-archetype: chapter
+type: chapter
 time: 10 minutes
 description: おめでとうございます。Splunk4Rookies - Observability Cloud Workshop を完了しました。本日は、Splunk Observability Cloud を使用してアプリケーションとインフラストラクチャを監視する方法を学びました。
 ---
@@ -13,4 +13,4 @@ description: おめでとうございます。Splunk4Rookies - Observability Clo
 
 学んだ内容と次のステップを振り返りましょう。
 
-![Champagne](images/champagne.png?width=45vw)
+![Champagne](images/champagne.webp?width=45vw)

@@ -2,7 +2,7 @@
 title: カスタムサービスヘルスダッシュボード 🏥
 linkTitle: 9. サービスヘルスダッシュボード
 weight: 9
-archetype: chapter
+type: chapter
 time: 15 minutes
 description: このセクションでは、サービスの健全性を監視するためのカスタムサービスヘルスダッシュボードの構築方法を学びます。
 ---

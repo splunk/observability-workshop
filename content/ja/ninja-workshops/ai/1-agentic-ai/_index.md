@@ -1,13 +1,16 @@
 ---
 title: Splunk Observability Cloud によるエージェント型 AI アプリケーションの監視
 linkTitle: Splunk Observability Cloud によるエージェント型 AI アプリケーションの監視
-weight: 18
-archetype: chapter
-time: 2 minutes
+weight: 1
+layout: chapter
+time: 45 minutes
 authors: ["Derek Mitchell"]
 description: このハンズオンワークショップでは、Splunk Observability Cloud を使用してエージェント型 AI アプリケーションを監視する方法を紹介します。OpenTelemetry Collector のデプロイ、LangChain を使用した Python アプリケーションの計装、品質の問題やセキュリティリスクを特定するための LLM インタラクションの評価設定について学びます。
+aliases:
+  - /ninja-workshops/18-agentic-ai/
+product: "Observability Cloud"
 draft: false
-hidden: false
+hidden: true
 ---
 
 **Splunk Observability for AI** は、AI アプリケーションスタックのパフォーマンス、品質、セキュリティ、

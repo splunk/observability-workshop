@@ -98,7 +98,7 @@ Root Cause Analysis でソートされた Events Timeline は、アラートが�
 
 ### Happy Splunking
 
-![Dancing Buttercup](../../../ninja-workshops/11-ingest-processor-for-observability-cloud/images/Splunk-dancing-buttercup-GIF-103.gif?width=40vw)
+![Dancing Buttercup](../../../ninja-workshops/operations/1-ingest-processor-for-observability-cloud/images/Splunk-dancing-buttercup-GIF-103.gif?width=40vw)
 
 {{% / notice %}}
 

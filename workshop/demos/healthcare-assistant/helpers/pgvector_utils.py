@@ -3,6 +3,8 @@ import os
 from typing import Optional, Tuple
 
 from langchain_openai import OpenAIEmbeddings
+
+from config import llm_client_kwargs
 from langchain_postgres import PGVector
 from sqlalchemy import create_engine, text
 
@@ -69,5 +71,5 @@ def get_pgvector_store(
             f"Run: python helpers/setup_vectordb.py {env}"
         )
 
-    embeddings = OpenAIEmbeddings(model=embedding_model)
+    embeddings = OpenAIEmbeddings(model=embedding_model, **llm_client_kwargs())
     return create_pgvector_store(embeddings, domain_name, env)

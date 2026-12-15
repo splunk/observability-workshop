@@ -2,7 +2,7 @@
 title: ThousandEyes Integration with Splunk Observability Cloud
 linkTitle: ThousandEyes Integration
 weight: 5
-archetype: chapter
+type: chapter
 authors: ["Alec Chamberlain"]
 time: 120 minutes
 description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、シンセティックデータを Splunk Observability Cloud にストリーミングし、ThousandEyes と Splunk APM 間の双方向ドリルダウンを有効にします。

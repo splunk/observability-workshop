@@ -1,0 +1,10 @@
+# Machine-generated file. Do not edit by hand.
+# Columns: EN_BLOB<TAB>JA_BLOB<TAB>PATH (PATH is relative to content/en and content/ja)
+# EN_BLOB: git blob id of the English source that the Japanese file was translated from.
+# JA_BLOB: git blob id of the Japanese file when it was recorded ("-" if unknown). Editing Japanese files directly is fine;
+#          a mismatch with the current file is detected and the file is reviewed against English again.
+bd7717bd874ac4228559a862b631c78ace6f2e50	aa68383a0a5db96bdcd75c53137223838b64ce1c	_index.md
+0e6e9094cfe910a067893be1f7bf3a5ad6968487	bbf13abced1a7c1dba0e58ea2291b9eb6cf3a8b8	conf/1-advanced-collector/_index.md
+0d605d757fb21e656ef951a01d8ff284e959f02c	c2299a7927fb061a9732142c442382ac574830bc	conf/_index.md
+05fb74cfff99b56df62bc7673b5c53fa25cffdd8	075f18620daf393e455558afaa541b2e6425bf46	resources/_index.md
+e2e32f4581ec8cdf7b417a72f7ffee661404c62a	b23f8cb98d8a7d927ce96eab1ae15bec79310932	workshop-setup/_index.md

@@ -86,7 +86,7 @@ Add the following to the bottom of the file:
             - memory_limiter
             - filter/metrics_to_be_included
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/storage

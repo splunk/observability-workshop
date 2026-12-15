@@ -6,7 +6,7 @@ weight: 2
 
 メインメニューの**Log Observer**をクリックすると、Log Observerホームページが表示されます。Log Observerホームページは4つの明確なセクションで構成されています
 
-![LOページ](../images/log-observer-main.png)
+![LOページ](../images/log-observer-main.webp)
 
 1. **オンボーディングペイン:** SplunkLog Observerの使用を開始するためのトレーニングビデオとドキュメントへのリンク。
 2. **フィルターバー:** 時間、インデックス、フィールドでフィルタリングし、クエリを保存することもできます。
@@ -34,14 +34,14 @@ weight: 2
 - **cardType**と入力して選択します。
 - **トップ値**の下で**visa**をクリックし、次に **=** をクリックしてフィルターに追加します。
 
-  ![ロゴ検索](../images/log-filter-bar.png?width=920px)
+  ![ロゴ検索](../images/log-filter-bar.webp?width=920px)
 
 - ログテーブルのログエントリの1つをクリックして、エントリに `cardType: "visa"` が含まれていることを確認します。
 - 出荷されたすべての注文を見つけましょう。フィルターバーの**Clear All**をクリックして、前のフィルターを削除します。
 - フィルターバーで再び{{% button style="gray" %}}Add Filter{{% /button %}}をクリックし、**キーワード**を選択します。次に**キーワードを入力...**ボックスに `order:` と入力し、Enterキーを押します。
 - これで「order:」という単語を含むログ行のみが表示されるはずです。まだたくさんのログ行があるので、さらにフィルタリングしましょう。
 - 別のフィルターを追加します。今回は**Field**ボックスを選択し、**Find a field ...** 検索ボックスに `severity` と入力して選択します。
-  ![重要度](../images/find-severity.png?width=15vw&classes=left)
+  ![重要度](../images/find-severity.webp?width=15vw&classes=left)
 - 注文ログ行には重要度が割り当てられていないため、ダイアログボックスの下部にある{{% button style="gray" %}}**Exclude all logs with this field**{{% /button %}}をクリックしてください。これにより、他のログが削除されます。
 - 上部にオンボーディングコンテンツがまだ表示されている場合は、**Exclude all logs with this field**ボタンを見るためにページを下にスクロールする必要があるかもしれません。
 - これで、過去15分間に販売された注文のリストが表示されるはずです。

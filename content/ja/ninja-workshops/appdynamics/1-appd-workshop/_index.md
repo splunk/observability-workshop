@@ -1,8 +1,13 @@
 ---
 title: Splunk4Ninjas AppDynamics
-weight: 15
-time: 2 minutes
+weight: 1
+time: 90 minutes
 description: Splunk AppDynamics を使用したフルスタックアプリケーションパフォーマンス監視について学びます。Java APM エージェントのインストール、アプリケーションの健全性監視、パフォーマンス問題のトラブルシューティング、BRUM によるブラウザメトリクスの追跡、データベースパフォーマンスの分析、Business IQ によるビジネスインサイトの取得まで幅広くカバーします。
+aliases:
+  - /ninja-workshops/15-appd-workshop/
+  - /ninja-workshops/appdynamics/15-appd-workshop/
+product: 
+  - ["APPD", "AppDynamics", "green"]
 ---
 
 ## はじめに

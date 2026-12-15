@@ -38,6 +38,19 @@ Login to your AWS account using your preferred method.  Refer to the
 [documentation](https://docs.aws.amazon.com/signin/latest/userguide/command-line-sign-in.html)
 for guidance.  For example, you can login by running the `aws configure` command.
 
+Set the AWS region that you'll use for the workshop. The ROSA CLI reads it from the
+AWS CLI configuration or environment, and fails with `E: AWS region not set` if it's missing:
+
+> [!NOTE]
+> Use the same region throughout the workshop (we use `us-east-2` in the examples).
+> If you ran `aws configure`, you may have already set a default region.
+
+``` bash
+export AWS_REGION=us-east-2
+export AWS_DEFAULT_REGION=$AWS_REGION
+aws configure set region $AWS_REGION
+```
+
 Confirm you're logged in successfully by running a command such as `aws ec2 describe-instances`.
 
 Then, verify your account identity with:
@@ -91,6 +104,53 @@ in the command output:
 ```bash
 rosa login --use-device-code
 ```
+
+## Link Your AWS Account to Your Red Hat Organization
+
+Before ROSA can create resources in your AWS account, the AWS account must be linked
+to your Red Hat organization using an OpenShift Cluster Manager (OCM) role and a user role.
+Without these, ROSA commands fail with an error such as:
+
+```
+E: Failed to retrieve AWS regions: status is 400, ... code is 'CLUSTERS-MGMT-400' ...
+Organization '<org id>' is not authorized to access AWS Account '<account id>'.
+An administrator must run first 'rosa create ocm-role', then try again.
+```
+
+First, check whether the roles already exist:
+
+``` bash
+rosa list ocm-role
+rosa list user-role
+```
+
+If an OCM role is not already linked to your organization, create one:
+
+> [!NOTE]
+> Creating the OCM role requires **Organization Administrator** privileges in your
+> Red Hat organization. If you aren't an org admin, ask one to run this command
+> against your AWS account (or to grant you the role).  Accept the default values
+> when prompted, and answer `y` to link the role to your organization.
+
+``` bash
+rosa create ocm-role --mode auto
+```
+
+Then create and link the user role, which ties your individual Red Hat user to your AWS account:
+
+``` bash
+rosa create user-role --mode auto
+```
+
+Confirm that both roles are listed and show as **Linked**:
+
+``` bash
+rosa list ocm-role
+rosa list user-role
+```
+
+For more details, see the Red Hat article referenced in the error message:
+<https://access.redhat.com/articles/7137057>.
 
 ## Install the OpenShift CLI (oc)
 

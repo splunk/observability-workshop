@@ -113,7 +113,7 @@ metric to be added to non-Weaviate metrics). Add the following to the bottom of 
             - filter/metrics_to_be_included
             - resource/weaviate
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/weaviate

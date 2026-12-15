@@ -7,6 +7,8 @@ authors: ["Sarah Ware"]
 description: Understand user behavior, friction, and conversion in Astronomy Shop using DXA -- no code changes required.
 aliases:
   - /splunk4rookies/o11y-rookies-26/modules/9-dxa/
+product:
+  - ["Digital Experience Analytics", "Digital Experience Analytics", "navy"]
 params:
   images:
     - images/funnel.webp

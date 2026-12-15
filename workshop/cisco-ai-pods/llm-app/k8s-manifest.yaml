@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: llm-app
-          image: "ghcr.io/splunk/cisco-ai-pod-workshop-app:1.0"
+          image: "ghcr.io/splunk/cisco-ai-pod-workshop-app:1.1"
           imagePullPolicy: Always
           ports:
             - name: http
@@ -36,24 +36,10 @@ spec:
               value: "^(https?://)?[^/]+(/)?$"
             - name: OTEL_PYTHON_DISABLED_INSTRUMENTATIONS
               value: "httpx,requests"
-            - name: OTEL_INSTRUMENTATION_LANGCHAIN_CAPTURE_MESSAGE_CONTENT
-              value: "true"
-            - name: OTEL_LOGS_EXPORTER
-              value: "otlp"
-            - name: OTEL_PYTHON_LOG_CORRELATION
-              value: "true"
             - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
               value: "delta"
-            - name: OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED
-              value: "true"
             - name: OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT
-              value: "true"
-            - name: OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT_MODE
               value: "SPAN_AND_EVENT"
-            - name: OTEL_INSTRUMENTATION_GENAI_EMITTERS
-              value: "span_metric_event,splunk"
-            - name: OTEL_INSTRUMENTATION_GENAI_EMITTERS_EVALUATION
-              value: "replace-category:SplunkEvaluationResults"
             - name: SPLUNK_PROFILER_ENABLED
               value: "true"
             - name: INSTRUCT_MODEL_URL
@@ -68,6 +54,21 @@ spec:
               value: "weaviate-headless.weaviate.svc.cluster.local"
             - name: WEAVIATE_GRPC_PORT
               value: "50051"
+            # OpenShift runs the container as a random non-root user with no home
+            # directory, so point the splunk-ao SDK at a writable location
+            - name: SPLUNK_AO_HOME_DIR
+              value: "/tmp/.splunk"
+            # Splunk Agent Observability token, from the secret created in the workshop
+            - name: SPLUNK_AO_O11Y_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: splunk-ao-o11y-token
+                  key: SPLUNK_AO_O11Y_TOKEN
+          # Splunk Agent Observability realm, project and agent stream,
+          # from the config map created in the workshop
+          envFrom:
+            - configMapRef:
+                name: splunk-ao-config
           resources:
             limits:
               cpu: "250m"   # 250 millicores (0.25 CPU core)

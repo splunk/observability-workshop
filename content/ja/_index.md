@@ -1,30 +1,36 @@
----
-archetype: home
-title: Splunk Observability Workshops
-linkTitle: Splunk Observability Workshops
-description: Splunk を使用したオブザーバビリティソリューションの構築方法をご紹介します。
-weight: 1
-isCJKLanguage: true
----
++++
+title        = "Observability Workshops"
+hero_title   = "Observability *Workshops*."
+description  = "Splunkを使用したオブザーバビリティソリューションの構築方法をご紹介します"
+weight       = "1"
+noautocards  = true
 
-## Splunk Observabilityワークショップへようこそ
+[[cta]]
+label = "Rookiesワークショップを見る"
+href  = "/splunk4rookies/"
+style = "primary"
 
-Splunk Observability Cloudの監視、分析、対応ツールを使用して、アプリケーションとインフラストラクチャをリアルタイムで把握することができます。
+[[cta]]
+label = "Ninjaワークショップを見る"
+href  = "/ninja-workshops/"
+style = "ghost"
++++
 
-このワークショップでは、メトリクス、トレース、ログを取り込み、監視し、可視化し、分析するためのクラス最高のオブザーバビリティ（可観測性）プラットフォームについて説明します。
+{{< lead >}}
+Splunk Observability Cloudの監視・分析・対応ツールを使って、アプリケーションとインフラストラクチャをリアルタイムに把握できます。
+このワークショップでは、メトリクス、トレース、ログの取り込み、監視、可視化、分析を行う、クラス最高のオブザーバビリティプラットフォームを順を追って体験します。
+{{< /lead>}}
 
-![gif](images/observability-hero-dashboard.gif)
+{{< divider >}}
 
-{{% notice title="OpenTelemetry" color="#4f62ad" icon="fab fa-wpexplorer" %}}
-このワークショップで[OpenTelemetry](https://opentelemetry.io)をアプリケーションやインフラの分析に役立つテレメトリデータ（メトリクス、トレース、ログ）の計装、生成、収集、エクスポートに使用します。
-{{% /notice %}}
-
-{{% notice title="GitHub" color="#4078c0" icon="fab fa-github" %}}
-このドキュメントには、issueやpull requestで [貢献](https://github.com/splunk/observability-workshop) することができます。より良いワークショップにするために、是非ご協力ください。
-{{% /notice %}}
-
-{{% notice title="Twitter" color="#1DA1F2" icon="fab fa-twitter" %}}
-[Splunk](https://twitter.com/splunk)のTwitterチャンネルでは、アップデート情報や興味深い読み物を紹介しています。
-{{% /notice %}}
-
-{{%children type="card" description="true" %}}
+{{< cards >}}
+{{< card title="リソース" href="/resources/" hero-icon="book-text" >}}
+Splunk Observability Cloudを最大限に活用するためのリソースです。
+{{< /card >}}
+{{< card title="シナリオ" href="/scenarios/" hero-icon="rocket" >}}
+Splunk Observability Cloudの価値を自分で体験できるガイド付きワークショップです。
+{{< /card >}}
+{{< card title="フィールドワークショップ（非サポート）" href="/unsupported-field-workshops/" hero-icon="users" >}}
+Splunk Observability Cloudを最大限に活用できるよう作られた、公式サポート対象外のフィールドワークショップです。
+{{< /card >}}
+{{% /cards %}}

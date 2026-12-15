@@ -8,7 +8,7 @@ authors: ["Sam Goldfield"]
 description: LangChainアプリにSplunk Agent Observabilityトレーシングを追加し、コンソールUIでトレースを確認します。
 aliases:
   - /ninja-workshops/19-agent-observability-galileo/
-product: "Observability Cloud"
+product: "Agent Observability"
 ---
 
 このワークショップは、ワークショップ[Monitoring Agentic AI Applications](ninja-workshops/ai/1-agentic-ai/)の続きとして、LangChainアプリにSplunk Agent Observability（Galileo搭載）を計装する最短の手順を紹介します。

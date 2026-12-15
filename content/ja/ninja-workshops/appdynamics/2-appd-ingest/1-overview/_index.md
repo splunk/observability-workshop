@@ -2,7 +2,7 @@
 title: ワークショップの概要
 linkTitle: 1. Overview
 weight: 1
-archetype: chapter
+type: chapter
 time: 5 minutes
 description: ユースケース、アーキテクチャ、前提条件、およびハイブリッドモードとデュアルシグナルモードの違いについて説明します。
 ---

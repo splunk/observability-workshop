@@ -2,7 +2,7 @@
 title: ユーザー行動の分析
 linkTitle: 2. ユーザー行動の分析
 weight: 2
-archetype: chapter
+type: chapter
 time: 12 minutes
 ---
 

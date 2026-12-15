@@ -1,13 +1,13 @@
 ---
 title: O11y Cloud で問題を解決する
 linkTitle: O11y Cloud で問題を解決する
-weight: 9
-archetype: chapter
-time: 2 minutes
+weight: 4
+time: 45 minutes
 authors: ["Derek Mitchell"]
 description: OpenTelemetry Collector のデプロイと設定、OpenTelemetry によるアプリケーションの計装、Troubleshooting MetricSets と Tag Spotlight を活用した Splunk Observability Cloud でのパフォーマンス問題の特定と解決方法を学びます。
-draft: false
-hidden: false
+aliases:
+  - /ninja-workshops/9-solving-problems-with-o11y-cloud/
+product: "Observability Cloud"
 ---
 
 このワークショップでは、以下の内容をハンズオン形式で体験します：

@@ -68,6 +68,19 @@ rosa logs install -c $CLUSTER_NAME --watch
 
 ## Connect to the OpenShift Cluster
 
+> [!IMPORTANT]
+> The workshop EC2 instance comes pre-installed with k3s/k3d, which creates a
+> read-only `~/.kube/config`. The k3s cluster isn't used in this workshop, and the
+> read-only file prevents `oc login` from saving your credentials (you'll see
+> `open /home/ubuntu/.kube/config: permission denied`). Move it out of the way first:
+>
+> ``` bash
+> mv ~/.kube/config ~/.kube/config.k3s.bak
+> rm -rf ~/.kube/cache
+> ```
+>
+> Also, don't run `oc` commands with `sudo`.
+
 Use the command below to connect the oc CLI to your OpenShift cluster:
 
 > Note: Run the `rosa describe cluster -c $CLUSTER_NAME` command and substitute the

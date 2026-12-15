@@ -2,7 +2,7 @@
 title: Splunk RUM
 linkTitle: 5. Splunk RUM
 weight: 5
-archetype: chapter
+type: chapter
 time: 15 minutes
 description: このセクションでは、エンドユーザーの視点からアプリケーションのパフォーマンスを監視するためにSplunk RUMを使用する方法を理解するのに役立ちます。
 ---

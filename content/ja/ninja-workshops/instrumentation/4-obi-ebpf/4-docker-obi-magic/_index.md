@@ -2,7 +2,7 @@
 title: "フェーズ 2: OBI マジック"
 linkTitle: 4. Docker with OBI
 weight: 4
-archetype: chapter
+type: chapter
 time: 20 minutes
 description: OBI eBPF エージェントを Docker Compose スタックに追加します。アプリケーションコードを一切変更せずに、完全な分散トレースが Splunk APM に表示されます。
 ---

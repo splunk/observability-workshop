@@ -2,7 +2,7 @@
 title: "フェーズ 1: Docker (OBI 適用前)"
 linkTitle: 3. OBI 適用前の Docker
 weight: 3
-archetype: chapter
+type: chapter
 time: 15 minutes
 description: Docker Compose で 3 つのマイクロサービスをデプロイし、APM が空であることを確認します。計装がないため、トレースは存在しません。
 ---

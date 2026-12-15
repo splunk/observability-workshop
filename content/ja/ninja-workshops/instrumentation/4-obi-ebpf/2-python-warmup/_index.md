@@ -2,7 +2,7 @@
 title: "Phase 0: Python ウォームアップ"
 linkTitle: 2. Python Warm-up
 weight: 2
-archetype: chapter
+type: chapter
 time: 15 minutes
 description: ホスト上で素の Python アプリを実行し、カスタムメトリクスを使用して Splunk への接続を確認した後、OBI バイナリを使用して APM トレースを追加します。すべて Docker なしで行います。
 ---

@@ -12,7 +12,7 @@ weight: 4
 
 {{% /notice %}}
 
-![RUMセッション](../images/rum-waterfall.png)
+![RUMセッション](../images/rum-waterfall.webp)
 
 これによりAPMパフォーマンスサマリーが表示されます。このエンドツーエンド（RUMからAPM）のビューは、問題のトラブルシューティングを行う際に非常に便利です。
 
@@ -23,4 +23,4 @@ weight: 4
 
 {{% /notice %}}
 
-![RUMからAPMへ](../images/rum-to-apm.png)
+![RUMからAPMへ](../images/rum-to-apm.webp)

@@ -10,7 +10,7 @@ weight: 3
 
 {{% /notice %}}
 
-![APM Tag Spotlight](../images/apm-tag-spotlight.png)
+![APM Tag Spotlight](../images/apm-tag-spotlight.webp)
 
 **Tag Spotlight**のビューは、チャートとカードの両方で設定可能です。デフォルトでは**リクエストとエラー**に設定されています。
 

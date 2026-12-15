@@ -41,9 +41,6 @@ export CLUSTER_NAME=ai-pod-workshop-admin
 export ENVIRONMENT_NAME=ai-pod-workshop-admin
 export SPLUNK_ACCESS_TOKEN=<your access token for Splunk Observability Cloud>
 export SPLUNK_REALM=<your realm for Splunk Observability Cloud i.e. us0, us1, eu0, etc.>
-export SPLUNK_HEC_URL=<HEC endpoint to send logs to Splunk platform i.e. https://<hostname>:443/services/collector/event>
-export SPLUNK_HEC_TOKEN=<HEC token to send logs to Splunk platform>
-export SPLUNK_INDEX=splunk4rookies-workshop
 ```
 
 Then install the collector using the following command:
@@ -54,9 +51,6 @@ helm install splunk-otel-collector \
   --set="environment=$ENVIRONMENT_NAME" \
   --set="splunkObservability.accessToken=$SPLUNK_ACCESS_TOKEN" \
   --set="splunkObservability.realm=$SPLUNK_REALM" \
-  --set="splunkPlatform.endpoint=$SPLUNK_HEC_URL" \
-  --set="splunkPlatform.token=$SPLUNK_HEC_TOKEN" \
-  --set="splunkPlatform.index=$SPLUNK_INDEX" \
   -f ./admin-otel-collector/admin-otel-collector-values.yaml \
   -n admin-otel \
   splunk-otel-collector-chart/splunk-otel-collector
