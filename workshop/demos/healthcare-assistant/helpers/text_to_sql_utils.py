@@ -3,6 +3,8 @@ from typing import Literal, Optional
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
+
+from config import llm_client_kwargs
 from sqlalchemy import create_engine
 
 from helpers.pgvector_utils import get_postgres_connection_string
@@ -71,7 +73,7 @@ async def generate_sql(
         )
 
     llm_kwargs = {"temperature": temperature} if temperature is not None else {}
-    llm = ChatOpenAI(model=model, output_version="v0", **llm_kwargs)
+    llm = ChatOpenAI(model=model, output_version="v0", **llm_client_kwargs(), **llm_kwargs)
     response = await llm.ainvoke(
         [SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)]
     )

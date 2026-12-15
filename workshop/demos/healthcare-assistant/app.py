@@ -135,6 +135,12 @@ def backend_query(messages: list[dict], model: str | None) -> str:
             },
             timeout=httpx.Timeout(QUERY_TIMEOUT_SECONDS, connect=CONNECT_TIMEOUT_SECONDS),
         )
+        if resp.status_code == 504:
+            try:
+                detail = resp.json().get("detail", "")
+            except Exception:
+                detail = ""
+            raise RuntimeError(detail or "The agent back-end timed out waiting for the LLM.")
         resp.raise_for_status()
     except Exception as e:
         # str(httpx timeout) is just "timed out" — log the type (ConnectTimeout vs

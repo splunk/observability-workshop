@@ -9,6 +9,7 @@ Run with:  uvicorn server:app --host 0.0.0.0 --port 8000
 """
 from __future__ import annotations
 
+import concurrent.futures
 import logging
 import os
 import threading
@@ -21,15 +22,21 @@ from dotenv import load_dotenv
 # (mirrors app.py's original ordering).
 load_dotenv()
 
-from fastapi import FastAPI
+import openai
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from config import load_config
 from setup_env import setup_environment
 
 from logging_utils import get_logger, timestamp_uvicorn_logs
+import sdk_patches
 
 logger = get_logger("healthcare.server")
+
+# Must run before the agent/SDK start any session: works around a self-deadlock in
+# galileo_core's EventLoopThreadPool that wedged ~1 in 16 back-ends (see sdk_patches.py).
+sdk_patches.apply()
 
 # --- identity of this back-end (injected by the orchestrator) ----------------
 AGENT_STREAM = os.getenv("SPLUNK_AO_AGENT_STREAM", "default")
@@ -37,6 +44,11 @@ PROJECT = os.getenv("SPLUNK_AO_PROJECT", "Healthcare Assistant Demo")
 # Idle self-termination: delete own Deployment+Service and exit after this many
 # seconds with no /query. 0 disables (handy for local `uvicorn` dev).
 IDLE_TTL_SECONDS = int(os.getenv("BACKEND_IDLE_TTL_SECONDS", "7200"))
+
+# Overall per-query budget. Must stay below the front-end's 120s read timeout so
+# the front-end gets a clear 504 from us instead of an opaque ReadTimeout.
+QUERY_BUDGET_SECONDS = float(os.getenv("BACKEND_QUERY_BUDGET_SECONDS", "100"))
+_query_pool = concurrent.futures.ThreadPoolExecutor(max_workers=8, thread_name_prefix="query")
 
 # Wall-clock epoch (not monotonic): the orchestrator reads it off a Deployment
 # annotation to compare last-used across pods, so it must be comparable across
@@ -175,7 +187,29 @@ def query(req: QueryRequest) -> QueryResponse:
         agent = _get_agent(req.session_id, req.model)
         t_agent = time.monotonic() - t0
         messages = [{"role": m.role, "content": m.content} for m in req.messages]
-        response = agent.process_query(messages)
+        # Run in a worker so we can enforce the budget; a stalled upstream call
+        # can't be cancelled, but the caller is released and the cause is logged.
+        response = _query_pool.submit(agent.process_query, messages).result(
+            timeout=max(1.0, QUERY_BUDGET_SECONDS - (time.monotonic() - t0))
+        )
+    except concurrent.futures.TimeoutError:
+        logger.error("/query TIMED OUT session=%s after %.1fs (budget %.0fs) — "
+                     "agent still running; dumping stacks to show where it is stuck",
+                     sid, time.monotonic() - t0, QUERY_BUDGET_SECONDS)
+        _dump_stuck_state()
+        _restart_if_agent_loop_wedged()
+        raise HTTPException(
+            status_code=504,
+            detail=f"Agent did not respond within {QUERY_BUDGET_SECONDS:.0f}s "
+                   "(the LLM endpoint may be slow or unavailable).",
+        )
+    except (openai.APITimeoutError, openai.APIConnectionError) as e:
+        logger.error("/query LLM endpoint unavailable session=%s after %.1fs: %s: %s",
+                     sid, time.monotonic() - t0, type(e).__name__, e)
+        raise HTTPException(
+            status_code=504,
+            detail=f"LLM endpoint unavailable ({type(e).__name__}). Please retry shortly.",
+        )
     except Exception:
         logger.exception("/query FAILED session=%s after %.1fs", sid, time.monotonic() - t0)
         raise
@@ -185,6 +219,70 @@ def query(req: QueryRequest) -> QueryResponse:
     log("/query done session=%s total=%.1fs agent_init=%.1fs response_chars=%d active_agents=%d",
         sid, total, t_agent, len(response), len(_agents))
     return QueryResponse(response=response)
+
+
+
+def _dump_stuck_state() -> None:
+    """Log every thread's stack and the agent event loop's pending tasks.
+
+    Called when a query blows its budget. Tells us whether the agent is waiting
+    on a socket (LLM / Agent Control / Splunk AO / Postgres), or the shared
+    asyncio loop itself is blocked by a synchronous call.
+    """
+    import sys
+    import traceback
+
+    try:
+        names = {t.ident: t.name for t in threading.enumerate()}
+        parts = []
+        for tid, frame in sys._current_frames().items():
+            parts.append(f"--- thread {names.get(tid, tid)} ---\n"
+                         + "".join(traceback.format_stack(frame)[-12:]))
+        logger.error("STACK DUMP (threads):\n%s", "\n".join(parts))
+    except Exception as e:  # diagnostics must never break the request path
+        logger.warning("thread stack dump failed: %s", e)
+
+    try:
+        import asyncio
+        import agent as agent_mod
+
+        loop = agent_mod._bg_loop
+        if loop is not None:
+            tasks = []
+            for task in asyncio.all_tasks(loop):
+                buf = []
+                for fr in task.get_stack(limit=6):
+                    buf.append(f"  {fr.f_code.co_filename}:{fr.f_lineno} in {fr.f_code.co_name}")
+                tasks.append(f"- {task.get_name()} done={task.done()}\n" + "\n".join(buf))
+            logger.error("STACK DUMP (agent loop tasks=%d):\n%s", len(tasks), "\n".join(tasks))
+    except Exception as e:
+        logger.warning("asyncio task dump failed: %s", e)
+
+
+
+def _restart_if_agent_loop_wedged() -> None:
+    """Exit the process if the shared agent event loop no longer responds.
+
+    A blocked agent loop (e.g. a synchronous SDK call that never returns) makes
+    every later query on this back-end hang. The Deployment restarts the
+    container, which is far better than leaving the presenter stuck until the
+    idle TTL. A slow-but-healthy query leaves the loop responsive and is kept.
+    """
+    import asyncio
+
+    try:
+        import agent as agent_mod
+
+        loop = agent_mod._bg_loop
+        if loop is None or loop.is_closed():
+            return
+        asyncio.run_coroutine_threadsafe(asyncio.sleep(0), loop).result(timeout=5)
+    except concurrent.futures.TimeoutError:
+        logger.error("agent event loop is WEDGED (no response in 5s) — exiting so "
+                     "Kubernetes restarts this back-end")
+        threading.Timer(1.0, os._exit, args=(1,)).start()
+    except Exception as e:
+        logger.warning("agent loop liveness check failed: %s", e)
 
 
 @app.post("/log-hallucination")
