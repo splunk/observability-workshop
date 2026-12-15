@@ -19,7 +19,7 @@ time: 5 minutes
 
 ワークショップインストラクターから提供されたリンクをクリックして **Splunk Show** イベントにアクセスします。Splunk.comアカウントでサインインする必要があります。
 
-![Enroll in Splunk Show Event](../../images/EnrollSplunkShowEvent.png)
+![Enroll in Splunk Show Event](../../images/enrollsplunkshowevent.webp)
 
 ## EC2インスタンスに接続する
 
@@ -30,7 +30,7 @@ time: 5 minutes
 
 以下のような接続情報が表示されます。
 
-![Connection Information](../../images/ConnectionInformation.png)
+![Connection Information](../../images/connectioninformation.webp)
 
 **Connection Information** に含まれるIPアドレス（**SSH Command** の一部）と **SSH Password** を使用して、以下のいずれかの方法でEC2インスタンスに接続します。
 

@@ -15,7 +15,7 @@ time: 7 minutes
 
 Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`workshop`** org）で、プロジェクト / **`default`** agent streamを開き、 **Controls** タブをクリックします。
 
-![Log Stream Controls](../../images/galileo-log-stream-controls.png?width=750px)
+![Log Stream Controls](../../images/galileo-log-stream-controls.webp?width=750px)
 
 {{< /step >}}
 
@@ -24,7 +24,7 @@ Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`wor
 `Add control` ボタンをクリックして、agent streamにコントロールを追加します。
 agent streamにクローンしてアタッチできるコントロールのリストと、新しいコントロールを作成するオプションが表示されます。
 
-![Log Stream Add Controls](../../images/galileo-log-stream-add-controls.png?width=750px)
+![Log Stream Add Controls](../../images/galileo-log-stream-add-controls.webp?width=750px)
 
 {{< /step >}}
 
@@ -33,11 +33,11 @@ agent streamにクローンしてアタッチできるコントロールのリ�
 次に、既存のコントロール `Block-harmful-sql` をagent streamに追加します。
 `Block-harmful-sql` コントロールの横にある `Clone and attach` ボタンをクリックします。
 
-![Create a blocking control](../../images/galileo-agent-control-block.png?width=750px)
+![Create a blocking control](../../images/galileo-agent-control-block.webp?width=750px)
 
 コントロール名をクリックして、コントロールの詳細を確認します。
 
-![Block Control Details](../../images/galileo-block-control-details.png?width=750px)
+![Block Control Details](../../images/galileo-block-control-details.webp?width=750px)
 
 このコントロールは、すべての `DELETE` SQL操作を検出してブロックするために使用されます。関連するツール呼び出しの **前に** 実行され、エージェントが実行時に患者レコードを削除することを防ぎます。
 

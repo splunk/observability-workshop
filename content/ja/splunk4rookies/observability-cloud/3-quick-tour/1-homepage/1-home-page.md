@@ -7,7 +7,7 @@ time: 5 minutes
 
 Splunk Observability Cloudに登録してログインすると、ホームページ（ランディングページ）に移動します。ここでは、開始に役立ついくつかの便利な機能が見つかります。
 
-![ホームページ](../images/home-screen.webp)
+![ホームページ](../images/home-page.webp)
 
 1. **データ探索パネル:** どの統合が有効になっているかを表示し、管理者の場合は追加の統合を追加できます。
 2. **ドキュメントパネル:** Splunk Observability Cloudの使用を開始するためのトレーニングビデオとドキュメントへのリンク。

@@ -36,6 +36,4 @@ weight: 2
 {{< /tabs >}}
 {{% /notice %}}
 
-![APMサービスチャート](../images/apm-service-popup-chart.webp)
-
 このエラー率にパターンがあるかどうかを理解する必要があります。そのための便利なツール、**Tag Spotlight**があります。

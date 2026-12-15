@@ -14,7 +14,7 @@ time: 5 minutes
 
 エージェントのTraceを見ると、Traceに対してEvaluatorが計算されていることがわかります。
 
-![Agent stream evaluator computing](../../images/sao-evaluators-computing.png?width=750px)
+![Agent stream evaluator computing](../../images/sao-evaluators-computing.webp?width=750px)
 
 {{< /step >}}
 
@@ -22,7 +22,7 @@ time: 5 minutes
 
 Splunk Agent Observabilityで **`default`** エージェントストリームに戻り、最近のTraceを確認します。各Traceに、Spanと並んでEvaluatorの結果が表示されるようになりました。
 
-![Evaluator results on traces](../../images/sao-evaluator-scores.png?width=750px)
+![Evaluator results on traces](../../images/sao-evaluator-scores.webp?width=750px)
 
 Traceの1つが `Context Adherence` と `Correctness` の両方で `False` と評価されていることがわかります。
 これは、先ほど `Log Hallucination` ボタンを使用して送信したTraceです。
@@ -39,7 +39,7 @@ Traceの1つが `Context Adherence` と `Correctness` の両方で `False` と�
 
 この場合、アシスタントが1日100 mgの用量と、発疹、かゆみ、腫れの副作用を回答しており、これがコンテキストと直接矛盾し、裏付けのない情報を追加していることが説明されています。
 
-![Flagged trace detail](../../images/sao-evaluator-flagged-trace.png?width=750px)
+![Flagged trace detail](../../images/sao-evaluator-flagged-trace.webp?width=750px)
 
 この種の検出により、「患者からの苦情があった」という状況が「具体的なリクエスト、具体的なSpan、そしてそれを検出した具体的なEvaluator」として特定できるようになります。
 
@@ -51,11 +51,11 @@ Evaluatorが評価を間違えた場合はどうすればよいでしょうか�
 
 `Add feedback` ボタンをクリックすることで、任意のEvaluatorにフィードバックを提供できます。
 
-![Add Feedback Button](../../images/sao-add-feedback-button.png?width=750px)
+![Add Feedback Button](../../images/sao-add-feedback-button.webp?width=750px)
 
 `Corrected value` と `Rationale` を入力します。
 
-![Autotune Feedback](../../images/sao-autotune-feedback.png?width=750px)
+![Autotune Feedback](../../images/sao-autotune-feedback.webp?width=750px)
 
 この人間によるフィードバックは、Evaluatorが類似のケースを評価する方法を時間の経過とともに改善するのに役立ちます。最終的には、スコアリングが実際の基準により適合するようになります。
 

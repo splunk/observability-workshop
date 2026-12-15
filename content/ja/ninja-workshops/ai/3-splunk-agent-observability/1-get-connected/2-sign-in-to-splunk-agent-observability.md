@@ -13,4 +13,4 @@ Splunk Agent Observabilityにアクセスするには、ブラウザで[https://
 
 サインイン後、`workshop` orgが選択されていることを確認してください。次のような画面が表示され、プロジェクト名が含まれています。
 
-![Splunk Agent Observability Initial Screen](../../images/SplunkAgentObservability.png)
+![Splunk Agent Observability Initial Screen](../../images/splunkagentobservability.webp)

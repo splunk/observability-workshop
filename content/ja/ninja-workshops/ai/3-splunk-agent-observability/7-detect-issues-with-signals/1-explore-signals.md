@@ -19,7 +19,7 @@ time: 5 minutes
 
 Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`workshop`** org）で、プロジェクト / **`default`** エージェントストリームを開き、 **Signals** ボタンをクリックします。
 
-![Generate Signals](../../images/sao-generate-signals.png?width=250px)
+![Generate Signals](../../images/sao-generate-signals.webp?width=250px)
 
 このエージェントストリーム内のTraceを分析してSignalsを生成するまで、少し時間がかかります。
 
@@ -30,7 +30,7 @@ Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`wor
 エージェントストリームに対していくつかのSignalsが生成されたことが確認できます（具体的なSignalsはエージェントストリームごとに異なります）。
 
 <!-- TODO screenshot: Signals view listing detected failure patterns for the healthcare assistant agent stream -->
-![Signals overview](../../images/sao-signals-overview.png?width=750px)
+![Signals overview](../../images/sao-signals-overview.webp?width=750px)
 
 {{< /step >}}
 
@@ -43,7 +43,7 @@ Signalを選択し、そのアクション可能なコンテキストを確認�
 例えば、`Database Metadata Leakage Risk` というSignalをクリックします。
 
 <!-- TODO screenshot: signal detail showing the pattern description, root-cause explanation, and recommended remediation -->
-![Signal detail](../../images/sao-signal-detail.png?width=250px)
+![Signal detail](../../images/sao-signal-detail.webp?width=250px)
 
 このSignalは、`get_patient_info` ツールの出力に生のSQLクエリ、データベースソース、テーブル名が含まれており、LLMがこのメタデータをそのまま返した場合にエンドユーザーに漏洩する可能性があることを説明しています。
 
@@ -58,7 +58,7 @@ Signalを選択し、そのアクション可能なコンテキストを確認�
 Signalから、`View Affected Spans in Table` ボタンをクリックすることで、パターンを構成する特定のTraceに移動できます。
 
 <!-- TODO screenshot: a signal expanded to its contributing traces, with one trace opened -->
-![Signal to traces](../../images/sao-signal-traces.png?width=750px)
+![Signal to traces](../../images/sao-signal-traces.webp?width=750px)
 
 これにより、「繰り返し発生する問題がある」から「その背後にある正確なリクエストはこれだ」まで、数クリックで到達できます。これはまさにSignalsが実現するように設計されたターゲットを絞った修正です。
 

@@ -19,7 +19,7 @@ Splunk Agent Observabilityのプロジェクトと `default` エージェント�
 
 **`Agent graph`** タブをクリックします。このタブはエージェントストリーム内のすべてのTraceにわたるエージェントの動作を集約して表示します。最も一般的な実行パス、レイテンシーと頻度のパターンが表示されるため、実際のユーザーに対してエージェントがどのように動作しているかを素早く確認できます。
 
-![Agent Graph](../../images/galileo-agent-graph.png?width=750px)
+![Agent Graph](../../images/galileo-agent-graph.webp?width=750px)
 
 {{< /step >}}
 
@@ -27,7 +27,7 @@ Splunk Agent Observabilityのプロジェクトと `default` エージェント�
 
 **`Trends`** タブに切り替えて、システムのパフォーマンスが時間経過とともにどのように変化しているかを確認することもできます。例えば、リクエスト全体の全体的なレイテンシーとトークン使用量のトレンドを確認できます。
 
-![Trends](../../images/galileo-trends.png?width=750px)
+![Trends](../../images/galileo-trends.webp?width=750px)
 
 {{< /step >}}
 

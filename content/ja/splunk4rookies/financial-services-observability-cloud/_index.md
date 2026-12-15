@@ -8,7 +8,7 @@ aliases:
 description: 金融サービスチーム向け。Splunk Observability Cloud が FSI デジタルエコシステム全体でリアルタイムの可視性を提供する方法を 30 分のハンズオンセッションで体験します。
 params:
   images:
-    - /images/card-hero.png
+    - images/card-hero.webp
 difficulty: Rookie
 badge: Deprecated
 hidden: true

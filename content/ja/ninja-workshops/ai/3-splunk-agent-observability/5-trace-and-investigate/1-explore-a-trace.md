@@ -17,7 +17,7 @@ Splunk Agent Observabilityを開き、先ほど生成したトラフィックか
 
 **3.** `default` エージェントストリームを選択します
 
-![プロジェクトとエージェントストリームの選択](../../images/galileo-project.png?width=750px)
+![プロジェクトとエージェントストリームの選択](../../images/galileo-project.webp?width=750px)
 
 {{< /step >}}
 
@@ -25,7 +25,7 @@ Splunk Agent Observabilityを開き、先ほど生成したトラフィックか
 
 最近のトレースのリストを確認します。送信したメッセージごとに1つのトレースがあります。入力トークン数、出力トークン数、Span数など、一目で確認できる主要なシグナルに注目してください。
 
-![トレースリスト](../../images/galileo-traces.png?width=750px)
+![トレースリスト](../../images/galileo-traces.webp?width=750px)
 
 {{< /step >}}
 
@@ -33,7 +33,7 @@ Splunk Agent Observabilityを開き、先ほど生成したトラフィックか
 
 Lisinoprilの用量に関する質問のトレースを開きます。チャットボットノードのネストされた **LLM span** と、`search_medicine_qa`（検索）の **tool span** を含む単一のトレースが表示されます。ツリーを展開して、エージェントのパスをエンドツーエンドで追跡します。
 
-![ネストされたSpanを含むトレース詳細](../../images/galileo-trace-view.png?width=750px)
+![ネストされたSpanを含むトレース詳細](../../images/galileo-trace-view.webp?width=750px)
 
 {{< /step >}}
 
@@ -41,7 +41,7 @@ Lisinoprilの用量に関する質問のトレースを開きます。チャッ�
 
 **`Healthcare Assistant`** Spanを選択し、 **システムメッセージとユーザーメッセージ** 、 **Available Tools** 、 **Output** 、 **Token Counts** 、 **Latency** 、 **Agent Cost** がキャプチャされていることを確認します。これは、エージェントがなぜそのように回答したかを説明するための詳細情報です。
 
-![Span詳細](../../images/galileo-llm-span.png?width=750px)
+![Span詳細](../../images/galileo-llm-span.webp?width=750px)
 
 {{< /step >}}
 
@@ -49,7 +49,7 @@ Lisinoprilの用量に関する質問のトレースを開きます。チャッ�
 
 次に、 **`Trace graph`** タブをクリックします。このタブは、この特定のインタラクションがシステム全体でどのようにステップごとに実行されたかを視覚的に表示します。
 
-![Trace Graph](../../images/galileo-trace-graph.png?width=750px)
+![Trace Graph](../../images/galileo-trace-graph.webp?width=750px)
 
 {{< /step >}}
 

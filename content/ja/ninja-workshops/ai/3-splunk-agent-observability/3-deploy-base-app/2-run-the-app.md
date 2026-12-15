@@ -44,7 +44,7 @@ EC2インスタンスのIPアドレスとポート81を使用して、ブラウ�
   External URL: http://98.86.181.9:81
 ```
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-ui.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-ui.webp?width=750px)
 
 {{< /step >}}
 
@@ -56,7 +56,7 @@ EC2インスタンスのIPアドレスとポート81を使用して、ブラウ�
 
 エージェントが `search_medicine_qa` ツールを呼び出し、pgvectorから一致するチャンクを取得して、根拠に基づいた回答を返します。
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-dosage.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-dosage.webp?width=750px)
 
 {{< /step >}}
 
@@ -68,7 +68,7 @@ EC2インスタンスのIPアドレスとポート81を使用して、ブラウ�
 
 エージェントが `get_patient_info` を呼び出し、`healthcare_patient` テーブルに対してSQLを生成し、患者の詳細情報を返します。
 
-![Healthcare assistant home screen](../../images/healthcare-assistant-patient.png?width=750px)
+![Healthcare assistant home screen](../../images/healthcare-assistant-patient.webp?width=750px)
 
 {{< /step >}}
 

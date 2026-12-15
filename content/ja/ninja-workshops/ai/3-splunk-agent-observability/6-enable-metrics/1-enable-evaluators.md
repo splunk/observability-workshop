@@ -15,7 +15,7 @@ Galileoコンソール（`https://console.multitenant.galileocloud.io`、**`work
 
 `Configure Evaluators` ボタンをクリックして、Evaluatorの設定を開きます。
 
-![Agent stream evaluators configuration](../../images/sao-enable-evaluators.png?width=750px)
+![Agent stream evaluators configuration](../../images/sao-enable-evaluators.webp?width=750px)
 
 {{< /step >}}
 
@@ -26,7 +26,7 @@ agent streamで以下の組み込みEvaluatorを有効にします。
 * **Context Adherence**: 回答が取得された医療コンテンツに基づいているか確認します（「用量を2倍にする」タイプのハルシネーションを検出します）
 * **Correctness**: 回答が事実として正しいか確認します
 
-![Agent stream enable evaluators](../../images/sao-enable-two-evaluators.png?width=750px)
+![Agent stream enable evaluators](../../images/sao-enable-two-evaluators.webp?width=750px)
 
 設定を保存します。これ以降、このagent streamの新しいTraceは自動的にスコアリングされます。
 
@@ -36,7 +36,7 @@ agent streamで以下の組み込みEvaluatorを有効にします。
 
 `Apply` をクリックして変更を適用します。すでにキャプチャされたTraceに対してEvaluatorを実行するオプションがあります。デフォルトオプションの `Last 1 day` を選択します。
 
-![Compute metrics](../../images/sao-compute-metrics.png?width=350px)
+![Compute metrics](../../images/sao-compute-metrics.webp?width=350px)
 
 `Compute` ボタンをクリックして、既存のTraceに対してEvaluatorを実行します。
 

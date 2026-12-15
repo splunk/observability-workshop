@@ -9,7 +9,7 @@ description: このワークショップでは、Splunk Observability Cloudが�
 badge: "Deprecated"
 params:
   images:
-    - /images/card-hero.png
+    - images/card-hero.webp
 ---
 
 このワークショップでは、Splunk Observability Cloudがフロントエンドアプリケーションからバックエンドサービスまで、ユーザー体験に関する即時の可視性をどのように提供するかをデモンストレーションします。他の可観測性ソリューションと一線を画す、プラットフォームの最も強力な機能をいくつか体験していただきます
