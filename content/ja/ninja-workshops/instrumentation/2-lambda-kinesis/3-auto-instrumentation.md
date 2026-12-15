@@ -1,59 +1,46 @@
 ---
 title: 自動計装
-linkTitle: 2. 自動計装
+linkTitle: 3. 自動計装
 weight: 3
 time: 15 mins
 ---
 
-ワークショップの最初の部分では、OpenTelemetryによる自動計装がどのようにしてOpenTelemetry Collectorに関数がどの言語で書かれているかを自動検出させ、それらの関数のトレースの取得を開始させるかを示します。
+ワークショップの最初の部分では、OpenTelemetryによる自動計装によって、OpenTelemetry Collectorが関数の記述言語を自動検出し、それらの関数のトレースの取得を開始する仕組みを示します。
 
-### 自動計装ワークショップディレクトリとコンテンツ
+まず、`workshop/lambda/auto` ディレクトリとそのファイルの一部を見てみましょう。ここにはワークショップの自動計装部分のすべてのコンテンツがあります。
 
-まず、`o11y-lambda-workshop/auto` ディレクトリとそのファイルの一部を見てみましょう。ここにはワークショップの自動計装部分のすべてのコンテンツがあります。
+* 以下のコマンドを実行して **workshop/lambda/auto** ディレクトリに移動します。
 
-#### `auto` ディレクトリ
+```bash
+cd ~/workshop/lambda/auto
+```
 
-- 以下のコマンドを実行して **o11y-lambda-workshop/auto** ディレクトリに移動します
+* このディレクトリの内容を確認します。
 
-  ```bash
-  cd ~/o11y-lambda-workshop/auto
-  ```
+```bash
+ls
+```
 
-- このディレクトリの内容を確認します
+出力には以下のファイルとディレクトリが含まれるはずです。_
 
-  ```bash
-  ls
-  ```
+```bash
+handler             outputs.tf          terraform.tf        variables.tf
+main.tf             send_message.py     terraform.tfvars
+```
 
-  - _出力には以下のファイルとディレクトリが含まれるはずです：_
+`main.tf` ファイルをより詳しく見てみましょう。
 
-    ```bash
-    handler             outputs.tf          terraform.tf        variables.tf
-    main.tf             send_message.py     terraform.tfvars
-    ```
-
-  - _出力には以下のファイルとディレクトリが含まれるはずです：_
-
-    ```bash
-    get_logs.py    main.tf       send_message.py
-    handler        outputs.tf    terraform.tf
-    ```
-
-#### `main.tf` ファイル
-
-- `main.tf` ファイルをより詳しく見てみましょう
-
-  ```bash
-  cat main.tf
-  ```
+```bash
+cat main.tf
+```
 
 {{% notice title="ワークショップの質問" style="tip" icon="question" %}}
 
-- このテンプレートによってどのAWSリソースが作成されているか特定できますか？
-- OpenTelemetry計装がどこでセットアップされているか特定できますか？
-  - _ヒント: Lambda 関数の定義を調べてください_
-- 以前に設定した環境変数によってどの計装情報が提供されているか判断できますか？
-  {{% /notice %}}
+* このテンプレートによってどのAWSリソースが作成されているか特定できますか？
+* OpenTelemetry計装がどこでセットアップされているか特定できますか？
+  * ヒント: Lambda関数の定義を調べてください
+* 以前に設定した環境変数によってどの計装情報が提供されているか判断できますか？
+{{% /notice %}}
 
 各Lambda関数の環境変数が設定されているセクションが見つかるはずです。
 
@@ -70,217 +57,203 @@ environment {
 }
 ```
 
-これらの環境変数を使用することで、いくつかの方法で自動計装を構成しています
+これらの環境変数を使用することで、いくつかの方法で自動計装を構成しています。
 
-- 環境変数を設定して、データのエクスポート先となるSplunk Observability Cloud組織をOpenTelemetry collectorに伝えています。
+* 環境変数を設定して、データのエクスポート先となるSplunk Observability Cloud組織をOpenTelemetry Collectorに伝えています。
 
-  ```bash
-  SPLUNK_ACCESS_TOKEN = var.o11y_access_token
-  SPLUNK_ACCESS_TOKEN = var.o11y_realm
-  ```
+```bash
+SPLUNK_ACCESS_TOKEN = var.o11y_access_token
+SPLUNK_REALM = var.o11y_realm
+```
 
-- また、OpenTelemetryが関数/サービスを識別し、それが属する環境/アプリケーションを認識するのに役立つ変数も設定しています。
+* また、OpenTelemetryが関数/サービスを識別し、それが属する環境/アプリケーションを認識するのに役立つ変数も設定しています。
 
-  ```bash
-  OTEL_SERVICE_NAME = "producer-lambda" # consumer関数の場合はconsumer-lambda
-  OTEL_RESOURCE_ATTRIBUTES = "deployment.environment=${var.prefix}-lambda-shop"
-  ```
+```bash
+OTEL_SERVICE_NAME = "producer-lambda" # consumer-lambda in the case of the consumer function
+OTEL_RESOURCE_ATTRIBUTES = "deployment.environment=${var.prefix}-lambda-shop"
+```
 
-- コード言語に基づいて、関数のハンドラーに自動的にトレースデータを取得するために適用する必要があるラッパーをOpenTelemetryに知らせる環境変数を設定しています。
+* コードの言語に基づいて、トレースデータを自動的に取得するために関数のハンドラーに適用する必要があるラッパーをOpenTelemetryに知らせる環境変数を設定しています。
 
-  ```bash
-  AWS_LAMBDA_EXEC_WRAPPER - "/opt/nodejs-otel-handler"
-  ```
+```bash
+AWS_LAMBDA_EXEC_WRAPPER - "/opt/nodejs-otel-handler"
+```
 
-- `producer-lambda` 関数の場合、レコードを配置するKinesisストリームを関数に知らせるための環境変数を設定しています。
+* `producer-lambda` 関数の場合、レコードを配置するKinesisストリームを関数に知らせるための環境変数を設定しています。
 
-  ```bash
-  KINESIS_STREAM = aws_kinesis_stream.lambda_streamer.name
-  ```
+```bash
+KINESIS_STREAM = aws_kinesis_stream.lambda_stream.name
+```
 
-- これらの値は、「前提条件」セクションで設定した環境変数、および、このTerraform構成ファイルの一部としてデプロイされるリソースから取得されます。
+* これらの値は、前提条件のセクションで設定した環境変数、および、このTerraform構成ファイルの一部としてデプロイされるリソースから取得されます。
 
-また、各関数にSplunk OpenTelemetry Lambda layerを設定する引数も確認できるはずです
+また、各関数にSplunk OpenTelemetry Lambda layerを設定する引数も確認できるはずです。
 
 ```bash
 layers = var.otel_lambda_layer
 ```
 
-- OpenTelemetry Lambda layerは、Lambda関数の呼び出し時に計測データを収集、処理、およびエクスポートするために必要なライブラリと依存関係を含むパッケージです。
+* OpenTelemetry Lambda layerは、Lambda関数の呼び出し時にテレメトリデータを収集、処理、およびエクスポートするために必要なライブラリと依存関係を含むパッケージです。
+* すべてのOpenTelemetryサポート言語のライブラリと依存関係を持つ汎用のOTel Lambda layerがありますが、関数をさらに軽量化するための言語固有のLambda layerも存在します。
+  * 各AWSリージョンの関連するSplunk OpenTelemetry Lambda layer ARN（Amazon Resource Name）と最新バージョンは[こちら](https://github.com/signalfx/lambda-layer-versions/blob/main/splunk-apm/splunk-apm.md)で確認できます
 
-- すべてのOpenTelemetryサポート言語のライブラリと依存関係を持つ一般的なOTel Lambda layerがありますが、関数をさらに軽量化するための言語固有のLambda layerも存在します。
-  - _各 AWS リージョンの関連する Splunk OpenTelemetry Lambda layer ARN（Amazon Resource Name）と最新バージョンは[こちら](https://github.com/signalfx/lambda-layer-versions/blob/main/splunk-apm/splunk-apm.md)で確認できます_
+次に、`producer-lambda` 関数のコードを見てみましょう。
 
-#### `producer.mjs` ファイル
+* 以下のコマンドを実行して `producer.mjs` ファイルの内容を表示します。
 
-次に、`producer-lambda` 関数のコードを見てみましょう
+```bash
+cat ~/workshop/lambda/auto/handler/producer.mjs
+```
 
-- 以下のコマンドを実行して `producer.mjs` ファイルの内容を表示します
-
-  ```bash
-  cat ~/o11y-lambda-workshop/auto/handler/producer.mjs
-  ```
-
-  - このNodeJSモジュールにはプロデューサー関数のコードが含まれています。
-  - 基本的に、この関数はメッセージを受け取り、そのメッセージを対象のKinesisストリームにレコードとして配置します
-
-### Lambda 関数のデプロイとトレースデータの生成
+* このNodeJSモジュールにはプロデューサー関数のコードが含まれています。
+* 基本的に、この関数はメッセージを受け取り、そのメッセージを対象のKinesisストリームにレコードとして配置します
 
 `auto` ディレクトリの内容に慣れたところで、ワークショップ用のリソースをデプロイし、Lambda関数からトレースデータを生成していきます。
 
-#### `auto` ディレクトリで Terraform を初期化する
+{{% exercise title="Lambda関数のデプロイ" %}}
 
 `main.tf` ファイルで定義されたリソースをデプロイするには、まずTerraformがそのファイルと同じフォルダで初期化されていることを確認する必要があります。
 
-- `auto` ディレクトリにいることを確認します:
+* `auto` ディレクトリに移動します。
 
-  ```bash
-  pwd
-  ```
+```bash
+cd ~/workshop/lambda/auto
+```
 
-  - _予想される出力は **~/o11y-lambda-workshop/auto** です_
+* 次のコマンドを実行して、このディレクトリでTerraformを初期化します
 
-- `auto` ディレクトリにいない場合は、次のコマンドを実行します
+```bash
+terraform init
+```
 
-  ```bash
-  cd ~/o11y-lambda-workshop/auto
-  ```
-
-- 次のコマンドを実行して、このディレクトリでTerraformを初期化します
-
-  ```bash
-  terraform init
-  ```
-
-  - このコマンドは同じフォルダにいくつかの要素を作成します
-    - `.terraform.lock.hcl` ファイル：リソースを提供するために使用するプロバイダーを記録します
-    - `.terraform` ディレクトリ：プロバイダーの構成を保存します
-  - 上記のファイルに加えて、`apply` サブコマンドを使用してterraformを実行すると、デプロイされたリソースの状態を追跡するために `terraform.tfstate` ファイルが作成されます。
-  - これらにより、Terraformは `auto` ディレクトリの `main.tf` ファイル内で定義されたとおりに、リソースの作成、状態、破棄を管理できます
-
-#### Lambda 関数とその他の AWS リソースをデプロイする
+* このコマンドは同じフォルダにいくつかの要素を作成します
+  * `.terraform.lock.hcl` ファイル: リソースを提供するために使用するプロバイダーを記録します
+    * `.terraform` ディレクトリ: プロバイダーの構成を保存します
+  * 上記のファイルに加えて、`apply` サブコマンドを使用してterraformを実行すると、デプロイされたリソースの状態を追跡するために `terraform.tfstate` ファイルが作成されます。
+  * これらにより、Terraformは `auto` ディレクトリの `main.tf` ファイル内で定義されたとおりに、リソースの作成、状態、破棄を管理できます
 
 このディレクトリでTerraformを初期化したら、リソースのデプロイに進むことができます。
 
-- まず、**terraform plan** コマンドを実行して、Terraformが問題なくリソースを作成できることを確認します。
+* まず、**terraform plan** コマンドを実行して、Terraformが問題なくリソースを作成できることを確認します。
 
-  ```bash
-  terraform plan
-  ```
+```bash
+terraform plan
+```
 
-  - _これにより、リソースをデプロイするプランといくつかのデータが出力され、意図したとおりに動作することを確認できます。_
-  - _プランに表示される値の一部は、作成後に判明するか、セキュリティ上の理由でマスクされていることに注意してください。_
+* これにより、リソースをデプロイするプランといくつかのデータが出力され、意図したとおりに動作することを確認できます。
+  * プランに表示される値の一部は、作成後に判明するか、セキュリティ上の理由でマスクされていることに注意してください。
 
-- 次に、**terraform apply** コマンドを実行して、**main.tf** ファイルからLambda関数とその他のサポートリソースをデプロイします
+* 次に、**terraform apply** コマンドを実行して、**main.tf** ファイルからLambda関数とその他のサポートリソースをデプロイします。
 
-  ```bash
-  terraform apply
-  ```
+```bash
+terraform apply
+```
 
-  - _**Enter a value:** プロンプトが表示されたら **yes** と応答します_
+* **Enter a value:** プロンプトが表示されたら **yes** と応答します
 
-  - これにより、以下のような出力が得られます
+* これにより、以下のような出力が得られます。
 
-    ```bash
-    Outputs:
+```bash
+Outputs:
 
-    base_url = "https://______.amazonaws.com/serverless_stage/producer"
-    consumer_function_name = "_____-consumer"
-    consumer_log_group_arn = "arn:aws:logs:us-east-1:############:log-group:/aws/lambda/______-consumer"
-    consumer_log_group_name = "/aws/lambda/______-consumer"
-    environment = "______-lambda-shop"
-    lambda_bucket_name = "lambda-shop-______-______"
-    producer_function_name = "______-producer"
-    producer_log_group_arn = "arn:aws:logs:us-east-1:############:log-group:/aws/lambda/______-producer"
-    producer_log_group_name = "/aws/lambda/______-producer"
-    ```
+base_url = "https://______.amazonaws.com/serverless_stage/producer"
+consumer_function_name = "_____-consumer"
+consumer_log_group_arn = "arn:aws:logs:us-east-1:############:log-group:/aws/lambda/______-consumer"
+consumer_log_group_name = "/aws/lambda/______-consumer"
+environment = "______-lambda-shop"
+lambda_bucket_name = "lambda-shop-______-______"
+producer_function_name = "______-producer"
+producer_log_group_arn = "arn:aws:logs:us-east-1:############:log-group:/aws/lambda/______-producer"
+producer_log_group_name = "/aws/lambda/______-producer"
+```
 
-    - _Terraform 出力は **outputs.tf** ファイルで定義されています。_
-    - _これらの出力は、ワークショップの他の部分でもプログラム的に使用されます。_
+* Terraformの出力は **outputs.tf** ファイルで定義されています。
+* これらの出力は、ワークショップの他の部分でもプログラム的に使用されます。
 
-#### `producer-lambda` URL (`base_url`) にトラフィックを送信する
+{{% /exercise %}}
+
+{{% exercise title="`producer-lambda` にトラフィックを送信する" %}}
 
 デプロイしたLambda関数からトレースを取得し始めるには、トラフィックを生成する必要があります。`producer-lambda` 関数のエンドポイントにメッセージを送信し、それをKinesisストリームにレコードとして配置し、その後 `consumer-lambda` 関数によってストリームから取得されるようにします。
 
-- `auto` ディレクトリにいることを確認します
+* `auto` ディレクトリに移動します。
 
-  ```bash
-  pwd
-  ```
-
-  - _予想される出力は **~/o11y-lambda-workshop/auto** です_
-
-- `auto` ディレクトリにいない場合は、次のコマンドを実行します
-
-  ```bash
-  cd ~/o11y-lambda-workshop/auto
-  ```
+```bash
+cd ~/workshop/lambda/auto
+```
 
 `send_message.py` スクリプトは、コマンドラインで入力を受け取り、JSONディクショナリに追加し、whileループの一部として `producer-lambda` 関数のエンドポイントに繰り返し送信するPythonスクリプトです。
 
-- Run the `send_message.py` script as a background process
+* `send_message.py` スクリプトをバックグラウンドプロセスとして実行します
+  * `--name` と `--superpower` 引数が必要です。これらはトレースに表示されるカスタムタグです
+    * `--name` には、`jsmith` のように名前を短くしたものを指定します
+    * `--superpower` には、`flight`、`super-strength`、`observability` のような、ご自身の楽しい特技を入力します
+    * どちらにもスペースを含めないでください
 
-  - _`--name` と `--superpower` 引数が必要です_
+```bash
+nohup ./send_message.py --name CHANGEME --superpower CHANGEME &
+```
 
-  ```bash
-  nohup ./send_message.py --name CHANGEME --superpower CHANGEME &
-  ```
+* メッセージが成功した場合は、以下のような出力が表示されるはずです。
 
-  - メッセージが成功した場合は、以下のような出力が表示されるはずです
+```bash
+[1] 179789
+nohup: ignoring input and appending output to 'nohup.out'
+```
 
-    ```bash
-    [1] 79829
-    user@host manual % appending output to nohup.out
-    ```
+* ここで重要な情報は2つあります。
+  * 1行目のプロセスID（この例では `79829`）、および
+  * `appending output to nohup.out` メッセージ
+    * `nohup` コマンドはスクリプトがバックグラウンドに送られた時に切断されないようにします。また、コマンドからのcurl出力を、現在いるフォルダと同じフォルダにあるnohup.outファイルにキャプチャします。
+    * `&` はシェルプロセスにこのプロセスをバックグラウンドで実行するよう指示し、シェルが他のコマンドを実行できるようにします。
 
-    - _ここで重要な情報は 2 つあります:_
-      - _1 行目のプロセス ID（この例では `79829`）、および_
-      - _`appending output to nohup.out` メッセージ_
-    - _`nohup` コマンドはスクリプトがバックグラウンドに送られた時に切断されないようにします。また、コマンドからの curl 出力を、現在いるフォルダと同じフォルダにある nohup.out ファイルにキャプチャします。_
-    - _`&` はシェルプロセスにこのプロセスをバックグラウンドで実行するよう指示し、シェルが他のコマンドを実行できるようにします。_
+* 次に、`response.logs` ファイルの内容を確認して、`producer-lambda` エンドポイントへのリクエストが成功したことを確認します。
 
-- 次に、`response.logs` ファイルの内容を確認して、`producer-lambda` エンドポイントへのリクエストが成功したことを確認します
+```bash
+cat response.logs
+```
 
-  ```bash
-  cat response.logs
-  ```
+* メッセージが成功していれば、画面に表示された行の中に次の出力が表示されるはずです。
 
-  - メッセージが成功していれば、画面に印刷された行の中に次の出力が表示されるはずです
+```bash
+{"message": "Message placed in the Event Stream: {prefix}-lambda_stream"}
+```
 
-  ```bash
-  {"message": "Message placed in the Event Stream: {prefix}-lambda_stream"}
-  ```
+* 失敗した場合は、次のように表示されます。
 
-  - 失敗した場合は、次のように表示されます
+```bash
+{"message": "Internal server error"}
+```
 
-  ```bash
-  {"message": "Internal server error"}
-  ```
+{{< notice warning >}}
+この場合は、ワークショップ進行役の一人に支援を求めてください。
+{{< /notice >}}
 
-> [!IMPORTANT]
-> この場合は、ワークショップ進行役の一人に支援を求めてください。
+{{% /exercise %}}
 
-#### Lambda 関数のログを表示する
+{{% exercise title="Lambda関数のログを表示する" %}}
 
 次に、Lambda関数のログを確認しましょう。
 
-- **producer-lambda** ログを表示するには、**producer.logs** ファイルを確認します
+* **producer-lambda** のログを表示するには、**producer.logs** ファイルを確認します。
 
-  ```bash
-  cat producer.logs
-  ```
+```bash
+cat producer.logs
+```
 
-- **consumer-lambda** ログを表示するには、**consumer.logs** ファイルを確認します
+* **consumer-lambda** のログを表示するには、**consumer.logs** ファイルを確認します。
 
-  ```bash
-  cat consumer.logs
-  ```
+```bash
+cat consumer.logs
+```
 
 ログを注意深く調べてください。
 
 {{% notice title="ワークショップの質問" style="tip" icon="question" %}}
 
-- OpenTelemetryが読み込まれているのが見えますか？`splunk-extension-wrapper` のある行に注目してください
-  - - _**splunk-extension-wrapper**が読み込まれているのを見るために `head -n 50 producer.logs` または `head -n 50 consumer.logs` の実行を検討してください。_
+* OpenTelemetryが読み込まれているのが見えますか？`splunk-extension-wrapper` のある行に注目してください
+  * **splunk-extension-wrapper** が読み込まれているのを見るために `head -n 50 producer.logs` または `head -n 50 consumer.logs` の実行を検討してください。
 
 {{% /notice %}}
+
+{{% /exercise %}}

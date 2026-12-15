@@ -21,14 +21,14 @@ Kubernetes環境では、コレクター設定はConfig Mapを使用して保存
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl get cm -l app=splunk-otel-collector
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 NAME                                                 DATA   AGE
 splunk-otel-collector-otel-k8s-cluster-receiver   1      3h37m
 splunk-otel-collector-otel-agent                  1      3h37m
@@ -44,24 +44,23 @@ splunk-otel-collector-otel-agent                  1      3h37m
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl describe cm splunk-otel-collector-otel-agent
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Name:         splunk-otel-collector-otel-agent
 Namespace:    default
 Labels:       app=splunk-otel-collector
               app.kubernetes.io/instance=splunk-otel-collector
               app.kubernetes.io/managed-by=Helm
               app.kubernetes.io/name=splunk-otel-collector
-              app.kubernetes.io/version=0.113.0
-              chart=splunk-otel-collector-0.113.0
-              helm.sh/chart=splunk-otel-collector-0.113.0
-              heritage=Helm
+              app.kubernetes.io/version=0.162.0
+              chart=splunk-otel-collector-0.162.0
+              helm.sh/chart=splunk-otel-collector-0.162.0
               release=splunk-otel-collector
 Annotations:  meta.helm.sh/release-name: splunk-otel-collector
               meta.helm.sh/release-namespace: default
@@ -71,12 +70,11 @@ Data
 relay:
 ----
 exporters:
-  otlphttp:
-    headers:
-      X-SF-Token: ${SPLUNK_OBSERVABILITY_ACCESS_TOKEN}
-    metrics_endpoint: https://ingest.us1.signalfx.com/v2/datapoint/otlp
-    traces_endpoint: https://ingest.us1.signalfx.com/v2/trace/otlp
-    (followed by the rest of the collector config in yaml format)
+  otlp_http:
+    auth:
+      authenticator: headers_setter
+    metrics_endpoint: https://ingest.us1.observability.splunkcloud.com/v2/datapoint/otlp
+    traces_endpoint: https://ingest.us1.observability.splunkcloud.com/v2/trace/otlp
 ```
 
 {{% /tab %}}
@@ -100,21 +98,21 @@ helmチャートをデプロイするために使用される `values.yaml` フ�
 
 ## Infrastructure Events Monitoring の追加
 
-最初の例として、K8sクラスターのinfrastructure events monitoringを有効にしましょう。
+最初の例として、K8sクラスターのインフラストラクチャイベント監視を有効にしましょう。
 
-> これにより、charts の Events Feed セクションの一部として Kubernetes イベントを確認できるようになります。
-> cluster receiver は、kubernetes-events
-> monitor を使用して Smart Agent receiver で設定され、custom イベントを送信します。詳細については[Collect Kubernetes events](https://docs.splunk.com/observability/en/gdi/opentelemetry/collector-kubernetes/kubernetes-config-logs.html#collect-kubernetes-events)を参照してください。
+> これにより、チャートの Events Feed セクションの一部として Kubernetes イベントを確認できるようになります。
+> クラスターレシーバーは、kubernetes-events
+> モニターを使用する Smart Agent レシーバーで設定され、カスタムイベントを送信します。詳細については[Collect Kubernetes events](https://docs.splunk.com/observability/en/gdi/opentelemetry/collector-kubernetes/kubernetes-config-logs.html#collect-kubernetes-events)を参照してください。
 
 これは `values.yaml` ファイルに以下の行を追加することで実行されます
 
 > ヒント：vi での開き方と保存方法は前のステップにあります。
 
-```yaml
-logsEngine: otel
+``` yaml
 splunkObservability:
   infrastructureMonitoringEventsEnabled: true
 agent:
+...
 ```
 
 ファイルが保存されたら、以下のコマンドで変更を適用できます
@@ -122,7 +120,7 @@ agent:
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 helm upgrade splunk-otel-collector \
   --set="splunkObservability.realm=$REALM" \
   --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
@@ -138,7 +136,7 @@ splunk-otel-collector-chart/splunk-otel-collector
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Release "splunk-otel-collector" has been upgraded. Happy Helming!
 NAME: splunk-otel-collector
 LAST DEPLOYED: Fri Dec 20 01:17:03 2024
@@ -158,16 +156,16 @@ Splunk OpenTelemetry Collector is installed and configured to send data to Splun
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl describe cm splunk-otel-collector-otel-k8s-cluster-receiver
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-`smartagent/kubernetes-events` がagent configに含まれていることを確認してください
+`smartagent/kubernetes-events` がエージェント設定に含まれていることを確認してください
 
-```bash
+``` bash
   smartagent/kubernetes-events:
     alwaysClusterReporter: true
     type: kubernetes-events
@@ -186,23 +184,23 @@ kubectl describe cm splunk-otel-collector-otel-k8s-cluster-receiver
 {{< /tabs >}}
 
 > これらの特定の変更が適用されるのは
-> cluster receiver config map なので、そちらを指定していることに注意してください。
+> クラスターレシーバーの config map なので、そちらを指定していることに注意してください。
 
-## Debug Exporter の追加
+## Debug エクスポーターの追加
 
-collectorに送信されるtraceとlogを確認して、
-Splunkに送信する前に検査したいとします。この目的のためにdebug exporterを使用できます。これは
+コレクターに送信されるトレースとログを確認して、
+Splunkに送信する前に検査したいとします。この目的のためにdebugエクスポーターを使用できます。これは
 OpenTelemetry関連の問題のトラブルシューティングに役立ちます。
 
-values.yamlファイルの下部に以下のようにdebug exporterを追加しましょう
+values.yamlファイルの下部に以下のようにdebugエクスポーターを追加しましょう
 
-```yaml
-logsEngine: otel
+``` yaml
 splunkObservability:
   infrastructureMonitoringEventsEnabled: true
 agent:
   config:
-    receivers: ...
+    receivers:
+     ...
     exporters:
       debug:
         verbosity: detailed
@@ -221,7 +219,7 @@ agent:
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 helm upgrade splunk-otel-collector \
   --set="splunkObservability.realm=$REALM" \
   --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
@@ -237,7 +235,7 @@ splunk-otel-collector-chart/splunk-otel-collector
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Release "splunk-otel-collector" has been upgraded. Happy Helming!
 NAME: splunk-otel-collector
 LAST DEPLOYED: Fri Dec 20 01:32:03 2024
@@ -252,15 +250,15 @@ Splunk OpenTelemetry Collector is installed and configured to send data to Splun
 {{% /tab %}}
 {{< /tabs >}}
 
-curlを使用してアプリケーションを数回実行してから、以下のコマンドでagent collectorのlogをtailします
+curlを使用してアプリケーションを数回実行してから、以下のコマンドでエージェントコレクターのログをtailします
 
-```bash
+``` bash
 kubectl logs -l component=otel-collector-agent -f
 ```
 
-以下のようなtraceがagent collectorのlogに書き込まれているのが確認できるはずです
+以下のようなトレースがエージェントコレクターのログに書き込まれているのが確認できるはずです
 
-```
+````
 2024-12-20T01:43:52.929Z info Traces {"kind": "exporter", "data_type": "traces", "name": "debug", "resource spans": 1, "spans": 2}
 2024-12-20T01:43:52.929Z info ResourceSpans #0
 Resource SchemaURL: https://opentelemetry.io/schemas/1.6.1
@@ -292,11 +290,11 @@ Resource attributes:
      -> k8s.pod.uid: Str(38d39bc6-1309-4022-a569-8acceef50942)
      -> k8s.node.name: Str(derek-1)
      -> k8s.cluster.name: Str(derek-1-cluster)
-```
+````
 
-そして以下のようなlogエントリも確認できます
+そして以下のようなログエントリも確認できます
 
-```
+````
 2024-12-20T01:43:53.215Z info Logs {"kind": "exporter", "data_type": "logs", "name": "debug", "resource logs": 1, "log records": 2}
 2024-12-20T01:43:53.215Z info ResourceLog #0
 Resource SchemaURL: https://opentelemetry.io/schemas/1.6.1
@@ -323,9 +321,9 @@ Resource attributes:
      -> deployment.environment: Str(otel-derek-1)
      -> k8s.node.name: Str(derek-1)
      -> k8s.cluster.name: Str(derek-1-cluster)
-```
+````
 
-ただし、Splunk Observability Cloudに戻ると、アプリケーションからtraceとlogが
+ただし、Splunk Observability Cloudに戻ると、アプリケーションからトレースとログが
 もはやそこに送信されていないことに気づくでしょう。
 
 なぜそうなったと思いますか？次のセクションで詳しく説明します。

@@ -26,9 +26,9 @@ Browser (RUM span)
 
 3つの断絶が発生します。
 
-1. **HTTP break #1** edge NGINXゲートウェイ（browser → order API）
-2. **HTTP break #2** payment-gatewayプロキシ（order API → payment API）
-3. **Messaging break** RabbitMQ（payment API → fulfillment worker）
+1. エッジNGINXゲートウェイでの **HTTPの断絶 #1**（browser → order API）
+2. payment-gatewayプロキシでの **HTTPの断絶 #2**（order API → payment API）
+3. RabbitMQでの **メッセージングの断絶**（payment API → fulfillment worker）
 
 ## Splunk APMで確認する
 
@@ -39,7 +39,7 @@ Browser (RUM span)
 ### Service Map
 
 1. **APM → Service Map** に移動します
-2. 環境をフィルタリングします: `workshop-context-prop`
+2. 環境をフィルタリングします: `workshop-$INSTANCE`
 3. 以下のサービスが表示されます: `order-api`, `payment-gateway`, `payment-api`, `fulfillment-worker`, `catalog-api`
 
 ![servicemap](../images/servicemap-b4.png)
@@ -47,8 +47,8 @@ Browser (RUM span)
 ### Trace Search
 
 1. **APM → Trace Analyzer** に移動します
-2. フィルタを設定します:
-   - Environment: `workshop-context-prop`
+2. フィルタを設定します
+   - Environment: `workshop-$INSTANCE`
    - Service: `order-api`
    - Operation: `POST /api/orders`（または `storefront.place_order`）
 3. 最新のトレースを開きます
@@ -59,7 +59,7 @@ Browser (RUM span)
 
 ## 理解度チェック
 
-#### NGINXがプロパゲーションを断絶する理由
+#### NGINXがコンテキスト伝播を断絶する理由
 
 {{< details summary="回答を表示するにはここをクリック" >}}
 ゲートウェイは本番環境でよく使われるNGINXパターンを使用しています。
@@ -84,7 +84,7 @@ This is one of the most common causes of broken trace correlation in production.
 
 {{< /details >}}
 
-#### RabbitMQがプロパゲーションを断絶する理由
+#### RabbitMQがコンテキスト伝播を断絶する理由
 
 {{< details summary="回答を表示するにはここをクリック" >}}
 ストアフロントは以下のように注文を発行します（断絶状態）。

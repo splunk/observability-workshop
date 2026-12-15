@@ -3,11 +3,11 @@ title: 3. Helm で OBI を有効化
 weight: 3
 ---
 
-アプリケーションコードを一切変更せずに、Helm のアップグレード1回だけでクラスター全体にトレーシングを追加します。
+アプリケーションコードを一切変更せずに、Helmのアップグレード1回だけでクラスター全体にトレーシングを追加します。
 
 ## OBI を有効にして Collector をアップグレード
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 ``` bash
 helm -n obi-workshop  upgrade splunk-otel-collector \
@@ -19,18 +19,18 @@ helm -n obi-workshop  upgrade splunk-otel-collector \
   --set="obi.enabled=true"
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
-変更点は `--set="obi.enabled=true"` という1つのオプションだけです。Helm チャートが残りのすべてを処理します
+変更点は `--set="obi.enabled=true"` という1つのオプションだけです。Helmチャートが残りのすべてを処理します
 
-- **OBI DaemonSet** をデプロイ（ノードごとに1つの Pod）
-- RBAC を設定（ServiceAccount、ClusterRole、ClusterRoleBinding）
-- OBI を自動的に Collector に接続
-- eBPF に必要な Linux ケーパビリティを付与
+- **OBI DaemonSet** をデプロイ（ノードごとに1つのPod）
+- RBACを設定（ServiceAccount、ClusterRole、ClusterRoleBinding）
+- OBIを自動的にCollectorに接続
+- eBPFに必要なLinuxケーパビリティを付与
 
 ### OBI に必要なものは？
 
-OBI Pod は、eBPF がカーネルレベルで動作するため、昇格した権限で実行されます
+OBI Podは、eBPFがカーネルレベルで動作するため、昇格した権限で実行されます
 
 ``` yaml
 hostPID: true        # See all processes on the node, including other pods
@@ -43,7 +43,7 @@ privileged: true     # Attach eBPF probes to the kernel
 ## OBI が実行されていることを確認
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get pods  -n obi-workshop -l app.kubernetes.io/name=obi
@@ -51,7 +51,7 @@ kubectl logs  -n obi-workshop -l app.kubernetes.io/name=obi --tail=20
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output to look for" %}}
+{{% tab title="確認する出力例" %}}
 
 ``` text
 NAME        READY   STATUS    RESTARTS   AGE
@@ -71,17 +71,17 @@ level=INFO msg="instrumenting process" service=frontend
 トラフィックを生成します
 
 ``` bash
-curl -s http://localhost:30000/create-order | python3 -m json.tool
+curl -s http://localhost:30000/create-order | jq
 ```
 
 ## Splunk APM を確認
 
 トレースが流れるまで30〜60秒待ちます。
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 1. **Service Map**: `frontend` -> `order-processor` -> `payment-service` の3つのサービスが表示されるはずです。
 2. **Traces**: 任意のトレースをクリックします。3つのサービスすべてにまたがる完全な分散トレースと、各ホップのタイミングが表示されます。
-3. **フェーズ2と同じストーリー**: コード変更ゼロ。1つのフラグを付けた `helm upgrade` 1回だけです。
+3. **Phase 2と同じ仕組み**: コード変更ゼロ。1つのフラグを付けた `helm upgrade` 1回だけです。
 
-{{% /notice %}}
+{{% /exercise %}}

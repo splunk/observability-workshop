@@ -1,8 +1,8 @@
 ---
-title: OpenTelemetry & インストルメンテーション
-linkTitle: インストルメンテーション
+title: OpenTelemetry & 計装
+linkTitle: 計装
 weight: 2
-description: より深いインストルメンテーションパターン — Lambda、Docker/K8s、eBPF、プロアクティブ Synthetics。
+description: より深い計装パターン — Lambda、Docker/K8s、eBPF、プロアクティブ Synthetics。
 time: 4 hours
 layout: "hero"
 ---

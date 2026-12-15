@@ -1,7 +1,7 @@
 ---
 title: AWS Lambda関数の分散トレーシング
 linkTitle: Lambdaトレーシング
-description: このワークショップでは、AWS Lambdaで実行される小規模なサーバーレスアプリケーションの分散トレースを構築し、AWS Kinesisを介してメッセージをproduceおよびconsumeする方法を学びます
+description: AWS Kinesis ストリームで接続された AWS Lambda のプロデューサーとコンシューマーにまたがる分散トレースを構築します。
 weight: 2
 authors: ["Kate Hymers", "Guy-Francis Kono", "Updates: Bill Grant"]
 time: 45 minutes
@@ -9,7 +9,7 @@ aliases:
   - /ninja-workshops/6-lambda-kinesis/
 ---
 
-このワークショップでは、AWS Lambdaで実行される小規模なサーバーレスアプリケーションの分散トレースを構築し、AWS Kinesisを介してメッセージをproduceおよびconsumeする方法を学びます。
+このワークショップでは、AWS Kinesisを介してメッセージを生成・消費する、AWS Lambda上の小規模なサーバーレスアプリケーションに対して分散トレースを構築する方法を学びます。
 
 まず、OpenTelemetryの自動計装がどのようにトレースをキャプチャし、選択した宛先にエクスポートするかを確認します。
 

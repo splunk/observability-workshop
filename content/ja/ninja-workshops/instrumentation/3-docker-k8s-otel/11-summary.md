@@ -1,6 +1,6 @@
 ---
-title: Summary
-linkTitle: 11. Summary
+title: まとめ
+linkTitle: 11. まとめ
 weight: 11
 time: 2 minutes
 ---

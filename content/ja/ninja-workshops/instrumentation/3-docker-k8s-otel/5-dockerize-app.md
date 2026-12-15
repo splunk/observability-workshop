@@ -40,13 +40,13 @@ time: 15 minutes
 
 `/home/splunk/workshop/docker-k8s-otel/helloworld` ディレクトリに `Dockerfile` という名前のファイルを作成しましょう。
 
-```bash
+``` bash
 cd /home/splunk/workshop/docker-k8s-otel/helloworld
 ```
 
 ファイルの作成にはviまたはnanoを使用できます。viを使用した例を示します
 
-```bash
+``` bash
 vi Dockerfile
 ```
 
@@ -54,7 +54,7 @@ vi Dockerfile
 
 > 以下のテキストを貼り付ける前に、vi で「i」を押して挿入モードに入ってください。
 
-```dockerfile
+``` dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER app
 WORKDIR /app
@@ -75,7 +75,7 @@ RUN dotnet publish "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/publish
 
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --chown=app:app --from=publish /app/publish .
 
 ENTRYPOINT ["dotnet", "helloworld.dll"]
 ```
@@ -94,32 +94,32 @@ ENTRYPOINT ["dotnet", "helloworld.dll"]
 - Final（最終）
 
 マルチステージアプローチはより複雑ですが、デプロイメント用により
-軽量なランタイムイメージを作成することができます。以下では、
+軽量なランタイムイメージを作成できます。以下では、
 これらの各ステージの目的を説明します。
 
-### ベースステージ
+### Base ステージ
 
-ベースステージでは、アプリを実行するユーザー、作業ディレクトリを定義し、
+baseステージでは、アプリを実行するユーザー、作業ディレクトリを定義し、
 アプリにアクセスするために使用されるポートを公開します。
 これはMicrosoftの `mcr.microsoft.com/dotnet/aspnet:8.0` イメージをベースにしています
 
-```dockerfile
+``` dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER app
 WORKDIR /app
 EXPOSE 8080
 ```
 
-なお、`mcr.microsoft.com/dotnet/aspnet:8.0` イメージには.NET runtimeのみが含まれており、
+なお、`mcr.microsoft.com/dotnet/aspnet:8.0` イメージには.NETランタイムのみが含まれており、
 SDKは含まれていないため、比較的軽量です。これはDebian 12 Linux
-distributionがベースになっています。ASP.NET Core Runtime Dockerイメージの詳細については
+ディストリビューションがベースになっています。ASP.NET Core Runtime Dockerイメージの詳細については
 [GitHub](https://github.com/dotnet/dotnet-docker/blob/main/README.aspnet.md)で確認できます。
 
 ### Build ステージ
 
 Dockerfileの次のステージはbuildステージです。このステージでは、
 `mcr.microsoft.com/dotnet/sdk:8.0` イメージが使用されます。これもDebian 12がベースになっていますが、
-runtimeだけでなく完全な[.NET SDK](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)が含まれています。
+ランタイムだけでなく完全な[.NET SDK](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)が含まれています。
 
 このステージでは `.csproj` ファイルをbuildイメージにコピーし、その後 `dotnet restore` を使用して
 アプリケーションが使用する依存関係をダウンロードします。
@@ -128,7 +128,7 @@ runtimeだけでなく完全な[.NET SDK](https://github.com/dotnet/dotnet-docke
 `dotnet build` を使用してプロジェクトとその依存関係を
 `.dll` バイナリのセットにビルドします
 
-```dockerfile
+``` dockerfile
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
@@ -142,9 +142,9 @@ RUN dotnet build "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/build
 ### Publish ステージ
 
 3番目のステージはpublishで、これはMicrosoftイメージではなくbuildステージイメージをベースにしています。このステージでは、`dotnet publish` を使用して
-アプリケーションとその依存関係をdeployment用にパッケージ化します
+アプリケーションとその依存関係をデプロイ用にパッケージ化します
 
-```dockerfile
+``` dockerfile
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
@@ -154,12 +154,12 @@ RUN dotnet publish "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/publish
 
 4番目のステージは最終ステージで、これはbase
 ステージイメージをベースにしています（buildとpublishステージよりも軽量）。publishステージイメージからの出力をコピーし、
-アプリケーションのentry pointを定義します
+アプリケーションのエントリポイントを定義します
 
-```dockerfile
+``` dockerfile
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --chown=app:app --from=publish /app/publish .
 
 ENTRYPOINT ["dotnet", "helloworld.dll"]
 ```
@@ -172,14 +172,14 @@ ENTRYPOINT ["dotnet", "helloworld.dll"]
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 docker build -t helloworld:1.0 .
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
             Install the buildx component to build images with BuildKit:
             https://docs.docker.com/go/buildx/
@@ -187,12 +187,12 @@ DEPRECATED: The legacy builder is deprecated and will be removed in a future rel
 Sending build context to Docker daemon  281.1kB
 Step 1/19 : FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 8.0: Pulling from dotnet/aspnet
-af302e5c37e9: Pull complete
-91ab5e0aabf0: Pull complete
-1c1e4530721e: Pull complete
-1f39ca6dcc3a: Pull complete
-ea20083aa801: Pull complete
-64c242a4f561: Pull complete
+af302e5c37e9: Pull complete 
+91ab5e0aabf0: Pull complete 
+1c1e4530721e: Pull complete 
+1f39ca6dcc3a: Pull complete 
+ea20083aa801: Pull complete 
+64c242a4f561: Pull complete 
 Digest: sha256:587c1dd115e4d6707ff656d30ace5da9f49cec48e627a40bbe5d5b249adc3549
 Status: Downloaded newer image for mcr.microsoft.com/dotnet/aspnet:8.0
  ---> 0ee5d7ddbc3b
@@ -210,14 +210,14 @@ etc,
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 docker images
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
 helloworld   1.0       db19077b9445   20 seconds ago   217MB
 ```
@@ -231,7 +231,7 @@ helloworld   1.0       db19077b9445   20 seconds ago   217MB
 
 Dockerイメージを使用して以下のようにアプリケーションを実行できます
 
-```bash
+``` bash
 docker run --name helloworld \
 --detach \
 --expose 8080 \
@@ -248,15 +248,15 @@ Dockerコンテナが実行されていることを確認しましょう
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
-docker ps
+``` bash
+docker ps | grep helloworld
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
-$ docker ps
+``` bash
+$ docker ps | grep helloworld
 CONTAINER ID   IMAGE            COMMAND                  CREATED       STATUS       PORTS     NAMES
 5f5b9cd56ac5   helloworld:1.0   "dotnet helloworld.d…"   2 mins ago    Up 2 mins              helloworld
 ```
@@ -269,15 +269,15 @@ CONTAINER ID   IMAGE            COMMAND                  CREATED       STATUS   
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 curl http://localhost:8080/hello/Docker
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
-Hello, Docker!
+``` bash
+Hello, Docker! 
 ```
 
 {{% /tab %}}

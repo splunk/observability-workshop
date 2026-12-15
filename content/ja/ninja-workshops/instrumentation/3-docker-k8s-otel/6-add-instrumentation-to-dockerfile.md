@@ -17,7 +17,7 @@ time: 10 minutes
 Dockerfileで.NETアプリケーションがビルドされた後、以下を行います
 
 * `splunk-otel-dotnet-install.sh` のダウンロードと実行に必要な依存関係を追加する
-* Splunk OTel .NET インストーラーをダウンロードする
+* Splunk OTel .NETインストーラーをダウンロードする
 * ディストリビューションをインストールする
 
 Dockerfileのビルドステージに以下を追加します。viでDockerfileを開きましょう
@@ -45,6 +45,9 @@ RUN dotnet build "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/build
 RUN apt-get update && \
  apt-get install -y unzip
 
+# NEW CODE: skip release verification as the GitHub CLI isn't installed
+ENV SKIP_RELEASE_VERIFICATION=true
+
 # NEW CODE: download Splunk OTel .NET installer
 RUN curl -sSfL https://github.com/signalfx/splunk-otel-dotnet/releases/latest/download/splunk-otel-dotnet-install.sh -O
 
@@ -55,7 +58,7 @@ RUN sh ./splunk-otel-dotnet-install.sh
 次に、Dockerfileの最終ステージを以下の変更で更新します
 
 * ビルドイメージから最終イメージに /root/.splunk-otel-dotnet/ をコピーする
-* entrypoint.sh ファイルもコピーする
+* entrypoint.shファイルもコピーする
 * `OTEL_SERVICE_NAME` と `OTEL_RESOURCE_ATTRIBUTES` 環境変数を設定する
 * `ENTRYPOINT` を `entrypoint.sh` に設定する
 
@@ -65,19 +68,18 @@ RUN sh ./splunk-otel-dotnet-install.sh
 > インスタンス名は `echo $INSTANCE` を実行して確認できます。
 
 ``` dockerfile
-# CODE ALREADY IN YOUR DOCKERFILE
 FROM base AS final
 
 # NEW CODE: Copy instrumentation file tree
 WORKDIR "//home/app/.splunk-otel-dotnet"
-COPY --from=build /root/.splunk-otel-dotnet/ .
+COPY --chown=app:app --from=build /root/.splunk-otel-dotnet/ .
 
 # CODE ALREADY IN YOUR DOCKERFILE
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --chown=app:app --from=publish /app/publish .
 
 # NEW CODE: copy the entrypoint.sh script
-COPY entrypoint.sh .
+COPY --chown=app:app entrypoint.sh .
 
 # NEW CODE: set OpenTelemetry environment variables
 ENV OTEL_SERVICE_NAME=helloworld
@@ -115,6 +117,9 @@ RUN dotnet build "./helloworld.csproj" -c $BUILD_CONFIGURATION -o /app/build
 RUN apt-get update && \
  apt-get install -y unzip
 
+# NEW CODE: skip release verification as the GitHub CLI isn't installed
+ENV SKIP_RELEASE_VERIFICATION=true
+
 # NEW CODE: download Splunk OTel .NET installer
 RUN curl -sSfL https://github.com/signalfx/splunk-otel-dotnet/releases/latest/download/splunk-otel-dotnet-install.sh -O
 
@@ -129,13 +134,13 @@ FROM base AS final
 
 # NEW CODE: Copy instrumentation file tree
 WORKDIR "//home/app/.splunk-otel-dotnet"
-COPY --from=build /root/.splunk-otel-dotnet/ .
+COPY --chown=app:app --from=build /root/.splunk-otel-dotnet/ .
 
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --chown=app:app --from=publish /app/publish .
 
 # NEW CODE: copy the entrypoint.sh script
-COPY entrypoint.sh .
+COPY --chown=app:app entrypoint.sh .
 
 # NEW CODE: set OpenTelemetry environment variables
 ENV OTEL_SERVICE_NAME=helloworld
@@ -168,7 +173,7 @@ exec "$@"
 
 > vi での変更を保存するには、`esc` キーを押してコマンドモードに入り、`:wq!` と入力してから `enter/return` キーを押します。
 
-`entrypoint.sh` スクリプトは、計装に含まれている instrument.sh スクリプトから環境変数を読み込むために必要です。これにより、各プラットフォームの環境変数が正しくセットアップされます。
+`entrypoint.sh` スクリプトは、計装に含まれているinstrument.shスクリプトから環境変数を読み込むために必要です。これにより、各プラットフォームの環境変数が正しくセットアップされます。
 
 > Linuxホスト上でOpenTelemetry .NET計装を有効化したときのように、Dockerfileに以下のコマンドを
 > 含めるだけではだめなのかと思われるかもしれません。
@@ -236,13 +241,13 @@ curl http://localhost:8080/hello
 
 上記のコマンドを数回実行してトラフィックを生成してください。
 
-1分ほど経ったら、Splunk Observability Cloud に新しいトレースが表示されることを確認してください。
+1分ほど経ったら、Splunk Observability Cloudに新しいトレースが表示されることを確認してください。
 
-> あなた自身の Environment でトレースを探すことを忘れないでください。
+> ご自身の Environment でトレースを探すことを忘れないでください。
 
 ## トラブルシューティング
 
-Splunk Observability Cloud にトレースが表示されない場合、以下の方法でトラブルシューティングできます。
+Splunk Observability Cloudにトレースが表示されない場合、以下の方法でトラブルシューティングできます。
 
 まず、コレクター設定ファイルを編集用に開きます
 
@@ -250,31 +255,18 @@ Splunk Observability Cloud にトレースが表示されない場合、以下�
 sudo vi /etc/otel/collector/agent_config.yaml
 ```
 
-次に、トレースパイプラインに debug エクスポーターを追加します。これにより、トレースがコレクターログに書き込まれるようになります
+次に、トレースパイプラインにdebugエクスポーターを追加します。これにより、トレースがコレクターログに書き込まれるようになります
 
 ``` yaml
-service:
-  telemetry:
-    logs:
-      level: ${env:SPLUNK_COLLECTOR_LOG_LEVEL:-info}
-    metrics:
-      readers:
-        - pull:
-            exporter:
-              prometheus:
-                host: '127.0.0.1'
-                port: 8888
-  extensions: [headers_setter, health_check, http_forwarder, zpages, smartagent]
   pipelines:
     traces:
       receivers: [jaeger, otlp, zipkin]
       processors:
       - memory_limiter
       - batch
-      - resourcedetection
+      - resource_detection
       #- resource/add_environment
-      # NEW CODE: add the debug exporter here
-      exporters: [otlp_http, signalfx, debug]
+      exporters: [otlp_http, debug]
 ```
 
 次に、コレクターを再起動して設定変更を適用します
