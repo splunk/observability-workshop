@@ -6,11 +6,11 @@ time: 5 minutes
 description: 使用できる API の例
 ---
 
-### ThousandEyes API の使用
+## ThousandEyes API の使用
 
-プログラムによる統合には、以下の API コマンドを使用します
+プログラムによる統合には、以下のAPIコマンドを使用します
 
-#### HTTP Protocol
+### HTTP Protocol
 
 ```bash
 curl -v -XPOST https://api.thousandeyes.com/v7/stream \
@@ -31,7 +31,7 @@ curl -v -XPOST https://api.thousandeyes.com/v7/stream \
   }'
 ```
 
-#### gRPC Protocol
+### gRPC Protocol
 
 ```bash
 curl -v -XPOST https://api.thousandeyes.com/v7/stream \
@@ -52,8 +52,8 @@ curl -v -XPOST https://api.thousandeyes.com/v7/stream \
   }'
 ```
 
-`streamEndpointUrl` と `X-SF-Token` の値を、お使いの Splunk Observability Cloud インスタンスの正しい値に置き換えてください。
+`streamEndpointUrl` と `X-SF-Token` の値を、お使いのSplunk Observability Cloudインスタンスの正しい値に置き換えてください。
 
 {{% notice title="Note" style="info" %}}
-`{REALM}` をお使いの Splunk 環境のレルム（例`us1`、`us2`、`eu0`）に、`{TOKEN}` を実際の Splunk アクセストークンに置き換えてください。
+`{REALM}` をお使いのSplunk環境のレルム（例 `us1`、`us2`、`eu0`）に、`{TOKEN}` を実際のSplunkアクセストークンに置き換えてください。
 {{% /notice %}}

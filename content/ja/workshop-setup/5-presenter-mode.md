@@ -6,13 +6,13 @@ time: false
 
 ## **Presenter Mode とは？**
 
-Presenter Mode は、タイミングのヒント、「今バックグラウンドでこれを開始してください」というプロンプト、その他ワークショップを進行する人向けのガイダンスなど、デフォルトでは参加者に非表示になっている進行用の手がかりを表示します。ノートは関連するステップの横にインラインで記述されるため、プレゼンテーション中にコンテキストに沿って確認できます。
+Presenter Modeは、タイミングのヒント、「今バックグラウンドでこれを開始してください」というプロンプト、その他ワークショップを進行する人向けのガイダンスなど、デフォルトでは参加者に非表示になっている進行用の手がかりを表示します。ノートは関連するステップの横にインラインで記述されるため、プレゼンテーション中にコンテキストに沿って確認できます。
 
 ---
 
 ### **Presenter Mode をオンにする**
 
-**任意の**ワークショップ URL に `?presenter=1` を追加して、ページを一度読み込みます。例
+**任意の**ワークショップURLに `?presenter=1` を追加して、ページを一度読み込みます。例
 
 ```text
 https://splunk.github.io/observability-workshop/en/?presenter=1
@@ -21,7 +21,7 @@ https://splunk.github.io/observability-workshop/en/?presenter=1
 その後、すべてのページの右下隅にマゼンタ色の **Presenter on** ピルが表示され、プレゼンターノートが見えるようになります。この設定はブラウザに記憶されるため、デバイスごとに一度だけ行えば十分です。
 
 {{% notice style="tip" title="ブックマークしましょう" %}}
-`?presenter=1` を URL に含めた状態でワークショップのホームページをブックマークしてください。新しいブラウザやデバイスでそのブックマークを開くと、自動的に Presenter Mode がオンになります。
+`?presenter=1` をURLに含めた状態でワークショップのホームページをブックマークしてください。新しいブラウザやデバイスでそのブックマークを開くと、自動的にPresenter Modeがオンになります。
 {{% /notice %}}
 
 ### **Presenter Mode をオフにする**
@@ -30,7 +30,7 @@ https://splunk.github.io/observability-workshop/en/?presenter=1
 
 ### **プレゼンターノートの作成**
 
-ガイダンスを `presenter` ショートコードで囲みます。ノートには通常の Markdown（リスト、コード、リンク、画像）を含めることができます
+ガイダンスを `presenter` ショートコードで囲みます。ノートには通常のMarkdown（リスト、コード、リンク、画像）を含めることができます
 
 ```markdown
 {{</* presenter */>}}
@@ -44,7 +44,7 @@ Allow ~10 minutes for attendees to finish this section.
 
 オプションの `title` 属性は、ノートの上部にある小さなラベルを変更します（デフォルトは "Presenter note"）。
 
-以下はライブ例です — 現在 Presenter Mode がオンの場合のみレンダリングされます
+以下はライブ例です — 現在Presenter Modeがオンの場合のみレンダリングされます
 
 {{< presenter title="Example" >}}
 This is what a presenter note looks like. If you can read this, presenter mode is on.
@@ -55,5 +55,5 @@ This is what a presenter note looks like. If you can read this, presenter mode i
 何も見えません。ノートはレンダリングされず、トグルピルも表示されません。
 
 {{% notice style="warning" title="非表示であって秘密ではありません" %}}
-プレゼンターノートは CSS で非表示にされていますが、ページの HTML ソースには**存在しています**。この機能は進行の手がかりやタイミングに使用してください。解答キー、認証情報、または参加者から本当に隠す必要があるものには使用**しないで**ください。
+プレゼンターノートはCSSで非表示にされていますが、ページのHTMLソースには**存在しています**。この機能は進行の手がかりやタイミングに使用してください。解答キー、認証情報、または参加者から本当に隠す必要があるものには使用**しないで**ください。
 {{% /notice %}}

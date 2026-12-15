@@ -16,7 +16,7 @@ time: 15 minutes
 ### ステップ2: パラメータを指定してビルド
 
 1. 左サイドバーの **Build with Parameters** をクリックします
-2. デフォルトパラメータを確認します:
+2. デフォルトパラメータを確認します
    - **SMARTAGENT_ZIP_PATH**: パスが正しいことを確認します
    - **REMOTE_INSTALL_DIR**: `/opt/appdynamics/appdsmartagent`
    - **APPD_USER**: `ubuntu`（または使用するSSHユーザー）
@@ -34,17 +34,17 @@ time: 15 minutes
 
 ### ステップ3: パイプラインの実行を監視
 
-**Build** をクリックすると、以下が表示されます:
+**Build** をクリックすると、以下が表示されます
 
 1. **Build added to queue** - Build Historyにビルド番号が表示されます
-2. **ビルド番号をクリック** します（例: #1）
+2. **ビルド番号をクリック**（例: #1）して詳細を表示します
 3. **Console Output** をクリックしてリアルタイムのログを表示します
 
 ### ステップ4: コンソール出力の理解
 
-コンソール出力にはデプロイの各ステージが表示されます:
+コンソール出力にはデプロイの各ステージが表示されます
 
-```text
+```
 Started by user admin
 Running in Durability level: MAX_SURVIVABILITY
 [Pipeline] Start of Pipeline
@@ -59,28 +59,28 @@ Preparing Smart Agent deployment to 3 hosts: 172.31.1.243, 172.31.1.48, 172.31.1
 ...
 ```
 
-表示される主要なステージ:
+表示される主要なステージ
 
-1. **Preparation** - ホストリストの読み込みと検証
-2. **Extract Smart Agent** - ZIPファイルの展開
-3. **Configure Smart Agent** - config.iniの作成
-4. **Deploy to Remote Hosts** - 各ホストへのデプロイ
-5. **Verify Installation** - Smart Agentの状態確認
+1. ✅ **Preparation** - ホストリストの読み込みと検証
+2. ✅ **Extract Smart Agent** - ZIPファイルの展開
+3. ✅ **Configure Smart Agent** - config.iniの作成
+4. ✅ **Deploy to Remote Hosts** - 各ホストへのデプロイ
+5. ✅ **Verify Installation** - Smart Agentの状態確認
 
 ### ステップ5: 結果の確認
 
-完了後、以下のいずれかが表示されます:
+完了後、以下のいずれかが表示されます
 
 **成功:**
 
-```text
+```
 Smart Agent successfully deployed to all hosts
 Finished: SUCCESS
 ```
 
 **部分的な成功:**
 
-```text
+```
 Deployment completed with some failures
 Failed hosts: 172.31.1.48
 Finished: UNSTABLE
@@ -88,7 +88,7 @@ Finished: UNSTABLE
 
 **失敗:**
 
-```text
+```
 Smart Agent deployment failed. Check logs for details.
 Finished: FAILURE
 ```
@@ -99,22 +99,22 @@ Finished: FAILURE
 
 ### Smart Agent の状態確認
 
-ターゲットホストにSSH接続して状態を確認します:
+ターゲットホストにSSH接続して状態を確認します
 
 ```bash
-# ターゲットホストに SSH 接続
+# SSH to target host
 ssh ubuntu@172.31.1.243
 
-# インストールディレクトリに移動
+# Navigate to installation directory
 cd /opt/appdynamics/appdsmartagent
 
-# Smart Agent の状態を確認
+# Check Smart Agent status
 sudo ./smartagentctl status
 ```
 
 **期待される出力:**
 
-```text
+```
 Smart Agent is running (PID: 12345)
 Service: appdsmartagent.service
 Status: active (running)
@@ -129,7 +129,7 @@ sudo ./smartagentctl list
 
 **期待される出力:**
 
-```text
+```
 No agents currently installed
 (Use install-machine-agent or install-db-agent pipelines to add agents)
 ```
@@ -148,7 +148,7 @@ AppDynamics Controllerへの接続成功メッセージを確認します。
 1. AppDynamics Controllerにログインします
 2. **Servers → Servers** に移動します
 3. 新しくデプロイされたホストを探します
-4. Smart AgentがMetricをレポートしていることを確認します
+4. Smart Agentがメトリクスをレポートしていることを確認します
 
 ## 追加エージェントのインストール
 
@@ -158,12 +158,12 @@ Smart Agentがデプロイされたら、他のパイプラインを使用して
 
 1. **Install-Machine-Agent** パイプラインに移動します
 2. **Build with Parameters** をクリックします
-3. パラメータを確認します:
+3. パラメータを確認します
    - **AGENT_NAME**: `machine-agent`
    - **SSH_PORT**: `22`
 4. **Build** をクリックします
 
-パイプラインは各ホストにSSH接続して以下を実行します:
+パイプラインは各ホストにSSH接続して以下を実行します
 
 ```bash
 cd /opt/appdynamics/appdsmartagent
@@ -181,7 +181,7 @@ sudo ./smartagentctl install --component machine
 
 ### エージェントインストールの確認
 
-エージェントのインストール後、表示されることを確認します:
+エージェントのインストール後、表示されることを確認します
 
 ```bash
 cd /opt/appdynamics/appdsmartagent
@@ -190,7 +190,7 @@ sudo ./smartagentctl list
 
 **期待される出力:**
 
-```text
+```
 Installed agents:
 - machine-agent (running)
 - db-agent (running)
@@ -209,13 +209,13 @@ Installed agents:
 
 ### シナリオ2: Smart Agent のアップデート
 
-Smart Agentを新しいバージョンにアップデートするには:
+Smart Agentを新しいバージョンにアップデートするには
 
 1. 新しいSmart Agent ZIPをダウンロードします
-2. 設定済みのパスにJenkinsに配置します
+2. Jenkinsの設定済みパスに配置します
 3. **Deploy-Smart-Agent** パイプラインを再度実行します
 
-パイプラインは自動的に以下を行います:
+パイプラインは自動的に以下を行います
 
 - 既存のSmart Agentを停止
 - 古いファイルを削除
@@ -224,20 +224,20 @@ Smart Agentを新しいバージョンにアップデートするには:
 
 ### シナリオ3: 新しいホストの追加
 
-Smart Agentを新しいホストに追加するには:
+Smart Agentを新しいホストに追加するには
 
 1. Jenkinsの `deployment-hosts` 認証情報を更新します
 2. 新しいIPアドレスを追加します（1行に1つ）
 3. **Deploy-Smart-Agent** パイプラインを実行します
 
-パイプラインは以下を行います:
+パイプラインは以下を行います
 
 - 設定済みのホストをスキップします（冪等性がある場合）
 - 新しいホストにのみデプロイします
 
 ### シナリオ4: 完全な削除
 
-すべてのホストからSmart Agentを完全に削除するには:
+すべてのホストからSmart Agentを完全に削除するには
 
 1. **Cleanup-All-Agents** パイプラインに移動します
 2. **Build with Parameters** をクリックします
@@ -272,7 +272,7 @@ Smart Agentを新しいホストに追加するには:
 **セキュリティグループの確認:**
 
 ```bash
-# Jenkins エージェントからターゲットに到達できることを確認
+# Verify Jenkins agent can reach target
 ping 172.31.1.243
 telnet 172.31.1.243 22
 ```
@@ -280,7 +280,7 @@ telnet 172.31.1.243 22
 **SSH の手動テスト:**
 
 ```bash
-# Jenkins エージェントマシンから
+# From Jenkins agent machine
 ssh -i /path/to/key ubuntu@172.31.1.243
 ```
 
@@ -322,18 +322,18 @@ cat log.log
 
 ### 1. まず単一ホストでテスト
 
-本番環境にデプロイする前に、必ず単一ホストで新しい設定をテストします:
+本番環境にデプロイする前に、必ず単一ホストで新しい設定をテストします
 
-```text
-1. deployment-hosts-test 認証情報を作成（IP 1つ）
-2. この認証情報を使用するテストパイプラインを作成
-3. 成功を確認
-4. 完全なホストリストにデプロイ
+```
+1. Create deployment-hosts-test credential (1 IP)
+2. Create test pipeline pointing to this credential
+3. Verify success
+4. Deploy to full host list
 ```
 
-### 2. 説明的なビルド説明を使用
+### 2. わかりやすいビルドの説明を使用
 
-ビルドをトリガーした後、説明を追加します:
+ビルドをトリガーした後、説明を追加します
 
 1. ビルドページに移動します
 2. **Edit Build Information** をクリックします
@@ -341,7 +341,7 @@ cat log.log
 
 ### 3. ビルド履歴の監視
 
-ビルド履歴を定期的にチェックしてパターンを確認します:
+ビルド履歴を定期的にチェックしてパターンを確認します
 
 - 失敗したビルド
 - 所要時間の傾向
@@ -349,7 +349,7 @@ cat log.log
 
 ### 4. メンテナンスウィンドウ中にデプロイをスケジュール
 
-本番システムの場合:
+本番システムの場合
 
 - Jenkinsのスケジュールビルドを使用します
 - トラフィックの少ない時間帯にデプロイします

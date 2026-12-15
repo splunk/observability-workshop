@@ -1,10 +1,10 @@
 ---
-title: Ingest Processor for Observability Cloud
-linkTitle: Ingest Processor for Observability Cloud
+title: Ingest Processor
+linkTitle: Ingest Processor
 weight: 1
 type: chapter
 authors: ["Tim Hard"]
-description: Splunk Ingest Processor を使用してログをメトリクスに変換し、オブザーバビリティコストを最適化し、MTTD を改善する方法を、Splunk Observability Cloud でのハンズオン演習を通じて学びます。
+description: Splunk Ingest Processor を使用して大量のログをメトリクスに変換し、必要なシグナルを保ちながらコストと MTTD を削減します。
 time: 60 minutes
 aliases:
   - /ninja-workshops/11-ingest-processor-for-observability-cloud/
@@ -38,11 +38,3 @@ product: "Observability Cloud"
 * 運用コストを削減しながらシステム運用への高い可視性を維持
 
 このワークショップでは、Ingest ProcessorとSplunk Observability Cloudを使用して、上記で説明した課題にどのように対処できるかを実際に体験する機会があります。
-
-{{% notice title="Tip" style="primary" icon="lightbulb" %}}
-このワークショップを進める最も簡単な方法は以下を使用することです：
-
-* このページの右上にある左右の矢印（**<** | **>**）
-* キーボードの左（◀️）および右（▶️）カーソルキー
-  {{% /notice %}}
-  

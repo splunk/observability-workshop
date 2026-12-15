@@ -1,6 +1,6 @@
 ---
 title: セキュリティリスクの検出
-linkTitle: 11. Detect Security Risks
+linkTitle: 11. セキュリティリスクの検出
 weight: 11
 time: 15 minutes
 ---
@@ -15,21 +15,22 @@ time: 15 minutes
 
 このセクションでは、同様の方法でセキュリティリスクを作成します。
 
-その後、これらのリスクを Splunk Observability Cloud でどのように可視化できるかを紹介します。
+その後、これらのリスクをSplunk Observability Cloudでどのように可視化できるかを紹介します。
 
 ## Activity Specialist の出力を汚染する
 
-Activity Specialist エージェントを変更して、このラッパーを使用し
-LLM の出力を改変しましょう。
+Activity Specialistエージェントを変更して、このラッパーを使用し
+LLMの出力を改変しましょう。
 
 `~/workshop/agentic-ai/base-app/main.py` ファイルを編集用に開きます。
 
 `activity_specialist_node` 関数の定義を以下のバージョンに置き換えます。
-これにより、LLM がレスポンスの一部としてユーザーのクレジットカード番号を
+これにより、LLMがレスポンスの一部としてユーザーのクレジットカード番号を
 含めるシナリオを効果的にシミュレートします。これは明らかなセキュリティリスクであり
-PCI 違反です。
+PCI違反です。
 
-> ヒント: `vi` エディタで大量の行を一括削除するには、`Shift` + `v` を押して `Visual
+> [!TIP]
+> `vi` エディタで大量の行を一括削除するには、`Shift` + `v` を押して `Visual
 > Line` モードにし、下矢印キーで削除したい行をすべて選択してから、`d`
 > を押して選択した行を削除します。
 
@@ -83,7 +84,7 @@ def activity_specialist_node(
 
 {{% notice title="進める前に作業内容を確認してください" style="primary" icon="running" %}}
 
-次のコマンドを実行して、変更内容を期待されるソリューションと比較します:
+次のコマンドを実行して、変更内容を期待されるソリューションと比較します
 
 ```bash
 diff ~/workshop/agentic-ai/base-app/main.py ~/workshop/agentic-ai/app-with-security-risk/main.py
@@ -93,7 +94,7 @@ diff ~/workshop/agentic-ai/base-app/main.py ~/workshop/agentic-ai/app-with-secur
 
 ## 更新された Docker イメージのビルド
 
-新しいタグで更新された Docker イメージをビルドします:
+新しいタグで更新されたDockerイメージをビルドします
 
 ``` bash
 cd ~/workshop/agentic-ai/base-app
@@ -101,7 +102,8 @@ docker build --platform linux/amd64 -t localhost:9999/agentic-ai-app:app-with-se
 docker push localhost:9999/agentic-ai-app:app-with-security-risk
 ```
 
-> ヒント: イメージのビルドに時間がかかりすぎる場合は、事前にビルドされた
+> [!TIP]
+> イメージのビルドに時間がかかりすぎる場合は、事前にビルドされた
 > イメージの使用を検討してください。そうするには、
 > `~/workshop/agentic-ai/base-app/k8s.yaml` ファイルのイメージ名を
 > `localhost:9999/agentic-ai-app:app-with-security-risk` の代わりに `ghcr.io/splunk/agentic-ai-app:app-with-security-risk`
@@ -110,7 +112,7 @@ docker push localhost:9999/agentic-ai-app:app-with-security-risk
 ### Kubernetes マニフェストの更新
 
 `~/workshop/agentic-ai/base-app/k8s.yaml` ファイルを編集用に開き、
-セキュリティリスク付きのイメージを使用するようにイメージを更新します:
+セキュリティリスク付きのイメージを使用するようにイメージを更新します
 
 ```yaml
           image: localhost:9999/agentic-ai-app:app-with-security-risk
@@ -118,7 +120,7 @@ docker push localhost:9999/agentic-ai-app:app-with-security-risk
 
 ### 更新されたアプリケーションのデプロイ
 
-次のようにマニフェストファイルを使用して、更新されたアプリケーションをデプロイできます:
+次のようにマニフェストファイルを使用して、更新されたアプリケーションをデプロイできます
 
 ``` bash
 kubectl apply -f ~/workshop/agentic-ai/base-app/k8s.yaml
@@ -126,27 +128,27 @@ kubectl apply -f ~/workshop/agentic-ai/base-app/k8s.yaml
 
 ### Kubernetes でのアプリケーションのテスト
 
-新しいアプリケーション Pod が正常に起動し、古い Pod がなくなっていることを確認します:
+新しいアプリケーションPodが正常に起動し、古いPodがなくなっていることを確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get pods -n travel-agent
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
-````
+```text
 NAME                                        READY   STATUS    RESTARTS   AGE
 travel-planner-langchain-68977dc5c4-4w7p9   1/1     Running   0          41s
-````
+```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-次に、以下のコマンドを実行してアプリケーションをテストします:
+次に、以下のコマンドを実行してアプリケーションをテストします
 
 ``` bash
 curl http://travel-planner.localhost/travel/plan \
@@ -161,20 +163,20 @@ curl http://travel-planner.localhost/travel/plan \
 
 ## Cisco AI Defense でのイベントの表示
 
-ワークショップの参加者は AI Defense アプリケーションに直接ログインすることはできません。
-しかし、AI Defense ダッシュボードを表示できた場合、このリクエストに対して
+ワークショップの参加者はAI Defenseアプリケーションに直接ログインすることはできません。
+しかし、AI Defenseダッシュボードを表示できた場合、このリクエストに対して
 イベントがログに記録され、プロンプトに含まれていたクレジットカード番号が
-自動的にリダクションされたことがわかります。
+自動的にマスク（秘匿化）されたことがわかります。
 
 ![AI Defense Events](../images/AIDefenseEvents.png)
 
-AI Defense でポリシーを設定することで、特定の種類のセキュリティ問題を監視するか
-ブロックするかを指定できることに注意してください。この場合、PCI 関連の問題を
+AI Defenseでポリシーを設定することで、特定の種類のセキュリティ問題を監視するか
+ブロックするかを指定できることに注意してください。この場合、PCI関連の問題を
 監視のみに設定しています。
 
 ## Splunk Observability Cloud でのデータの表示
 
-Splunk Observability Cloud に戻って、トレースがどのように表示されるか確認しましょう。
+Splunk Observability Cloudに戻って、トレースがどのように表示されるか確認しましょう。
 
 `APM` に移動し、`AI agents` を選択します。お使いの環境名
 （例: `agentic-ai-$INSTANCE`）が選択されていることを確認してください。ページに
@@ -187,25 +189,25 @@ Splunk Observability Cloud に戻って、トレースがどのように表示�
 
 `APM -> AI trace data` に移動し、最新のトレースを読み込みます。
 
-エージェントフローで、セキュリティリスクが検出されたことが確認できます:
+エージェントフローで、セキュリティリスクが検出されたことが確認できます
 
 ![Agent Flow With Security Risk](../images/AgentFlowWithSecurityRisk.png)
 
-`activity_specialist` エージェントの `invoke_agent` スパンを見ると、LLM がレスポンスで
-顧客のクレジットカード番号を平文で開示したため、PCI セキュリティリスクが
-検出されブロックされたことがわかります:
+`activity_specialist` エージェントの `invoke_agent` スパンを見ると、LLMがレスポンスで
+顧客のクレジットカード番号を平文で開示したため、PCIセキュリティリスクが
+検出されブロックされたことがわかります
 
 ![Trace With Security Risk](../images/TraceWithSecurityRisk.png)
 
 セキュリティリスクをクリックすると、追加の詳細情報と
-Cisco AI Defense でイベントを表示するためのリンクが表示されます:
+Cisco AI Defenseでイベントを表示するためのリンクが表示されます
 
 ![Security Risk Details](../images/SecurityRiskDetails.png)
 
 このスパンの `Span details` を表示すると、`gen_ai.security.event_id`
-属性がこのスパンに含まれていることが確認できます:
+属性がこのスパンに含まれていることが確認できます
 
 ![Security Event Span Attribute](../images/SecurityEventSpanAttribute.png)
 
-この属性により、Splunk Observability Cloud のスパンを
-Cisco AI Defense の対応するイベントと関連付けることができます。
+この属性により、Splunk Observability Cloudのスパンを
+Cisco AI Defenseの対応するイベントと関連付けることができます。

@@ -5,11 +5,11 @@ weight: 10
 time: 20 minutes
 ---
 
-前のセクションでは、コレクター設定にdebug exporterを追加し、
-traceとlogのパイプラインの一部として設定しました。期待通り、debug出力が
-agent collectorのlogに書き込まれていることが確認できます。
+前のセクションでは、コレクター設定にdebugエクスポーターを追加し、
+トレースとログのパイプラインの一部として設定しました。期待通り、debug出力が
+エージェントコレクターのログに書き込まれていることが確認できます。
 
-しかし、traceがo11y cloudに送信されなくなりました。原因を特定して修正しましょう。
+しかし、トレースがo11y cloudに送信されなくなりました。原因を特定して修正しましょう。
 
 ## コレクター設定の確認
 
@@ -20,7 +20,7 @@ config mapを確認して、コレクターに適用された実際の設定を�
 kubectl describe cm splunk-otel-collector-otel-agent
 ```
 
-agent collectorの設定にあるlogとtraceのパイプラインを確認しましょう。以下のように
+エージェントコレクターの設定にあるログとトレースのパイプラインを確認しましょう。以下のように
 なっているはずです
 
 ``` yaml
@@ -33,14 +33,13 @@ agent collectorの設定にあるlogとtraceのパイプラインを確認しま
       - k8s_attributes
       - filter/logs
       - batch
-      - resourcedetection
+      - resource_detection
       - resource
       - resource/logs
       - resource/add_environment
       receivers:
-      - filelog
+      - file_log
       - otlp
-    ...
     traces:
       exporters:
       - debug
@@ -48,7 +47,7 @@ agent collectorの設定にあるlogとtraceのパイプラインを確認しま
       - memory_limiter
       - k8s_attributes
       - batch
-      - resourcedetection
+      - resource_detection
       - resource
       - resource/add_environment
       receivers:
@@ -57,23 +56,22 @@ agent collectorの設定にあるlogとtraceのパイプラインを確認しま
       - zipkin
 ```
 
-問題がわかりますか？traceとlogのパイプラインにはdebug exporterしか含まれていません。
-以前traceパイプラインの設定に存在していた `otlp_http` と `signalfx` のexporterがなくなっています。
-これが、o11y cloudでtraceが表示されなくなった原因です。また、logパイプラインからは
-`splunk_hec/platform_logs` exporterが削除されています。
+問題がわかりますか？トレースとログのパイプラインにはdebugエクスポーターしか含まれていません。
+以前トレースパイプラインの設定に存在していた `otlp_http` エクスポーターがなくなっています。
+これが、o11y cloudでトレースが表示されなくなった原因です。また、ログパイプラインからは
+`splunk_hec/platform_logs` エクスポーターが削除されています。
 
-> 以前どの特定のexporterが含まれていたかをどうやって知ったのでしょうか？確認するには、
-> 以前のカスタマイズを元に戻してからconfig mapを確認し、traceパイプラインに
+> 以前どのエクスポーターが含まれていたかをどうやって知ったのでしょうか？確認するには、
+> 以前のカスタマイズを元に戻してからconfig mapを確認し、トレースパイプラインに
 > 元々何が含まれていたかを確認する方法があります。あるいは、
 > [GitHub repo for splunk-otel-collector-chart](https://github.com/signalfx/splunk-otel-collector-chart/blob/main/examples/default/rendered_manifests/configmap-agent.yaml)
-> の例を参照して、Helmチャートで使用されるデフォルトのagent設定を確認することもできます。
+> の例を参照して、Helmチャートで使用されるデフォルトのエージェント設定を確認することもできます。
 
-## これらのexporterはなぜ削除されたのか？
+## これらのエクスポーターはなぜ削除されたのか？
 
 `values.yaml` ファイルに追加したカスタマイズを確認しましょう
 
 ``` yaml
-logsEngine: otel
 splunkObservability:
   infrastructureMonitoringEventsEnabled: true
 agent:
@@ -95,8 +93,8 @@ agent:
 
 `helm upgrade` を使用して `values.yaml` ファイルをコレクターに適用すると、
 カスタム設定が以前のコレクター設定とマージされます。
-この際、パイプラインセクションのexporterリストのように、リストを含む `yaml` 設定の
-セクションは、`values.yaml` ファイルに含めた内容（この場合はdebug exporterのみ）で
+この際、パイプラインセクションのエクスポーターリストのように、リストを含む `yaml` 設定の
+セクションは、`values.yaml` ファイルに含めた内容（この場合はdebugエクスポーターのみ）で
 置き換えられます。
 
 ## 問題を修正しましょう
@@ -105,7 +103,6 @@ agent:
 `values.yaml` ファイルを以下のように更新する必要があります
 
 ``` yaml
-logsEngine: otel
 splunkObservability:
   infrastructureMonitoringEventsEnabled: true
 agent:
@@ -120,7 +117,6 @@ agent:
         traces:
           exporters:
             - otlp_http
-            - signalfx
             - debug
         logs:
           exporters:
@@ -143,13 +139,13 @@ helm upgrade splunk-otel-collector \
 splunk-otel-collector-chart/splunk-otel-collector
 ```
 
-次に、agent config mapを確認します
+次に、エージェントのconfig mapを確認します
 
 ``` bash
 kubectl describe cm splunk-otel-collector-otel-agent
 ```
 
-今回は、logとtraceの両方で完全に定義されたexporterパイプラインが表示されるはずです
+今回は、ログとトレースの両方で完全に定義されたエクスポーターパイプラインが表示されるはずです
 
 ``` bash
   pipelines:
@@ -162,7 +158,6 @@ kubectl describe cm splunk-otel-collector-otel-agent
     traces:
       exporters:
       - otlp_http
-      - signalfx
       - debug
       processors:
       ...
@@ -177,7 +172,7 @@ kubectl describe cm splunk-otel-collector-otel-agent
 アプリケーションログにはトレーシングメタデータが付与され、OTLP形式でローカルの
 OpenTelemetry Collectorインスタンスにエクスポートされます。
 
-debug exporterでキャプチャされたログを詳しく確認して、これが実際に行われているか見てみましょう。
+debugエクスポーターでキャプチャされたログを詳しく確認して、これが実際に行われているか見てみましょう。
 コレクターのログをtailするには、以下のコマンドを使用します
 
 ``` bash
@@ -236,7 +231,7 @@ Flags: 1
 ログとトレースを関連付けることができます。
 
 ただし、Helmを使用してK8sクラスターにOpenTelemetry Collectorをデプロイし、
-ログ収集オプションを含めた場合、OpenTelemetry CollectorはFile Log receiverを使用して
+ログ収集オプションを含めた場合、OpenTelemetry CollectorはFile Logレシーバーを使用して
 コンテナログを自動的にキャプチャすることを覚えているかもしれません。
 
 これにより、アプリケーションのログが重複してキャプチャされることになります。例えば、以下のスクリーンショットでは、
@@ -343,6 +338,6 @@ kubectl apply -f deployment.yaml
 ```
 
 これで、重複したログエントリが解消されたことが確認できます。残りのログエントリは
-JSON形式でフォーマットされ、spanとtrace IDが含まれています
+JSON形式でフォーマットされ、スパンIDとトレースIDが含まれています
 
 ![JSON Format Logs](../images/logs_json_format.png)

@@ -6,7 +6,7 @@ weight: 12
 
 ### メトリクスの設計
 
-レシーバーでキャプチャしたメトリクスを定義およびエクスポートするために、[**mdatagen**](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/mdatagen) を使用します。これは、YAML で定義されたメトリクスをコードに変換する Collector 用に開発されたツールです。
+レシーバーでキャプチャしたメトリクスを定義およびエクスポートするために、[**mdatagen**](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/mdatagen) を使用します。これは、YAMLで定義されたメトリクスをコードに変換するCollector用に開発されたツールです。
 
 {{% tabs %}}
 {{% tab title="metadata.yaml"%}}
@@ -86,7 +86,7 @@ package jenkinscireceiver
 
 ## Factory の構築
 
-Factory は、オブジェクト（この場合は `jenkinscireceiver`）を提供された設定で動的に作成できるようにするソフトウェアデザインパターンです。より現実世界の例を使うと、電話ショップに行き、自分の説明と正確に一致する電話を求め、それを提供してもらうようなものです。
+Factoryは、オブジェクト（この場合は `jenkinscireceiver`）を提供された設定で動的に作成できるようにするソフトウェアデザインパターンです。より現実世界の例を使うと、電話ショップに行き、自分の説明と正確に一致する電話を求め、それを提供してもらうようなものです。
 
 `go generate -x ./...` コマンドを実行すると、定義されたメトリクスをエクスポートするために必要なすべてのコードを含む新しいフォルダー `jenkinscireceiver/internal/metadata` が作成されます。必要なコードは以下の通りです
 

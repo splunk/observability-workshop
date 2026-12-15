@@ -6,7 +6,7 @@ weight: 3
 
 ## Resource Detection Processor
 
-また、Collector がインスタンスのホスト名と AWS/EC2 メタデータをキャプチャできるように、`resourcedetection/system` と `resourcedetection/ec2` processor を追加しました。ここで、metrics パイプラインでこれら2つの processor を有効にする必要があります。
+また、Collectorがインスタンスのホスト名とAWS/EC2メタデータをキャプチャできるように、`resourcedetection/system` と `resourcedetection/ec2` プロセッサーを追加しました。ここで、metricsパイプラインでこれら2つのプロセッサーを有効にする必要があります。
 
 `metrics` パイプラインの `processors` セクションに `resourcedetection/system` と `resourcedetection/ec2` を含めるように更新します
 

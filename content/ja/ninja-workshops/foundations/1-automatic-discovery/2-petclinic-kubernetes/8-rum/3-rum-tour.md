@@ -1,6 +1,6 @@
 ---
-title: RUM trace Waterfall view & linking to APM
-linkTitle: 3. RUM Waterfall
+title: RUM トレースの Waterfall ビューと APM へのリンク
+linkTitle: 3. RUM の Waterfall ビュー
 weight: 3
 ---
 
@@ -12,7 +12,7 @@ RUMトレースウォーターフォールを見ています。これは、ユ�
 
 リクエストで何が起こったかを確認するためにドリルダウンしたい場合は、Trace IDのURLをクリックしてください。
 
-これにより、RUMからのリクエストに関連するトレースが表示されます:
+これにより、RUMからのリクエストに関連するトレースが表示されます
 
 ![RUm-apm linked](../../images/rum-apm-waterfall.png)
 

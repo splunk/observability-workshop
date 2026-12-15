@@ -23,7 +23,7 @@ time: 90 minutes
 このワークショップでは、以下のコンポーネントをカバーします
 
 * Splunk Infrastructure Monitoring (**IM**)
-* Splunk automatic discovery and configuration for Java (**APM**)
+* Java向けSplunk自動ディスカバリーおよび設定（**APM**）
   * Database Query Performance
   * AlwaysOn Profiling
 * Splunk Log Observer (**LO**)

@@ -5,13 +5,14 @@ weight: 1
 
 ## はじめに
 
-このワークショップでは、[Chrome DevTools Recorder](https://developer.chrome.com/docs/devtools/recorder/) を使用して、Splunkデモインスタンスに対するSyntheticトランザクションを作成する方法を説明します。
+ワークショップのこのパートでは、[**Chrome DevTools Recorder**](https://developer.chrome.com/docs/devtools/recorder/) を使用して、Splunkのデモインスタンスに対するSyntheticトランザクションを作成する方法を説明します。その記録をJSONとしてエクスポートし、クラウド上で、スケジュールに従って、世界の複数のロケーションから実行される **Splunk Synthetic MonitoringのReal Browser Test** を作成します。
 
-Chrome DevTools RecorderからエクスポートしたJSONを使用して、Splunk Synthetic MonitoringのReal Browser Testを作成します。
+### Real Browser Test とは
 
-また、[API Test](https://docs.splunk.com/Observability/synthetics/api-test/api-test.html) や [Uptime Test](https://docs.splunk.com/Observability/synthetics/uptime-test/uptime-test.html) など、他のSplunk Synthetic Monitoringチェックについても学びます。
+Real Browser Test（RBT）は、Splunk Synthetic Monitoringが世界各地のクラウドロケーションのいずれかで **完全なChromiumブラウザ** を起動し、サイトを読み込んで、実際の人間とまったく同じように一連のユーザー操作（クリック、フォーム入力、ページ遷移）を実行するSyntheticチェックです。本物のブラウザなので、JavaScriptを実行し、サードパーティ依存関係をすべて読み込み、CSSを適用して、通常のユーザーのブラウザが行うことをすべて捕捉します。そのため、ログイン、チェックアウト、検索、ダッシュボードの読み込みといったユーザージャーニーをエンドツーエンドでモニタリングするのにRBTは最適です。
 
-## 前提条件
+単純なHTTPのUptimeチェックと比べたときのトレードオフは、コストと実行頻度です。実ブラウザでの1回の実行には10〜30秒かかり、より多くのキャパシティを消費します。そのため、Uptimeチェックが多数のエンドポイントに対して低コストで毎分実行できるのに対し、RBTはロケーションごとに1〜5分間隔でスケジュールするのが一般的です。
 
-- Google Chromeブラウザがインストールされていること
-- Splunk Observability Cloudへのアクセス権があること
+### なぜ Chrome DevTools Recorder から始めるのか
+
+SplunkのUIでSyntheticテストを1ステップずつ手作業で作成することもできますが、先にジャーニーを記録するほうが速く、ミスも起きにくくなります。Recorderはクリックした要素ごとに複数の堅牢なセレクター（CSS、XPathなど）を記録するため、開発者がクラス名を少し変更しただけでテストが壊れる可能性が低くなります。エクスポートしたJSONは持ち運び可能な成果物でもあり、バージョン管理にコミットしたり、チームメイトと共有したり、同じ記録フォーマットを扱える他のツールに渡したりできます。

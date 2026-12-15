@@ -5,10 +5,10 @@ weight: 2
 
 ## ワークショップアプリケーションのデプロイ
 
-アプリケーションは専用の namespace にデプロイされます:
+アプリケーションは専用のnamespaceにデプロイされます
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 cd ~/workshop/obi/03-obi-k8s
@@ -18,7 +18,7 @@ kubectl apply -f load-generator.yaml
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 namespace/obi-workshop created
@@ -36,12 +36,12 @@ deployment.apps/load-generator created
 
 ## Splunk OTel Collector のインストール
 
-[Splunk OTel Collector Helm chart](https://github.com/signalfx/splunk-otel-collector-chart) は、Kubernetes に Collector をデプロイするための本番環境向けの方法です。Collector のデプロイ、サービス、および設定を自動的に処理します。
+[Splunk OTel Collector Helm chart](https://github.com/signalfx/splunk-otel-collector-chart) は、KubernetesにCollectorをデプロイするための本番環境向けの方法です。Collectorのデプロイ、サービス、および設定を自動的に処理します。
 
 ### Helm リポジトリの追加
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 helm repo add splunk-otel-collector-chart https://signalfx.github.io/splunk-otel-collector-chart
@@ -49,7 +49,7 @@ helm repo update
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 "splunk-otel-collector-chart" has been added to your repositories
@@ -63,14 +63,14 @@ Update Complete. ⎈Happy Helming!⎈
 
 ### Collector のインストール
 
-これにより、OBI **なし**で Splunk OTel Collector がインストールされます。次のステップで OBI を有効にして、有効化前後の違いを確認します。
+これにより、OBI **なし**でSplunk OTel Collectorがインストールされます。次のステップでOBIを有効にして、有効化前後の違いを確認します。
 
-{{% notice title="Note" style="info" %}}
+{{% notice title="注記" style="info" %}}
 環境変数 `ACCESS_TOKEN`、`REALM`、`INSTANCE` はワークショップインスタンスに事前設定されています。`env` を実行して存在を確認してください。
 {{% /notice %}}
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 helm -n obi-workshop install splunk-otel-collector \
@@ -82,7 +82,7 @@ helm -n obi-workshop install splunk-otel-collector \
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 NAME: splunk-otel-collector
@@ -98,14 +98,14 @@ REVISION: 1
 ## すべてが実行中であることを確認
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get pods -n obi-workshop
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 NAME                                     READY   STATUS    RESTARTS   AGE
@@ -124,22 +124,22 @@ splunk-otel-collector-cluster-receiver-xyz34           1/1     Running   0      
 
 ## アプリケーションのテスト
 
-NodePort 経由でフロントエンドにアクセスします:
+NodePort経由でフロントエンドにアクセスします
 
 ``` bash
 kubectl port-forward -n obi-workshop svc/frontend 30000:3000 &; sleep 5
 ```
 
-ポートフォワーディングが完了したら、curl でページにアクセスできます:
+ポートフォワーディングが完了したら、curlでページにアクセスできます
 
 ``` bash
-curl -s http://localhost:30000/create-order | python3 -m json.tool
+curl -s http://localhost:30000/create-order | jq
 ```
 
 ## APM が空であることを確認
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
-Splunk APM で環境 `<INSTANCE>-ebpf` でフィルタリングして確認してください。Collector からのインフラストラクチャメトリクスは表示されますが、**新しいアプリケーショントレースはまだ表示されません**。サービスは実行中ですが、まだ計装されていません。
+Splunk APMで環境 `<INSTANCE>-ebpf` でフィルタリングして確認してください。Collectorからのインフラストラクチャメトリクスは表示されますが、**新しいアプリケーショントレースはまだ表示されません**。サービスは実行中ですが、まだ計装されていません。
 
-{{% /notice %}}
+{{% /exercise %}}

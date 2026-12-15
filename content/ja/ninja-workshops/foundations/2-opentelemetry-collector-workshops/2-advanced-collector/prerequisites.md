@@ -5,188 +5,144 @@ type: chapter
 time: 5 minutes
 ---
 
-### 前提条件
+## 始める前に
 
-- `vi`、`vim`、`nano`、またはお好みのテキストエディタを使用して YAML ファイルを編集するスキル
-- サポートされている環境
-  - 提供される Splunk Workshop インスタンス（推奨）。`ssh` アクセス用にポート `2222` への外部アクセスが必要です。
-  - Apple Mac（Apple Silicon）。`jq` のインストールが必要です - [**https://jqlang.org/download/**](https://jqlang.org/download/)
+1. 他の参加者とペアを組みます（任意）。
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+2. Splunk Observability Cloudを開きます。次のいずれかを選択します。
 
-**ディレクトリの作成**: 環境内で新しいディレクトリを作成し、そのディレクトリに移動します
+   - Splunk Showインスタンスとともに提供されるObservability Workshop組織にサインインします。
+   - 無料のSplunk Observability Cloud組織に登録して、サインインします。
 
-``` bash
-mkdir advanced-otel-workshop && \
-cd advanced-otel-workshop
-```
+   **登録:** [Splunk Observability Cloud Freeに登録する](https://www.splunk.com/en_us/download/observability-cloud-free-edition.html)
 
-このワークショップの残りの部分では、このディレクトリを `[WORKSHOP]` と呼びます。
+3. サポートされている実行方法を1つ選択します。
 
-{{% notice title="既存の OpenTelemetry Collector を削除してください" style="warning" %}}
-Splunk IM ワークショップを完了している場合は、続行する前に Kubernetes で実行中の Collector を削除してください。以下のコマンドを実行して削除できます
+   このワークショップには、`bash`、`curl`、`jq`、テキストエディタ、アウトバウンドのHTTPS通信、および空いているローカルポート `2222`、`4318`、`13133` が必要です。Splunk Showを使う場合は、ローカルのコンピューターに `ssh` も必要です。`scp` コマンドは任意で、ファイルを手動で転送する場合にのみ必要です。
 
-``` bash
-helm delete splunk-otel-collector
-```
+   - **Splunk Showインスタンス:** コンピューターでターミナルを開き、提供されたSSHコマンドでSplunk Showインスタンスに接続します。新しいターミナルを開くたびに使うため、提供されたSSHコマンドとパスワードを手元に用意しておきます。たとえば、次のように入力します。
 
-その場合、EC2 インスタンスでこのワークショップと干渉する可能性のあるサービスが実行されている場合があるため、以下のコマンドを実行してそれらが存在する場合は停止してください
+     ```bash
+     ssh -p 2222 splunk@127.0.0.1
+     ```
 
-``` bash
-kubectl delete ~/workshop/apm/deployment.yaml
-```
+     プロンプトで、提供されたパスワードを入力します。
+   - **LinuxラップトップまたはApple silicon Mac:** ローカルでターミナルを使用します。Linuxシステムでは、`x86_64`/`amd64` または `arm64`/`aarch64` のプロセッサーを使用できます。
 
+{{% notice title="WindowsおよびIntelベースのMac" style="warning" %}}
+このワークショップにリモートで参加するには、Splunk Showインスタンスに接続します。サポートが必要な場合は、ファシリテーターに問い合わせてください。
 {{% /notice %}}
 
-**ワークショップバイナリのダウンロード**: `[WORKSHOP]` ディレクトリに移動し、OpenTelemetry Collector、Load Generator バイナリ、およびセットアップスクリプトをダウンロードします
+{{% exercise title="ワークショップをセットアップする" %}}
 
-{{% tabs %}}
-{{% tab title="Splunk Workshop Instance" %}}
+{{< step "フォルダーを作成する" "1" >}}
 
 ```bash
-curl -L https://github.com/signalfx/splunk-otel-collector/releases/download/v{{< legacy-otel-version >}}/otelcol_linux_amd64 -o otelcol && \
-curl -L https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-linux-amd64 -o loadgen && \
-curl -L https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh && \
+mkdir -p ~/advanced-otel-workshop
+cd ~/advanced-otel-workshop
+```
+
+以降のページでは、このフォルダーを `[WORKSHOP]` と呼びます。
+
+{{< /step >}}
+
+{{< step "3つのワークショップファイルを取得する" "2" >}}
+
+Collectorを実行するコンピューターに対応するタブを選択します。
+
+{{% tabs %}}
+{{% tab title="Splunk Showインスタンス" %}}
+
+{{% notice title="SSHの接続情報を手元に用意する" style="info" %}}
+Splunk ShowインスタンスのSSHコマンドとパスワードは、メールまたはワークショップのファシリテーターから提供されます。すぐに参照できる安全な場所に保管してください。新しいターミナルを開いてインスタンスに接続するたびに、SSHコマンドとパスワードを使う必要があります。
+{{% /notice %}}
+
+提供されたSSHコマンドでSplunk Showインスタンスに接続し、次のコマンドを実行します。
+
+```bash
+cd ~/advanced-otel-workshop
+curl -fL https://github.com/signalfx/splunk-otel-collector/releases/download/v0.161.0/otelcol_linux_amd64 -o otelcol
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-linux-amd64 -o loadgen
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh
+chmod +x setup-workshop.sh
+```
+
+新しいターミナルを開くたびに使えるよう、提供されたSSHの接続情報を手元に用意しておきます。ガイドに沿って進めるワークショップでは、`scp` は不要です。
+
+{{% /tab %}}
+{{% tab title="Linux x86_64" %}}
+
+`x86_64` または `amd64` のLinuxラップトップでは、このタブを使用します。
+
+```bash
+curl -fL https://github.com/signalfx/splunk-otel-collector/releases/download/v0.161.0/otelcol_linux_amd64 -o otelcol
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-linux-amd64 -o loadgen
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh
 chmod +x setup-workshop.sh
 ```
 
 {{% /tab %}}
-{{% tab title="Apple Silicon" %}}
+{{% tab title="Linux ARM64" %}}
+
+`uname -m` が `arm64` または `aarch64` を返す場合は、このタブを使用します。
 
 ```bash
-curl -L https://github.com/signalfx/splunk-otel-collector/releases/download/v{{< legacy-otel-version >}}/otelcol_darwin_arm64 -o otelcol && \
-curl -L https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-darwin-arm64 -o loadgen && \
-curl -L https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh && \
+curl -fL https://github.com/signalfx/splunk-otel-collector/releases/download/v0.161.0/otelcol_linux_arm64 -o otelcol
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-linux-arm64 -o loadgen
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh
 chmod +x setup-workshop.sh
 ```
 
-<!--
-{{% notice style="warning" title="macOS Users" icon="desktop" %}}
-macOS でバイナリを実行する前に、macOS がダウンロードしたファイルに適用する隔離属性を削除する必要があります。この手順により、制限なく実行できるようになります。
+{{% /tab %}}
+{{% tab title="Apple silicon" %}}
 
-ターミナルで以下のコマンドを実行してください
-
-```bash { title="Remove Quarantine Attribute"}
-xattr -dr com.apple.quarantine otelcol && \
-xattr -dr com.apple.quarantine loadgen
+```bash
+curl -fL https://github.com/signalfx/splunk-otel-collector/releases/download/v0.161.0/otelcol_darwin_arm64 -o otelcol
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/loadgen/build/loadgen-darwin-arm64 -o loadgen
+curl -fL https://github.com/splunk/observability-workshop/raw/refs/heads/main/workshop/ninja/advanced-otel/setup-workshop.sh -o setup-workshop.sh
+chmod +x setup-workshop.sh
 ```
 
-{{% /notice %}}
--->
 {{% /tab %}}
 {{% /tabs %}}
 
-<!--
-**ファイル権限の更新**: ダウンロード後、ファイル権限を更新してすべてのファイルを実行可能にします
+{{< /step >}}
 
-```bash
-chmod +x otelcol loadgen setup-workshop.sh && \
-./otelcol -v && \
-./loadgen --help && \
-./setup-workshop.sh
-```
--->
-
-`setup-workshop.sh` スクリプトを実行します。このスクリプトは正しい権限を設定し、**Agent** と **Gateway** の初期設定も作成します
-
-{{% tabs %}}
-{{% tab title="Setup Workshop" %}}
+{{< step "セットアップを実行する" "3" >}}
 
 ```bash
 ./setup-workshop.sh
 ```
 
-{{% /tab %}}
-{{% tab title="Verify Setup" %}}
+クラウドへのエクスポートを確認するプロンプトで **Enter** を押すと、メトリクスとトレースがSplunk Observability Cloudに送信されます。ワークショップのデータをすべてローカルに留める場合は、`n` を入力します。続いて、スクリプトがレルムとアクセストークンを尋ねます。Splunk Showインスタンスでは、提供されたレルムがデフォルト値として表示され、アクセストークンもすでに用意されています。提供された値を使う場合はそれぞれ **Enter** を押し、別の値を使う場合はSplunk Observability Cloud Free組織のレルムやアクセストークンなどを入力します。トークンの文字は、入力中は表示されません。
+
+セットアップにより、Collectorの設定が1つ作成されます。
 
 ```text
-███████╗██████╗ ██╗     ██╗   ██╗███╗   ██╗██╗  ██╗    ██╗
-██╔════╝██╔══██╗██║     ██║   ██║████╗  ██║██║ ██╔╝    ╚██╗
-███████╗██████╔╝██║     ██║   ██║██╔██╗ ██║█████╔╝      ╚██╗
-╚════██║██╔═══╝ ██║     ██║   ██║██║╚██╗██║██╔═██╗      ██╔╝
-███████║██║     ███████╗╚██████╔╝██║ ╚████║██║  ██╗    ██╔╝
-╚══════╝╚═╝     ╚══════╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝    ╚═╝
-
-Welcome to the Splunk Advanced OpenTelemetry Workshop!
-======================================================
-
-macOS detected. Removing quarantine attributes...
-otelcol version v0.126.0
-Usage: loadgen [OPTIONS]
-Options:
-  -base       Send base traces (enabled by default)
-  -health     Send health traces
-  -security   Send security traces
-  -logs       Enable logging of random quotes to quotes.log
-  -json       Output logs in JSON format (only applicable with -logs)
-  -count      Number of traces or logs to send (default: infinite)
-  -h, --help  Display this help message
-
-Example:
-  loadgen -health -security -count 10   Send 10 health and security traces
-  loadgen -logs -json -count 5          Write 5 random quotes in JSON format to quotes.log
-Creating workshop directories...
-✓ Created subdirectories:
-  ├── 1-agent-gateway
-  ├── 2-building-resilience
-  ├── 3-dropping-spans
-  ├── 4-sensitive-data
-  ├── 5-transform-data
-  ├── 6-routing-data
-  └── 7-sum-count
-
-Creating configuration files for 1-agent-gateway...
-Creating OpenTelemetry Collector agent configuration file: 1-agent-gateway/agent.yaml
-✓ Configuration file created successfully: 1-agent-gateway/agent.yaml
-✓ File size:     4355 bytes
-
-Creating OpenTelemetry Collector gateway configuration file: 1-agent-gateway/gateway.yaml
-✓ Configuration file created successfully: 1-agent-gateway/gateway.yaml
-✓ File size:     3376 bytes
-
-✓ Completed configuration files for 1-agent-gateway
-
-Creating configuration files for 2-building-resilience...
-Creating OpenTelemetry Collector agent configuration file: 2-building-resilience/agent.yaml
-✓ Configuration file created successfully: 2-building-resilience/agent.yaml
-✓ File size:     4355 bytes
-
-Creating OpenTelemetry Collector gateway configuration file: 2-building-resilience/gateway.yaml
-✓ Configuration file created successfully: 2-building-resilience/gateway.yaml
-✓ File size:     3376 bytes
-
-✓ Completed configuration files for 2-building-resilience
-
-Workshop environment setup complete!
-Configuration files created in the following directories:
-  1-agent-gateway/
-    ├── agent.yaml
-    └── gateway.yaml
-  2-building-resilience/
-    ├── agent.yaml
-    └── gateway.yaml
-```
-
-{{% /tab %}}
-{{% /tabs %}}
-
-```text { title="Initial Directory Structure" }
 [WORKSHOP]
-├── 1-agent-gateway
-├── 2-building-resilience
-├── 3-dropping-spans
-├── 4-sensitive-data
-├── 5-transform-data
-├── 6-routing-data
-├── 7-sum-count
+├── 1-agent
+│   └── agent_config.yaml
 ├── loadgen
 ├── otelcol
-└── setup-workshop.sh
+├── setup-workshop.sh
+└── workshop-env.sh
 ```
 
-<!--
-{{% notice note %}}
-[**jq**](https://jqlang.org/download/) へのアクセスが推奨されます（Splunk ワークショップインスタンスにはデフォルトでインストールされています）。この軽量なコマンドラインツールは、JSON データの処理とフォーマットを支援し、OpenTelemetry Collector からのトレース、メトリクス、ログの検査を容易にします。
-{{% /notice %}}
--->
-{{% /notice %}}
+`agent_config.yaml` のコンポーネントとパイプラインについては、ステップ1.6で学びます。
+
+{{% expand title="（任意）自分の組織を使う場合にレルムとアクセストークンを確認する" %}}
+
+Splunk Showインスタンスを使っている場合は、このセクションをスキップします。
+
+自分のSplunk Observability Cloud組織を使う場合は、次のように確認します。
+
+- 組織のURLからレルムを確認します。たとえば、`us1` を含むURLは `us1` レルムを使用しています。
+- **Settings > Access Tokens** に移動します。トークンを作成するか、インジェスト権限を持つ既存のトークンを使用します。
+
+{{% /expand %}}
+
+{{< /step >}}
+
+{{% /exercise %}}
+
+{{< checkpoint "Collectorの設定が1つ準備できました。" >}}

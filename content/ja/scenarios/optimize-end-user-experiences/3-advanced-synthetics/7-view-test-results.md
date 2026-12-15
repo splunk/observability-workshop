@@ -17,7 +17,7 @@ weight: 7
 
 ![resources in the browser test waterfall, with a long request highlighted](../_img/browser-resources.png)
 
-{{% notice title="Workshop Question" style="tip" icon="question" %}}
+{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
 何か興味深いものが見つかりましたか？よく見つかる問題には、予期しないレスポンスコード、重複リクエスト、忘れられたサードパーティ、大きいまたは遅いファイル、リクエスト間の長いギャップなどがあります。
 {{% /notice %}}
 

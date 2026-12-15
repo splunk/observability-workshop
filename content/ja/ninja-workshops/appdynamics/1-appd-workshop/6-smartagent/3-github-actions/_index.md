@@ -13,7 +13,7 @@ description: セルフホストランナーを使用した GitHub Actions によ
 
 ## 学習内容
 
-このワークショップでは、以下の内容を学びます:
+このワークショップでは、以下の内容を学びます
 
 - GitHub Actionsワークフローを使用して複数のホストに **Smart Agent をデプロイ** する
 - 安全な認証情報管理のために **GitHub Secrets と Variables を設定** する
@@ -24,34 +24,34 @@ description: セルフホストランナーを使用した GitHub Actions によ
 
 ## 主な機能
 
-- **並列デプロイ** - 複数のホストに同時にデプロイ
-- **完全なライフサイクル管理** - エージェントのすべての操作をカバーする11のワークフロー
-- **Infrastructure as Code** - すべてのワークフローをGitHubでバージョン管理
-- **セキュア** - SSH鍵はGitHub Secretsに保存、プライベートVPCネットワーキング
-- **大規模スケーラブル** - 自動バッチ処理で数千台のホストにデプロイ
-- **セルフホストランナー** - AWS VPC内で実行
+- 🚀 **並列デプロイ** - 複数のホストに同時にデプロイ
+- 🔄 **完全なライフサイクル管理** - エージェントのすべての操作をカバーする11のワークフロー
+- 🏗️ **Infrastructure as Code** - すべてのワークフローをGitHubでバージョン管理
+- 🔐 **セキュア** - SSH鍵はGitHub Secretsに保存、プライベートVPCネットワーキング
+- 📈 **大規模スケーラブル** - 自動バッチ処理で数千台のホストにデプロイ
+- 🎛️ **セルフホストランナー** - AWS VPC内で実行
 
 ## アーキテクチャ概要
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
-│                  GitHub Actions-based Deployment                 │
+│                  GitHub Actions-based Deployment                │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Developer ──▶ GitHub.com ──▶ Self-hosted Runner (AWS VPC)     │
-│                                          │                       │
+│                                                                 │
+│  Developer ──▶ GitHub.com ──▶ Self-hosted Runner (AWS VPC)      │
+│                                          │                      │
 │                                          ├──▶ Host 1 (SSH)      │
 │                                          ├──▶ Host 2 (SSH)      │
 │                                          ├──▶ Host 3 (SSH)      │
 │                                          └──▶ Host N (SSH)      │
-│                                                                  │
-│  All hosts send metrics ──▶ AppDynamics Controller             │
+│                                                                 │
+│  All hosts send metrics ──▶ AppDynamics Controller              │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ## ワークショップの構成
 
-このワークショップは以下の内容で構成されています:
+このワークショップは以下の内容で構成されています
 
 1. **アーキテクチャと設計** - GitHub Actionsワークフローアーキテクチャの理解
 2. **GitHub のセットアップ** - Secrets、Variables、セルフホストランナーの設定
@@ -60,7 +60,7 @@ description: セルフホストランナーを使用した GitHub Actions によ
 
 ## 利用可能なワークフロー
 
-このソリューションには、Smart Agentの完全なライフサイクル管理のための **11のワークフロー** が含まれています:
+このソリューションには、Smart Agentの完全なライフサイクル管理のための **11のワークフロー** が含まれています
 
 | カテゴリ | ワークフロー数 | 説明 |
 | --- | --- | --- |
@@ -81,20 +81,13 @@ description: セルフホストランナーを使用した GitHub Actions によ
 
 ## GitHub リポジトリ
 
-すべてのワークフローコードと設定ファイルはGitHubリポジトリで利用できます:
+すべてのワークフローコードと設定ファイルはGitHubリポジトリで利用できます
 
 **[https://github.com/chambear2809/github-actions-lab](https://github.com/chambear2809/github-actions-lab)**
 
-リポジトリには以下が含まれています:
+リポジトリには以下が含まれています
 
 - 11の完全なワークフロー YAMLファイル
 - 詳細なセットアップドキュメント
 - アーキテクチャ図
 - トラブルシューティングガイド
-
-{{% notice title="ヒント" style="primary" icon="lightbulb" %}}
-このワークショップを最も簡単にナビゲートするには、以下を使用します:
-
-- このページの右上にある左右の矢印（**<** | **>**）
-- キーボードの左（◀️）および右（▶️）カーソルキー
-{{% /notice %}}

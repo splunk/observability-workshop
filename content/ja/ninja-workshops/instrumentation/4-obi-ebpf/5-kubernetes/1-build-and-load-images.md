@@ -5,17 +5,17 @@ weight: 1
 
 ## クラスターの確認
 
-ワークショップインスタンスには K3d がプリインストールされています。動作していることを確認します
+ワークショップインスタンスにはK3dがプリインストールされています。動作していることを確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get nodes
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 NAME                            STATUS   ROLES                  AGE    VERSION
@@ -29,10 +29,10 @@ k3d-shw-ece9-cluster-server-0   Ready    control-plane,master   4h6m   v1.33.4+k
 
 ## アプリケーションイメージのビルド
 
-K8s マニフェストはローカルでビルドされたイメージを参照します。`02-obi-docker/` ソースからビルドします
+K8sマニフェストはローカルでビルドされたイメージを参照します。`02-obi-docker/` ソースからビルドします
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 cd ~/workshop/obi/03-obi-k8s
@@ -42,7 +42,7 @@ docker build -t obi-workshop-payment-service:latest ../02-obi-docker/payment-ser
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 [+] Building 8.2s (10/10) FINISHED
@@ -58,17 +58,17 @@ docker build -t obi-workshop-payment-service:latest ../02-obi-docker/payment-ser
 
 ## K3d へのイメージのインポート
 
-K3d は Docker ではなく containerd を使用するため、イメージをクラスターにインポートする必要があります。まず、クラスター名を確認します
+K3dはDockerではなくcontainerdを使用するため、イメージをクラスターにインポートする必要があります。まず、クラスター名を確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 k3d cluster list
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 NAME               SERVERS   AGENTS   LOADBALANCER
@@ -85,7 +85,7 @@ export CLUSTER_NAME=$(k3d cluster list -o json |  jq -r '.[].name')
 ```
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 k3d image import -c $CLUSTER_NAME \
@@ -95,7 +95,7 @@ k3d image import -c $CLUSTER_NAME \
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 INFO[0000] Importing image(s) into cluster 'shw-ece9-cluster'
@@ -116,7 +116,7 @@ INFO[0020] Successfully imported 3 image(s) into 1 cluster(s)
 {{< /tabs >}}
 
 {{% notice title="ヒント" style="primary" icon="lightbulb" %}}
-上記のスクリプトはクラスター名を自動的に検出します。複数の K3d クラスターがある場合は、明示的に指定できます
+上記のスクリプトはクラスター名を自動的に検出します。複数のK3dクラスターがある場合は、明示的に指定できます
 
 ``` bash
 k3d image import -c shw-ece9-cluster obi-workshop-frontend:latest obi-workshop-order-processor:latest obi-workshop-payment-service:latest

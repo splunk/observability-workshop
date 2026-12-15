@@ -19,7 +19,7 @@ weight: 4
 
 #### 1. SSHキーの権限を確認
 
-SSHキーには正しい権限が必要です:
+SSHキーには正しい権限が必要です
 
 ```bash
 chmod 600 /home/ubuntu/.ssh/id_rsa
@@ -29,7 +29,7 @@ chmod 700 /home/ubuntu/.ssh
 
 #### 2. SSH接続を手動でテスト
 
-各リモートホストへの接続をテストします:
+各リモートホストへの接続をテストします
 
 ```bash
 ssh -i /home/ubuntu/.ssh/id_rsa ubuntu@172.31.1.243
@@ -39,7 +39,7 @@ ssh -i /home/ubuntu/.ssh/id_rsa ubuntu@172.31.1.243
 
 #### 3. リモートホストの到達性を確認
 
-ネットワーク接続性を確認します:
+ネットワーク接続性を確認します
 
 ```bash
 ping 172.31.1.243
@@ -48,7 +48,7 @@ telnet 172.31.1.243 22
 
 #### 4. SSHユーザーの確認
 
-`remote.yaml` のユーザー名がSSHユーザーと一致していることを確認します:
+`remote.yaml` のユーザー名がSSHユーザーと一致していることを確認します
 
 ```yaml
 protocol:
@@ -58,13 +58,13 @@ protocol:
 
 #### 5. Known Hosts の確認
 
-ホストキー検証が有効な場合、ホストがknown_hostsに登録されていることを確認します:
+ホストキー検証が有効な場合、ホストがknown_hostsに登録されていることを確認します
 
 ```bash
 ssh-keyscan 172.31.1.243 >> /home/ubuntu/.ssh/known_hosts
 ```
 
-または、`remote.yaml` でホストキー検証を一時的に無効化します:
+または、`remote.yaml` でホストキー検証を一時的に無効化します
 
 ```yaml
 protocol:
@@ -96,7 +96,7 @@ sudo -v
 
 #### 2. Privileged 設定を確認
 
-`remote.yaml` で `privileged: true` が設定されていることを確認します:
+`remote.yaml` で `privileged: true` が設定されていることを確認します
 
 ```yaml
 protocol:
@@ -106,7 +106,7 @@ protocol:
 
 #### 3. リモートユーザーの権限を確認
 
-リモートユーザーにはsudo権限またはroot権限が必要です。リモートホストでテストします:
+リモートユーザーにはsudo権限またはroot権限が必要です。リモートホストでテストします
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -116,7 +116,7 @@ sudo rm -rf /opt/appdynamics/test
 
 #### 4. リモートディレクトリの権限を確認
 
-カスタムインストールディレクトリを使用している場合、書き込み可能であることを確認します:
+カスタムインストールディレクトリを使用している場合、書き込み可能であることを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -137,14 +137,14 @@ ls -la /opt/appdynamics/
 
 #### 1. リモートホストのログを確認
 
-リモートホストにSSHで接続してエージェントのログを確認します:
+リモートホストにSSHで接続してエージェントのログを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
 tail -100 /opt/appdynamics/appdsmartagent/log.log
 ```
 
-以下を示すエラーメッセージを探します:
+以下を示すエラーメッセージを探します
 
 - 設定エラー
 - ネットワーク接続の問題
@@ -152,14 +152,14 @@ tail -100 /opt/appdynamics/appdsmartagent/log.log
 
 #### 2. エージェントプロセスの確認
 
-エージェントプロセスが実行中かどうかを確認します:
+エージェントプロセスが実行中かどうかを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
 ps aux | grep smartagent
 ```
 
-実行されていない場合、手動で起動を試みます:
+実行されていない場合、手動で起動を試みます
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -169,14 +169,14 @@ sudo ./smartagent
 
 #### 3. 設定ファイルの確認
 
-`config.ini` が正しく転送されたことを確認します:
+`config.ini` が正しく転送されたことを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
 cat /opt/appdynamics/appdsmartagent/config.ini
 ```
 
-以下を確認します:
+以下を確認します
 
 - コントローラーURLが正しいこと
 - アカウント認証情報が有効であること
@@ -184,7 +184,7 @@ cat /opt/appdynamics/appdsmartagent/config.ini
 
 #### 4. コントローラーへの接続テスト
 
-リモートホストからAppDynamics Controllerへの接続を確認します:
+リモートホストからAppDynamics Controllerへの接続を確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -193,7 +193,7 @@ curl -I https://fso-tme.saas.appdynamics.com
 
 #### 5. システムリソースの確認
 
-リモートホストに十分なリソースがあることを確認します:
+リモートホストに十分なリソースがあることを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -208,20 +208,20 @@ free -m  # Check memory
 **症状:**
 
 - YAML解析エラー
-- 無効な設定パラメーターエラー
+- 無効な設定パラメータエラー
 - 設定エラーでエージェントが起動に失敗
 
 **解決方法:**
 
 #### 1. YAML構文の検証
 
-`remote.yaml` のYAML構文エラーを確認します:
+`remote.yaml` のYAML構文エラーを確認します
 
 ```bash
 python3 -c "import yaml; yaml.safe_load(open('/home/ubuntu/appdsm/remote.yaml'))"
 ```
 
-一般的なYAMLの問題:
+一般的なYAMLの問題
 
 - インデントの誤り（タブではなくスペースを使用）
 - コロンの欠落
@@ -229,27 +229,27 @@ python3 -c "import yaml; yaml.safe_load(open('/home/ubuntu/appdsm/remote.yaml'))
 
 #### 2. INIファイル形式の確認
 
-`config.ini` の構文エラーを確認します:
+`config.ini` の構文エラーを確認します
 
 ```bash
 cat /home/ubuntu/appdsm/config.ini
 ```
 
-一般的なINIの問題:
+一般的なINIの問題
 
 - セクションヘッダーの欠落（例: `[CommonConfig]`）
-- 無効なパラメーター名
+- 無効なパラメータ名
 - 等号の欠落
 
 #### 3. コントローラー認証情報の検証
 
-AppDynamicsの認証情報が正しいことを確認します:
+AppDynamicsの認証情報が正しいことを確認します
 
 - **ControllerURL**: `https://` や `/controller` を含めないこと
 - **AccountAccessKey**: 完全なアクセスキーであること
 - **AccountName**: アカウント名と正確に一致すること
 
-正しい形式の例:
+正しい形式の例
 
 ```ini
 ControllerURL    = fso-tme.saas.appdynamics.com
@@ -275,7 +275,7 @@ AccountName      = fso-tme
 
 #### 2. コントローラー設定の確認
 
-エージェントがコントローラーに到達できることを確認します:
+エージェントがコントローラーに到達できることを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -285,7 +285,7 @@ curl -I https://fso-tme.saas.appdynamics.com
 
 #### 3. エージェントログで接続エラーを確認
 
-コントローラー接続エラーを確認します:
+コントローラー接続エラーを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
@@ -294,7 +294,7 @@ grep -i "error\|fail\|controller" /opt/appdynamics/appdsmartagent/log.log
 
 #### 4. SSL/TLS設定の確認
 
-`config.ini` でSSLが有効になっていることを確認します:
+`config.ini` でSSLが有効になっていることを確認します
 
 ```ini
 EnableSSL = true
@@ -306,7 +306,7 @@ EnableSSL = true
 
 #### 6. アカウント認証情報の確認
 
-Controller UIでAccountAccessKeyとAccountNameが正しいことを再確認します:
+Controller UIでAccountAccessKeyとAccountNameが正しいことを再確認します
 
 - AppDynamics Controllerにログインします
 - Settings > Licenseに移動します
@@ -326,13 +326,13 @@ Controller UIでAccountAccessKeyとAccountNameが正しいことを再確認し�
 
 #### 1. 同時実行数の調整
 
-問題が発生している場合、`remote.yaml` の `max_concurrency` を減らします:
+問題が発生している場合、`remote.yaml` の `max_concurrency` を減らします
 
 ```yaml
 max_concurrency: 2  # Lower value for slower, more stable deployment
 ```
 
-リソースに余裕がある場合、より高速なデプロイのために増やします:
+リソースに余裕がある場合、より高速なデプロイのために増やします
 
 ```yaml
 max_concurrency: 8  # Higher value for faster deployment
@@ -340,7 +340,7 @@ max_concurrency: 8  # Higher value for faster deployment
 
 #### 2. バッチに分けてデプロイ
 
-非常に大規模なデプロイの場合、ホストを複数のグループに分割します:
+非常に大規模なデプロイの場合、ホストを複数のグループに分割します
 
 **remote-batch1.yaml:**
 
@@ -364,7 +364,7 @@ hosts:
 
 #### 3. ネットワーク帯域幅の確認
 
-デプロイ中のネットワーク使用量を監視します:
+デプロイ中のネットワーク使用量を監視します
 
 ```bash
 iftop
@@ -376,13 +376,13 @@ iftop
 
 ### コントロールノードのログ確認
 
-詳細なデプロイログを確認します:
+詳細なデプロイログを確認します
 
 ```bash
 tail -f /home/ubuntu/appdsm/log.log
 ```
 
-以下を確認します:
+以下を確認します
 
 - SSH接続の失敗
 - ファイル転送エラー
@@ -391,14 +391,14 @@ tail -f /home/ubuntu/appdsm/log.log
 
 ### リモートホストのログ確認
 
-リモートホストのエージェントランタイムログを確認します:
+リモートホストのエージェントランタイムログを確認します
 
 ```bash
 ssh ubuntu@172.31.1.243
 tail -f /opt/appdynamics/appdsmartagent/log.log
 ```
 
-以下を確認します:
+以下を確認します
 
 - コントローラー接続エラー
 - 設定エラー
@@ -407,7 +407,7 @@ tail -f /opt/appdynamics/appdsmartagent/log.log
 
 ### ログの詳細度を上げる
 
-より詳細なログが必要な場合、`config.ini` で `LogLevel` を `DEBUG` に設定します:
+より詳細なログが必要な場合、`config.ini` で `LogLevel` を `DEBUG` に設定します
 
 ```ini
 [Telemetry]
@@ -416,9 +416,9 @@ LogLevel = DEBUG
 
 ## ヘルプの取得
 
-問題が解決しない場合:
+問題が解決しない場合
 
-1. **ドキュメントの確認**: smartagentctlのヘルプを確認します:
+1. **ドキュメントの確認**: smartagentctlのヘルプを確認します
 
    ```bash
    ./smartagentctl --help

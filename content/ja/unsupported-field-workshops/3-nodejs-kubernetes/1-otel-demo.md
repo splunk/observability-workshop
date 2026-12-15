@@ -1,12 +1,12 @@
 ---
 title: OpenTelemetry Demo のデプロイ
-linkTitle: 1. Deploy OpenTelemetry Demo
+linkTitle: 1. OpenTelemetry Demo のデプロイ
 weight: 1
 ---
 
 ## 1. namespace の作成
 
-他のワークショップと競合しないように、OpenTelemetry Demo を `otel-demo` という別の namespace にデプロイします。namespace を作成するには、以下のコマンドを実行します
+他のワークショップと競合しないように、OpenTelemetry Demoを `otel-demo` という別のnamespaceにデプロイします。namespaceを作成するには、以下のコマンドを実行します
 
 ``` bash
 kubectl create namespace otel-demo
@@ -14,13 +14,13 @@ kubectl create namespace otel-demo
 
 ## 2. OpenTelemetry Demo のデプロイ
 
-次に、OpenTelemetry Demo アプリケーションが含まれるディレクトリに移動します
+次に、OpenTelemetry Demoアプリケーションが含まれるディレクトリに移動します
 
 ``` bash
 cd ~/workshop/apm
 ```
 
-OpenTelemetry Demo アプリケーションをデプロイします
+OpenTelemetry Demoアプリケーションをデプロイします
 
 {{% tabs %}}
 {{% tab title="Command" %}}
@@ -73,7 +73,7 @@ deployment.apps/opentelemetry-demo-shippingservice created
 {{% /tab %}}
 {{% /tabs %}}
 
-アプリケーションがデプロイされたら、Pod が `Running` 状態になるまで待つ必要があります。Pod のステータスを確認するには、以下のコマンドを実行します
+アプリケーションがデプロイされたら、Podが `Running` 状態になるまで待つ必要があります。Podのステータスを確認するには、以下のコマンドを実行します
 
 {{% tabs %}}
 {{% tab title="Command" %}}
@@ -112,7 +112,7 @@ opentelemetry-demo-cartservice-7c4f59bdd5-rfkf4             1/1     Running   0 
 
 ## 3. アプリケーションの動作確認
 
-アプリケーションが動作していることを確認するために、frontend サービスをポートフォワードします。以下のコマンドを実行します
+アプリケーションが動作していることを確認するために、frontendサービスをポートフォワードします。以下のコマンドを実行します
 
 ``` bash
 kubectl port-forward svc/opentelemetry-demo-frontend 8083:8080 -n otel-demo --address='0.0.0.0'

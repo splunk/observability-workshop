@@ -6,7 +6,7 @@ weight: 1
 
 ## OpenTelemetry Collector Contrib ディストリビューションのダウンロード
 
-OpenTelemetry Collector をインストールする最初のステップは、ダウンロードです。このラボでは、`wget` コマンドを使用して OpenTelemetry の GitHub リポジトリから `.deb` パッケージをダウンロードします。
+OpenTelemetry Collectorをインストールする最初のステップは、ダウンロードです。このラボでは、`wget` コマンドを使用してOpenTelemetryのGitHubリポジトリから `.deb` パッケージをダウンロードします。
 
 お使いのプラットフォーム用の `.deb` パッケージを [**OpenTelemetry Collector Contrib リリースページ**](https://github.com/open-telemetry/opentelemetry-collector-releases/releases) から取得します。
 
@@ -16,7 +16,7 @@ wget https://github.com/open-telemetry/opentelemetry-collector-releases/releases
 
 ## OpenTelemetry Collector Contrib ディストリビューションのインストール
 
-`dpkg` を使用して `.deb` パッケージをインストールします。インストールが成功した場合の出力例は、下の **dpkg Output** タブを確認してください
+`dpkg` を使用して `.deb` パッケージをインストールします。インストールが成功した場合の出力例は、下の **dpkg出力** タブを確認してください
 
 {{< tabs >}}
 {{% tab title="インストール" %}}
@@ -26,7 +26,7 @@ sudo dpkg -i otelcol-contrib_0.111.0_linux_amd64.deb
 ```
 
 {{% /tab %}}
-{{% tab title="dpkg 出力" %}}
+{{% tab title="dpkg出力" %}}
 
 ``` text
 Selecting previously unselected package otelcol-contrib.

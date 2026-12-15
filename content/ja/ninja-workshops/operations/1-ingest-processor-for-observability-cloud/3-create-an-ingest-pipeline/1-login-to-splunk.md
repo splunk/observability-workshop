@@ -6,7 +6,7 @@ weight: 2
 
 このセクションでは、Kubernetes AuditログをSplunk Observability Cloudワークショップ組織に送信されるメトリクスに変換するIngest Pipelineを作成します。開始する前に、Splunk Showイベントの詳細に記載されているSplunk CloudおよびIngest Processor SCS Tenant環境にアクセスする必要があります。
 
-{{% notice title="前提条件: Splunk Enterprise Cloudへのログイン" style="green" icon="running" %}}
+{{% exercise title="前提条件: Splunk Enterprise Cloudへのログイン" %}}
 
 **1.** Splunk Showイベントの詳細に記載されている **Ingest Processor Cloud Stack** URLを開きます。
 
@@ -30,9 +30,9 @@ weight: 2
 
 **6.** **Console URL** をクリックして **Ingest Processor SCS Tenant** にアクセスします。
 
-{{% notice title="Note" style="primary" icon="lightbulb" %}}
+{{% notice title="注意" style="primary" icon="lightbulb" %}}
 **Single Sign-On (SSO)**
 Splunk Data Managementサービス（'SCS Tenant'）とSplunk Cloud環境の間でSingle Sign-on (SSO) が設定されているため、すでにSplunk Cloudスタックにログインしている場合は、Splunk Data Managementサービスにも自動的にログインされます。認証情報の入力を求められた場合は、Splunk ShowイベントのSplunk Cloud Stackに記載されている認証情報を使用してください（'Splunk Cloud Stack' セクションに記載されています）。
 {{% /notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

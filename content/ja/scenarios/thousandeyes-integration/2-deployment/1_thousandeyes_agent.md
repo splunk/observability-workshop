@@ -6,13 +6,13 @@ time: 20 minutes
 description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、ThousandEyes Cloud に正しく登録されていることを確認します。
 ---
 
-このセクションでは、Kubernetes クラスターに ThousandEyes Enterprise Agent をデプロイする手順を説明します。
+このセクションでは、KubernetesクラスターにThousandEyes Enterprise Agentをデプロイする手順を説明します。
 
 ## インストール手順
 
 ### ステップ 1: ThousandEyes トークンの作成
 
-1. ThousandEyes プラットフォーム（[app.thousandeyes.com/login](https://app.thousandeyes.com/login)）にログインします
+1. ThousandEyesプラットフォーム（[app.thousandeyes.com/login](https://app.thousandeyes.com/login)）にログインします
 
 2. **Network & App Synthetics > Agent Settings > Enterprise Agents > Add New Enterprise Agent** に移動します
 
@@ -20,32 +20,33 @@ description: Kubernetes に ThousandEyes Enterprise Agent をデプロイし、T
 
 4. **Account Group Token** をコピーします
 
-4. トークンを Base64 エンコードします:
+5. トークンをBase64エンコードします
 
-{{< tabs >}}
-{{% tab title="Script" %}}
+    {{< tabs >}}
+    {{% tab title="Script" %}}
 
-```bash
-echo -n 'your-token-here' | base64
-```
+    ```bash
+    echo -n 'your-token-here' | base64
+    ```
 
-{{% /tab %}}
-{{% tab title="Example Output" %}}
+    {{% /tab %}}
 
-```text
-dXabsfuenBabjeTZ3anVvxgyYds0cas=
-```
+    {{% tab title="Example Output" %}}
 
-{{% /tab %}}
-{{< /tabs >}}
+    ```text
+    dXabsfuenBabjeTZ3anVvxgyYds0cas=
+    ```
 
-5. Base64 エンコードされた出力を次のステップのために保存します
+    {{% /tab %}}
+    {{< /tabs >}}
 
-![Get ThousandEyes Token](../../images/te1.gif?width=45vw)
+6. Base64エンコードされた出力を次のステップのために保存します
+
+    ![Get ThousandEyes Token](../../images/te1.gif?width=45vw)
 
 ### ステップ 2: Secret の作成
 
-Base64 エンコードされたトークンを使用して、`credentialsSecret.yaml` という名前のファイルを作成します:
+Base64エンコードされたトークンを使用して、`credentialsSecret.yaml` という名前のファイルを作成します
 
 ```yaml
 apiVersion: v1
@@ -57,7 +58,7 @@ data:
   TEAGENT_ACCOUNT_TOKEN: <your-base64-encoded-token-here>
 ```
 
-Secret を適用します:
+Secretを適用します
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -78,7 +79,7 @@ secret/te-creds created
 
 ### ステップ 3: Deployment の作成
 
-以下のデプロイメントマニフェストを使用して、`thousandEyesDeploy.yaml` という名前のファイルを作成します（`hostname` をご自身のユーザー名（例: `tihard`）にカスタマイズしてください）:
+以下のデプロイメントマニフェストを使用して、`thousandEyesDeploy.yaml` という名前のファイルを作成します（`hostname` をご自身のユーザー名（例: `tihard`）にカスタマイズしてください）
 
 ```yaml
 apiVersion: apps/v1
@@ -127,14 +128,14 @@ spec:
 {{% notice title="設定の説明" style="info" %}}
 
 - エージェントはネットワークテストを実行するために昇格された権限（`NET_ADMIN`、`SYS_ADMIN`）が必要です
-- 環境変数 `TEAGENT_INET: "4"` は IPv4 専用モードを強制します（一部のネットワーク構成で必要）
+- 環境変数 `TEAGENT_INET: "4"` はIPv4専用モードを強制します（一部のネットワーク構成で必要）
 - `/sbin/my_init` コマンドはエージェントの適切な初期化とサービス管理に必要です
 - `imagePullPolicy: Always` により、常に最新のイメージバージョンがプルされます
-- `hostname` フィールドを調整して、ThousandEyes ダッシュボードでエージェントを一意に識別できるようにしてください
-- ThousandEyes Enterprise Agent のハードウェア要件は比較的高いため、環境に応じて調整が必要な場合があります
+- `hostname` フィールドを調整して、ThousandEyesダッシュボードでエージェントを一意に識別できるようにしてください
+- ThousandEyes Enterprise Agentのハードウェア要件は比較的高いため、環境に応じて調整が必要な場合があります
 {{% /notice %}}
 
-Deployment を適用します:
+Deploymentを適用します
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -155,7 +156,7 @@ deployment.apps/thousandeyes created
 
 ### ステップ 5: デプロイメントの確認
 
-エージェントが実行されていることを確認します:
+エージェントが実行されていることを確認します
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -166,7 +167,7 @@ kubectl get pods
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
-期待される出力です。起動するまでに数回の確認が必要な場合があります:
+期待される出力です。起動するまでに数回の確認が必要な場合があります
 
 ```text
 NAME                            READY   STATUS    RESTARTS   AGE
@@ -177,13 +178,13 @@ thousandeyes-xxxxxxxxxx-xxxxx   1/1     Running   0          2m
 {{< /tabs >}}
 
 {{% notice title="ヒント" style="info" %}}
-以下のコマンドを使用できます:
+以下のコマンドを使用できます
 
 ```bash
 watch -n 1 kubectl get pods
 ```
 
-Pod が実行状態になるまで監視できます。何かの起動を待つ際にはいつでもこのヒントを活用してください。
+Podが実行状態になるまで監視できます。何かの起動を待つ際にはいつでもこのヒントを活用してください。
 {{% /notice %}}
 
 ログを確認してエージェントが接続していることを確認します。以下のような出力が表示されるまで少し時間がかかる場合があります。
@@ -216,13 +217,13 @@ Starting browserbot in daemon mode
 
 ### ステップ 6: ThousandEyes ダッシュボードでの確認
 
-ThousandEyes ダッシュボードでエージェントが正常に登録されたことを確認します:
+ThousandEyesダッシュボードでエージェントが正常に登録されたことを確認します
 
 **Network & App Synthetics > Agent Settings** に移動して、新しく登録されたエージェントを確認します。
 ![ThousandEyes Agent List](../../images/te-agents.png?width=45vw)
 
 {{% notice title="成功" style="success" icon="check" %}}
-ThousandEyes Enterprise Agent が Kubernetes で実行されています！次に、Splunk Observability Cloud との統合を行います。
+ThousandEyes Enterprise AgentがKubernetesで実行されています！次に、Splunk Observability Cloudとの統合を行います。
 {{% /notice %}}
 
 {{% notice title="トラブルシューティングガイダンス" style="primary" icon="warn" %}}
@@ -231,4 +232,4 @@ ThousandEyes Enterprise Agent が Kubernetes で実行されています！次�
 
 ## 背景
 
-ThousandEyes は公式の Kubernetes デプロイメントドキュメントを提供していません。標準的なデプロイ方法は `docker run` コマンドを使用するため、再利用可能な Kubernetes マニフェストへの変換が困難です。このガイドは、本番環境対応の Kubernetes 設定を提供することでそのギャップを埋めます。
+ThousandEyesは公式のKubernetesデプロイメントドキュメントを提供していません。標準的なデプロイ方法は `docker run` コマンドを使用するため、再利用可能なKubernetesマニフェストへの変換が困難です。このガイドは、本番環境対応のKubernetes設定を提供することでそのギャップを埋めます。

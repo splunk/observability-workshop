@@ -29,7 +29,7 @@ GitHub Actionsラボには、Smart Agentの完全なライフサイクル管理�
 
 ### 2. エージェントのインストール（4ワークフロー）
 
-すべてのインストールワークフローは、特定のエージェントタイプをインストールするために `smartagentctl` を使用します:
+すべてのインストールワークフローは、特定のエージェントタイプをインストールするために `smartagentctl` を使用します
 
 #### Install Node Agent（バッチ処理）
 
@@ -57,7 +57,7 @@ GitHub Actionsラボには、Smart Agentの完全なライフサイクル管理�
 
 ### 3. エージェントのアンインストール（4ワークフロー）
 
-すべてのアンインストールワークフローは、特定のエージェントタイプを削除するために `smartagentctl` を使用します:
+すべてのアンインストールワークフローは、特定のエージェントタイプを削除するために `smartagentctl` を使用します
 
 #### Uninstall Node Agent（バッチ処理）
 
@@ -108,7 +108,7 @@ GitHub Actionsラボには、Smart Agentの完全なライフサイクル管理�
 
 ## ワークフローの構造
 
-すべてのバッチ処理ワークフローは、一貫した2ジョブ構成に従います:
+すべてのバッチ処理ワークフローは、一貫した2ジョブ構成に従います
 
 ### ジョブ 1: Prepare
 
@@ -154,7 +154,7 @@ deploy:
 
 ### 設定可能なバッチサイズ
 
-すべてのワークフローは `batch_size` 入力を受け付けます（デフォルト: 256）:
+すべてのワークフローは `batch_size` 入力を受け付けます（デフォルト: 256）
 
 ```bash
 # Via GitHub CLI
@@ -193,7 +193,7 @@ Actions → Select workflow → Run workflow → Set batch_size
 
 ## ワークフローコードの確認
 
-リポジトリで完全なワークフロー YAMLファイルを確認できます:
+リポジトリで完全なワークフロー YAMLファイルを確認できます
 
 **メインデプロイワークフロー:**
 [https://github.com/chambear2809/github-actions-lab/blob/main/.github/workflows/deploy-agent-batched.yml](https://github.com/chambear2809/github-actions-lab/blob/main/.github/workflows/deploy-agent-batched.yml)

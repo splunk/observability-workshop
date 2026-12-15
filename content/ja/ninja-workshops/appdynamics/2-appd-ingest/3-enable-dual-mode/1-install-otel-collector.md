@@ -3,7 +3,7 @@ title: 1. OTel Collector のインストール
 weight: 1
 ---
 
-デュアルモードの AppDynamics エージェントは、OTLP 経由で OpenTelemetry データを送信します。そのデータを受信して Splunk Observability Cloud に転送するために、同じホスト上にコレクターが必要です。
+デュアルモードのAppDynamicsエージェントは、OTLP経由でOpenTelemetryデータを送信します。そのデータを受信してSplunk Observability Cloudに転送するために、同じホスト上にコレクターが必要です。
 
 ## 環境変数の確認
 
@@ -19,7 +19,7 @@ echo "INSTANCE=$INSTANCE"
 
 ## Splunk OpenTelemetry Collector のインストール
 
-Splunk OTel Collector のインストールスクリプトを実行します。これにより、コレクターが `systemd` サービスとしてインストールされます
+Splunk OTel Collectorのインストールスクリプトを実行します。これにより、コレクターが `systemd` サービスとしてインストールされます
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -39,11 +39,11 @@ Splunk OpenTelemetry Collector has been successfully installed.
 {{% /tab %}}
 {{< /tabs >}}
 
-ここでは `--deployment-environment` で環境情報を渡し、`--hec-token` と `--hec-url` で HEC ログエクスポートの詳細を渡しています。これはログを出力し、相関させるために重要です。
+ここでは `--deployment-environment` で環境情報を渡し、`--hec-token` と `--hec-url` でHECログエクスポートの詳細を渡しています。これはログを出力し、相関させるために重要です。
 
 ## ワークショップ用コレクター設定の適用
 
-デフォルトのコレクター設定は汎用的なものです。これを、AppDynamics エージェントから OTLP を受信し、Splunk Observability Cloud にエクスポートするワークショップ固有の設定に置き換えます。まず、追加する内容を確認しましょう
+デフォルトのコレクター設定は汎用的なものです。これを、AppDynamicsエージェントからOTLPを受信し、Splunk Observability Cloudにエクスポートするワークショップ固有の設定に置き換えます。まず、追加する内容を確認しましょう
 
 ```bash
 vim ~/workshop/appd/collector-config.yaml
@@ -84,14 +84,14 @@ vim ~/workshop/appd/collector-config.yaml
 
 {{% /tab %}}
 {{% /tabs %}}
-`transform/drop_dims_high_cardinality` プロセッサは、[OpenTelemetry Transformation Language (OTTL)](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/LANGUAGE.md) を使用して、34 を超える属性を持つメトリクスをチェックします（メトリクスに付随する実際の値もポイントとしてカウントされます）。
+`transform/drop_dims_high_cardinality` プロセッサーは、[OpenTelemetry Transformation Language (OTTL)](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/LANGUAGE.md) を使用して、34を超える属性を持つメトリクスをチェックします（メトリクスに付随する実際の値もポイントとしてカウントされます）。
 
-- **重要: 現在、バックエンドでは属性が多すぎる（36 を超える）メトリクスはドロップされます。** これは、追加の属性により AppDynamics テレメトリで発生する可能性があります。
+- **重要: 現在、バックエンドでは属性が多すぎる（36 を超える）メトリクスはドロップされます。** これは、追加の属性によりAppDynamicsテレメトリで発生する可能性があります。
 
-`transform` 設定では、メトリクスの合計属性数が 34 を超えているかどうかを確認し、超えている場合は価値の低い属性を段階的に削除します。  
+`transform` 設定では、メトリクスの合計属性数が34を超えているかどうかを確認し、超えている場合は価値の低い属性を段階的に削除します。  
 最後に、利用可能なスペースを確認した後、`cardinality.trimmed` ディメンションを追加して、属性が削除されたメトリクスを簡単に特定できるようにします。
 
-これらの各プロセッサは、設定内のメトリクス用 `pipeline:` の末尾に含まれています。
+これらの各プロセッサーは、設定内のメトリクス用 `pipeline:` の末尾に含まれています。
 
 次に、そのカスタム設定を `agent_config.yaml` にコピーします
 
@@ -158,4 +158,4 @@ splunk@ip-172-31-47-33 ~/workshop/appd $ curl -s http://localhost:13133/ | jq
 {{% /tab %}}
 {{< /tabs >}}
 
-コレクターは、ポート **4317**（gRPC）および **4318**（HTTP）で OTLP をリッスンしています。
+コレクターは、ポート **4317**（gRPC）および **4318**（HTTP）でOTLPをリッスンしています。

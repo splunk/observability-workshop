@@ -1,6 +1,6 @@
 ---
-title: Healthcare Assistantアプリケーション
-linkTitle: 3. Healthcare Assistant
+title: ヘルスケアアシスタントアプリケーション
+linkTitle: 3. ヘルスケアアシスタント
 weight: 3
 time: 3 minutes
 ---
@@ -22,7 +22,7 @@ time: 3 minutes
 
 Streamlit UIがユーザーメッセージを受け取り、会話を `HealthcareAgent` に渡します。エージェントは2つのノードを持つ **LangGraph** ステートグラフを実行します。LLMを呼び出す `chatbot` ノードと、LLMがリクエストしたツールを実行する `tools` ノードがあり、LLMが最終回答を生成するまでループします。
 
-![Healthcare assistantアーキテクチャ](../../images/architecture.svg?width=750px)
+![Healthcare assistant architecture](../../images/architecture.svg?width=750px)
 
 ### リクエストフロー
 
@@ -34,7 +34,7 @@ Streamlit UIがユーザーメッセージを受け取り、会話を `Healthcar
 
 ## ツール
 
-エージェントには3つのツールがあり、Traceで確認できるSpanに直接対応しています。
+エージェントには3つのツールがあり、トレースで確認できるスパンに直接対応しています。
 
 | ツール | 目的 | バックエンド |
 |------|---------|---------|
@@ -49,7 +49,7 @@ Streamlit UIがユーザーメッセージを受け取り、会話を `Healthcar
 
 {{% notice title="留意すべき2つのリスク" style="info" %}}
 
-* **ハルシネーションによる医療ガイダンス** : 薬のQ&Aパスでは、誤った用量や相互作用が通過する可能性があります。メトリクスとシグナルでこれを検出し、ガードレールで防止します。
+* **ハルシネーションによる医療ガイダンス** : 薬のQ&Aパスでは、誤った用量や相互作用が通過する可能性があります。エバリュエーターとシグナルでこれを検出し、ガードレールで防止します。
 * **機密性が高く不可逆なアクション** : `delete_patient_record` は患者を永久に削除できます。これはランタイムガードレールの典型的なケースです。両方については後のチャプターで取り上げます。
 
 {{% /notice %}}
@@ -60,9 +60,9 @@ Streamlit UIがユーザーメッセージを受け取り、会話を `Healthcar
 
 ```text
 ~/workshop/healthcare-assistant/
-├── 1-base-app/                  # Deploy (Chapter 3): 計装なしの開始地点
+├── 1-base-app/                  # Deploy (Chapter 3): uninstrumented starting point
 ├── 2-app-with-instrumentation/  # Instrument, trace, metrics, signals (Chapters 4–7)
-├── 3-app-with-experiments/      # Experiments (このワークショップでは使用しません)
+├── 3-app-with-experiments/      # Experiments (not used in this workshop)
 └── 4-app-with-controls/         # Guardrails / agent controls (Chapter 8)
 ```
 

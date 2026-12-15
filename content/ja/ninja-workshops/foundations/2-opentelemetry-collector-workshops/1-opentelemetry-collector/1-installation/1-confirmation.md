@@ -6,7 +6,7 @@ weight: 1
 
 ## Collector が動作していることを確認する
 
-Collector が動作しているはずです。`systemctl` コマンドを使用して root として確認します。ステータス表示を終了するには `q` を押してください。
+Collectorが動作しているはずです。`systemctl` コマンドを使用してrootとして確認します。ステータス表示を終了するには `q` を押してください。
 
 {{< tabs >}}
 {{% tab title="コマンド" %}}
@@ -44,7 +44,7 @@ Oct 07 10:28:36 petclinic-rum-testing otelcol-contrib[17113]:         {"kind": "
 {{% /tab %}}
 {{< /tabs >}}
 
-このワークショップでは、設定ファイルの変更、環境変数の設定、Collector の再起動を複数回行うため、Collector サービスを停止し、起動時の自動起動を無効にする必要があります。
+このワークショップでは、設定ファイルの変更、環境変数の設定、Collectorの再起動を複数回行うため、Collectorサービスを停止し、起動時の自動起動を無効にする必要があります。
 
 {{< tabs >}}
 {{% tab title="コマンド" %}}
@@ -58,7 +58,7 @@ sudo systemctl stop otelcol-contrib && sudo systemctl disable otelcol-contrib
 
 ---
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** Open Telemetry Collector Builder (ocb) を使用して独自の Collector をビルドする{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** OpenTelemetry Collector Builder (ocb) を使用して独自のCollectorをビルドする{{% /badge %}}" %}}
 このパートでは、システムに以下がインストールされている必要があります
 
 - Golang（最新バージョン）
@@ -83,21 +83,21 @@ sudo systemctl stop otelcol-contrib && sudo systemctl disable otelcol-contrib
   source ~/.profile
   ```
 
-  Go のバージョンを確認します
+  Goのバージョンを確認します
 
   ``` bash
   go version
   ```
 
-- ocb のインストール
-  - [プロジェクトリリース](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/cmd%2Fbuilder%2Fv0.80.0)から ocb バイナリをダウンロードし、以下のコマンドを実行します
+- ocbのインストール
+  - [プロジェクトリリース](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/cmd%2Fbuilder%2Fv0.80.0)からocbバイナリをダウンロードし、以下のコマンドを実行します
 
     ```bash
     mv ocb_0.80.0_darwin_arm64 /usr/bin/ocb
     chmod 755 /usr/bin/ocb
     ```
 
-    別の方法として、golang ツールチェーンを使用してローカルでバイナリをビルドすることもできます
+    別の方法として、golangツールチェーンを使用してローカルでバイナリをビルドすることもできます
 
     ```bash
     go install go.opentelemetry.io/collector/cmd/builder@v0.80.0
@@ -108,29 +108,29 @@ sudo systemctl stop otelcol-contrib && sudo systemctl disable otelcol-contrib
 
 ## なぜ独自の Collector をビルドするのか？
 
-Collector のデフォルトディストリビューション（core と contrib）は、提供する機能が多すぎるか少なすぎるかのどちらかです。
+Collectorのデフォルトディストリビューション（coreとcontrib）は、提供する機能が多すぎるか少なすぎるかのどちらかです。
 
-また、contrib Collector を本番環境で実行することは推奨されません。これは、インストールされるコンポーネントの量が多く、そのほとんどがデプロイメントに必要ないためです。
+また、contrib Collectorを本番環境で実行することは推奨されません。これは、インストールされるコンポーネントの量が多く、そのほとんどがデプロイメントに必要ないためです。
 
 ## 独自の Collector をビルドするメリットは？
 
-独自の Collector バイナリ（一般的にディストリビューションと呼ばれる）を作成することは、必要なものだけをビルドすることを意味します。
+独自のCollectorバイナリ（一般的にディストリビューションと呼ばれる）を作成することは、必要なものだけをビルドすることを意味します。
 
 これには以下のメリットがあります
 
 1. より小さなサイズのバイナリ
-2. 脆弱性に対して既存の Go スキャナーを使用できる
+2. 脆弱性に対して既存のGoスキャナーを使用できる
 3. 組織と連携できる内部コンポーネントを含めることができる
 
 ## Collector をビルドする際の考慮事項は？
 
-さて、いくつかのデメリットがなければ 🥷 Ninja ゾーンとは言えません
+さて、いくつかのデメリットがなければ 🥷 Ninjaゾーンとは言えません
 
-1. Go の経験が推奨される（必須ではないが）
-1. Splunk サポート**なし**
+1. Goの経験が推奨される（必須ではないが）
+1. Splunkサポート**なし**
 1. ディストリビューションとライフサイクル管理の責任
 
-プロジェクトは安定性に向けて取り組んでいますが、変更によってワークフローが壊れないとは限らないことに注意することが重要です。Splunk のチームは、より高いサポートと安定性を提供しており、デプロイメントのニーズに応じたキュレーションされた体験を提供できます。
+プロジェクトは安定性に向けて取り組んでいますが、変更によってワークフローが壊れないとは限らないことに注意することが重要です。Splunkのチームは、より高いサポートと安定性を提供しており、デプロイメントのニーズに応じたキュレーションされた体験を提供できます。
 
 ## Ninja ゾーン
 
@@ -148,7 +148,7 @@ Collector のデフォルトディストリビューション（core と contrib
 ```yaml
 dist:
   name: otelcol-ninja
-  description: A custom build of the Open Telemetry Collector
+  description: A custom build of the OpenTelemetry Collector
   output_path: ./dist
 
 extensions:
@@ -175,7 +175,7 @@ receivers:
 - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver v0.80.0
 ```
 
-yaml ファイルが _ocb_ 用に更新されたら、以下のコマンドを実行します
+yamlファイルが _ocb_ 用に更新されたら、以下のコマンドを実行します
 
 ```shell
 ocb --config=otelcol-builder.yaml
@@ -206,7 +206,7 @@ ocb --config=otelcol-builder.yaml
 
 ## デフォルト設定
 
-OpenTelemetry は YAML ファイルを通じて設定されます。これらのファイルには、ニーズに合わせて変更できるデフォルト設定があります。提供されるデフォルト設定を見てみましょう
+OpenTelemetryはYAMLファイルを通じて設定されます。これらのファイルには、ニーズに合わせて変更できるデフォルト設定があります。提供されるデフォルト設定を見てみましょう
 
 {{< tabs >}}
 {{% tab title="コマンド" %}}
@@ -295,16 +295,16 @@ service:
 {{% /tab %}}
 {{< /tabs >}}
 
-おめでとうございます！OpenTelemetry Collector のダウンロードとインストールに成功しました。OTel Ninja への道を順調に歩んでいます。しかしまず、設定ファイルと OpenTelemetry Collector の異なるディストリビューションについて説明していきましょう。
+おめでとうございます！OpenTelemetry Collectorのダウンロードとインストールに成功しました。OTel Ninjaへの道を順調に歩んでいます。しかしまず、設定ファイルとOpenTelemetry Collectorの異なるディストリビューションについて説明していきましょう。
 
 {{% notice style="note" %}}
 
-Splunk は独自の、完全にサポートされた OpenTelemetry Collector ディストリビューションを提供しています。このディストリビューションは、[**Splunk GitHub リポジトリ**](https://github.com/signalfx/splunk-otel-collector)からインストールするか、Splunk Observability Cloud のウィザードを使用してコピー＆ペーストするだけの簡単なインストールスクリプトを作成できます。このディストリビューションには、OpenTelemetry Collector Contrib ディストリビューションでは利用できない多くの追加機能と拡張が含まれています。
+Splunkは独自の、完全にサポートされたOpenTelemetry Collectorディストリビューションを提供しています。このディストリビューションは、[**Splunk GitHub リポジトリ**](https://github.com/signalfx/splunk-otel-collector)からインストールできるほか、Splunk Observability Cloudのウィザードでコピー＆ペーストするだけの簡単なインストールスクリプトを生成してインストールすることもできます。このディストリビューションには、OpenTelemetry Collector Contribディストリビューションでは利用できない多くの追加機能と拡張が含まれています。
 
-- Splunk Distribution of the OpenTelemetry Collector は本番環境でテスト済みです。大多数のお客様が本番環境で使用しています。
-- このディストリビューションを使用するお客様は、SLA 内で Splunk の公式サポートから直接サポートを受けることができます。
-- お客様は、メトリクスとトレース収集のコア設定体験に対する将来の破壊的変更を心配することなく、Splunk Distribution of the OpenTelemetry Collector を使用または移行できます（OpenTelemetry ログ収集の設定はベータ版です）。Collector のメトリクスには破壊的変更がある可能性があります。
+- Splunk Distribution of the OpenTelemetry Collectorは本番環境でテスト済みです。大多数のお客様が本番環境で使用しています。
+- このディストリビューションを使用するお客様は、SLA内でSplunkの公式サポートから直接サポートを受けることができます。
+- お客様は、メトリクスとトレース収集のコア設定体験に対する将来の破壊的変更を心配することなく、Splunk Distribution of the OpenTelemetry Collectorを使用または移行できます（OpenTelemetryログ収集の設定はベータ版です）。Collectorのメトリクスには破壊的変更がある可能性があります。
 
 {{% /notice %}}
 
-これから設定ファイルの各セクションを説明し、ホストメトリクスを Splunk Observability Cloud に送信するように変更していきます。
+これから設定ファイルの各セクションを説明し、ホストメトリクスをSplunk Observability Cloudに送信するように変更していきます。

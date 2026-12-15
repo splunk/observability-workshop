@@ -20,12 +20,37 @@ Pod → http://$(NODE_IP):4318 → Splunk OTel Collector DaemonSet → Splunk O1
 
 ## Helmによるインストール
 
-`.env` ファイルが設定されていることを確認し、プロジェクトルート [~/workshop/context-propagation] から以下を実行します。
+値が正しくエクスポートされていることを確認します。
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}
 
 ```bash
+env | grep -E '^(REALM|ACCESS_TOKEN|INSTANCE|CLUSTER_NAME|DEPLOYMENT_ENV|RUM_APP_NAME)='
+```
+
+{{% /tab %}}
+{{% tab title="出力例" %}}
+
+```bash
+ACCESS_TOKEN=abcdefgh
+REALM=realm
+INSTANCE=1234
+CLUSTER_NAME=1234-cluster
+DEPLOYMENT_ENV=workshop-1234
+RUM_APP_NAME=workshop-1234
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+続いて、以下を実行します。
+
+{{< tabs >}}
+{{% tab title="スクリプト" %}}
+
+```bash
+cd ~/workshop/context-propagation
 make collector
 ```
 
@@ -42,10 +67,10 @@ helm upgrade --install splunk-otel-collector splunk-otel-collector-chart/splunk-
   --namespace cosmic-shop \
   --create-namespace \
   -f deploy/helm/splunk-otel-values.yaml \
-  --set="splunkObservability.realm=${SPLUNK_REALM}" \
-  --set="splunkObservability.accessToken=${SPLUNK_ACCESS_TOKEN}" \
+  --set="splunkObservability.realm=${REALM}" \
+  --set="splunkObservability.accessToken=${ACCESS_TOKEN}" \
   --set="clusterName=${CLUSTER_NAME}" \
-  --set="environment=${SPLUNK_DEPLOYMENT_ENV}"
+  --set="environment=${DEPLOYMENT_ENV}"
 ```
 
 {{% /tab %}}
@@ -72,7 +97,7 @@ NAME                    NAMESPACE   REVISION   STATUS     CHART                 
 splunk-otel-collector   cosmic-shop 1          deployed   splunk-otel-collector-0.x.x   0.x.x
 ```
 
-STATUSが `deployed` である必要があります。`failed` と表示される場合は、`.env` の `SPLUNK_REALM` と `SPLUNK_ACCESS_TOKEN` を再確認してください。
+STATUSが `deployed` である必要があります。`failed` と表示される場合は、`env` の `REALM` と `ACCESS_TOKEN` を再確認してください。
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -90,10 +115,8 @@ kubectl -n cosmic-shop get pods -l 'app=splunk-otel-collector,component=otel-col
 {{% tab title="出力例" %}}
 
 ```
-NAME                            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
-splunk-otel-collector-agent     1         1         1       1            1           <none>          2m
-
 NAME                                  READY   STATUS    RESTARTS   AGE
+splunk-otel-collector-agent-xxxxx     1/1     Running   0          60s
 splunk-otel-collector-agent-xxxxx     1/1     Running   0          60s
 ```
 
@@ -118,7 +141,7 @@ kubectl -n cosmic-shop logs -l 'app=splunk-otel-collector,component=otel-collect
 ... Everything is ready. Begin running and processing data.
 ```
 
-**注意すべきエラー表示**
+**以下のエラー表示に注意してください。**
 
 ```
 401 Unauthorized
@@ -127,7 +150,7 @@ failed to export
 connection refused
 ```
 
-認証エラーが表示される場合は、`.env` のアクセストークンとRealmを確認し、プロジェクトルート [~/workshop/context-propagation] から再インストールします。
+認証エラーが表示される場合は、`env` のアクセストークンとRealmを確認してから再インストールします。
 
 ```bash
 make collector
@@ -140,7 +163,7 @@ make collector
 
 1. Splunk Observability Cloudを開きます
 2. **Infrastructure → Kubernetes → Kubernetes Entities → Clusters** に移動します
-3. クラスター名（`cosmic-shop-cluster` または `.env` の `CLUSTER_NAME` の値）を検索します
+3. クラスター名（`$INSTANCE-cluster` または `env` の `CLUSTER_NAME` の値）を検索します
 
 Collectorが起動してから数分以内にクラスターが表示されます。
 
@@ -154,7 +177,7 @@ Collectorが起動してから数分以内にクラスターが表示されま�
 
 #### 問題1. Helmインストールが認証エラーで失敗する
 
-`.env` の `SPLUNK_ACCESS_TOKEN` と `SPLUNK_REALM` が正しいこと、およびトークンにインジェスト権限があることを確認してください。
+`env` の `ACCESS_TOKEN` と `REALM` が正しいこと、およびトークンにインジェスト権限があることを確認してください。
 
 #### 問題2. Infrastructureナビゲーターにクラスターが表示されない
 

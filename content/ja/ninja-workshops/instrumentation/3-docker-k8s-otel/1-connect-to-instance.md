@@ -7,13 +7,9 @@ time: 5 minutes
 
 ## EC2 インスタンスへ接続
 
-各参加者のために、AWS/EC2にUbuntu Linuxインスタンスを用意しました。
+各参加者のために、AWS/EC2にUbuntu Linuxインスタンスを用意しました。EC2インスタンスに接続するには、以下の手順を実行します。
 
-インストラクターから提供されたIPアドレスとパスワードを使用して、以下のいずれかの方法でEC2インスタンスに接続してください
-
-- Mac OS / Linux
-  - ssh splunk@IPアドレス
-- Windows 10+
-  - OpenSSHクライアントを使用
-- 以前のバージョンのWindows
-  - Puttyを使用
+* Splunk Showのインスタンス情報から `Web SSH` のURLをコピーします。
+* そのURLをブラウザに貼り付けます。
+* プロンプトが表示されたら、ユーザー名に `splunk` を入力します。
+* パスワードには、Splunk Showの `SSH Password` の値をコピーして入力します。

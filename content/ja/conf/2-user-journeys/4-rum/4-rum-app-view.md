@@ -1,6 +1,6 @@
 ---
 title: RUM アプリケーション概要
-linkTitle: 2. App Overview
+linkTitle: 2. アプリケーション概要
 weight: 2
 time: 3 minutes
 ---
@@ -9,7 +9,7 @@ time: 3 minutes
 
 {{% exercise title="重要なワークフローを見つける" %}}
 
-RUM Metricを **User Experience**、**Front-end Health**、**Back-end Health**、**Custom Workflows**、**Pages**、**Network Requests**、**Map View** で分類したダッシュボードが表示されます。現在のMetricは過去のMetric（デフォルトでは1時間）と比較されます。
+RUMメトリクスを **User Experience**、**Front-end Health**、**Back-end Health**、**Custom Workflows**、**Pages**、**Network Requests**、**Map View** で分類したダッシュボードが表示されます。現在のメトリクスは過去のメトリクス（デフォルトでは1時間）と比較されます。
 
 ![RUM Dashboard](../images/rum-metric-map-charts.png)
 

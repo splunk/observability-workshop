@@ -53,7 +53,7 @@ kubectl get pods -n tenant-jobs
 
 ### アプリを正常なベースラインにリセット
 
-crawlerが穏やかで通常のペースで実行されていることを確認します — 1レプリカ、0.5から5秒ごとにクロール：
+crawlerが穏やかで通常のペースで実行されていることを確認します — 1レプリカ、0.5から5秒ごとにクロール
 
 ```bash
 helm upgrade jobs-app . --namespace tenant-jobs --reuse-values \
@@ -67,7 +67,7 @@ helm upgrade jobs-app . --namespace tenant-jobs --reuse-values \
 
 ### 問題を注入
 
-デモ開始の約5〜10分前（または効果を出すためにデモ中にライブで）、以下を実行します：
+デモ開始の約5〜10分前（または効果を出すためにデモ中にライブで）、以下を実行します
 
 ```bash
 helm upgrade jobs-app . --namespace tenant-jobs --reuse-values \
@@ -269,7 +269,7 @@ DNSクエリレートがベースラインに戻り、ドロップされたフ�
 
 ## クイックリファレンス
 
-**問題を注入**（デモの約10分前に実行）：
+**問題を注入**（デモの約10分前に実行）
 
 ```bash
 helm upgrade jobs-app . -n tenant-jobs --reuse-values \
@@ -279,7 +279,7 @@ helm upgrade jobs-app . -n tenant-jobs --reuse-values \
   --set resumes.replicas=2
 ```
 
-**修復**（Act 6でライブ実行）：
+**修復**（Act 6でライブ実行）
 
 ```bash
 helm upgrade jobs-app . -n tenant-jobs --reuse-values \

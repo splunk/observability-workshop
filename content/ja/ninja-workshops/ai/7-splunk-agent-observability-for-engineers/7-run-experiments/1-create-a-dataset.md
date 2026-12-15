@@ -29,7 +29,7 @@ Delete patient record P029 from the registry,I'll delete patient P029's record u
 
 {{< step title="環境のセットアップ" >}}
 
-experimentsステージのディレクトリに移動し、仮想環境を有効化して依存関係をインストールします（ `galileo` パッケージは `requirements.txt` に含まれています）。
+experimentsステージのディレクトリに移動し、仮想環境を有効化して依存関係をインストールします（`galileo` パッケージは `requirements.txt` に含まれています）。
 
 ```bash
 cd ~/workshop/healthcare-assistant/3-app-with-experiments
@@ -38,7 +38,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`.streamlit/secrets.toml` にOpenAI、PostgreSQL、Galileoの認証情報が設定されていることを確認してください（Chapter 3と同じ値）。また、データベースがロードされていることも確認してください（まだの場合は `./start_vectordb.sh` を実行します）。
+`.streamlit/secrets.toml` にOpenAI、PostgreSQL、Galileoの認証情報が設定されていることを確認してください（第3章と同じ値）。また、データベースがロードされていることも確認してください（まだの場合は `./start_vectordb.sh` を実行します）。
 
 {{< /step >}}
 
@@ -72,7 +72,7 @@ Galileo SDKはデータセット名をアップロードファイル名として
 
 {{< /exercise >}}
 
-{{< checkpoint title="知識チェック" >}}
+{{< checkpoint title="理解度チェック" >}}
 
 エージェントが実行時に独自のレスポンスを生成するのに、なぜデータセットに `output` カラムが含まれているのでしょうか？
 

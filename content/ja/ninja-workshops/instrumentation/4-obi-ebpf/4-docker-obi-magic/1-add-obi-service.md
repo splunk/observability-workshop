@@ -5,7 +5,7 @@ weight: 1
 
 ## docker-compose.yaml に OBI を追加する
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
 エディターで `docker-compose.yaml` を開きます
 
@@ -30,14 +30,14 @@ vim docker-compose.yaml #or editor of choice
       OTEL_EBPF_CONFIG_PATH: /config/obi-config.yaml
 ```
 
-**注意:** vim で貼り付ける場合は、貼り付け前に `:set paste` を使用するとフォーマットが維持されます
+**注意:** vimで貼り付ける場合は、貼り付け前に `:set paste` を使用するとフォーマットが維持されます
 
 ファイルを保存します。
 
-{{% /notice %}}
+{{% /exercise %}}
 
-{{% notice title="Tip" style="primary" icon="lightbulb" %}}
-`obi:` が2スペースでインデントされていることを確認してください（`frontend:`、`load-generator:` などと同じレベル）。インデントなしで左端に配置すると、Docker Compose は `Additional property obi is not allowed` というエラーで拒否します。`services:` ブロックの**内部に**配置する必要があります。
+{{% notice title="ヒント" style="primary" icon="lightbulb" %}}
+`obi:` が2スペースでインデントされていることを確認してください（`frontend:`、`load-generator:` などと同じレベル）。インデントなしで左端に配置すると、Docker Composeは `Additional property obi is not allowed` というエラーで拒否します。`services:` ブロックの**内部に**配置する必要があります。
 {{% /notice %}}
 
 ### 各行の説明
@@ -54,17 +54,17 @@ vim docker-compose.yaml #or editor of choice
 
 ## OBI の起動
 
-Docker Compose は `obi` サービスのみが新規であることを検出し、それを起動します。既存のサービスは引き続き実行されます。
+Docker Composeは `obi` サービスのみが新規であることを検出し、それを起動します。既存のサービスは引き続き実行されます。
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 docker-compose up -d
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` text
 [+] Running 6/6

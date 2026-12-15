@@ -6,9 +6,9 @@ weight: 1
 
 ## Host Metrics Receiver
 
-[**Host Metrics Receiver**](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/hostmetricsreceiver/README.md) は、さまざまなソースからスクレイピングしたホストシステムに関するメトリクスを生成します。これは、Collector がエージェントとしてデプロイされる場合に使用することを想定しており、このワークショップでもその方法を採用します。
+[**Host Metrics Receiver**](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/hostmetricsreceiver/README.md) は、さまざまなソースからスクレイピングしたホストシステムに関するメトリクスを生成します。これは、Collectorがエージェントとしてデプロイされる場合に使用することを想定しており、このワークショップでもその方法を採用します。
 
-`/etc/otel-contrib/config.yaml` ファイルを更新して、**hostmetrics** Receiver を設定しましょう。以下の YAML を **receivers** セクションの下に挿入してください。インデントはスペース2つで行います。
+`/etc/otel-contrib/config.yaml` ファイルを更新して、**hostmetrics** レシーバーを設定しましょう。以下のYAMLを **receivers** セクションの下に挿入してください。インデントはスペース2つで行います。
 
 ``` bash
 sudo vi /etc/otelcol-contrib/config.yaml

@@ -1,12 +1,12 @@
 ---
 title: Splunk Observability Cloud における AI の概要
-linkTitle: 1. Introduction
+linkTitle: 1. はじめに
 weight: 1
 ---
 
 ## 概要
 
-人工知能（AI）と機械学習（ML）は、オブザーバビリティへのアプローチ方法を変革しています。ルールやしきい値を手動で作成したり、膨大な量のデータを検索したりする代わりに、AIは以下のことを支援します：
+人工知能（AI）と機械学習（ML）は、オブザーバビリティへのアプローチ方法を変革しています。ルールやしきい値を手動で作成したり、膨大な量のデータを検索したりする代わりに、AIは以下のことを支援します
 
 - 学習したパターンに基づいて**異常を自動的に検出**する
 - 問題を調査する際に**関連するコンテキストを表示**する
@@ -16,7 +16,7 @@ weight: 1
 
 ## Splunk Observability Cloud の AI 機能
 
-Splunk Observability Cloudは、プラットフォーム全体にAIとMLを統合しています：
+Splunk Observability Cloudは、プラットフォーム全体にAIとMLを統合しています
 
 ### 1. Related Content
 
@@ -44,13 +44,13 @@ MLモデルを使用して将来のトレンドとキャパシティのニーズ
 
 ## ワークショップの前提条件
 
-このワークショップには以下が必要です：
+このワークショップには以下が必要です
 
 - Splunk Observability Cloud組織へのアクセス（トライアルまたは本番環境）
 - Splunk Observability Cloudのナビゲーションに関する基本的な知識
 - オブザーバビリティの基本概念（メトリクス、トレース、ログ）の理解
 
-{{% notice title="Note" style="info" %}}
+{{% notice title="注記" style="info" %}}
 このワークショップでは、Splunk Observability Cloudで利用可能なデモデータと実際の機能を使用します。一部のAI機能には特定のエンタイトルメントが必要な場合や、プレビューモードの場合があります。
 {{% /notice %}}
 

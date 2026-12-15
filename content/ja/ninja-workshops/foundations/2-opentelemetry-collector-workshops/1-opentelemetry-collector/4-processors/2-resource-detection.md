@@ -6,9 +6,9 @@ weight: 2
 
 ## Resource Detection Processor
 
-**resourcedetection** processor は、ホストからリソース情報を検出し、テレメトリデータのリソース値にこの情報を追加または上書きするために使用できます。
+**resourcedetection** プロセッサーは、ホストからリソース情報を検出し、テレメトリデータのリソース値にこの情報を追加または上書きするために使用できます。
 
-デフォルトでは、ホスト名は可能であれば FQDN に設定され、それ以外の場合は OS が提供するホスト名がフォールバックとして使用されます。このロジックは `hostname_sources` 設定オプションを使用して変更できます。FQDN を取得せずに OS が提供するホスト名を使用するには、`hostname_sources` を `os` に設定します。
+デフォルトでは、ホスト名は可能であればFQDNに設定され、それ以外の場合はOSが提供するホスト名がフォールバックとして使用されます。このロジックは `hostname_sources` 設定オプションを使用して変更できます。FQDNを取得せずにOSが提供するホスト名を使用するには、`hostname_sources` を `os` に設定します。
 
 {{% tab title="System Resource Detection Processor Configuration" %}}
 
@@ -23,7 +23,7 @@ processors:
 
 {{% /tab %}}
 
-ワークショップインスタンスが AWS/EC2 インスタンスで実行されている場合、EC2 メタデータ API から以下のタグを収集できます（これは他のプラットフォームでは利用できません）。
+ワークショップインスタンスがAWS/EC2インスタンスで実行されている場合、EC2メタデータAPIから以下のタグを収集できます（これは他のプラットフォームでは利用できません）。
 
 - `cloud.provider ("aws")`
 - `cloud.platform ("aws_ec2")`
@@ -35,7 +35,7 @@ processors:
 - `host.name`
 - `host.type`
 
-これらのタグをメトリクスに追加するために、別の processor を作成します。
+これらのタグをメトリクスに追加するために、別のプロセッサーを作成します。
 
 {{% tab title="EC2 Resource Detection Processor Configuration" %}}
 

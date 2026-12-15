@@ -6,13 +6,13 @@ time: 15 minutes
 description: OTel Collector をデプロイします。
 ---
 
-次に、OpenTelemetry Collector をデプロイします。
+次に、OpenTelemetry Collectorをデプロイします。
 
 ## インストール手順
 
 ### ステップ 1: OpenTelemetry Collector のデプロイ
 
-アプリケーションが既にインストルメント済みで、トレースが Splunk APM に表示されている場合は、ステップ 2 に進んでください。そうでない場合、Kubernetes での最も速い学習パスは、Operator を有効にしたゼロコードインストルメンテーション付きの Splunk OpenTelemetry Collector を使用することです。
+アプリケーションが既にインストルメント済みで、トレースがSplunk APMに表示されている場合は、ステップ2に進んでください。そうでない場合、Kubernetesでの最も速い学習パスは、Operatorを有効にしたゼロコードインストルメンテーション付きのSplunk OpenTelemetry Collectorを使用することです。
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -64,7 +64,7 @@ Splunk OpenTelemetry Collector is installed and configured to send data to Splun
 {{% /tab %}}
 {{< /tabs >}}
 
-クラスター名は以下の通りです:
+クラスター名は以下の通りです
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -83,7 +83,7 @@ CLUSTER_NAME=shw-xxxx-cluster
 {{% /tab %}}
 {{< /tabs >}}
 
-**Splunk Observability Cloud** でクラスターを確認します:
+**Splunk Observability Cloud** でクラスターを確認します
 
 * **Infrastructure > Kubernetes Entities** に移動します
 * リストにクラスターが表示されるはずです

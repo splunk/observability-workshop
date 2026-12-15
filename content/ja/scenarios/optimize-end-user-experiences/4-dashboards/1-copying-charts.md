@@ -7,7 +7,7 @@ hidden: false
 
 ダッシュボードにはすでに良いチャートがありますが、さらにいくつか追加しましょう。
 
-1. 画面左側のダッシュボードアイコンをクリックして Dashboards に移動します。**Browser app health dashboard** を見つけて、Largest Contentful Paint (LCP) チャートまでスクロールします。チャートアクションアイコンをクリックしてフライアウトメニューを開き、「Copy」をクリックしてこのチャートをクリップボードに追加します。
+1. 画面左側のダッシュボードアイコンをクリックしてDashboardsに移動します。**Browser app health dashboard** を見つけて、Largest Contentful Paint (LCP) チャートまでスクロールします。チャートアクションアイコンをクリックしてフライアウトメニューを開き、「Copy」をクリックしてこのチャートをクリップボードに追加します。
 ![copy chart](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-04-02/60ea6b19-e024-415f-b3da-4f942f343ec3/user_cropped_screenshot.jpeg?tl_px=179,36&br_px=1899,998&force_format=png&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,311)
 
 1. 「add to clipboard」アイコンをクリックすることで、他のチャートもクリップボードに追加し続けることができます。
@@ -23,10 +23,10 @@ hidden: false
 
 ## ボーナス: チャートデータの編集
 
-1. チャートアクションアイコンをクリックし、Open を選択してチャートを編集します。
+1. チャートアクションアイコンをクリックし、Openを選択してチャートを編集します。
 ![chart actions menu](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-04-02/653607e9-5a00-42b3-9fd8-37fe3f9ec6ad/ascreenshot.jpeg?tl_px=792,581&br_px=2512,1542&force_format=png&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,276)
 
-1. 既存の Test シグナルを削除します。
+1. 既存のTestシグナルを削除します。
 ![edit the test signal](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-04-02/df0ca0c4-bb5a-4348-a6d3-d0d29c5a2ec5/ascreenshot.jpeg?tl_px=0,775&br_px=1719,1736&force_format=png&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=454,277)
 
 1. {{% button style="blue" %}}Add filter{{% /button %}} をクリックし、`test: *yourInitials*` と入力します。これによりワイルドカードマッチが使用され、あなたのイニシャル（または任意の文字列）を含む、作成したすべてのテストがチャートに取り込まれます。

@@ -1,6 +1,6 @@
 ---
-title: Edit in SignalFlow
-linkTitle: 4.2.2 SignalFlow Refactor with Multiple Conditions
+title: SignalFlow での編集
+linkTitle: 4.2.2 SignalFlow による複数条件へのリファクタリング
 weight: 3
 ---
 
@@ -19,9 +19,9 @@ weight: 3
 
 右上のディテクターアクションメニュー **(⋯)** から、**Edit in SignalFlow** を選択します。
 
-先ほど保存したディテクターの Detector UI にまだいるはずですが、そうでない場合は
+先ほど保存したディテクターのDetector UIにまだいるはずです。そうでない場合は、次の手順でディテクターを開きます。
 
-以下に移動します
+以下に移動します。
 
 **Alerts & Detectors → Detectors**
 
@@ -31,10 +31,10 @@ weight: 3
 
 ## 生成された SignalFlow
 
-**SignalFlow** タブを選択し、履歴異常ディテクター用に生成された SignalFlow を確認します。
+**SignalFlow** タブを選択し、履歴異常ディテクター用に生成されたSignalFlowを確認します。
 
 {{% notice title="フォーマットに関する注意" style="info" %}}
-```against_periods.detector_mean_std``` 関数のフォーマットは1行になっていることに注意してください。各パラメーターの後に改行を追加するか、以下の整形済み SignalFlow をコピー＆ペーストすると読みやすくなります。
+なお、```against_periods.detector_mean_std``` 関数のフォーマットは1行になっています。各パラメータの後に改行を追加するか、以下の整形済みSignalFlowをコピー＆ペーストすると読みやすくなります。
 {{% /notice %}}
 
 ```python
@@ -68,13 +68,13 @@ against_periods.detector_mean_std(
 against_periods.detector_mean_std()
 ```
 
-このヘルパー関数は
+このヘルパー関数は以下の処理を行います。
 
 - 履歴ベースラインの閾値を計算する  
-- fire および clear ロジックを適用する  
+- fireおよびclearロジックを適用する  
 - orientation（`above` / `below`）を適用する  
-- auto-resolve のタイミングを処理する  
-- 単一の呼び出しでディテクターを publish する  
+- auto-resolveのタイミングを処理する  
+- 単一の呼び出しでディテクターをpublishする  
 
 便利ではありますが、この構造では閾値の生成とアラート動作が一体化しています。  
 複数条件のロジックを構築するには、閾値の計算と検出ロジックを分離する必要があります。
@@ -169,10 +169,10 @@ CPU,
 
 ---
 
-## ヘルパー専用のアラートパラメーターを削除する
+## ヘルパー専用のアラートパラメータを削除する
 
 `streams.mean_std_thresholds()` は閾値ストリームのみを生成します。  
-orientation や auto-resolve などのディテクター動作は実装しません。
+orientationやauto-resolveなどのディテクター動作は実装しません。
 
 以下を削除します
 
@@ -185,15 +185,15 @@ auto_resolve_after='1h'
 
 ## ヘルパーの Publish を削除する
 
-ヘルパー呼び出しはディテクターを直接 publish します
+ヘルパー呼び出しはディテクターを直接publishします
 
 ```python
 ).publish('XYZ_AdvancedDetector')
 ```
 
-`streams.mean_std_thresholds()` はディテクターを publish しません。  
+`streams.mean_std_thresholds()` はディテクターをpublishしません。  
 
-```.publish('XYZ_AdvancedDetector')``` を**削除**します。
+そのため、```.publish('XYZ_AdvancedDetector')``` を**削除**します。
 
 ---
 
@@ -220,7 +220,7 @@ detect(
 ).publish('custom_CPU_detector')
 ```
 
-この detect ステートメントは2つの独立した条件を評価します
+このdetectステートメントは2つの独立した条件を評価します
 
 1. **履歴ベースラインの異常**  
    `CPU > fire_top`  
@@ -228,9 +228,9 @@ detect(
 
 2. **持続時間付きの静的運用ガードレール**  
    `when(CPU > static_threshold, lasting='15m')`  
-   CPU が15分間連続で90%を超えている必要があります。
+   CPUが15分間連続で90%を超えている必要があります。
 
-ディテクターが発火するには、両方の条件が true と評価される必要があります。
+ディテクターが発火するには、両方の条件がtrueと評価される必要があります。
 
 これにより、異常動作と運用閾値がどのように相互作用するかを正確に制御できます。
 この構成では以下が導入されます
@@ -238,13 +238,13 @@ detect(
 - **履歴ベースラインの異常:** `CPU > fire_top`
 - **静的運用ガードレール:** `CPU > static_threshold`
 - **持続的な違反要件:** 15分間
-- 明示的なディテクターの publication
+- 明示的なディテクターの公開
 
 ---
 
 ## ステップ 5 – プレビューとメッセージング用に閾値ストリームを Publish する
 
-ディテクターのプレビューとアラートメッセージングの両方で閾値を表示するには
+ディテクターのプレビューとアラートメッセージングの両方で閾値を表示するには、以下を追加します。
 
 ```python
 #publish the fire_top threshold and static_threshold for data visualization
@@ -306,18 +306,18 @@ static_threshold.publish('CPU_static_threshold')
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% notice title="アラートメッセージでの Static Threshold" style="info" %}}
-静的ガードレールが定義され publish されているため
+{{% notice title="アラートメッセージでの静的閾値" style="info" %}}
+静的ガードレールは以下のように定義され、publishされています。
 
 ```python
 static_threshold.publish('CPU_static_threshold')
 ```
 
-カスタムアラートメッセージで以下のように利用できます
+そのため、カスタムアラートメッセージで以下のように利用できます。
 
 ```
 {{inputs.CPU_static_threshold.value}}
 ```
 
-SignalFlow で publish されたストリームは、アラートメッセージ内で `inputs.<stream_name>.value` としてアクセスできます。
+SignalFlowでpublishされたストリームは、アラートメッセージ内で `inputs.<stream_name>.value` としてアクセスできます。
 {{% /notice %}}

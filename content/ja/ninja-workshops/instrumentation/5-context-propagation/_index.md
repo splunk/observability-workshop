@@ -6,29 +6,29 @@ weight: 5
 layout: chapter
 time: 90 minutes
 authors: ["Diana Omuoyo"]
-description: Distributed tracing breaks silently when proxies and message buses drop W3C trace context. This workshop contains a sample e-commerce application with some of the common context & correlation breaks
+description: プロキシやメッセージバスがW3C Trace Contextを落とすと、分散トレーシングは気づかないうちに途切れます。このワークショップでは、よくあるコンテキストと相関の断絶をいくつか含むサンプルのeコマースアプリケーションを使用します
 aliases:
   - /ninja-workshops/20-context-propagation/
 ---
 
-## Overview
+## 概要
 
-In this workshop, you'll deploy the **Cosmic Observatory Shop** - an astronomy equipment storefront - and instrument it with Splunk RUM and Splunk APM.
+このワークショップでは、天体観測機器のオンラインストアである **Cosmic Observatory Shop** をデプロイし、Splunk RUMとSplunk APMで計装します。
 
-You will observe fragmented service map and traces when required W3C headers are stripped at these **three** layers.
-1. **Edge NGINX gateway** - drops W3C trace headers (frontend-api → order API)
-2. **Payment gateway proxy** - instrumented Node.js proxy drops headers (frontend-api → payment API)
-3. **RabbitMQ message bus** - async payment → fulfillment with no trace context in AMQP headers
+必要なW3Cヘッダーが次の **3つ** の層で取り除かれると、Service Mapとトレースが分断されることを確認します。
 
-We will then fix the issues to restore end-to-end context propagation across all service and infrastructure layers.
+1. **エッジNGINXゲートウェイ** - W3Cトレースヘッダーを落とす（frontend-api → order API）
+2. **Payment gatewayプロキシ** - 計装済みのNode.jsプロキシがヘッダーを落とす（frontend-api → payment API）
+3. **RabbitMQメッセージバス** - payment → fulfillmentの非同期処理で、AMQPヘッダーにトレースコンテキストが含まれない
 
+その後、これらの問題を修正し、すべてのサービス層とインフラストラクチャ層でエンドツーエンドのコンテキスト伝播を復元します。
 
-## Architecture | Expected Output
+## アーキテクチャ | 期待される結果
 
-The goal is to reolve propagation issues across the three layers and go from a broken state
+目標は、3つの層でのコンテキスト伝播の問題を解決し、断絶した状態
 
 ![servicemap1](./images/servicemap-b4.png)
 
-to a fully integrated and correlated view - PlaceHolder Image Below
+から、完全に統合され相関の取れた状態にすることです。以下はプレースホルダー画像です。
 
 ![servicemap2](./images/servicemap-aft.png)

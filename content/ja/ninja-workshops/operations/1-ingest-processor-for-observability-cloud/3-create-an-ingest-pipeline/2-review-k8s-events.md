@@ -4,9 +4,9 @@ linkTitle: 3.2 Kubernetes Audit ログの確認
 weight: 3
 ---
 
-このセクションでは、収集されているKubernetes Auditログを確認します。イベントが非常に充実していることがわかります。これにより、チャート作成が非効率になる可能性があります。これに対処するために、Ingest ProcessorでIngest Pipelineを作成し、これらのイベントをSplunk Observability Cloudに送信されるメトリクスに変換します。これにより、イベントをより効率的にチャート化し、Splunk Observability Cloudのリアルタイムストリーミングメトリクスを活用できるようになります。
+このセクションでは、収集されているKubernetes Auditログを確認します。イベントの情報量が非常に多いことがわかります。これにより、チャート作成が非効率になる可能性があります。これに対処するために、Ingest ProcessorでIngest Pipelineを作成し、これらのイベントをSplunk Observability Cloudに送信されるメトリクスに変換します。これにより、イベントをより効率的にチャート化し、Splunk Observability Cloudのリアルタイムストリーミングメトリクスを活用できるようになります。
 
-{{% notice title="演習: Ingest Pipelineの作成" style="green" icon="running" %}}
+{{% exercise title="Ingest Pipelineの作成" %}}
 
 **1.** Splunk Showワークショップの詳細に記載されているURLを使用して、**Ingest Processor Cloud Stack** インスタンスを開きます。
 
@@ -16,7 +16,7 @@ weight: 3
 
 **3.** 検索バーに、以下のSPL検索文字列を入力します。
 
-{{% notice title="Note" style="primary" icon="lightbulb" %}}
+{{% notice title="注意" style="primary" icon="lightbulb" %}}
 `USER_ID` をSplunk Showインスタンス情報に記載されているUser IDに置き換えてください。
 {{% /notice %}}
 
@@ -29,8 +29,8 @@ index=main sourcetype="kube:apiserver:audit:USER_ID"
 
 ![Kubernetes Audit Log](../../images/k8s_audit_log.png)
 
-{{% notice title="Note" style="info" %}}
-これで、環境のKubernetes Auditログが表示されるはずです。イベントがかなり充実していることに注目してください。利用可能なフィールドを探索し、どの情報がメトリクスとディメンションの良い候補になるか考え始めてください。自問してください：どのフィールドをチャート化したいか、それらのフィールドをどのようにフィルタリング、グループ化、または分割したいか？
+{{% notice title="注意" style="info" %}}
+これで、環境のKubernetes Auditログが表示されるはずです。イベントの情報量がかなり多いことに注目してください。利用可能なフィールドを探索し、どの情報がメトリクスとディメンションの良い候補になるか考え始めてください。自問してください：どのフィールドをチャート化したいか、それらのフィールドをどのようにフィルタリング、グループ化、または分割したいか？
 {{% /notice %}}
 
-{{%/ notice %}}
+{{% /exercise %}}

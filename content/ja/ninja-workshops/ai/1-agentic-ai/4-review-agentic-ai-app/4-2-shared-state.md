@@ -6,7 +6,7 @@ weight: 2
 
 ## LangGraph における共有ステート
 
-このアプリで最も重要な LangGraph のコンセプトは、共有ステートオブジェクトです
+このアプリで最も重要なLangGraphのコンセプトは、共有ステートオブジェクトです
 
 ```python
 class PlannerState(TypedDict):
@@ -34,9 +34,9 @@ class PlannerState(TypedDict):
 * 新しい値をステートに書き戻す
 * `current_agent` を設定して次の処理を制御する
 
-これは LangGraph の重要なメンタルモデルです**ステートフルなワークフローオーケストレーション**。
+これはLangGraphの重要なメンタルモデルである**ステートフルなワークフローオーケストレーション**です。
 
-### 知識チェック
+### 理解度チェック
 
 `messages` フィールドに使用されている構文をどのように説明しますか？
 
@@ -44,15 +44,12 @@ class PlannerState(TypedDict):
 messages: Annotated[List[AnyMessage], add_messages]
 ```
 
-<details>
-  <summary><b>ここをクリックして回答を確認</b></summary>
-
+{{< details summary="ここをクリックして回答を表示" >}}
 `messages: Annotated[List[AnyMessage], add_messages]` は2つのことを行います。
 
-* `List[AnyMessage]` はフィールドの**型**を定義します：LangChain のメッセージオブジェクト（system、human、または AI メッセージ）のリストです。
+* `List[AnyMessage]` はフィールドの**型**を定義します：LangChainのメッセージオブジェクト（system、human、またはAIメッセージ）のリストです。
 * `Annotated[..., add_messages]` は **LangGraph の動作**を追加し、**このフィールドの更新をどのように処理するか**をグラフに指示します。
 
-具体的には、`add_messages` はノードが新しいメッセージを書き込んだ際に、LangGraph が**既存のリストを上書きするのではなく、追記する**ことを意味します。
+具体的には、`add_messages` はノードが新しいメッセージを書き込んだ際に、LangGraphが**既存のリストを上書きするのではなく、追記する**ことを意味します。
 そのため、各ノードがメッセージを追加するたびに、会話履歴が増えていきます。
-
-</details>
+{{< /details >}}

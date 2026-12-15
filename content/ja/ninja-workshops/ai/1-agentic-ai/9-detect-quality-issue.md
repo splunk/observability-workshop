@@ -1,38 +1,41 @@
 ---
 title: 品質問題の検出
-linkTitle: 9. Detect Quality Issue
+linkTitle: 9. 品質問題の検出
 weight: 9
 time: 15 minutes
 ---
 
-> 注意: このセクションのワークショップでは、複数のファイルを変更する必要があります。
+> [!NOTE]
+> このセクションのワークショップでは、複数のファイルを変更する必要があります。
 > 変更箇所が分からない場合や、アプリケーションが動作しなくなった場合は、
 > `~/workshop/agentic-ai/app-with-quality-issue` フォルダにあるこのセクションの
 > モデルソリューションを参照してください。
 
-前のセクションでは、アプリケーションに OpenTelemetry を組み込み、エージェントの応答のセマンティック品質を評価するように設定しました。
+前のセクションでは、アプリケーションにOpenTelemetryを組み込み、エージェントの応答のセマンティック品質を評価するように設定しました。
 
-このセクションでは、アプリケーションにいくつかの品質問題を追加し、Splunk Observability Cloud がそのような問題をどのように検出できるかを確認します。
+このセクションでは、アプリケーションにいくつかの品質問題を追加し、Splunk Observability Cloudがそのような問題をどのように検出できるかを確認します。
 
 ## Poisoned Chat Wrapper について
 
-このセクションでは、既存の `ChatModel` をラップして出力をインターセプトし「汚染」する `PoisonedChatWrapper` というカスタムクラスを使用します。このアプローチを採用したのは、OpenTelemetry インストルメンテーションでキャプチャされる前に出力をインターセプトできるようにするためです。
+このセクションでは、既存の `ChatModel` をラップして出力をインターセプトし「汚染」する `PoisonedChatWrapper` というカスタムクラスを使用します。このアプローチを採用したのは、OpenTelemetry計装でキャプチャされる前に出力をインターセプトできるようにするためです。
 
 この仕組みに興味がある場合は、`poison_chat_wrapper.py` ファイルを確認してください。
 
 ## Hotel Specialist の出力を汚染する
 
-次に、hotel specialist エージェントがこのラッパーを使用して LLM の出力を変更するように修正します。まず、`~/workshop/agentic-ai/base-app/main.py` ファイルを編集し、`Begin: Add Import Statements` と `End: Add Import Statements` の間に以下のインポート文を追加します
+次に、hotel specialistエージェントがこのラッパーを使用してLLMの出力を変更するように修正します。まず、`~/workshop/agentic-ai/base-app/main.py` ファイルを編集し、`Begin: Add Import Statements` と `End: Add Import Statements` の間に以下のインポート文を追加します
 
 ```python
 from poison_chat_wrapper import PoisonedChatWrapper
 ```
 
-> 注意: この新しいインポート文は、先ほど追加した他のインポート文に加えて追加するものです。
+> [!NOTE]
+> この新しいインポート文は、先ほど追加した他のインポート文に加えて追加するものです。
 
 次に、`hotel_specialist_node` 関数の定義を以下のように置き換えます
 
-> ヒント: `vi` エディタで大量の行を一括削除するには、`Shift` + `v` を押して `Visual
+> [!TIP]
+> `vi` エディタで大量の行を一括削除するには、`Shift` + `v` を押して `Visual
 > Line` モードにし、下矢印キーで削除したい行をすべて選択してから、`d` を押して
 > 選択した行を削除します。
 
@@ -99,7 +102,7 @@ diff ~/workshop/agentic-ai/base-app/main.py ~/workshop/agentic-ai/app-with-quali
 
 ## 更新された Docker イメージのビルド
 
-新しいタグで更新された Docker イメージをビルドします
+新しいタグで更新されたDockerイメージをビルドします
 
 ``` bash
 cd ~/workshop/agentic-ai/base-app
@@ -107,7 +110,8 @@ docker build --platform linux/amd64 -t localhost:9999/agentic-ai-app:app-with-qu
 docker push localhost:9999/agentic-ai-app:app-with-quality-issue
 ```
 
-> ヒント: イメージのビルドに時間がかかりすぎる場合は、代わりにビルド済みのイメージを使用することを検討してください。
+> [!TIP]
+> イメージのビルドに時間がかかりすぎる場合は、代わりにビルド済みのイメージを使用することを検討してください。
 > その場合は、`~/workshop/agentic-ai/base-app/k8s.yaml` ファイルのイメージ名を
 > `localhost:9999/agentic-ai-app:app-with-quality-issue` の代わりに
 > `ghcr.io/splunk/agentic-ai-app:app-with-quality-issue` に更新してください。
@@ -130,22 +134,22 @@ kubectl apply -f ~/workshop/agentic-ai/base-app/k8s.yaml
 
 ### Kubernetes でのアプリケーションのテスト
 
-新しいアプリケーション Pod が正常に起動し、古い Pod が存在しないことを確認します
+新しいアプリケーションPodが正常に起動し、古いPodが存在しないことを確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get pods -n travel-agent
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
-````
+```text
 NAME                                        READY   STATUS    RESTARTS   AGE
 travel-planner-langchain-68977dc5c4-4w7p9   1/1     Running   0          41s
-````
+```
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -165,13 +169,14 @@ curl http://travel-planner.localhost/travel/plan \
 
 ## Splunk Observability Cloud でのデータ確認
 
-Splunk Observability Cloud に戻り、トレースがどのように表示されるか確認しましょう。
+Splunk Observability Cloudに戻り、トレースがどのように表示されるか確認しましょう。
 
 `hotel_specialist` エージェントの `invoke_agent` スパンを見ると、エージェントがホテルを推薦した後にそれを `pretty terrible` と呼んでいるため、いくつかの品質問題があることがわかります
 
 ![Trace With Quality Issue](../images/TraceWithQualityIssue.png)
 
-> 注意: すべてのエージェント呼び出しが評価されるわけではありません。ワークショップの組織では
+> [!NOTE]
+> すべてのエージェント呼び出しが評価されるわけではありません。ワークショップの組織では
 > 20% の確率でのみ評価するように設定されています。これは組織レベルで設定可能です。
 > `hotel_specialist` エージェントの `invoke_agent` スパンに評価が表示されない場合は、
 > 別のリクエストを送信してみてください。

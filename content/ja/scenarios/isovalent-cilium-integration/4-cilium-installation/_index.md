@@ -134,7 +134,7 @@ enterprise:
 
 これは、EKSセットアップのステップ3でクラスターが `disableDefaultAddons: true` で作成された理由でもあります — これがないと、AWS VPC CNIが自動的にインストールされ、Ciliumと競合することになります。
 
-Helmを使用してCiliumをインストールします：
+Helmを使用してCiliumをインストールします
 
 ```bash
 helm install cilium isovalent/cilium --version 1.18.4 \
@@ -147,7 +147,7 @@ helm install cilium isovalent/cilium --version 1.18.4 \
 
 ## ステップ 3: ノードグループの作成
 
-`nodegroup.yaml` という名前のファイルを作成します：
+`nodegroup.yaml` という名前のファイルを作成します
 
 ```yaml
 apiVersion: eksctl.io/v1alpha5
@@ -162,7 +162,7 @@ managedNodeGroups:
   privateNetworking: true
 ```
 
-ノードグループを作成します（5〜10分かかります）：
+ノードグループを作成します（5〜10分かかります）
 
 ```bash
 eksctl create nodegroup -f nodegroup.yaml
@@ -170,7 +170,7 @@ eksctl create nodegroup -f nodegroup.yaml
 
 ## ステップ 4: Cilium インストールの確認
 
-ノードの準備ができたら、すべてのコンポーネントを確認します：
+ノードの準備ができたら、すべてのコンポーネントを確認します
 
 ```bash
 # Check nodes
@@ -194,7 +194,7 @@ kubectl get pods -n kube-system | grep -E "(cilium|hubble)"
 
 Tetragonはそのままでもランタイムセキュリティとプロセスレベルの可視性を提供します。Splunkとの統合 — 特にNetwork Explorerダッシュボード — には、TCP/UDPソケット統計、RTT、接続イベント、DNSをカーネルレベルで追跡する拡張ネットワークオブザーバビリティモードも有効にする必要があります。
 
-`tetragon-network-values.yaml` という名前のファイルを作成します：
+`tetragon-network-values.yaml` という名前のファイルを作成します
 
 ```yaml
 # Tetragon configuration with Enhanced Network Observability enabled
@@ -255,7 +255,7 @@ tetragonOperator:
     enabled: true
 ```
 
-これらの値でTetragonをインストールします：
+これらの値でTetragonをインストールします
 
 ```bash
 helm install tetragon isovalent/tetragon --version 1.18.0 \
@@ -263,7 +263,7 @@ helm install tetragon isovalent/tetragon --version 1.18.0 \
   -f tetragon-network-values.yaml
 ```
 
-インストールを確認します：
+インストールを確認します
 
 ```bash
 kubectl get pods -n tetragon
@@ -279,7 +279,7 @@ TracingPolicies（TCP接続追跡、HTTP可視性など）は、上記のHelm va
 
 ## ステップ 6: Cilium DNS Proxy HA のインストール
 
-`cilium-dns-proxy-ha-values.yaml` という名前のファイルを作成します：
+`cilium-dns-proxy-ha-values.yaml` という名前のファイルを作成します
 
 ```yaml
 enableCriticalPriorityClass: true
@@ -288,19 +288,17 @@ metrics:
     enabled: true
 ```
 
-DNS Proxy HAをインストールします：
+DNS Proxy HAをインストールします
 
 ```bash
 helm upgrade -i cilium-dnsproxy isovalent/cilium-dnsproxy --version 1.16.7 \
   -n kube-system -f cilium-dns-proxy-ha-values.yaml
 ```
 
-確認します：
+確認します
 
 ```bash
 kubectl rollout status -n kube-system ds/cilium-dnsproxy --watch
 ```
 
-{{% notice title="成功" style="success" %}}
-これでCilium CNI、Hubbleオブザーバビリティ、Tetragonセキュリティを備えた完全に機能するEKSクラスターが完成しました！
-{{% /notice %}}
+{{< checkpoint "これでCilium CNI、Hubbleオブザーバビリティ、Tetragonセキュリティを備えた完全に機能するEKSクラスターが完成しました！" >}}

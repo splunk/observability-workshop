@@ -1,6 +1,6 @@
 ---
 title: アラートメッセージとアラートルールの更新
-linkTitle: 4.2.3 Alert Message and Description
+linkTitle: 4.2.3 アラートメッセージと説明
 weight: 4
 ---
 
@@ -22,9 +22,9 @@ weight: 4
 
 ## ステップ 2 – アラートメッセージの編集
 
-Detector の **Alert Rules** タブに移動します。
+Detectorの **Alert Rules** タブに移動します。
 
-既存の Alert Rule の {{% button style="blue" %}}Edit{{% /button %}} をクリックします。
+既存のAlert Ruleの {{% button style="blue" %}}Edit{{% /button %}} をクリックします。
 
 **Alert message** タブを選択し、**Customize** をクリックします。
 
@@ -38,7 +38,7 @@ Detector の **Alert Rules** タブに移動します。
 
 {{% notice style="info" title="メッセージが削除された理由" %}}
 
-SignalFlow で Detector を編集した時点で、ウィザードが管理するヘルパー関数の範囲を超えました。
+SignalFlowでDetectorを編集した時点で、ウィザードが管理するヘルパー関数の範囲を超えました。
 
 検出ロジックがカスタムストリームと手動で構成された `detect()` ステートメントを使用するようになったため、プラットフォームは以下を安全に推測できなくなりました
 
@@ -92,9 +92,9 @@ Teams:{{#each detectorTeams}} {{name}}{{#unless @last}},{{/unless}}{{/each}}.
 これにより、以下を明示的に参照しています
 
 - `{{inputs.CPU_top_threshold.value}}` → 動的異常しきい値
-- `{{inputs.CPU_static_threshold.value}}` → 静的 90% ガードレール
+- `{{inputs.CPU_static_threshold.value}}` → 静的90% ガードレール
 
-これらの変数は、両方のストリームが SignalFlow でパブリッシュされているため使用可能です。
+これらの変数は、両方のストリームがSignalFlowでパブリッシュされているため使用可能です。
 
 ---
 
@@ -123,7 +123,7 @@ The 10m moving average of system.cpu.utilization (assumed to be cyclical over 1d
 ここまでで以下を完了しました
 
 - ウィザードを使用して履歴ベースラインパラメータを設定
-- 生成された SignalFlow をリファクタリングしてしきい値ストリームを公開
+- 生成されたSignalFlowをリファクタリングしてしきい値ストリームを公開
 - 複合条件アラートロジック（履歴異常 + 静的ガードレール）を追加
 - 異常しきい値と静的しきい値の両方を再利用のためにパブリッシュ
 - 検出ロジックを明確に伝えるためにアラートメッセージと説明を更新

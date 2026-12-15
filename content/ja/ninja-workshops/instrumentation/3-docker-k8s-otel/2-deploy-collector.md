@@ -13,7 +13,7 @@ EC2インスタンスには、すでにSplunk DistributionのOpenTelemetryコレ
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 curl -sSL https://dl.signalfx.com/splunk-otel-collector.sh > /tmp/splunk-otel-collector.sh;
 sudo sh /tmp/splunk-otel-collector.sh --uninstall
 ```
@@ -21,7 +21,7 @@ sudo sh /tmp/splunk-otel-collector.sh --uninstall
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
@@ -33,9 +33,9 @@ After this operation, 766 MB disk space will be freed.
 Removing splunk-otel-collector (0.92.0) ...
 (Reading database ... 147373 files and directories currently installed.)
 Purging configuration files for splunk-otel-collector (0.92.0) ...
-Scanning processes...
-Scanning candidates...
-Scanning linux images...
+Scanning processes...                                                                                                                                                                                              
+Scanning candidates...                                                                                                                                                                                             
+Scanning linux images...                                                                                                                                                                                           
 
 Running kernel seems to be up-to-date.
 
@@ -56,7 +56,7 @@ Successfully removed the splunk-otel-collector package
 {{% /tab %}}
 {{< /tabs >}}
 
-## OpenTelemetry collector のデプロイ
+## OpenTelemetry コレクターのデプロイ
 
 Linux EC2インスタンスに、Splunk DistributionのOpenTelemetryコレクターの最新バージョンをデプロイしましょう。
 
@@ -69,27 +69,29 @@ Linux EC2インスタンスに、Splunk DistributionのOpenTelemetryコレクタ
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 curl -sSL https://dl.signalfx.com/splunk-otel-collector.sh > /tmp/splunk-otel-collector.sh; \
 sudo sh /tmp/splunk-otel-collector.sh \
 --realm $REALM \
 --mode agent \
 --without-instrumentation \
 --deployment-environment otel-$INSTANCE \
+--hec-token $HEC_TOKEN \
+--hec-url $HEC_URL \
 -- $ACCESS_TOKEN
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Splunk OpenTelemetry Collector Version: latest
 Memory Size in MIB: 512
 Realm: us1
-Ingest Endpoint: https://ingest.us1.signalfx.com
-API Endpoint: https://api.us1.signalfx.com
-HEC Endpoint: https://ingest.us1.signalfx.com/v1/log
-etc.
+Ingest Endpoint: https://ingest.us1.observability.splunkcloud.com
+API Endpoint: https://api.us1.observability.splunkcloud.com
+HEC Endpoint: https://http-inputs-o11y-workshop-amer.splunkcloud.com:443/services/collector/event
+etc. 
 ```
 
 {{% /tab %}}
@@ -107,14 +109,14 @@ etc.
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 sudo systemctl status splunk-otel-collector
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 ● splunk-otel-collector.service - Splunk OpenTelemetry Collector
      Loaded: loaded (/lib/systemd/system/splunk-otel-collector.service; enabled; vendor preset: enabled)
     Drop-In: /etc/systemd/system/splunk-otel-collector.service.d
@@ -141,21 +143,21 @@ sudo systemctl status splunk-otel-collector
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 sudo journalctl -u splunk-otel-collector -f -n 100
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 Dec 20 00:13:14 derek-1 systemd[1]: Started Splunk OpenTelemetry Collector.
 Dec 20 00:13:14 derek-1 otelcol[14465]: 2024/12/20 00:13:14 settings.go:483: Set config to /etc/otel/collector/agent_config.yaml
 Dec 20 00:13:14 derek-1 otelcol[14465]: 2024/12/20 00:13:14 settings.go:539: Set memory limit to 460 MiB
 Dec 20 00:13:14 derek-1 otelcol[14465]: 2024/12/20 00:13:14 settings.go:524: Set soft memory limit set to 460 MiB
 Dec 20 00:13:14 derek-1 otelcol[14465]: 2024/12/20 00:13:14 settings.go:373: Set garbage collection target percentage (GOGC) to 400
 Dec 20 00:13:14 derek-1 otelcol[14465]: 2024/12/20 00:13:14 settings.go:414: set "SPLUNK_LISTEN_INTERFACE" to "127.0.0.1"
-etc.
+etc. 
 ```
 
 {{% /tab %}}

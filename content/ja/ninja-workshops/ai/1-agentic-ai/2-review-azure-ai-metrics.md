@@ -5,19 +5,19 @@ weight: 2
 time: 10 minutes
 ---
 
-このワークショップでは、Azure で動作する OpenAI モデルを使用します。
+このワークショップでは、Azureで動作するOpenAIモデルを使用します。
 
-Azure OpenAI アプリケーションから Splunk Observability Cloud にメトリクスを送信するように設定することで、Azure OpenAI アプリケーションのパフォーマンスを監視できます。
+Azure OpenAIアプリケーションからSplunk Observability Cloudにメトリクスを送信するように設定することで、Azure OpenAIアプリケーションのパフォーマンスを監視できます。
 
-[ドキュメント](https://help.splunk.com/en/splunk-observability-cloud/observability-for-ai/splunk-ai-infrastructure-monitoring/set-up-data-integrations/cloud-services/azure-openai)に記載されている手順に従って、ワークショップ用の Splunk Observability Cloud インスタンスと Azure アカウントの統合は既に完了しています。
+[ドキュメント](https://help.splunk.com/en/splunk-observability-cloud/observability-for-ai/splunk-ai-infrastructure-monitoring/set-up-data-integrations/cloud-services/azure-openai)に記載されている手順に従って、ワークショップ用のSplunk Observability CloudインスタンスとAzureアカウントの統合は既に完了しています。
 
-Azure OpenAI メトリクスが含まれるようにするため、`Cognitive Services` からメトリクスを取得するように接続を設定しました
+Azure OpenAIメトリクスが含まれるようにするため、`Cognitive Services` からメトリクスを取得するように接続を設定しました
 
 ![Azure connection](../images/AzureConnection.png)
 
 ## Azure OpenAI メトリクス
 
-Azure OpenAI では、以下のメトリクスが取得されます
+Azure OpenAIでは、以下のメトリクスが取得されます
 
 * ProcessedPromptTokens
 * GeneratedTokens
@@ -29,23 +29,26 @@ Azure OpenAI では、以下のメトリクスが取得されます
 
 **Metrics** -> **Metric finder** に移動し、`ProcessedPromptTokens` メトリクスを検索して **View in chart** をクリックします
 
-> 注: [このリンク](https://app.us1.signalfx.com/#/chart/v2/new?template=default&filters=sf_metric:ProcessedPromptTokens)を使用して **Metric finder** でこのメトリクスを表示することもできます。
+> [!NOTE]
+> [このリンク](https://app.us1.signalfx.com/#/chart/v2/new?template=default&filters=sf_metric:ProcessedPromptTokens)を使用して **Metric finder** でこのメトリクスを表示することもできます。
 
 ![Processed Prompt Tokens Metric](../images/ProcessedPromptTokensMetric.png)
 
 ## Azure OpenAI ナビゲーター
 
-Splunk Observability Cloud は、OpenTelemetry の生成 AI クライアントおよびモデルサーバーのメトリクスを収集し、Azure で動作する Open AI 大規模言語モデル（LLM）サービスのトークン使用量を追跡します。
+Splunk Observability Cloudは、OpenTelemetryの生成AIクライアントおよびモデルサーバーのメトリクスを収集し、Azureで動作するOpen AI大規模言語モデル（LLM）サービスのトークン使用量を追跡します。
 
-これらのメトリクスは Azure OpenAI ナビゲーターを使用して確認できます。**Infrastructure** -> **Overview** -> **AI Frameworks** に移動し、**Azure OpenAI** をクリックします
+これらのメトリクスはAzure OpenAIナビゲーターを使用して確認できます。**Infrastructure** -> **Overview** -> **AI Frameworks** に移動し、**Azure OpenAI** をクリックします。
+
+**Table** タブが選択されていることを確認し、テーブル内の `gpt-4.1-mini` モデルをクリックします。以下のようなナビゲーターが表示されるはずです。
 
 ![Azure OpenAI Navigator](../images/AzureOpenAINavigator.png)
 
 ## Azure OpenAI ダッシュボード
 
-Splunk Observability Cloud は、Azure OpenAI 用の組み込みダッシュボードを提供しており、以下の項目を即座に可視化できます
+Splunk Observability Cloudは、Azure OpenAI用の組み込みダッシュボードを提供しており、以下の項目を即座に可視化できます
 
-* アクティブな Azure OpenAI モデル
+* アクティブなAzure OpenAIモデル
 * トークン使用量
 * 呼び出しレイテンシー
 * モデル別の呼び出し数

@@ -5,11 +5,18 @@ weight: 2
 time: 5 minutes
 
 ---
-このステップでは、Splunk Observability Cloudの認証情報とワークショップの設定を含む `.env` ファイルを作成します。
+このステップでは、Splunk Observability Cloudの認証情報とワークショップの設定が `env` 変数に設定されていることを確認します。
 
 ## 検証チェックリスト
 
-環境には `SPLUNK_ACCESS_TOKEN`、`SPLUNK_REALM`、`SPLUNK_RUM_ACCESS_TOKEN` の値がすでに設定されているはずです。
+環境には `INSTANCE`、`CLUSTER`、`REALM`、`ACCESS_TOKEN`、`RUM_TOKEN` の値がすでに設定されているはずです。
+
+追加で必要な `env` の値を設定します。
+
+```bash
+export DEPLOYMENT_ENV="workshop-${INSTANCE}"
+export RUM_APP_NAME="workshop-${INSTANCE}"
+```
 
 プロジェクトルートから `env` コマンドを実行して確認します。
 
@@ -24,41 +31,31 @@ env
 {{% tab title="出力例" %}}
 
 ``` text
-SPLUNK_REALM=<splunk-realm-value>
-SPLUNK_ACCESS_TOKEN=<org-access-token-value>
-SPLUNK_RUM_ACCESS_TOKEN=<rum-access-token-value>
+INSTANCE=<your-instance>
+CLUSTER_NAME=$INSTANCE-cluster
+REALM=<splunk-realm>
+ACCESS_TOKEN=<access-token>
+RUM_TOKEN=<rum-token>
+DEPLOYMENT_ENV=workshop-${INSTANCE}
+RUM_APP_NAME=workshop-$INSTANCE
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% notice title="[オプション] 演習" style="green" icon="running" %}}
-**これらの値がインスタンスに存在しない場合は、以下の手順で設定できます** - プロジェクトルート [~/workshop/context-propagation] から実行してください:
+{{% exercise title="オプション" %}}
+**これらの値がインスタンスに存在しない場合は、以下のように設定できます**。
 
 ```bash
-cp .env.example .env
+export REALM="us1"
+export ACCESS_TOKEN="your-org-ingest-token"
+export RUM_TOKEN="your-rum-access-token"
+export DEPLOYMENT_ENV="workshop-${INSTANCE}"
+export RUM_APP_NAME="workshop-${INSTANCE}"
+export CLUSTER_NAME="workshop-cluster-${INSTANCE}"
 ```
 
-エディタで `.env` を開き、プレースホルダーの値を置き換えます:
-
-```bash
-# Splunk Observability Cloud
-SPLUNK_REALM=<splunk-realm>
-SPLUNK_ACCESS_TOKEN=<your-org-access-token>
-
-# RUM browser agent
-SPLUNK_RUM_ACCESS_TOKEN=<your-rum-access-token>
-SPLUNK_RUM_APP_NAME=cosmic-observatory-shop
-SPLUNK_DEPLOYMENT_ENV=workshop-context-prop
-
-# Kubernetes
-K3D_CLUSTER_NAME=cosmic-shop
-CLUSTER_NAME=cosmic-shop-cluster
-REGISTRY=localhost:5111
-TAG=latest
-```
-
-{{% /notice %}}
+{{% /exercise %}}
 
 {{% notice title="注意" style="info" %}}
 インストラクターが必要なログイン認証情報と環境の詳細をすべて提供します。

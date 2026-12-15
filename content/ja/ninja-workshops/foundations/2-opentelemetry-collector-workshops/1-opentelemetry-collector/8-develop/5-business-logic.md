@@ -6,11 +6,11 @@ weight: 13
 
 ## ビジネスロジックの構築
 
-この時点で、現在何もしないカスタムコンポーネントがあるため、Jenkins からこのデータをキャプチャするために必要なロジックを追加する必要があります。
+この時点で、現在何もしないカスタムコンポーネントがあるため、Jenkinsからこのデータをキャプチャするために必要なロジックを追加する必要があります。
 
 ここから、実行する必要があるステップは以下の通りです
 
-1. Jenkins に接続するクライアントを作成する
+1. Jenkinsに接続するクライアントを作成する
 1. 設定されたすべてのジョブをキャプチャする
 1. 設定されたジョブの最後のビルドのステータスを報告する
 1. コミットのタイムスタンプとジョブ完了の時間差を計算する
@@ -20,9 +20,9 @@ weight: 13
 {{% tabs %}}
 {{% tab title="1. Add Jenkins client" %}}
 
-Jenkins サーバーに接続できるようにするために、["github.com/yosida95/golang-jenkins"](https://pkg.go.dev/github.com/yosida95/golang-jenkins) パッケージを使用します。このパッケージは、Jenkins サーバーからデータを読み取るために必要な機能を提供します。
+Jenkinsサーバーに接続できるようにするために、["github.com/yosida95/golang-jenkins"](https://pkg.go.dev/github.com/yosida95/golang-jenkins) パッケージを使用します。このパッケージは、Jenkinsサーバーからデータを読み取るために必要な機能を提供します。
 
-次に、["go.opentelemetry.io/collector/receiver/scraperhelper"](https://pkg.go.dev/go.opentelemetry.io/collector/receiver/scraperhelper) ライブラリのヘルパー関数を利用して、コンポーネントの起動が完了した後に Jenkins サーバーに接続できるように start 関数を作成します。
+次に、["go.opentelemetry.io/collector/receiver/scraperhelper"](https://pkg.go.dev/go.opentelemetry.io/collector/receiver/scraperhelper) ライブラリのヘルパー関数を利用して、コンポーネントの起動が完了した後にJenkinsサーバーに接続できるようにstart関数を作成します。
 
 ```go
 package jenkinscireceiver
@@ -74,13 +74,13 @@ func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
 
 ```
 
-これで Jenkins レシーバーを初期化するために必要なすべてのセットアップコードが完了しました。
+これでJenkinsレシーバーを初期化するために必要なすべてのセットアップコードが完了しました。
 {{% /tab%}}
 {{% tab title="2. Capture all configured jobs" %}}
 
 ここからは、入力を待っていた `scrape` メソッドに焦点を当てます。このメソッドは、設定で構成された間隔（デフォルトでは毎分）で実行されます。
 
-設定されたジョブの数をキャプチャしたい理由は、Jenkins サーバーの成長を確認し、オンボードしたプロジェクトの数を測定できるようにするためです。これを行うために、Jenkins クライアントを呼び出してすべてのジョブをリストし、エラーが報告された場合はメトリクスなしでそれを返し、そうでなければメトリクスビルダーからデータを出力します。
+設定されたジョブの数をキャプチャしたい理由は、Jenkinsサーバーの成長を確認し、オンボードしたプロジェクトの数を測定できるようにするためです。これを行うために、Jenkinsクライアントを呼び出してすべてのジョブをリストし、エラーが報告された場合はメトリクスなしでそれを返し、そうでなければメトリクスビルダーからデータを出力します。
 
 ```go
 func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
@@ -158,7 +158,7 @@ func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
 {{% /tab%}}
 {{% tab title="4. Report the delta" %}}
 
-最後のステップは、コミットからジョブ完了までにかかった時間を計算し、DORA メトリクスを推測するのに役立てることです。
+最後のステップは、コミットからジョブ完了までにかかった時間を計算し、DORAメトリクスを推測するのに役立てることです。
 
 ```go
 func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
@@ -210,7 +210,7 @@ func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
 {{% /tab%}}
 {{% /tabs %}}
 
-これらのステップがすべて完了すると、カスタム Jenkins CI レシーバーの構築が完了です！
+これらのステップがすべて完了すると、カスタムJenkins CIレシーバーの構築が完了です！
 
 ## 次のステップ
 
@@ -218,8 +218,7 @@ func (s scraper) scrape(ctx context.Context) (pmetric.Metrics, error) {
 
 - ジョブが使用したブランチ名を含めることはできますか？
 - ジョブのプロジェクト名を含めることはできますか？
-- プロジェクトの累積ジョブ期間をどのように計算しますか？
+- プロジェクト全体のジョブ実行時間の合計をどのように計算しますか？
 - 変更が機能することをどのように検証しますか？
 
 この時間を使って、遊んでみたり、壊してみたり、変更したり、ビルドからログをキャプチャしてみたりしてください。
-

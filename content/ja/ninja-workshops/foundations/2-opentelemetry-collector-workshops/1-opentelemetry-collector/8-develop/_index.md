@@ -1,18 +1,18 @@
 ---
 title: OpenTelemetry Collector 開発
-linkTitle: 8. Develop
+linkTitle: 8. 開発
 weight: 8
 ---
 
 ## カスタムコンポーネントの開発
 
-OpenTelemetry Collector 用のコンポーネントを構築するには、3つの主要な部分が必要です
+OpenTelemetry Collector用のコンポーネントを構築するには、3つの主要な部分が必要です
 
 1. Configuration - _ユーザーに公開される設定値_
 1. Factory - _提供された値を使用してコンポーネントを作成する_
 1. Business Logic - _コンポーネントが実行する必要がある処理_
 
-ここでは、プロジェクトの重要な DevOps メトリクスを追跡できるように、Jenkins と連携するコンポーネントを構築する例を使用します。
+ここでは、プロジェクトの重要なDevOpsメトリクスを追跡できるように、Jenkinsと連携するコンポーネントを構築する例を使用します。
 
 測定しようとしているメトリクスは以下の通りです
 
@@ -21,7 +21,7 @@ OpenTelemetry Collector 用のコンポーネントを構築するには、3つ�
 1. Deployment frequency  - _"[チーム]が本番環境に正常にリリースする頻度"_
 1. Mean time to recover  - _"[チーム]が本番環境の障害から復旧するまでにかかる時間"_
 
-これらの指標は、ソフトウェア開発チームのパフォーマンスを示すために、Google の DevOps Research and Assessment（DORA）[^1] チームによって特定されました。_Jenkins CI_ を選択した理由は、同じオープンソースソフトウェアのエコシステム内にとどまることで、将来ベンダーが管理する CI ツールが採用するための例として機能できるからです。
+これらの指標は、ソフトウェア開発チームのパフォーマンスを示すために、GoogleのDevOps Research and Assessment（DORA）[^1]チームによって特定されました。_Jenkins CI_ を選択した理由は、同じオープンソースソフトウェアのエコシステム内にとどまることで、将来ベンダーが管理するCIツールが採用するための例として機能できるからです。
 
 ## 計装 vs コンポーネント
 

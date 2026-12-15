@@ -7,7 +7,7 @@ time: 5 minutes
 
 Galileoの `GalileoCallback` は標準的なLangChainコールバックハンドラーです。LangChainまたはLangGraphの実行にアタッチすると、プロンプト、レスポンス、モデル名、トークン使用量、タイミング、各ステップのネストを自動的にキャプチャします。
 
-トラベルプランナーはLangGraphワークフローであるため、すべてのノードを編集する必要はありません。代わりに、コンパイル済みグラフをストリームする際にrun configで単一のコールバックを渡します。Splunk Agent Observabilityはリクエストごとに1つのTraceを記録し、各エージェントノード（coordinator、flight、hotel、activity、synthesizer）にネストされたLLM Spanを含めます。
+トラベルプランナーはLangGraphワークフローであるため、すべてのノードを編集する必要はありません。代わりに、コンパイル済みグラフをストリームする際にrun configで単一のコールバックを渡します。Splunk Agent Observabilityはリクエストごとに1つのトレースを記録し、各エージェントノード（coordinator、flight、hotel、activity、synthesizer）にネストされたLLMスパンを含めます。
 
 {{< exercise title="LangChain Callbackの追加" >}}
 

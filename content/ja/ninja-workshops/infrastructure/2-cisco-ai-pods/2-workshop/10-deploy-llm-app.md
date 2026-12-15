@@ -7,25 +7,27 @@ time: 10 minutes
 
 ## LLM アプリケーションのデプロイ
 
-以下のコマンドを使用して、このアプリケーションを OpenShift クラスターにデプロイします:
+以下のコマンドを使用して、このアプリケーションをOpenShiftクラスターにデプロイします
 
 ``` bash
 cd ~/workshop/cisco-ai-pods
 oc apply -f ./llm-app/k8s-manifest.yaml
 ```
 
-> 注意: この Python アプリケーションの Docker イメージをビルドするために、以下のコマンドを実行しました:
+> [!NOTE]
+> この Python アプリケーションの Docker イメージをビルドするために、以下のコマンドを実行しました。
+>
 > ``` bash
 > cd workshop/cisco-ai-pods/llm-app
-> docker build --platform linux/amd64 -t ghcr.io/splunk/cisco-ai-pod-workshop-app:1.0 .
-> docker push ghcr.io/splunk/cisco-ai-pod-workshop-app:1.0
+> docker build --platform linux/amd64 -t ghcr.io/splunk/cisco-ai-pod-workshop-app:1.1 .
+> docker push ghcr.io/splunk/cisco-ai-pod-workshop-app:1.1
 > ```
 
 ## LLM アプリケーションのテスト
 
 アプリケーションが期待どおりに動作していることを確認しましょう。
 
-curl コマンドにアクセスできる Pod を起動します:
+curlコマンドにアクセスできるPodを起動します
 
 ``` bash
 oc run curl --rm -it --image=curlimages/curl:latest \
@@ -52,7 +54,7 @@ oc run curl --rm -it --image=curlimages/curl:latest \
   }'
 ```
 
-次に、以下のコマンドを実行して LLM に質問を送信します:
+次に、以下のコマンドを実行してLLMに質問を送信します
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}

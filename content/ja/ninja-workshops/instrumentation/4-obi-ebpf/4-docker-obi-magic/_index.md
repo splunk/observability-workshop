@@ -1,6 +1,6 @@
 ---
-title: "フェーズ 2: OBI マジック"
-linkTitle: 4. Docker with OBI
+title: "Phase 2: OBI マジック"
+linkTitle: 4. OBI を導入した Docker
 weight: 4
 type: chapter
 time: 20 minutes

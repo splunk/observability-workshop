@@ -1,15 +1,15 @@
 ---
 title: クリーンアップ
-linkTitle: 10. クリーンアップ
+linkTitle: 11. クリーンアップ
 weight: 11
 time: 5 minutes
 ---
 
 ## クリーンアップ手順
 
-ワークショップが完了したら、このセクションの手順に従って OpenShift クラスターをアンインストールします。
+ワークショップが完了したら、このセクションの手順に従ってOpenShiftクラスターをアンインストールします。
 
-以下のコマンドを実行して、クラスター ID、クラスター固有の Operator ロールの Amazon Resource Names（ARN）、および OIDC プロバイダーのエンドポイント URL を取得します。
+以下のコマンドを実行して、クラスター ID、クラスター固有のOperatorロールのAmazon Resource Names（ARN）、およびOIDCプロバイダーのエンドポイントURLを取得します。
 
 ``` bash
 rosa describe cluster --cluster=$CLUSTER_NAME
@@ -21,7 +21,7 @@ rosa describe cluster --cluster=$CLUSTER_NAME
 rosa delete cluster --cluster=$CLUSTER_NAME --watch
 ```
 
-クラスター固有の Operator IAM ロールを削除します。
+クラスター固有のOperator IAMロールを削除します。
 
 > 注意: プロンプトが表示されたら、デフォルト値をそのまま受け入れてください。
 
@@ -29,7 +29,7 @@ rosa delete cluster --cluster=$CLUSTER_NAME --watch
 rosa delete operator-roles --prefix $OPERATOR_ROLES_PREFIX
 ```
 
-OIDC プロバイダーを削除します。
+OIDCプロバイダーを削除します。
 
 > 注意: プロンプトが表示されたら、デフォルト値をそのまま受け入れてください。
 
@@ -45,4 +45,4 @@ rosa delete oidc-provider --oidc-config-id $OIDC_ID
 aws cloudformation delete-stack --region $AWS_REGION --stack-name <stack name i.e. rosa-network-stack-nnnnnnnnnnn>
 ```
 
-AWS アカウントから Red Hat OpenShift Service を完全に削除したい場合は、[OpenShift のドキュメント](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/install_clusters/rosa-hcp-deleting-cluster)を参照してください。
+AWSアカウントからRed Hat OpenShift Serviceを完全に削除したい場合は、[OpenShift のドキュメント](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/install_clusters/rosa-hcp-deleting-cluster)を参照してください。

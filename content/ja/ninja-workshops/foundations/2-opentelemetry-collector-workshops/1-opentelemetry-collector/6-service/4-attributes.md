@@ -6,7 +6,7 @@ weight: 4
 
 ## Attributes Processor
 
-また、このワークショップの Processors セクションで、Collector がすべてのメトリクスに `participant.name` という新しい属性を挿入するように `attributes/conf` processor を追加しました。ここで、metrics パイプラインでこれを有効にする必要があります。
+また、このワークショップのProcessorsセクションで、Collectorがすべてのメトリクスに `participant.name` という新しい属性を挿入するように `attributes/conf` プロセッサーを追加しました。ここで、metricsパイプラインでこれを有効にする必要があります。
 
 `metrics` パイプラインの `processors` セクションに `attributes/conf` を含めるように更新します
 

@@ -9,7 +9,7 @@ time: 20 minutes
 
 **NVIDIA NIM Operator** は、このワークショップで以前作成したOpenShiftクラスターなどのKubernetes環境でLLMをデプロイするために使用されます。
 
-このワークショップのセクションでは、OpenShiftクラスターにNVIDIA GPUとNIM Operatorの両方をデプロイするために必要な手順を説明します。
+このワークショップのセクションでは、OpenShiftクラスターにNVIDIA GPU OperatorとNVIDIA NIM Operatorの両方をデプロイするために必要な手順を説明します。
 
 ## NVIDIA NGCアカウントの作成
 
@@ -19,9 +19,9 @@ LLMをダウンロードしてNVIDIA NIM Operatorを使用してデプロイす�
 
 [NVIDIA Developer Program](https://developer.nvidia.com/)に登録すると、このワークショップの後半でLLMをデプロイするために使用するNVIDIA NIMにアクセスできます。
 
-NGCのNVIDIAサブスクリプションリストに`NVIDIA Developer Program`が表示されていることを確認してください：
+NGCのNVIDIAサブスクリプションリストに `NVIDIA Developer Program` が表示されていることを確認してください
 
-![NVIDIAサブスクリプション](../../images/NVIDIA-Subscriptions.png)
+![NVIDIA Subscriptions](../../images/NVIDIA-Subscriptions.png)
 
 ## NGC APIキーの生成
 
@@ -37,24 +37,24 @@ NGC APIキーの生成に関する詳細については、[NVIDIAドキュメン
 
 このセクションの手順は、[CLIを使用したNFD Operatorのインストール](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/specialized_hardware_and_driver_enablement/psap-node-feature-discovery-operator#install-operator-cli_psap-node-feature-discovery-operator)に基づいています。
 
-以下のスクリプトを実行して、Node Feature Discovery Operatorをインストールします：
+以下のスクリプトを実行して、Node Feature Discovery Operatorをインストールします
 
 ``` bash
 cd nvidia
 ./install-nfd-operator.sh
 ```
 
-Operatorのデプロイが成功したことを確認するには、以下を実行します：
+Operatorのデプロイが成功したことを確認するには、以下を実行します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 oc get pods
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME                                      READY   STATUS    RESTARTS   AGE
@@ -68,7 +68,7 @@ nfd-controller-manager-7f86ccfb58-vgr4x   2/2     Running   0          10m
 
 このセクションの手順は、[CLIを使用したNodeFeatureDiscovery CRの作成](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/specialized_hardware_and_driver_enablement/psap-node-feature-discovery-operator#creating-nfd-cr-cli_psap-node-feature-discovery-operator)に基づいています。
 
-以下のスクリプトを実行して、Node Feature Discovery CRを作成します：
+以下のスクリプトを実行して、Node Feature Discovery CRを作成します
 
 ``` bash
 ./create-nfd-cr.sh
@@ -78,23 +78,23 @@ nfd-controller-manager-7f86ccfb58-vgr4x   2/2     Running   0          10m
 
 このセクションの手順は、[OpenShiftへのNVIDIA GPU Operatorのインストール](https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/install-gpu-ocp.html#installing-the-nvidia-gpu-operator-on-openshift)に基づいています。
 
-以下のスクリプトを実行して、NVIDIA GPU Operatorをインストールします：
+以下のスクリプトを実行して、NVIDIA GPU Operatorをインストールします
 
 ``` bash
 ./install-nvidia-gpu-operator.sh
 ```
 
-インストールプランが作成されるまで待ちます：
+インストールプランが作成されるまで待ちます
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 oc get installplan -n nvidia-gpu-operator
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME            CSV                              APPROVAL   APPROVED
@@ -104,10 +104,10 @@ install-mmlxq   gpu-operator-certified.v25.3.4   Manual     false
 {{% /tab %}}
 {{< /tabs >}}
 
-以下のコマンドでインストールプランを承認します：
+以下のコマンドでインストールプランを承認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 INSTALL_PLAN=$(oc get installplan -n nvidia-gpu-operator -oname)
@@ -115,7 +115,7 @@ oc patch $INSTALL_PLAN -n nvidia-gpu-operator --type merge --patch '{"spec":{"ap
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 installplan.operators.coreos.com/install-rc9xq patched
@@ -134,17 +134,17 @@ installplan.operators.coreos.com/install-rc9xq patched
 
 ## NVIDIA GPU Operatorのインストール確認
 
-以下のコマンドを使用して、NVIDIA GPU Operatorが正常にインストールされたことを確認します：
+以下のコマンドを使用して、NVIDIA GPU Operatorが正常にインストールされたことを確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 oc get pods,daemonset -n nvidia-gpu-operator
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME                                                      READY   STATUS      RESTARTS      AGE
@@ -190,14 +190,14 @@ daemonset.apps/nvidia-operator-validator                       2         2      
 
 ### リリースバイナリのダウンロード
 
-プラットフォーム情報を設定します：
+プラットフォーム情報を設定します
 
 ``` bash
 export ARCH=$(case $(uname -m) in x86_64) echo -n amd64 ;; aarch64) echo -n arm64 ;; *) echo -n $(uname -m) ;; esac)
 export OS=$(uname | awk '{print tolower($0)}')
 ```
 
-お使いのプラットフォーム用のバイナリをダウンロードします：
+お使いのプラットフォーム用のバイナリをダウンロードします
 
 ``` bash
 export OPERATOR_SDK_DL_URL=https://github.com/operator-framework/operator-sdk/releases/download/v1.41.1
@@ -206,13 +206,13 @@ curl -LO ${OPERATOR_SDK_DL_URL}/operator-sdk_${OS}_${ARCH}
 
 ### ダウンロードしたバイナリの検証
 
-keyserver.ubuntu.comからoperator-sdkリリースのGPGキーをインポートします：
+keyserver.ubuntu.comからoperator-sdkリリースのGPGキーをインポートします
 
 ``` bash
 gpg --keyserver keyserver.ubuntu.com --recv-keys 052996E2A20B5C7E
 ```
 
-チェックサムファイルとその署名をダウンロードし、署名を検証します：
+チェックサムファイルとその署名をダウンロードし、署名を検証します
 
 ``` bash
 curl -LO ${OPERATOR_SDK_DL_URL}/checksums.txt
@@ -220,7 +220,7 @@ curl -LO ${OPERATOR_SDK_DL_URL}/checksums.txt.asc
 gpg -u "Operator SDK (release) <cncf-operator-sdk@cncf.io>" --verify checksums.txt.asc
 ```
 
-以下のような出力が表示されるはずです：
+以下のような出力が表示されるはずです
 
 ``` bash
 gpg: assuming signed data in 'checksums.txt'
@@ -229,13 +229,13 @@ gpg:                using RSA key ADE83605E945FA5A1BD8639C59E5B47624962185
 gpg: Good signature from "Operator SDK (release) <cncf-operator-sdk@cncf.io>" [ultimate]
 ```
 
-チェックサムが一致することを確認します：
+チェックサムが一致することを確認します
 
 ``` bash
 grep operator-sdk_${OS}_${ARCH} checksums.txt | sha256sum -c -
 ```
 
-以下のような出力が表示されるはずです：
+以下のような出力が表示されるはずです
 
 ``` bash
 operator-sdk_linux_amd64: OK
@@ -251,31 +251,31 @@ chmod +x operator-sdk_${OS}_${ARCH} && sudo mv operator-sdk_${OS}_${ARCH} /usr/l
 
 このセクションの手順は、[NGC CLIインストール](https://org.ngc.nvidia.com/setup/installers/cli)に基づいています。
 
-Download CLIをクリックしてバイナリを含むzipファイルをダウンロードし、権限のあるディレクトリにzipファイルを転送してから解凍してバイナリを実行します。また、実行権限のあるディレクトリに移動し、以下のコマンドを実行することで、コマンドラインからダウンロード、解凍、インストールを行うこともできます：
+Download CLIをクリックしてバイナリを含むzipファイルをダウンロードし、権限のあるディレクトリにzipファイルを転送してから解凍してバイナリを実行します。また、実行権限のあるディレクトリに移動し、以下のコマンドを実行することで、コマンドラインからダウンロード、解凍、インストールを行うこともできます
 
 ``` bash
 wget --content-disposition https://api.ngc.nvidia.com/v2/resources/nvidia/ngc-apps/ngc_cli/versions/4.3.0/files/ngccli_linux.zip -O ngccli_linux.zip && unzip ngccli_linux.zip
 ```
 
-ダウンロード中にファイルが破損していないことを確認するために、バイナリのmd5ハッシュを確認します：
+ダウンロード中にファイルが破損していないことを確認するために、バイナリのmd5ハッシュを確認します
 
 ``` bash
 find ngc-cli/ -type f -exec md5sum {} + | LC_ALL=C sort | md5sum -c ngc-cli.md5
 ```
 
-ダウンロード中にファイルが破損していないことを確認するために、バイナリのSHA256ハッシュを確認します。以下のコマンドを実行します：
+ダウンロード中にファイルが破損していないことを確認するために、バイナリのSHA256ハッシュを確認します。以下のコマンドを実行します
 
 ``` bash
 sha256sum ngccli_linux.zip
 ```
 
-リソースのリリースノートにも記載されている以下の値と比較してください：
+リソースのリリースノートにも記載されている以下の値と比較してください
 
 ``` bash
 5f01eff85a66c895002f3c87db2933c462f3b86e461e60d515370f647b4ffc21
 ```
 
-値を確認した後、NGC CLIバイナリを実行可能にし、現在のディレクトリをパスに追加します：
+値を確認した後、NGC CLIバイナリを実行可能にし、現在のディレクトリをパスに追加します
 
 ``` bash
 chmod u+x ngc-cli/ngc
@@ -284,13 +284,13 @@ echo "export PATH=\"\$PATH:$(pwd)/ngc-cli\"" >> ~/.bash_profile && source ~/.bas
 
 コマンドを実行できるように、NGC CLIを設定する必要があります。
 
-以下のコマンドを入力し、プロンプトが表示されたらAPIキーを入力してください：
+以下のコマンドを入力し、プロンプトが表示されたらAPIキーを入力してください
 
 ``` bash
 ngc config set
 ```
 
-NGC APIキーを含む環境変数を定義します：
+NGC APIキーを含む環境変数を定義します
 
 ``` bash
 export NGC_API_KEY=<your NGC API key>
@@ -300,23 +300,23 @@ export NGC_API_KEY=<your NGC API key>
 
 このセクションの手順は、[operator-sdkを使用したRed Hat OpenShiftへのNIM Operatorのインストール（開発専用）](https://docs.nvidia.com/nim-operator/latest/install.html#installing-nim-operator-on-red-hat-openshift-using-operator-sdk-for-development-only)に基づいています。
 
-以下のスクリプトを実行して、NIM Operatorをインストールします：
+以下のスクリプトを実行して、NIM Operatorをインストールします
 
 ``` bash
 ./install-nim-operator.sh
 ```
 
-コントローラーPodが実行されていることを確認します：
+コントローラーPodが実行されていることを確認します
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 oc get pods -n nvidia-nim-operator
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME                                                              READY   STATUS      RESTARTS   AGE
