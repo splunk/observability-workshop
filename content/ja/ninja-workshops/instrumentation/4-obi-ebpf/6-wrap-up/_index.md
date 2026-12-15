@@ -2,7 +2,7 @@
 title: まとめ
 linkTitle: 6. まとめ
 weight: 6
-archetype: chapter
+type: chapter
 time: 5 minutes
 description: 主要なポイント、クリーンアップ手順、およびワークショップを拡張するためのアイデアについて説明します。
 ---

@@ -2,7 +2,7 @@
 title: UI - クイックツアー 🚌
 linkTitle: 3. UI - クイックツアー
 weight: 3
-archetype: chapter
+type: chapter
 description: Splunk Observability Cloud UIのクイックツアー
 ---
 

@@ -15,7 +15,7 @@ weight: 3
 
 {{% /notice %}}
 
-![RUMセッション](../images/rum-session.png)
+![RUMセッション](../images/rum-session.webp)
 
 {{% notice title="演習" style="green" icon="running" %}}
 

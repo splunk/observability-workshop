@@ -2,7 +2,7 @@
 title: まとめ
 linkTitle: 13. まとめ
 weight: 13
-time: 5分
+time: 5 minutes
 ---
  
 おめでとうございます！**Splunk Observability Cloud を使用したエージェント型 AI アプリケーションの監視**ワークショップを完了しました！

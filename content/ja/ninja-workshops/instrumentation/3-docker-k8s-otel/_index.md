@@ -1,13 +1,15 @@
 ---
 title: OpenTelemetry、Docker、K8sを実践で学ぶ
 linkTitle: OpenTelemetry、Docker、K8sを実践で学ぶ
-weight: 8
-archetype: chapter
-time: 2 minutes
+weight: 3
+type: chapter
+time: 60 minutes
 authors: ["Derek Mitchell"]
 description: このワークショップでは、これらの概念を説明するためにシンプルな.NETアプリケーションを使用します。さあ、始めましょう！ワークショップの終わりまでに、OpenTelemetryを使用した.NETアプリケーションの計装の実践経験を積み、そのアプリケーションのDocker化およびKubernetesへのデプロイを行います。また、Helmを使用したOpenTelemetryコレクターのデプロイ、コレクター設定のカスタマイズ、コレクター設定の問題のトラブルシューティングの経験も得られます。
 draft: false
 hidden: false
+aliases:
+  - /ninja-workshops/8-docker-k8s-otel/
 ---
 
 このワークショップでは、以下の項目について実践経験を積むことができます

@@ -2,9 +2,11 @@
 title: Advanced OpenTelemetry Collector
 description: OpenTelemetry Collector の設定をゼロから行う練習を行い、いくつかの高度な設定シナリオを体験します。
 weight: 2
-archetype: chapter
-authors: ["Robert Castley", "Charity Anderson", "Pieter Hagen", "Geoff Higginbottom"]
-time: 75 minutes
+type: chapter
+authors: ["Robert Castley", "Charity Anderson", "Pieter Hagen", "Geoff Higginbottom", "Kyle Wang", "Antoine Toulme"]
+time: 55 minutes
+aliases:
+  - /conf/3-obs1184/
 ---
 
 このワークショップの目的は、OpenTelemetry Collector の設定ファイルを作成・変更する際の自信を深めることです。最小限の `agent.yaml` と `gateway.yaml` ファイルから始め、いくつかの高度な実際のシナリオに対応できるよう段階的に構築していきます。

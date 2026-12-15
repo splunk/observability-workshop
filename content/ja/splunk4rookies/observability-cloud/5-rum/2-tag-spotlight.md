@@ -12,7 +12,7 @@ weight: 2
 
 {{% /notice %}}
 
-![RUM Tag Spotlight](../images/rum-tag-spotlight.png)
+![RUM Tag Spotlight](../images/rum-tag-spotlight.webp)
 
 このダッシュボードビューでは、RUMデータに関連付けられたすべてのタグが表示されます。タグはデータを識別するために使用されるキーと値のペアです。この場合、タグはOpenTelemetry計装によって自動的に生成されます。タグはデータをフィルタリングし、チャートやテーブルを作成するために使用されます。Tag Spotlightビューでは、ユーザーセッションを詳しく調べることができます。
 
@@ -29,4 +29,4 @@ weight: 2
 
 これで、最も長い期間の降順でソートされたユーザーセッションテーブルができました。このテーブルには、サイトでショッピングしたすべてのユーザーの都市も含まれています。OSバージョン、ブラウザバージョンなど、さらにフィルターを適用してデータを絞り込むこともできます。
 
-![RUMTag Spotlight](../images/rum-user-sessions.png)
+![RUMTag Spotlight](../images/rum-user-sessions.webp)

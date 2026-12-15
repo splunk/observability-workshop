@@ -11,7 +11,7 @@ weight: 2
 
 {{% /notice %}}
 
-![waterfall](../images/synth-waterfall.png)
+![waterfall](../images/synth-waterfall.webp)
 
 1. **Filter:** テストの特定の部分にフォーカスします。フィルムストリップ、ビデオ、ウォーターフォールをフィルタリングします。
 2. **Filmstrip:** サイトパフォーマンスのスクリーンショットのセットを提供し、ページがリアルタイムでどのように応答するかを確認できます。

@@ -2,7 +2,7 @@
 title: クリティカルユーザージャーニーの理解
 description: Splunk Observability Cloudでエンドユーザーエクスペリエンスを最適化し、トラブルシューティングします。
 weight: 2
-archetype: chapter
+type: chapter
 authors: ["Sarah Ware"]
 time: 60 minutes
 hidden: false

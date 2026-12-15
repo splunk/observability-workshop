@@ -2,7 +2,6 @@
 title: Isovalent Enterprise Platform と Splunk Observability Cloud の統合
 linkTitle: Isovalent Splunk Observability 統合
 weight: 6
-archetype: chapter
 authors: ["Alec Chamberlain"]
 time: 105 minutes
 description: Amazon EKS 上に Isovalent Enterprise Platform（Cilium、Hubble、Tetragon）をデプロイし、Splunk Observability Cloud と統合して、eBPF ベースの包括的なモニタリングとオブザーバビリティを実現します。Hubble ダッシュボードを使用した DNS 問題調査のエンドツーエンドデモを含みます。

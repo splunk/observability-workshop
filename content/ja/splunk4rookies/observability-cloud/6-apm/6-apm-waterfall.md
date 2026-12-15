@@ -7,7 +7,7 @@ weight: 6
 
 Splunk APMの各スパンは、単一の操作をキャプチャします。Splunk APMは、スパンがキャプチャする操作がエラーになった場合、そのスパンをエラースパンとみなします。
 
-![トレースウォーターフォール](../images/apm-trace-waterfall.png)
+![トレースウォーターフォール](../images/apm-trace-waterfall.webp)
 
 {{% notice title="演習" style="green" icon="running" %}}
 
@@ -40,6 +40,6 @@ Splunk APMの各スパンは、単一の操作をキャプチャします。Splu
 
 {{% /notice %}}
 
-![関連ログ](../images/apm-related-logs.png)
+![関連ログ](../images/apm-related-logs.webp)
 
 次に、ログのエラーについてさらに詳しく調べてみましょう。

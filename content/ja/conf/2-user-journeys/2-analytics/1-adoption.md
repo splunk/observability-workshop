@@ -2,7 +2,7 @@
 title: 機能の利用状況
 linkTitle: 1. 機能の利用状況
 weight: 1
-archetype: chapter
+type: chapter
 time: 5 minutes
 ---
 Astronomy Shopの商品詳細ページで「Ask AI」機能を見たことを覚えていますか？テキスト入力フィールドの下に表示されるクイックプロンプトを含め、顧客がこの機能をどのように利用しているかを理解しましょう。

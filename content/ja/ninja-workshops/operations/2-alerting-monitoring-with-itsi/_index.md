@@ -1,11 +1,15 @@
 ---
 title: Splunk IT Service Intelligence によるアラートと監視
 linkTitle: Splunk IT Service Intelligence によるアラートと監視
-weight: 12
-archetype: chapter
+weight: 2
+type: chapter
 authors: ["Doug Erkkila"]
+time: 90 minutes
 description: シナリオの説明
 hidden: false
+aliases:
+  - /ninja-workshops/12-alerting-monitoring-with-itsi/
+product: "ITSI"
 ---
 
 # ワークショップ: Splunk IT Service Intelligence による監視とアラート

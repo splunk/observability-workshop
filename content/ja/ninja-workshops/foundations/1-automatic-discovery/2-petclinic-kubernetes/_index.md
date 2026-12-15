@@ -2,7 +2,7 @@
 title: Kubernetes 上の Spring PetClinic SpringBoot ベースのマイクロサービス
 linkTitle: PetClinic Kubernetes ワークショップ
 weight: 2
-archetype: chapter
+type: chapter
 authors: ["Pieter Hagen"]
 description: Kubernetes で実行される Java ベースのアプリケーション向けの自動ディスカバリーおよび設定を有効にする方法を学びます。リアルタイムモニタリングを体験し、エンドツーエンドの可視性でアプリケーションの動作を最大限に活用しましょう。
 time: 90 minutes

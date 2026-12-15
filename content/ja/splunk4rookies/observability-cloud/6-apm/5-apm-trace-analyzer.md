@@ -18,7 +18,7 @@ Splunk Observability Cloud は、アプリケーション監視データを調�
 
 {{% /exercise %}}
 
-![APM Trace Analyzer](../images/apm-trace-analyzer.png)
+![APM Trace Analyzer](../images/apm-trace-analyzer.webp)
 
 **Trace & error count** ビューは、トレースの合計とエラーのあるトレースを積み上げ棒グラフで表示します。マウスを使用して、利用可能な時間枠内の特定の期間を選択できます。
 
@@ -28,7 +28,7 @@ Splunk Observability Cloud は、アプリケーション監視データを調�
 
 {{% /exercise %}}
 
-![APM Trace Analyzer Heat Map](../images/apm-trace-analyzer-heat-map.png)
+![APM Trace Analyzer Heat Map](../images/apm-trace-analyzer-heat-map.webp)
 
 **Trace Duration** ビューは、トレースの所要時間をヒートマップで表示します。ヒートマップは3次元のデータを表現しています
 
@@ -46,7 +46,7 @@ Splunk Observability Cloud は、アプリケーション監視データを調�
 * **Sample Ratio** が `1:1` に設定されていることを確認してください（`1:10` では**ありません**）。
 * **Add filters** をクリックし、`orderId` と入力して、リストから **orderId** を選択します。
 * ワークショップの前半で買い物をした際の **Order Confirmation ID** を貼り付けて Enter キーを押します。メモしていない場合は、インストラクターにお尋ねください。
-  ![Traces by Duration](../images/apm-trace-by-duration.png)
+  ![Traces by Duration](../images/apm-trace-by-duration.webp)
 
 {{% /exercise %}}
 

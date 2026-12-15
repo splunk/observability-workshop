@@ -2,7 +2,7 @@
 title: PetClinic モノリスワークショップ
 weight: 1
 description: Spring PetClinic サンプルアプリケーションを使用して、Java アプリケーション向けの Splunk Observability Cloud の自動ディスカバリーおよび設定機能をデモンストレーションするハンズオンワークショップです。
-archetype: chapter
+type: chapter
 authors: ["Robert Castley"]
 time: 30 minutes
 ---

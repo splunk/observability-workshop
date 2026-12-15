@@ -15,7 +15,7 @@ APM Service Map は、APM でインストルメントされたサービスと推
 
 {{% /notice %}}
 
-![APM Explore](../images/apm-business-workflow.png)
+![APM Explore](../images/apm-business-workflow.webp)
 
 Splunk APM には、リアルタイムで発生している問題を確認し、問題がサービス、特定のエンドポイント、または基盤インフラストラクチャに関連しているかどうかを迅速に判断するための組み込みの **Service Centric Views** も提供されています。詳しく見てみましょう。
 
@@ -25,4 +25,4 @@ Splunk APM には、リアルタイムで発生している問題を確認し、
 
 {{% /notice %}}
 
-![APM Service](../images/apm-service.png)
+![APM Service](../images/apm-service.webp)

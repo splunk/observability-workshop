@@ -2,7 +2,7 @@
 title: ワークショップインスタンスの準備
 linkTitle: 2. 準備
 weight: 3
-archetype: chapter
+type: chapter
 time: 15 minutes
 ---
 

@@ -2,7 +2,7 @@
 title: ワークショップ概要
 linkTitle: 1. ワークショップ概要
 weight: 1
-archetype: chapter
+type: chapter
 time: 5 minutes
 description: OBI ワークショップの目標、前提条件、アーキテクチャについて説明します。
 ---

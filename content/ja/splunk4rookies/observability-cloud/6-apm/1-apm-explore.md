@@ -15,7 +15,7 @@ RUMウォーターフォールでAPMリンクをクリックすると、その�
 
 {{% /notice %}}
 
-![APM探索](../images/apm-business-workflow.png)
+![APM探索](../images/apm-business-workflow.webp)
 
 Splunk APMはまた、リアルタイムで発生している問題を確認し、問題がサービス、特定のエンドポイント、または基盤となるインフラストラクチャに関連しているかどうかを迅速に判断するのに役立つ組み込みの **Service Centric View(サービス中心ビュー)** も提供しています。より詳しく見てみましょう。
 
@@ -25,4 +25,4 @@ Splunk APMはまた、リアルタイムで発生している問題を確認し�
 
 {{% /notice %}}
 
-![APMサービス](../images/apm-service.png)
+![APMサービス](../images/apm-service.webp)

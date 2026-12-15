@@ -2,7 +2,7 @@
 title: 手がかりを追う
 linkTitle:  2. 原因を特定する
 weight: 2
-archetype: chapter
+type: chapter
 time: 7 minutes
 description: 
 ---

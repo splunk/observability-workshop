@@ -5,7 +5,7 @@ weight: 1
 
 メインメニューで **Digital Experience** をクリックし、Real User Monitoring の下にある **Overview** をクリックします。RUM ホームページが表示されます。このビューは先ほどの簡単な紹介で既に説明しました。
 
-![multiple apps](../images/rum-dashboard.png)
+![multiple apps](../images/rum-dashboard.webp)
 
 {{% exercise title="RUM をワークショップ用にフィルタリングする" %}}
 
@@ -19,7 +19,7 @@ weight: 1
 
 {{% /exercise %}}
 
-![RUM Dashboard](../images/rum-metrics-dashboard.png)
+![RUM Dashboard](../images/rum-metrics-dashboard.webp)
 
 * **UX Metrics:** Page Views、Page Load、Web Vitals メトリクス。
 * **Front-end Health:** Javascript Errors と Long Task の期間およびカウントの内訳。

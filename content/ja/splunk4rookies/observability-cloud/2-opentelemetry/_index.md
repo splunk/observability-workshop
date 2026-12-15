@@ -2,7 +2,7 @@
 title: OpenTelemetryとは何か、なぜ重要なのか？
 linkTitle: 2. OpenTelemetry
 weight: 2
-archetype: chapter
+type: chapter
 time: 2 minutes
 description: OpenTelemetryについて学び、なぜそれが重要なのかを理解しましょう。
 ---
@@ -34,4 +34,4 @@ OpenTelemetryはベンダー中立であり、可観測性分野の多くの業�
 
 Splunkは完全にOpenTelemetryにコミットしており、お客様があらゆる種類、あらゆる構造、あらゆるソースから、あらゆる規模で、すべてリアルタイムで**すべての**データを収集して使用できるようにしています。OpenTelemetryは基本的にモニタリングの環境を変え、ITチームやDevOpsチームがすべての質問とすべてのアクションにデータをもたらすことを可能にしています。これらのワークショップでこれを体験することになります。
 
-![OpenTelemetry ロゴ](images/otel.png)
+![OpenTelemetry ロゴ](images/otel.webp)

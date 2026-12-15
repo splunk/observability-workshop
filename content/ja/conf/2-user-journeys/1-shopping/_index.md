@@ -2,7 +2,7 @@
 title: ショッピング
 linkTitle: 1. ショッピング
 weight: 1
-archetype: chapter
+type: chapter
 time: 5 minutes
 ---
 

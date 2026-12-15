@@ -1,13 +1,12 @@
 ---
 title: Splunk Observability Cloud による Cisco AI Pods のモニタリング
-linkTitle: Splunk Observability Cloud による Cisco AI Pods のモニタリング
-weight: 14
-archetype: chapter
-time: 2 minutes
+weight: 1
+time: 60 minutes
 authors: ["Derek Mitchell"]
 description: This hands-on workshop demonstrates how to monitor Cisco AI Pods with Splunk Observability Cloud. Learn to deploy the OpenTelemetry Collector in Red Hat OpenShift, ingest infrastructure metrics using Prometheus receivers, and configure APM to monitor Python services that interact with Large Language Models (LLMs).
-draft: false
-hidden: false
+aliases:
+  - /ninja-workshops/14-cisco-ai-pods/
+product: "Observability Cloud"
 ---
 
 **Cisco の AI 対応 PODs** は、ハードウェアとソフトウェアの最高の技術を組み合わせ、多様なニーズに合わせた堅牢でスケーラブルかつ効率的な AI 対応インフラストラクチャを構築します。

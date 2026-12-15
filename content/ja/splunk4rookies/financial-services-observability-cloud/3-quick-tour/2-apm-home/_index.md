@@ -21,4 +21,4 @@ Splunk APM は、**NoSample** によるエンドツーエンドの可視性を�
 
 **データベースクエリパフォーマンスの監視:** SQL および NoSQL データベースからの低速クエリや高負荷クエリが、サービス、エンドポイント、ビジネスワークフローにどのような影響を与えるかを簡単に特定できます — インストルメンテーションは不要です。  
 
-![Architecture Overview](./images/arch-overview.png)
+![Architecture Overview](./images/arch-overview.webp)

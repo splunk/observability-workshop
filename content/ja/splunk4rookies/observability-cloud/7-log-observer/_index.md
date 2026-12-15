@@ -2,7 +2,7 @@
 title: Splunk Log Observer
 linkTitle: 7. Splunk Log Observer
 weight: 7
-archetype: chapter
+type: chapter
 time: 20 minutes
 description: このセクションでは、Log Observerを使用して掘り下げ、問題が何かを特定します。
 ---

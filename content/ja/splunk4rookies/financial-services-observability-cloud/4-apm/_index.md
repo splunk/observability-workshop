@@ -2,7 +2,7 @@
 title: Splunk APM
 linkTitle: 4. Splunk APM
 weight: 4
-archetype: chapter
+type: chapter
 time: 20 minutes
 description: このセクションでは、APM を使用してドリルダウンし、問題の箇所を特定します。
 ---

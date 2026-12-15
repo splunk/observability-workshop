@@ -5,7 +5,7 @@ weight: 3
 
 今、以下のような表示が見えているはずです。
 
-![注文する](../images/run-results-place-order.png)
+![注文する](../images/run-results-place-order.webp)
 
 {{% notice title="演習" style="green" icon="running" %}}
 
@@ -14,7 +14,7 @@ weight: 3
 - ウォーターフォールの**POST checkout**行にある青い{{% icon icon="link" %}} **APM**リンクをクリックします。
   {{% /notice %}}
 
-![APMトレース](../images/apm-trace.png)
+![APMトレース](../images/apm-trace.webp)
 
 {{% notice title="演習" style="green" icon="running" %}}
 

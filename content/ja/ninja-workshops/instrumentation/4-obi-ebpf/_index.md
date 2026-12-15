@@ -1,13 +1,12 @@
 ---
-draft: false
-hidden: false
 title: Zero-Code APM with OBI and eBPF
 linkTitle: Zero-Code APM with OBI
-weight: 16
-archetype: chapter
+weight: 4
 time: 90 minutes
 authors: ["Jeremy Hicks"]
 description: OpenTelemetry eBPF Instrumentation (OBI) がコードを一切変更せずにアプリケーションへ完全な分散トレーシングを追加し、Splunk Observability Cloud にテレメトリを送信する方法を体験するハンズオンワークショップです。
+aliases:
+  - /ninja-workshops/16-obi-ebpf/
 ---
 
 このワークショップでは、**OpenTelemetry eBPF Instrumentation (OBI)** のパワーを体験します。OBI は、Linux カーネルから直接サービスを計装する、コード変更不要のアプリケーションパフォーマンスモニタリング手法です。

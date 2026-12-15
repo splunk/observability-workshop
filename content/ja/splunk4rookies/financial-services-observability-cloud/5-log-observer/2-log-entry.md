@@ -26,7 +26,7 @@ weight: 2
 {{% /tab %}}
 {{< /tabs >}}
 
-  ![Log Message](../images/log-observer-log-message.png)
+  ![Log Message](../images/log-observer-log-message.webp)
 * ログメッセージペインの **X** をクリックして閉じます。
 
 {{% /notice %}}

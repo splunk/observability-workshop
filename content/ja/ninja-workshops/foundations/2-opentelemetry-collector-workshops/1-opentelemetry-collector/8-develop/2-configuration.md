@@ -1,7 +1,7 @@
 ---
 title: OpenTelemetry Collector 開発
 linkTitle: 8.2 Configuration
-weight: 10
+weight: 10 
 ---
 
 ## Configuration の構築

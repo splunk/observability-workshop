@@ -3,7 +3,7 @@ title: アラートの適時性を改善する
 linkTitle: 5. アラートの適時性を改善する
 weight: 1
 authors: ["Tim Hard"]
-time: 1 minutes
+time: 1 minute
 draft: false
 ---
 

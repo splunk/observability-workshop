@@ -2,9 +2,12 @@
 title: Kubernetes における Horizontal Pod Autoscaling の監視
 linkTitle: Horizontal Pod Autoscaling
 description: Splunk OpenTelemetry Collector を使用して Kubernetes Horizontal Pod Autoscaling (HPA) を監視し、メトリクス、イベント、オートスケーリングの動作をリアルタイムで確認する方法を学びます
-weight: 2
+weight: 1
 authors: ["Robert Castley"]
 time: 45 minutes
+aliases:
+  - /ninja-workshops/2-hpa/
+product: "Observability Cloud"
 ---
 
 このハンズオンワークショップでは、Splunk OpenTelemetry Collectorを使用してKubernetes Horizontal Pod Autoscaling (HPA) を監視する方法を学びます。PHP/Apacheアプリケーションとロードジェネレーターをデプロイしてオートスケーリングイベントをトリガーし、スケーリングのライフサイクル全体を観察します。

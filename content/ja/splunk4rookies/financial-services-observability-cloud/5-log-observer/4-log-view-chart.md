@@ -16,17 +16,17 @@ weight: 4
 * 再びチャート作成ダイアログが表示されます。
 * **Chart name** に **Log View** と入力します。
 * 今回は {{% button style="blue" %}}Select Dashboard{{% /button %}} をクリックし、前の演習で作成したダッシュボードを検索します。検索ボックスにイニシャルを入力して検索を開始できます **(1)**。
-  ![search dashboard](../images/search-dashboard.png)
+  ![search dashboard](../images/search-dashboard.webp)
 * ダッシュボード名をクリックしてハイライトし **(2)**、{{% button style="blue" %}}OK{{% /button %}} をクリックします **(3)**。
 * チャート作成ダイアログに戻ります。
 * **Chart Type** として **Log View** が選択されていることを確認してください。
-  ![log view](../images/log-view.png?classes=left&width=30vw)
+  ![log view](../images/log-view.webp?classes=left&width=30vw)
 * ダッシュボードを表示するには {{% button style="blue" %}}Save and go to dashboard{{% /button %}} をクリックします。
 * 結果は以下のダッシュボードと同様になるはずです
-  ![Custom Dashboard](../images/log-observer-custom-dashboard.png)
+  ![Custom Dashboard](../images/log-observer-custom-dashboard.webp)
 * この演習の最後のステップとして、ダッシュボードをワークショップチームページに追加しましょう。これにより、ワークショップの後半で簡単に見つけることができます。
 * ページ上部で、ダッシュボード名の左側にある ***...*** をクリックします。
-  ![linking](../images/linking.png)
+  ![linking](../images/linking.webp)
 * ドロップダウンから **Link to teams** を選択します。
 * 表示される **Link to teams** ダイアログボックスで、インストラクターから提供されたワークショップチームを見つけて {{% button style="blue" %}}Done{{% /button %}} をクリックします。
 

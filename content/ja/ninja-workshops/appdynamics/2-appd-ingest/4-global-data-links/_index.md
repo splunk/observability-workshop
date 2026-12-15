@@ -2,7 +2,7 @@
 title: "フェーズ 3: Global Data Links"
 linkTitle: 4. Global Data Links
 weight: 4
-archetype: chapter
+type: chapter
 time: 10 minutes
 description: appd.* スパン属性を使用して、対応する AppDynamics ティアビューに直接ナビゲートするグローバルデータリンクを Splunk Observability Cloud で作成します。
 ---
