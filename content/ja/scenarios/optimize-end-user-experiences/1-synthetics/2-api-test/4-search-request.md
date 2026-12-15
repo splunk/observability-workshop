@@ -1,13 +1,13 @@
 ---
-title: Search Request
-linkTitle: 2.4 Search Request
+title: 検索リクエスト
+linkTitle: 2.4 検索リクエスト
 weight: 4
 hidden: false
 ---
 
 {{< button >}}+ Add Request{{< /button >}} をクリックして次のステップを追加します。ステップ名を **Search for Tracks named "Up around the bend"** にします。
 
-**Request** セクションを展開し、リクエストメソッドを **GET** に変更して、以下の URL を入力します
+**Request** セクションを展開し、リクエストメソッドを **GET** に変更して、以下のURLを入力します
 
 ``` text
 https://api.spotify.com/v1/search?q=Up%20around%20the%20bend&type=track&offset=0&limit=5
@@ -31,8 +31,8 @@ https://api.spotify.com/v1/search?q=Up%20around%20the%20bend&type=track&offset=0
 
 ![try now](../../_img/api-try-now.png)
 
-検証が成功したら、{{< button style="blue" >}}< Return to test{{< /button >}} をクリックしてテスト設定ページに戻ります。次に {{< button style="blue" >}}Save{{< /button >}} をクリックして API テストを保存します。
+検証が成功したら、{{< button style="blue" >}}< Return to test{{< /button >}} をクリックしてテスト設定ページに戻ります。次に {{< button style="blue" >}}Save{{< /button >}} をクリックしてAPIテストを保存します。
 
-{{% notice title="Extra credit" style="green" icon="running" %}}
-このテストにもっと時間をかけられますか？実行結果の Response Body を確認してみてください。このテストをより徹底的にするには、どのようなステップを追加すればよいでしょうか？テストを編集し、{{< button >}}Try now{{< /button >}} 機能を使用して、保存前に変更内容を検証してください。
-{{% /notice %}}
+{{% exercise title="応用課題" %}}
+このテストにもっと時間をかけられますか？実行結果のResponse Bodyを確認してみてください。このテストをより徹底的にするには、どのようなステップを追加すればよいでしょうか？テストを編集し、{{< button >}}Try now{{< /button >}} 機能を使用して、保存前に変更内容を検証してください。
+{{% /exercise %}}
