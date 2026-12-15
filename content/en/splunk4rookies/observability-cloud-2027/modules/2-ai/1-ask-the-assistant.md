@@ -13,7 +13,7 @@ Your workshop already has a load generator talking to the **chatbot** with other
   * Add **`/chatbot/`** to the shop URL. Example: `https://workshop.splunko11y.com/chatbot/`.
 * You should see **Astronomy Shop agent**, a chat box, and **sample question** buttons.
 
-![Astronomy Shop agent chatbot before you send a question](images/chatbot-empty.webp)
+![Astronomy Shop agent chatbot before you send a question](../images/chatbot-empty.webp)
 
 Use the buttons. This class plays a **recording** of a real model session, so the assistant cannot rephrase or guess a new question. The buttons send the exact wording the recording (and the tools) already know.
 
@@ -22,14 +22,14 @@ Use the buttons. This class plays a **recording** of a real model session, so th
 * Click **Recommend a telescope for a 9-year-old.**
 * You should get the **National Park Foundation Explorascope** at **$101.96**, with a product photo.
 
-![Astronomy Shop agent recommending the Explorascope for a 9-year-old](images/chatbot-reply-9.webp)
+![Astronomy Shop agent recommending the Explorascope for a 9-year-old](../images/chatbot-reply-9.webp)
 
 **2. Eleven-year-old**
 
 * Click **Recommend a telescope for an 11-year-old.**
 * This is the support ticket: **Optical Tube Assembly** at **$3,599**. That does not look age-appropriate for a kid.
 
-![Astronomy Shop agent recommending the Optical Tube Assembly for an 11-year-old](images/chatbot-reply.webp)
+![Astronomy Shop agent recommending the Optical Tube Assembly for an 11-year-old](../images/chatbot-reply.webp)
 
 {{< quiz question="Does the 11-year-old recommendation make sense?" >}}
 {{< quiz-option correct=true >}}No. It does not look age-appropriate for a kid. The 9-year-old recommendation made more sense for an 11-year-old. $3,599 is excessive unless they are in an Early Entrance Program of a university like Oxford or M.I.T.{{< /quiz-option >}}
@@ -45,7 +45,7 @@ The Explorascope is a starter scope a kid can use. The Optical Tube is a $3,599 
 * Click **Recommend a telescope for a 15-year-old.**
 * You should get the **Starsense Explorer Refractor Telescope** at **$349.95**, with a product photo — closer to the 9-year-old than to the $3,599 tube.
 
-![Astronomy Shop agent recommending the Starsense Explorer for a 15-year-old](images/chatbot-reply-15.webp)
+![Astronomy Shop agent recommending the Starsense Explorer for a 15-year-old](../images/chatbot-reply-15.webp)
 
 {{% /exercise %}}
 

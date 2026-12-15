@@ -13,15 +13,18 @@ Your instructor will confirm the project name if the left nav is busy.
 {{% exercise title="Open the 11-year-old conversation" %}}
 
 1. In Splunk Observability Cloud, open the left-hand menu → **Agent Observability** → **All projects**.
-2. Select the project that matches **your workshop instance**.
-3. Select the agent stream **Astronomy-Shop**.
-4. You should see a list of recent conversations (yours plus loadgen). Open one whose prompt is **Recommend a telescope for an 11-year-old.** You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats.
+2. Select the project that matches **your workshop instance (1)**.
+3. Select the agent stream **Astronomy-Shop (2)**.
+
+4. You should see a list of recent conversations (yours plus loadgen). **Click the line** whose prompt is **Recommend a telescope for an 11-year-old. (3)** That opens a **new page** for this **request**. You or other attendees may also have asked for 9- and 15-year-olds earlier; those are different chats — do not open those.
+![workshop  and agent streams selected](../images/workshop-agent-stream.webp)
 
 {{% notice title="No traces yet?" style="note" %}}
 Wait a minute and refresh. Loadgen asks the chatbot on a cycle; your own `/chatbot/` question should appear shortly after you sent it. If the list is empty, tell the instructor — SAO export on `agent` / `chatbot` / `mcp` may not be enabled in this instance.
 {{% /notice %}}
 
-5. Expand the span tree. You are looking for a single request that contains:
+5. click on the line that contains the prompt for the 11 yer old. this bring you to a new page.
+ **request** page, expand the span tree if it is not already open. You should see:
 
    * the **user prompt** (telescope for an 11-year-old),
    * an **LLM** span (model input/output, tokens, latency),

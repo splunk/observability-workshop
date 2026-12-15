@@ -1,6 +1,7 @@
 ---
 title: "Agent Observability: the $3,599 kids' telescope"
 weight: 2
+hidden: true
 layout: chapter
 time: 15 minutes
 authors: ["Pieter Hagen"]
@@ -41,7 +42,7 @@ On it. I'll reproduce it on /chatbot/, then open the stream. 👍
 
 **APM** still shows those services as circles on the map. **Splunk Agent Observability** shows the conversation: the user prompt, the model, the tools, the tokens, and the answer.
 
-![PLACEHOLDER: APM service map with chatbot, agent, and mcp — capture with paymentFailure off](images/apm-assistant-services.webp)
+![service map with chatbot, agent, and mcp](images/apm-process-flow.webp)
 
 ## What you will do
 
