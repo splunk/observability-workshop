@@ -8,74 +8,77 @@ description: ThousandEyes から Splunk Observability Cloud への OpenTelemetry
 
 ## Splunk Observability Cloud について
 
-Splunk Observability Cloud は、メトリクス、トレース、ログを大規模にモニタリングするために構築されたリアルタイムオブザーバビリティプラットフォームです。OpenTelemetry データを取り込み、高度なダッシュボードと分析機能を提供することで、チームがパフォーマンスの問題を迅速に検出し解決できるようにします。このセクションでは、OpenTelemetry を使用して ThousandEyes データを Splunk Observability Cloud と統合する方法を説明します。
+Splunk Observability Cloudは、メトリクス、トレース、ログを大規模にモニタリングするために構築されたリアルタイムオブザーバビリティプラットフォームです。OpenTelemetryデータを取り込み、高度なダッシュボードと分析機能を提供することで、チームがパフォーマンスの問題を迅速に検出し解決できるようにします。このセクションでは、OpenTelemetryを使用してThousandEyesデータをSplunk Observability Cloudと統合する方法を説明します。
 
 {{% notice title="このセクションの範囲" style="info" %}}
-このセクションでは、ThousandEyes から Splunk Observability Cloud への**メトリクスストリーミング**パスについて説明します。次のセクションでは、ThousandEyes と Splunk APM の間に双方向リンクを作成する別の**分散トレーシング**ワークフローを追加します。
+このセクションでは、ThousandEyesからSplunk Observability Cloudへの**メトリクスストリーミング**パスについて説明します。次のセクションでは、ThousandEyesとSplunk APMの間に双方向リンクを作成する別の**分散トレーシング**ワークフローを追加します。
 {{% /notice %}}
 
-{{% notice title="統合は1つだけ必要" style="warning" %}}
+{{< acknowledge "統合は1つだけ必要" >}}
 各ワークショップ参加者がこの設定を行うのではなく、インストラクターが以下の手順を実行するのを確認してください。
 
 次のページから引き続き手順を実行します。
-{{% /notice %}}
+{{< /acknowledge >}}
 
-### ステップ 1: Splunk Observability Cloud アクセストークンの取得または作成
+{{< step "Splunk Observability Cloudアクセストークンの取得または作成" "1" >}}
 
-ThousandEyes メトリクスを Splunk Observability Cloud に送信するには、**Ingest** スコープを持つアクセストークンが必要です。
+ThousandEyesメトリクスをSplunk Observability Cloudに送信するには、**Ingest** スコープを持つアクセストークンが必要です。
 
-このワークショップでは、提供されたトークンを使用します。インスタンスから取得できます:
+このワークショップでは、提供されたトークンを使用します。インスタンスから取得できます。
 
 ```bash
 . ~/workshop/petclinic/scripts/check_env.sh | grep ACCESS_TOKEN
 ```
 
-または、以下のクリップに示すように Splunk Observability Cloud UI から取得できます。
+または、以下のクリップに示すようにSplunk Observability Cloud UIから取得できます。
 
-### ステップ 2: 統合の作成
+{{< /step >}}
 
-この統合は、ThousandEyes メトリクスを Splunk Observability Cloud のダッシュボードとディテクターに送信する一方向のテレメトリストリームです。
+{{< step "統合の作成" "2" >}}
 
-#### ThousandEyes UI の使用
+この統合は、ThousandEyesメトリクスをSplunk Observability Cloudのダッシュボードとディテクターに送信する一方向のテレメトリストリームです。
 
-Splunk Observability Cloud と ThousandEyes を統合するには:
+### ThousandEyes UI の使用
 
-1. ThousandEyes プラットフォームのアカウントにログインし、**Manage > Integration > Integration 1.0** に移動します
+Splunk Observability CloudとThousandEyesを統合するには、次の手順を実行します。
+
+1. ThousandEyesプラットフォームのアカウントにログインし、**Manage > Integration > Integration 1.0** に移動します
 2. **New Integration** をクリックし、**ThousandEyes for OpenTelemetry** を選択します
 3. 統合の **Name** を入力します
 4. **Target** を **HTTP** に設定します
 5. **Endpoint URL** を入力します: `https://ingest.{REALM}.signalfx.com/v2/datapoint/otlp`
-   - `{REALM}` を Splunk 環境に置き換えます（例: `us1`、`eu0`）
+   - `{REALM}` をSplunk環境に置き換えます（例: `us1`、`eu0`）
 6. **Preset Configuration** で **Splunk Observability Cloud** を選択します
 7. **Auth Type** で **Custom** を選択します
-8. 以下の **Custom Headers** を追加します:
-   - `X-SF-Token: {TOKEN}`（ステップ 1 で作成した Splunk Observability Cloud アクセストークンを入力します）
+8. 以下の **Custom Headers** を追加します
+   - `X-SF-Token: {TOKEN}`（ステップ1で作成したSplunk Observability Cloudアクセストークンを入力します）
    - `Content-Type: application/x-protobuf`
 9. **OpenTelemetry Signal** で **Metric** を選択します
 10. **Data Model Version** で **v2** を選択します
 11. 送信するテストを選択します。
-{{% notice title="テストは後から追加可能" style="primary" icon="lightbulb" %}}
-新しいテストを追加した場合、後でこの統合にテストを追加し直す必要があります
-{{% /notice %}}
+      >[!IMPORTANT] テストは後から追加
+      >新しいテストを追加した場合、後でこの統合にもテストを追加する必要があります
 12. **Save** をクリックして統合のセットアップを完了します
 
 ![Integration Complete](../images/te2.gif?width=45vw)
 
-これで ThousandEyes データと Splunk Observability Cloud の統合が正常に完了しました。
+これでThousandEyesデータとSplunk Observability Cloudの統合が正常に完了しました。
 
-{{% notice title="Pending 状態" style="note" %}}
+{{% notice title="Pending状態" style="note" %}}
 統合がしばらく **Pending** 状態のままになる場合があります。**Connected** に変わる前にリフレッシュが必要な場合があります。
 {{% /notice %}}
 
 {{% notice title="次のステップ" style="primary" icon="lightbulb" %}}
-メトリクスの統合が完了したら、**Distributed Tracing** に進み、ThousandEyes から Splunk APM への逆方向の調査パスを追加します。
+メトリクスの統合が完了したら、**Distributed Tracing** に進み、ThousandEyesからSplunk APMへ移動して再び戻ってくる逆方向の調査パスを追加します。
 {{% /notice %}}
 
-### ステップ 3: Splunk Observability Cloud の ThousandEyes ダッシュボード
+{{< /step >}}
 
-統合のセットアップが完了すると、Splunk Observability Cloud 内の ThousandEyes Network Monitoring Dashboard でリアルタイムのモニタリングデータを確認できます。ダッシュボードには以下が含まれます:
+{{< step "Splunk Observability CloudのThousandEyesダッシュボード" "3">}}
 
-- **HTTP Server Availability (%)**: 監視対象の HTTP サーバーの可用性を表示します
+統合のセットアップが完了すると、Splunk Observability Cloud内のThousandEyes Network Monitoring Dashboardでリアルタイムのモニタリングデータを確認できます。ダッシュボードには以下が含まれます。
+
+- **HTTP Server Availability (%)**: 監視対象のHTTPサーバーの可用性を表示します
 - **HTTP Throughput (bytes/s)**: 時間経過に伴うデータ転送速度を表示します
 - **Client Request Duration (seconds)**: クライアントリクエストのレイテンシを測定します
 - **Web Page Load Completion (%)**: ページロードの成功率を表示します
@@ -83,12 +86,12 @@ Splunk Observability Cloud と ThousandEyes を統合するには:
 
 #### ダッシュボードテンプレートのデプロイ
 
-以下のリンクからダッシュボードテンプレートをダウンロードできます: [Download ThousandEyes Splunk Observability Cloud dashboard template (Google Drive)](https://github.com/thousandeyes/thousandeyes-observability-dashboards/blob/main/splunk/ThousandEyesDashboard.json)。その後、Splunk Observability Cloud にインポートできます。（これはすでに完了しています。）
+以下のリンクからダッシュボードテンプレートをダウンロードできます: [**ThousandEyes Splunk Observability Cloud ダッシュボードテンプレートをダウンロード**](https://github.com/thousandeyes/thousandeyes-observability-dashboards/blob/main/splunk/ThousandEyesDashboard.json)。その後、Splunk Observability Cloudにインポートできます（これはすでに完了しています）。
 
 テストが実行されている場合は、すでにデータが表示されます。
 
 ![Splunk Observability Cloud Dashboard for ThousandEyes](../images/splunk-o11y-dashboard-te.png?width=45vw)
 
-{{% notice title="成功" style="success" icon="check" %}}
-ThousandEyes データが Splunk Observability Cloud にストリーミングされるようになりました。次に、分散トレーシングコネクターを追加して、トラブルシューティング中に ThousandEyes と Splunk APM の間をシームレスに移動できるようにします。
-{{% /notice %}}
+{{< /step >}}
+
+{{< checkpoint "ThousandEyesデータがSplunk Observability Cloudにストリーミングされるようになりました。次に、分散トレーシングコネクターを追加して、トラブルシューティング中にThousandEyesとSplunk APMの間を移動できるようにします。" >}}

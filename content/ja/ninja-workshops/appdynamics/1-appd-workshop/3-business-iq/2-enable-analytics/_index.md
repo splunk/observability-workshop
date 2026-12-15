@@ -16,11 +16,11 @@ Ciscoの認証情報を使用して[AppDynamics SE Lab Controller](https://se-la
 
 ## Analytics設定への移動
 
-1. ** 画面左上の **Analytics** タブを選択します。
-2. ** 左側の **Configuration** タブを選択します。
-3. ** **Transaction Analytics - Configuration** タブを選択します。
-4. ** アプリケーション **Supercat-Trader-YOURINITIALS** の横にある**チェックボックスをオン**にします。
-5. ** **Save** ボタンをクリックします。
+1. 画面左上の **Analytics** タブを選択します。
+2. 左側の **Configuration** タブを選択します。
+3. **Transaction Analytics - Configuration** タブを選択します。
+4. アプリケーション **Supercat-Trader-YOURINITIALS** の横にある**チェックボックスをオン**にします。
+5. **Save** ボタンをクリックします。
 
 ![Enable Analytics](images/05-biq-transaction-analytics.png)
 

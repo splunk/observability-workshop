@@ -1,12 +1,12 @@
 ---
-title: Historical Anomaly Detector
-linkTitle: 4.2.1 Historical Anomaly with Detector Wizard
+title: Historical Anomaly ディテクター
+linkTitle: 4.2.1 Detector Wizard による Historical Anomaly
 weight: 3
 ---
 
 ## 目的
 
-Detector Wizard を使用して Historical Anomaly（過去の基準値に基づく異常検知）ディテクターを作成し、生成されるアラートメッセージを確認します。
+Detector Wizardを使用してHistorical Anomaly（過去の基準値に基づく異常検知）ディテクターを作成し、生成されるアラートメッセージを確認します。
 
 ---
 
@@ -34,7 +34,7 @@ Detector Wizard を使用して Historical Anomaly（過去の基準値に基づ
 
 - **Filter:** `deployment.environment : astronomy-shop`
 
-{{% button style="blue" %}}Proceed to Alert Condition{{% /button %}} をクリックし、Historical Anomaly を選択してから
+{{% button style="blue" %}}Proceed to Alert Condition{{% /button %}} をクリックし、Historical Anomalyを選択してから
 
 {{% button style="blue" %}}Proceed to Alert Settings{{% /button %}} をクリックします
 
@@ -50,7 +50,7 @@ Detector Wizard を使用して Historical Anomaly（過去の基準値に基づ
 
 ## ステップ 2 – デフォルトのアラートメッセージを確認する
 
-Message Preview の下で、**Customize** をクリックして生成されたメッセージを確認します
+Message Previewの下で、**Customize** をクリックして生成されたメッセージを確認します
 
 ```handlebars
 {{#if anomalous}}
@@ -108,15 +108,15 @@ Teams:{{#each detectorTeams}} {{name}}{{#unless @last}},{{/unless}}{{/each}}.
 - `{{readableRule}}` – 人間が読める形式の発火条件
 - `{{event_annotations.current_window}}` – 評価ウィンドウの期間
 - `{{inputs.summary.value}}` – 評価ウィンドウの集計メトリクス値
-- `{{inputs.fire_top.value}}` – Historical Anomaly のトリガー閾値
-- `{{inputs.clear_top.value}}` – Historical Anomaly のクリア閾値
-- `{{dimensions}}` – ディメンションのキー/値ペア（host、environment など）
+- `{{inputs.fire_top.value}}` – Historical Anomalyのトリガー閾値
+- `{{inputs.clear_top.value}}` – Historical Anomalyのクリア閾値
+- `{{dimensions}}` – ディメンションのキー/値ペア（host、environmentなど）
 - `{{runbookUrl}}` – 設定されたランブックリンク（設定されている場合）
 - `{{tip}}` – 設定されたヒント（設定されている場合）
 - `{{detectorTags}}` – ディテクターに割り当てられたタグ
 - `{{detectorTeams}}` – 割り当てられたチーム
 
-SignalFlow で公開されたストリームは以下の形式で使用可能です
+SignalFlowで公開されたストリームは以下の形式で使用可能です
 `{{inputs.<stream_name>.value}}`
 
 {{% button style="blue" %}}Done Editing{{% /button %}} をクリックしてカスタムメッセージを閉じます。
@@ -127,4 +127,4 @@ SignalFlow で公開されたストリームは以下の形式で使用可能で
 
 {{% button style="blue" %}}Activate Alert Rule{{% /button %}}
 
-Missing Alert Notification Policy について確認を求められたら、{{% button style="blue" %}}Save{{% /button %}} を選択してください。
+Missing Alert Notification Policyについて確認を求められたら、{{% button style="blue" %}}Save{{% /button %}} を選択してください。

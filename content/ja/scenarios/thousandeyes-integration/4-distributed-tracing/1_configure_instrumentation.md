@@ -10,27 +10,28 @@ description: インストルメンテーションの設定
 
 [ThousandEyes のドキュメント](https://docs.thousandeyes.com/product-documentation/integration-guides/custom-built-integrations/distributed-tracing)、特に [Splunk Observability APM のページ](https://docs.thousandeyes.com/product-documentation/integration-guides/custom-built-integrations/distributed-tracing/distributed-tracing-splunk-apm) に、分散トレーシングに必要な内容が記載されています。
 
-Propagators について:
+Propagatorsについて
 
 - `baggage`
-- `b3` は ThousandEyes の B3 ヘッダーの抽出を可能にします。
+- `b3` はThousandEyesのB3ヘッダーの抽出を可能にします。
 - `tracecontext` は `traceparent` と `tracestate` を保持します。
 
-さらに、sampler を `parentbased_always_on` に設定することで、ThousandEyes がリクエストを開始した後もトレースが継続されます。
+さらに、samplerを `parentbased_always_on` に設定することで、ThousandEyesがリクエストを開始した後もトレースが継続されます。
 
 {{% notice title="重要なポイント" style="warning" %}}
-テストの結果（少なくともこの執筆時点では）、propagators の順序が重要であり、デフォルトの順序では動作しないことが確認されています。そのため、正しい順序にパッチを適用する必要があります。
+テストの結果（少なくともこの執筆時点では）、propagatorsの順序が重要であり、デフォルトの順序では動作しないことが確認されています。そのため、正しい順序にパッチを適用する必要があります。
 {{% /notice %}}
 
-以下の変更を行います:
-- ステップ 1: OTel Collector の変更
-  - インストルメンテーションに正しい順序の propagators (`baggage`, `b3`, `tracecontext`) をパッチします
-- ステップ 2: アプリケーションのパッチ
-  - サービスに Java インストルメンテーションを注入するためのパッチを適用します
+以下の変更を行います
+
+- ステップ1: OTel Collectorの変更
+  - インストルメンテーションに正しい順序のpropagators (`baggage`, `b3`, `tracecontext`) をパッチします
+- ステップ2: アプリケーションのパッチ
+  - サービスにJavaインストルメンテーションを注入するためのパッチを適用します
 
 ### ステップ 1: OTel Collector の変更
 
-インストルメンテーションの設定を確認しましょう:
+インストルメンテーションの設定を確認しましょう
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -91,7 +92,7 @@ instrumentation.opentelemetry.io/splunk-otel-collector patched
 {{% /tab %}}
 {{< /tabs >}}
 
-Propagators が正しい順序になっていること、および sampler が追加されていることを確認できます:
+Propagatorsが正しい順序になっていること、およびsamplerが追加されていることを確認できます
 {{< tabs >}}
 {{% tab title="Script" %}}
 
@@ -124,7 +125,7 @@ Spec:
 
 ### ステップ 3: アプリケーションのパッチ
 
-まず、デプロイされているコンテナイメージを確認しましょう:
+まず、デプロイされているコンテナイメージを確認しましょう
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -143,9 +144,9 @@ kubectl describe pods api-gateway | grep Image:
 {{% /tab %}}
 {{< /tabs >}}
 
-`api-gateway` にはコンテナが1つだけあることが確認できます。アプリケーションにパッチを適用すると、複数のコンテナイメージ（api-gateway 用とインストルメンテーション用）が表示されるようになります。
+`api-gateway` にはコンテナが1つだけあることが確認できます。アプリケーションにパッチを適用すると、複数のコンテナイメージ（api-gateway用とインストルメンテーション用）が表示されるようになります。
 
-Java インストルメンテーションを注入しましょう。（注意: `config-server`、`discovery-server`、`admin-server` は既にパッチが適用されているため、変更はありません。）:
+Javaインストルメンテーションを注入しましょう。（注意: `config-server`、`discovery-server`、`admin-server` は既にパッチが適用されているため、変更はありません。）
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -172,14 +173,14 @@ deployment.apps/visits-service patched
 {{< /tabs >}}
 
 {{% notice title="他のランタイムの場合" style="info" %}}
-他のランタイムの場合は、言語に対応するアノテーションを使用してください。例:
+他のランタイムの場合は、言語に対応するアノテーションを使用してください。例
 
 - `instrumentation.opentelemetry.io/inject-nodejs`
 - `instrumentation.opentelemetry.io/inject-python`
 - `instrumentation.opentelemetry.io/inject-dotnet`
 {{% /notice %}}
 
-インストルメンテーションがデプロイされたことを確認できます:
+インストルメンテーションがデプロイされたことを確認できます
 {{< tabs >}}
 {{% tab title="Script" %}}
 
@@ -198,7 +199,7 @@ kubectl describe pods api-gateway | grep Image:
 {{% /tab %}}
 {{< /tabs >}}
 
-また、この Pod で Java インストルメンテーションが有効になっており、propagators に `baggage`、`b3`、`tracecontext` が正しい順序で含まれていることも確認できます:
+また、このPodでJavaインストルメンテーションが有効になっており、propagatorsに `baggage`、`b3`、`tracecontext` が正しい順序で含まれていることも確認できます
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -217,15 +218,15 @@ kubectl describe pods api-gateway | grep OTEL_PROPAGATORS
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% notice title="すべての Pod を再起動" style="warning" %}}
-一部の Pod には既にインストルメンテーションが注入されているため、正しいインストルメンテーションを適用するにはすべてを再起動することが重要です。
+{{% notice title="すべてのPodを再起動" style="warning" %}}
+一部のPodには既にインストルメンテーションが注入されているため、正しいインストルメンテーションを適用するにはすべてを再起動することが重要です。
 
-以下を実行します:
+以下を実行します
 {{< tabs >}}
 {{% tab title="Script" %}}
 
 ```bash
-kubectl rollout restart deployment
+kubectl rollout restart deployment -l app.kubernetes.io/part-of=spring-petclinic
 ```
 
 {{% /tab %}}
@@ -250,9 +251,9 @@ deployment.apps/visits-service restarted
 {{< /tabs >}}
 {{% /notice %}}
 
-これで、ThousandEyes Enterprise Agent が実行されている namespace からクラスター内の API パスを検証できます。
+これで、ThousandEyes Enterprise Agentが実行されているnamespaceからクラスター内のAPIパスを検証できます。
 
-以下を実行してみてください:
+以下を実行してみてください
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -279,7 +280,7 @@ kubectl run te-petclinic-curl \
 期待される出力が得られるまで、しばらく時間がかかる場合があります。
 {{% /notice %}}
 
-デプロイメント環境は以下の通りです:
+デプロイメント環境は以下の通りです
 {{< tabs >}}
 {{% tab title="Script" %}}
 
@@ -293,6 +294,6 @@ thousandeyes-shw-xxxx
 {{% /tab %}}
 {{< /tabs >}}
 
-Splunk Observability Cloud に完全な環境が表示されるはずです（環境 `thousandeyes-shw-xxxx` でフィルタリングしてください）。
+Splunk Observability Cloudに完全な環境が表示されるはずです（環境 `thousandeyes-shw-xxxx` でフィルタリングしてください）。
 
 ![ThousandEyes Service Map](../../images/splunk-apm-service-map.png?width=45vw)

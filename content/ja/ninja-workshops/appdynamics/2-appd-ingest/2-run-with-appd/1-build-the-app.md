@@ -7,7 +7,7 @@ weight: 1
 
 ## Java と Maven の確認
 
-インスタンスにはOpenJDK 17とMavenがプリインストールされています。確認してください：
+インスタンスにはOpenJDK 17とMavenがプリインストールされています。確認してください
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -29,7 +29,7 @@ Apache Maven 3.x.x ...
 
 ## アプリケーションのビルド
 
-ワークショップのアプリディレクトリに移動し、fat JARをビルドします：
+ワークショップのアプリディレクトリに移動し、fat JARをビルドします
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -55,13 +55,13 @@ mvn package -DskipTests
 
 ## アプリケーションのテスト（AppD なし）
 
-アプリを短時間実行して、起動を確認します：
+アプリを短時間実行して、起動を確認します
 
 ```bash
 java -jar target/ingest-workshop-1.0.0.jar &
 ```
 
-数秒待ってからテストします：
+数秒待ってからReturnキーを押してプロンプトに戻り、テストします
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -82,7 +82,7 @@ curl -s localhost:8080/health | jq .
 {{% /tab %}}
 {{< /tabs >}}
 
-次に進む前にアプリを停止します：
+次に進む前にアプリを停止します
 
 ```bash
 kill %1

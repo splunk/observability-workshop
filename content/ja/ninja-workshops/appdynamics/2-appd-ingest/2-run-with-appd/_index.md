@@ -9,4 +9,4 @@ description: ワークショップアプリをビルドし、AppDynamics Java Ag
 
 このフェーズでは、シンプルなJavaアプリケーションをビルドし、AppDynamics Java Agentをアタッチして、AppDynamics ControllerにAPMデータが表示されることを確認します。
 
-これは、現在ほとんどのAppDynamicsユーザーが使用している「通常の」単一送信先インストルメンテーションです。
+これは、現在ほとんどのAppDynamicsユーザーが使用している「通常の」単一送信先への計装です。

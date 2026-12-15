@@ -5,24 +5,24 @@ description: Online Boutique アプリケーションが Kubernetes (K3s) にデ
 time: 15 minutes
 ---
 
-* {{% badge style="primary" icon=star title="" %}}**Ninja**{{% /badge %}} Online Boutique アプリケーションを Kubernetes にデプロイする
+* {{% badge style="primary" icon=star title="" %}}**Ninja**{{% /badge %}} Online BoutiqueアプリケーションをKubernetesにデプロイする
 * アプリケーションが実行されていることを確認する
-* Locust を使用して人工的なトラフィックを生成する
-* UI で APM メトリクスを確認する
+* Locustを使用して人工的なトラフィックを生成する
+* UIでAPMメトリクスを確認する
 
 ---
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja** - Online Boutique のデプロイ{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja** - Online Boutiqueのデプロイ{{% /badge %}}" %}}
 
 ## 1. EC2 サーバーの確認
 
-このワークショップモジュールは、IM ワークショップを実行した後に続けて実施し、EC2 インスタンスへのアクセスがまだ可能であることを前提としています。
+このワークショップモジュールは、IMワークショップを実行した後に続けて実施し、EC2インスタンスへのアクセスがまだ可能であることを前提としています。
 
-その場合は、[**Online Boutique のデプロイ**](#2-deploy-online-boutique) に進んでください。新しいインスタンスを受け取った場合は、[**OTel Collector のデプロイ**](../../1-imt/gdi/) の最初の2つのセクションを実行してシステムを APM ワークショップ用に準備してから、次のセクションに進んでください。
+その場合は、[**Online Boutique のデプロイ**](#2-deploy-online-boutique) に進んでください。新しいインスタンスを受け取った場合は、[**OTel Collector のデプロイ**](../../1-imt/gdi/) の最初の2つのセクションを実行してシステムをAPMワークショップ用に準備してから、次のセクションに進んでください。
 
-## 2. Online Boutique のデプロイ
+## 2. Online Boutique のデプロイ {#2-deploy-online-boutique}
 
-Online Boutique アプリケーションを K3s にデプロイするには、以下のデプロイメントを適用します
+Online BoutiqueアプリケーションをK3sにデプロイするには、以下のデプロイメントを適用します
 
 {{< tabs >}}
 {{% tab title="Deploy Online Boutique" %}}
@@ -74,7 +74,7 @@ deployment.apps/rum-loadgen-deployment created
 次に、ガイド/メッセージに記載されている通りに変数をエクスポートし、上記のデプロイメントスクリプトを再実行してください。
 {{% /notice %}}
 
-Online Boutique アプリケーションが実行されていることを確認するには
+Online Boutiqueアプリケーションが実行されていることを確認するには
 
 {{< tabs >}}
 {{% tab title="Get Pods" %}}
@@ -111,34 +111,34 @@ adservice-7b68d5b969-89ft2                                  1/1   Running   0   
 {{< /tabs >}}
 
 {{% notice title="情報" style="info" %}}
-通常、Pod が Running 状態に移行するまでに約1分30秒かかります。
+通常、PodがRunning状態に移行するまでに約1分30秒かかります。
 {{% /notice %}}
 
 {{% /expand %}}
 
 ## Online Boutique がデプロイされていることを確認する
 
-Splunk UI で **Infrastructure** をクリックすると、Infrastructure Overview ダッシュボードが表示されます。次に **Kubernetes** をクリックしてください。
+Splunk UIで **Infrastructure** をクリックすると、Infrastructure Overviewダッシュボードが表示されます。次に **Kubernetes** をクリックしてください。
 
-**Cluster** ドロップダウンを使用してクラスター名を選択すると、新しく起動した Pod とデプロイされたコンテナが表示されます。Splunk UI でクラスターをクリックすると、以下のような画面が表示されます
+**Cluster** ドロップダウンを使用してクラスター名を選択すると、新しく起動したPodとデプロイされたコンテナが表示されます。Splunk UIでクラスターをクリックすると、以下のような画面が表示されます
 
 ![Back to cluster](../images/online-boutique-k8s.png)
 
-**WORKLOADS** タブを再度選択すると、いくつかの Deployments と ReplicaSets が表示されます
+**WORKLOADS** タブを再度選択すると、いくつかのDeploymentsとReplicaSetsが表示されます
 
 ![Online Boutique loaded](../images/online-boutique-workload.png)
 
 ## Online Boutique にアクセスする
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja** - デプロイした Online Boutique にアクセスする{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja** - デプロイしたOnline Boutiqueにアクセスする{{% /badge %}}" %}}
 {{% notice style="blue" %}}
 
-Online Boutique は EC2 インスタンスの IP アドレスのポート 81 で表示できます。IP アドレスは、ワークショップの最初に SSH 接続する際に使用したものです。
+Online BoutiqueはEC2インスタンスのIPアドレスのポート81で表示できます。IPアドレスは、ワークショップの最初にSSH接続する際に使用したものです。
 
-Web ブラウザを開き、`http://<ec2-ip-address>:81/` にアクセスすると、Online Boutique が実行されているのを確認できます。
+Webブラウザを開き、`http://<ec2-ip-address>:81/` にアクセスすると、Online Boutiqueが実行されているのを確認できます。
 {{% /notice %}}
 {{% /expand %}}
 
-ワークショップのインストラクターが Online Boutique にアクセスするための URL を提供します。この URL をブラウザに入力すると、Online Boutique のホームページが表示されます。
+ワークショップのインストラクターがOnline BoutiqueにアクセスするためのURLを提供します。このURLをブラウザに入力すると、Online Boutiqueのホームページが表示されます。
 
 ![Online Boutique](../images/online-boutique.png)

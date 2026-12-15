@@ -1,19 +1,19 @@
 ---
-title: 2. OBI でインストルメントする
+title: 2. OBI で計装する
 weight: 2
 ---
 
-実行中のアプリに**コードを一行も変更せずに** APM トレーシングを追加します。
+実行中のアプリに**コードを一行も変更せずに** APMトレーシングを追加します。
 
 ## OBI のダウンロード
 
-[GitHub リリースページ](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases)からビルド済みの OBI バイナリをダウンロードします。
+[GitHub リリースページ](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases)からビルド済みのOBIバイナリをダウンロードします。
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ```bash
-VERSION=0.6.0
+VERSION=0.8.0
 ARCH=amd64
 wget "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/download/v$VERSION/obi-v$VERSION-linux-$ARCH.tar.gz"
 wget "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/download/v$VERSION/SHA256SUMS"
@@ -23,7 +23,7 @@ ls -la ./obi
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ```text
 obi-v0.6.0-linux-amd64.tar.gz: OK
@@ -35,12 +35,12 @@ obi-v0.6.0-linux-amd64.tar.gz: OK
 
 ## OBI の実行
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise %}}
 
-**別のターミナル**で、`sudo` を使って OBI を実行します。3つのプレースホルダーを前のステップで確認した realm、token、hostname に置き換えてください（完了まで1〜2分かかる場合があります）。
+**別のターミナル**で、`sudo` を使ってOBIを実行します。3つのプレースホルダーを前のステップで確認したrealm、token、hostnameに置き換えてください（完了まで1〜2分かかる場合があります）。
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ```bash
 cd ~/workshop/obi/01-obi-python
@@ -56,7 +56,7 @@ sudo env \
 ```
 
 {{% /tab %}}
-{{% tab title="Look for this in your Output" %}}
+{{% tab title="出力で確認する内容" %}}
 トラフィックを生成し、以下の出力を確認してください
 
 ```text
@@ -69,7 +69,7 @@ time=2026-02-27T19:29:58.278Z level=INFO msg="Launching p.Tracer" component=gene
 {{% /tab %}}
 {{< /tabs >}}
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ### 各変数の説明
 
@@ -80,10 +80,10 @@ time=2026-02-27T19:29:58.278Z level=INFO msg="Launching p.Tracer" component=gene
 | `OTEL_EXPORTER_OTLP_HEADERS` | Splunk の認証ヘッダーです |
 | `OTEL_SERVICE_NAME` | Splunk APM に表示されるサービス名です |
 | `OTEL_RESOURCE_ATTRIBUTES` | すべてのトレースに `deployment.environment` と `host.name` を設定し、自分のデータでフィルタリングできるようにします |
-| `OTEL_EBPF_OPEN_PORT` | ポート 5150 でリッスンしているプロセスをインストルメントするよう OBI に指示します |
+| `OTEL_EBPF_OPEN_PORT` | ポート 5150 でリッスンしているプロセスを計装するよう OBI に指示します |
 
-{{% notice title="Note" style="info" %}}
-OBI のログに `failed to upload metrics: 404 Not Found` のような警告が表示される場合があります。これは想定どおりです。Splunk の直接取り込みには標準的な OTLP メトリクスエンドポイントがありません。トレースは正常にエクスポートされます。Phase 2 では、Collector がトレースとメトリクスの両方を適切に処理します。
+{{% notice title="注記" style="info" %}}
+OBIのログに `failed to upload metrics: 404 Not Found` のような警告が表示される場合があります。これは想定どおりです。Splunkの直接取り込みには標準的なOTLPメトリクスエンドポイントがありません。トレースは正常にエクスポートされます。Phase 2では、Collectorがトレースとメトリクスの両方を適切に処理します。
 {{% /notice %}}
 
 ## トラフィックの生成
@@ -94,4 +94,4 @@ OBI のログに `failed to upload metrics: 404 Not Found` のような警告が
 for i in $(seq 1 20); do curl -s "http://localhost:5150/hello"; sleep 1; done
 ```
 
-***注意:*** 404 エラーが発生した場合は、curl している URL の末尾に `\` が付加されていないか確認してください。一部のターミナルでは `;` がエスケープされ、無効な URL になることがあります
+***注意:*** 404エラーが発生した場合は、curlしているURLの末尾に `\` が付加されていないか確認してください。一部のターミナルでは `;` がエスケープされ、無効なURLになることがあります

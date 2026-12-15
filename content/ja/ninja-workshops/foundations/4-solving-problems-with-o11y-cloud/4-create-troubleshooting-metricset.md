@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting MetricSet を作成する
-linkTitle: 4. Create a Troubleshooting MetricSet
+linkTitle: 4. Troubleshooting MetricSet を作成する
 weight: 4
 time: 5 minutes
 ---
@@ -28,4 +28,4 @@ time: 5 minutes
 
 このタグをインデックス化するために、**Troubleshooting MetricSet** と呼ばれるものを作成したことに気付いたかもしれません。Troubleshooting MetricSet（TMS）は、**Tag Spotlight** などの機能を使用してこのタグに関する問題のトラブルシューティングを行えるため、このように名付けられています。
 
-選択しなかったもう1つのオプションとして、**Monitoring MetricSet**（MMS）と呼ばれるものがあることにも気付いたかもしれません。Monitoring MetricSet はトラブルシューティングを超えた機能を提供し、タグをアラートやダッシュボードに利用できるようにします。このワークショップでは扱いませんが、強力な機能ですので、ぜひ各自で試してみてください。
+選択しなかったもう1つのオプションとして、**Monitoring MetricSet**（MMS）と呼ばれるものがあることにも気付いたかもしれません。Monitoring MetricSetはトラブルシューティングを超えた機能を提供し、タグをアラートやダッシュボードに利用できるようにします。このワークショップでは扱いませんが、強力な機能ですので、ぜひ各自で試してみてください。

@@ -56,3 +56,5 @@ In this 1-hour hands-on session, you'll cover:
 * **APM** - Link front-end RUM traces to back-end APM traces to detect anomalies and errors
 * **Logs** - Follow Related Content from a trace and identify the cause of the payment failure
 * **Synthetics** - Set up 24/7 monitoring with synthetic tests running every minute
+* **Troubleshooting with AI** - See how the AI Assistant, AI SRE, and Cisco Cloud Control AI Canvas accelerate root cause analysis
+* **What Else Is Possible?** - Tour the capabilities beyond this workshop, such as Agent Observability, Database Monitoring, and Application Security

@@ -6,14 +6,14 @@ time: 10 minutes
 authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 ---
 
-前のステップで Catalyst Center と SolarWinds のインバウンド通知ルールを設定したため、まもなくそれらのソースに対してエピソードが生成されるようになります。ITSI がデフォルトの集約ポリシーを適用していることに気付くかもしれません。これはアラートをソース別にグループ化することで、素早い集約価値を提供します。しかし、このデータセットではエピソードをロケーション別にグループ化したいと考えています。これにより、Catalyst Center と SolarWinds のアラート間の相関が可能になり、ITSI イベント管理の差別化機能となります。
+前のステップでCatalyst CenterとSolarWindsのインバウンド通知ルールを設定したため、まもなくそれらのソースに対してエピソードが生成されるようになります。ITSIがデフォルトの集約ポリシーを適用していることに気付くかもしれません。これはアラートをソース別にグループ化することで、手軽に集約の効果を得られるようにするものです。しかし、このデータセットではエピソードをロケーション別にグループ化したいと考えています。これにより、Catalyst CenterとSolarWindsのアラート間の相関が可能になり、ITSIイベント管理の差別化機能となります。
 
-{{% notice title="演習: カスタム NEAP の作成" style="primary" icon="running" %}}
+{{% exercise title="カスタムNEAPの作成" %}}
 
 **1.** **Alerts and Episodes** に移動します。最近作成されたエピソードを確認します。アラートのグループ化に **Default Aggregation Policy** が使用されていることに注目してください。この環境での障害シナリオは30分サイクル（15分間正常、15分間異常）で動作しているため、エピソードが表示されるまで最大15分かかる場合があります。
 
 {{% notice style="Info" %}}
-Alerts and Episodes ビューには、現在のすべてのNotableイベントと、それらがグループ化されたエピソードが表示されます
+Alerts and Episodesビューには、現在のすべてのNotable Eventと、それらがグループ化されたエピソードが表示されます
 
 ![Alerts and Episodes](../../images/alerts-and-episodes.png?width=40vw)
 {{% / notice %}}
@@ -23,7 +23,7 @@ Alerts and Episodes ビューには、現在のすべてのNotableイベント�
 **3.** 右上の **Create Notable Event Aggregation Policy** をクリックします。
 
 {{% notice style="Info" %}}
-ITSI には複数の組み込みポリシーが含まれています。ここでは、複数のベンダーからのネットワークサイトアラートをグループ化するための新しいポリシーを作成します
+ITSIには複数の組み込みポリシーが含まれています。ここでは、複数のベンダーからのネットワークサイトアラートをグループ化するための新しいポリシーを作成します
 
 ![Create NEAP](../../images/create-neap.png?width=40vw)
 {{% / notice %}}
@@ -37,7 +37,7 @@ ITSI には複数の組み込みポリシーが含まれています。ここで
 **7.** デフォルトの **Break Episode** スタンザを **If the flow of events into the episode is paused for** に置き換え、**600 seconds** を使用します。
 
 {{% notice style="info" %}}
-ブレーク条件が満たされると、現在のエピソードにはイベントを追加できなくなり、次のNotableイベントから新しいエピソードが開始されます。例: 次のイベントが発生した場合にエピソードをブレーク: message matches **status** `Normal`。このルールは、正常なNotableイベントを受信すると（問題が解決されたことを示す）エピソードをブレークします。
+ブレーク条件が満たされると、現在のエピソードにはイベントを追加できなくなり、次のNotable Eventから新しいエピソードが開始されます。例: 次のイベントが発生した場合にエピソードをブレーク: message matches **status** `Normal`。このルールは、問題が解決されたことを示す正常なNotable Eventを受信するとエピソードをブレークします。
 {{% /notice %}}
 
 {{% notice style="Info" %}}
@@ -47,9 +47,9 @@ ITSI には複数の組み込みポリシーが含まれています。ここで
 {{% / notice %}}
 
 {{% notice style="info" %}}
-IT Service Intelligence (ITSI) の Event iQ は、機械学習アルゴリズムを使用してフィールド値を比較し、Notableイベントをエピソードに相関させます。イベントを相関させるための手動属性を定義する代わりに、グループ化ポリシーで使用する正しい属性を自動的に識別できます。ITSI にアラートをオンボードした後、アラートをフィルタリングする条件を設定し、Event iQ を使用して過去のイベントデータの分析に基づいてイベント相関ポリシーを作成できます。
+IT Service Intelligence (ITSI) のEvent iQは、機械学習アルゴリズムを使用してフィールド値を比較し、Notable Eventをエピソードに相関させます。イベントを相関させるための手動属性を定義する代わりに、グループ化ポリシーで使用する正しい属性を自動的に識別できます。ITSIにアラートをオンボードした後、アラートをフィルタリングする条件を設定し、Event iQを使用して過去のイベントデータの分析に基づいてイベント相関ポリシーを作成できます。
 
-ワークフローで Event iQ を使用すると、自動化されたアラート監視の迅速なセットアップ、アラートノイズの削減、イベントアクションの実行が容易になります。さらに、アルゴリズムは環境のアラートニーズに合わせて継続的にチューニングできます。
+ワークフローでEvent iQを使用すると、自動化されたアラート監視の迅速なセットアップ、アラートノイズの削減、イベントアクションの実行が容易になります。さらに、アルゴリズムは環境のアラートニーズに合わせて継続的にチューニングできます。
 {{% /notice %}}
 
 **8.** **Episode Information** を展開します。
@@ -80,7 +80,7 @@ IT Service Intelligence (ITSI) の Event iQ は、機械学習アルゴリズム
 ![Action Rules](../../images/action-rules.png?width=40vw)
 {{% / notice %}}
 
-**10.** **Policy Title** に `Network Events by Location` を入力します。Status の **Enabled** をクリックします。**Next** をクリックします。
+**10.** **Policy Title** に `Network Events by Location` を入力します。Statusの **Enabled** をクリックします。**Next** をクリックします。
 
 {{% notice style="Info" %}}
 ポリシーを即座に有効にして、保存後すぐに受信アラートのグループ化を開始します
@@ -89,9 +89,9 @@ IT Service Intelligence (ITSI) の Event iQ は、機械学習アルゴリズム
 {{% / notice %}}
 
 {{% notice style="Primary" title="お疲れ様でした！" %}}
-カスタム NEAP がアクティブになりました。同じサイトを共有する Catalyst Center と SolarWinds のアラートは、影響を受けるロケーション名がタイトルに付いた単一のエピソードにグループ化されます。
+カスタムNEAPがアクティブになりました。同じサイトを共有するCatalyst CenterとSolarWindsのアラートは、影響を受けるロケーション名がタイトルに付いた単一のエピソードにグループ化されます。
 
 次のセクションに進み、エンドツーエンドの設定全体を検証しましょう。
 {{% / notice %}}
 
-{{% /notice %}}
+{{% /exercise %}}

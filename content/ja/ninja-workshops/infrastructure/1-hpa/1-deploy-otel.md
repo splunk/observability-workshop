@@ -14,7 +14,9 @@ Mac、Linux、またはWindowsデバイスからSSHを使用してワークシ�
 
 ## 2. Helm を使用した Splunk OTel のインストール
 
-Splunk Helmチャートを使用してOpenTelemetry Collectorをインストールします。まず、Splunk Helmチャートリポジトリを追加して更新します:
+{{% exercise title="Splunk OpenTelemetry Collectorのインストール" %}}
+
+Splunk Helmチャートを使用してOpenTelemetry Collectorをインストールします。まず、Splunk Helmチャートリポジトリを追加して更新します
 
 {{< tabs >}}
 {{% tab title="helm repo add" %}}
@@ -40,13 +42,13 @@ Update Complete. ⎈Happy Helming!⎈
 {{% /tab %}}
 {{< /tabs >}}
 
-以下のコマンドでOpenTelemetry Collector Helmをインストールします。**編集しないでください**:
+以下のコマンドでOpenTelemetry Collector Helmチャートをインストールします（**編集しないでください**）
 
 {{< tabs >}}
 {{% tab title="helm install" %}}
 
-``` bash
-helm install splunk-otel-collector --version {{< legacy-otel-version >}} \
+```bash
+helm install splunk-otel-collector --version {{< latest-otel-version >}} \
 --set="splunkObservability.realm=$REALM" \
 --set="splunkObservability.accessToken=$ACCESS_TOKEN" \
 --set="clusterName=$INSTANCE-k3s-cluster" \
@@ -60,7 +62,11 @@ splunk-otel-collector-chart/splunk-otel-collector \
 {{% /tab %}}
 {{< /tabs >}}
 
+{{% /exercise %}}
+
 ## 3. デプロイの確認
+
+{{% exercise title="CollectorのPodが実行中であることの確認" %}}
 
 `kubectl get pods` を実行してデプロイの進行状況を監視できます。通常、約30秒後に新しいPodが起動して実行中であることが報告されます。
 
@@ -69,14 +75,14 @@ splunk-otel-collector-chart/splunk-otel-collector \
 {{< tabs >}}
 {{% tab title="kubectl get pods" %}}
 
-``` bash
+```bash
 kubectl get pods
 ```
 
 {{% /tab %}}
 {{% tab title="kubectl get pods Output" %}}
 
-``` text
+```text
 NAME                                                         READY   STATUS    RESTARTS   AGE
 splunk-otel-collector-agent-ks9jn                            1/1     Running   0          27s
 splunk-otel-collector-agent-lqs4j                            0/1     Running   0          27s
@@ -87,24 +93,26 @@ splunk-otel-collector-k8s-cluster-receiver-76bb6b555-7fhzj   0/1     Running   0
 {{% /tab %}}
 {{< /tabs >}}
 
-`helm` インストールで設定されたラベルを使用してログを追跡します（終了するには `ctrl + c` を押す必要があります）。
+`helm` インストールで設定されたラベルを使用してログを追跡します（終了するには `ctrl + c` を押します）
 
 {{< tabs >}}
 {{% tab title="kubectl logs" %}}
 
-``` bash
+```bash
 kubectl logs -l app=splunk-otel-collector -f --container otel-collector
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-または、インストール済みの `k9s` ターミナルUIを使用します。
+または、インストール済みの `k9s` ターミナルUIを使用します
 
 ![k9s](../images/k9s.webp)
 
+{{% /exercise %}}
+
 {{% notice title="失敗したインストールの削除" style="warning" %}}
-Splunk OpenTelemetry Collectorのインストールでエラーが発生した場合は、以下のコマンドを使用してインストールを削除し、やり直すことができます:
+Splunk OpenTelemetry Collectorのインストールでエラーが発生した場合は、以下のコマンドを使用してインストールを削除し、やり直すことができます
 
 ``` sh
 helm delete splunk-otel-collector

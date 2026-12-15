@@ -4,27 +4,29 @@ linkTitle: 7. HPA のセットアップ
 weight: 7
 ---
 
-Kubernetesでは、HorizontalPodAutoscalerがワークロードリソース（DeploymentやStatefulSetなど）を自動的に更新し、需要に合わせてワークロードを自動的にスケーリングします。
+Kubernetesでは、`HorizontalPodAutoscaler` がワークロードリソース（`Deployment` や `StatefulSet` など）を自動的に更新し、需要に合わせてPodの数をスケーリングします。
 
-水平スケーリングとは、負荷の増加に対応してより多くのPodをデプロイすることを意味します。これは垂直スケーリングとは異なります。Kubernetesにおける垂直スケーリングは、ワークロードですでに実行されているPodにより多くのリソース（メモリやCPUなど）を割り当てることを意味します。
+水平スケーリングは、負荷の増加に対してPodを追加することで対応します。これは、既存のPodにより多くのCPUやメモリを割り当てる垂直スケーリングとは異なります。
 
-負荷が減少し、Podの数が設定された最小値を超えている場合、HorizontalPodAutoscalerはワークロードリソース（Deployment、StatefulSet、またはその他の類似リソース）にスケールダウンするよう指示します。
+負荷が減少し、レプリカ数が `minReplicas` を超えている場合、HorizontalPodAutoscalerはワークロードをスケールダウンします。
 
 ## 1. HPA のセットアップ
 
-`~/workshop/k3s/hpa.yaml` ファイルを確認し、以下のコマンドで内容を検証します:
+{{% exercise title="hpa.yamlの確認と適用" %}}
 
-``` bash
+`~/workshop/k3s/hpa.yaml` を確認します
+
+```bash
 cat ~/workshop/k3s/hpa.yaml
 ```
 
-このファイルには、Horizontal Pod Autoscalerの設定が含まれており、`php-apache` デプロイメント用の新しいHPAを作成します。
+このマニフェストは、`apache-hpa` StatefulSetを対象とするHPAを作成します
 
-``` yaml
+```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: php-apache
+  name: apache-hpa
   namespace: apache
 spec:
   maxReplicas: 4
@@ -45,48 +47,43 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: php-apache
+    name: apache-hpa
 ```
 
-デプロイされると、`php-apache` は平均CPU使用率が50% を超えるか、デプロイメントの平均メモリ使用率が75% を超えると自動スケールします。最小1 Pod、最大4 Podです。
+適用すると、`apache-hpa` は、平均CPU使用率がリクエスト（`500m`）の50% を超えるか、平均メモリ使用率がリクエスト（`16Mi`）の75% を超えると、1〜4 Podの範囲で自動スケールします。
 
-``` text
+HPAを適用し、そのステータスを確認します
+
+```bash
 kubectl apply -f ~/workshop/k3s/hpa.yaml
-```
-
-## 2. HPA の検証
-
-``` text
 kubectl get hpa -n apache
 ```
 
-Kubernetesの **Workloads** または **Node Detail** タブに移動し、HPAデプロイメントを確認します。
+Kubernetes Navigatorの **Workloads** または **Node Detail** タブを開き、`apache-hpa` がスケールアウトする様子（`apache-hpa-1`、`apache-hpa-2`、`apache-hpa-3`）を確認します。次に、**Apache web servers (OTel) Navigator** でスループットがどのように変化するかを確認します。
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
+{{% /exercise %}}
 
-1. 追加で作成された `php-apache-x` Podはいくつありますか？
-2. **Apache web servers (OTel) Navigator** でどのメトリクスが再び大幅に増加しましたか？
+## 2. HPA レプリカ数の増加
 
-{{% /notice %}}
+{{% exercise title="maxReplicasを24に増やしてHPAの安定化を観察する" %}}
 
-## 3. HPA レプリカ数の増加
+HPAを編集し、`maxReplicas` を `4` から `24` に増やします
 
-`maxReplicas` を8に増やします
-
-``` bash
-kubectl edit hpa php-apache -n apache
+```bash
+kubectl edit hpa apache-hpa -n apache
 ```
 
-変更を保存します（ヒント: `Esc` を押してから `:wq!` を入力して変更を保存します）。
+保存して終了します（`Esc` を押してから `:wq!` を入力します）。HPAがスケールアウトし、Splunk Observability Cloudのメトリクスが更新されるまで2〜3分待ってから、`kubectl get hpa -n apache`、`kubectl get pods -n apache`、およびKubernetes Navigatorの **HPA** ビューを確認します。
 
-{{% notice title="ワークショップの質問" style="tip" icon="question" %}}
+{{< quiz question="maxReplicasを24に増やした後、HPAが24レプリカすべてに達する前にスケーリングを停止するのはなぜですか？" >}}
+{{< quiz-option >}}StatefulSetは16レプリカを超えてスケールできないため。{{< /quiz-option >}}
+{{< quiz-option correct=true >}}レプリカを追加すると負荷がより多くのPodに分散され、平均CPU使用率が目標の50% まで下がるため（または、クラスターの割り当て可能なCPUが不足し、余分なPodがPendingのままになるため）。{{< /quiz-option >}}
+{{< quiz-option >}}HPAはloadgenのレプリカ数までしかPodをスケールしないため。{{< /quiz-option >}}
+{{< quiz-feedback >}}
+HPAがレプリカを追加すると、`loadgen` からの一定の負荷がより多くの `apache-hpa` Podに分散され、平均CPU使用率が目標の `50%` 付近で落ち着きます。そのため、HPAは `24` レプリカすべてを無条件に使い切るのではなく、需要が満たされた時点でスケーリングを停止します。割り当て可能なCPUが少ない小規模なクラスターでは、ノードに収まらないPodは、容量が追加されるか負荷が下がるまで `Pending` のままになります。
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-1. 現在実行中のPodはいくつありますか？
-
-2. 保留中のPodはいくつありますか？
-
-3. なぜ保留中なのですか？
-
-{{% /notice %}}
+{{% /exercise %}}
 
 **おめでとうございます！** ワークショップが完了しました。

@@ -13,7 +13,7 @@ weight: 1.05
 
 ![Create new chart](../../images/new-chart.png)
 
-設定の準備ができた空白のチャートテンプレートが表示されます：
+設定の準備ができた空白のチャートテンプレートが表示されます
 
 ![Empty Chart](../../images/empty-new-chart.png)
 

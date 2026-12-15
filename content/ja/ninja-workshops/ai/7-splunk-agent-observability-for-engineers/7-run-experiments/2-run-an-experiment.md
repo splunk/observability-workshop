@@ -46,7 +46,7 @@ python experiments/run_experiment.py --experiment-name "lisinopril-eval" --model
 
 {{% notice title="実験とトレーシングの関係" style="info" %}}
 
-実験ランナーは、チャットアプリと **同じ `HealthcareAgent`** を再利用します。実験トレースコンテキストが提供されると、エージェントはLangGraphのSpanを別のログストリームトレースではなく実験トレースの下にネストするため、スコアリングされた各行は完全なSpanツリーを保持します。
+実験ランナーは、チャットアプリと **同じ `HealthcareAgent`** を再利用します。実験トレースコンテキストが提供されると、エージェントはLangGraphのスパンを別のログストリームトレースではなく実験トレースの下にネストするため、スコアリングされた各行は完全なスパンツリーを保持します。
 
 {{% /notice %}}
 
@@ -54,6 +54,6 @@ python experiments/run_experiment.py --experiment-name "lisinopril-eval" --model
 
 `--model gpt-4o-mini` と `--model gpt-4o` で実験を2回実行し、データセットは同じものを使用します。これにより何がわかりますか？
 
-{{< details summary="回答を表示" >}}
+{{< details summary="ここをクリックして回答を表示" >}}
 両方の実行で **入力とメトリクスが同一** であるため、スコアの差は **モデルの変更** に起因すると判断できます。これが実験の目的です。テストしている1つの変数以外のすべてを一定に保つことです。
 {{< /details >}}

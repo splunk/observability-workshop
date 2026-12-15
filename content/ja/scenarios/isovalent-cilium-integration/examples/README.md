@@ -1,27 +1,27 @@
 # 設定例
 
-このディレクトリには、Isovalent Enterprise Platform と Splunk Observability Cloud の統合をデプロイする際に使用する設定ファイルが含まれています。
+このディレクトリには、Isovalent Enterprise PlatformとSplunk Observability Cloudの統合をデプロイする際に使用する設定ファイルが含まれています。
 
 ## ファイル概要
 
 ### EKS クラスター設定
 
-- **cluster.yaml** - 初期 EKS クラスター設定
+- **cluster.yaml** - 初期EKSクラスター設定
 - **nodegroup.yaml** - ノードグループ設定
 
 ### Cilium Enterprise 設定
 
-- **cilium-enterprise-values.yaml** - Cilium Enterprise のメイン Helm values
-- **cilium-dns-proxy-ha-values.yaml** - DNS Proxy HA の Helm values
+- **cilium-enterprise-values.yaml** - Cilium EnterpriseのメインHelm values
+- **cilium-dns-proxy-ha-values.yaml** - DNS Proxy HAのHelm values
 
 ### Splunk OpenTelemetry 設定
 
-- **splunk-otel-isovalent.yaml** - Isovalent メトリクスレシーバーとメトリクスフィルタリングを含む Splunk OpenTelemetry Collector の Helm values
+- **splunk-otel-isovalent.yaml** - Isovalentメトリクスレシーバーとメトリクスフィルタリングを含むSplunk OpenTelemetry CollectorのHelm values
 
 ### Splunk Observability Cloud ダッシュボード
 
-- **Cilium by Isovalent.json** - Cilium メトリクス用の事前構築済みダッシュボード（エージェントステータス、ENI 割り当て、BPF マップ圧力）
-- **Hubble by Isovalent.json** - Hubble メトリクス用の事前構築済みダッシュボード（ネットワークフロー、DNS クエリ、ドロップされたパケット）
+- **Cilium by Isovalent.json** - Ciliumメトリクス用の事前構築済みダッシュボード（エージェントステータス、ENI割り当て、BPFマップ圧力）
+- **Hubble by Isovalent.json** - Hubbleメトリクス用の事前構築済みダッシュボード（ネットワークフロー、DNSクエリ、ドロップされたパケット）
 
 ## 必須プレースホルダー
 
@@ -53,7 +53,7 @@ kubectl cluster-info | grep 'Kubernetes control plane' | awk '{print $NF}' | sed
 
 **取得方法:**
 
-1. Splunk Observability Cloud にログインします
+1. Splunk Observability Cloudにログインします
 2. **Settings** > **Access Tokens** に移動します
 3. **INGEST** 権限を持つ新しいトークンを作成するか、既存のトークンを使用します
 
@@ -67,9 +67,9 @@ kubectl cluster-info | grep 'Kubernetes control plane' | awk '{print $NF}' | sed
 
 **確認方法:**
 
-1. Splunk Observability Cloud にログインします
+1. Splunk Observability Cloudにログインします
 2. **Settings** > **Account** に移動します
-3. Realm が表示されます（例: `us0`、`us1`、`eu0`、`ap0`）
+3. Realmが表示されます（例: `us0`、`us1`、`eu0`、`ap0`）
 
 **一般的な Realm:**
 
@@ -110,18 +110,18 @@ helm upgrade --install splunk-otel-collector splunk-otel-collector-chart/splunk-
 
 ## メトリクスフィルタリング
 
-`splunk-otel-isovalent.yaml` ファイルには、Splunk Observability Cloud に送信されるメトリクスを制限する `filter/includemetrics` プロセッサーが含まれています。このプロセッサーは**厳格なインクルードセマンティクス**を使用します`metric_names` に明示的にリストされたメトリクスのみが転送され、その他のメトリクスはすべてドロップされます。これは以下の理由で不可欠です
+`splunk-otel-isovalent.yaml` ファイルには、Splunk Observability Cloudに送信されるメトリクスを制限する `filter/includemetrics` プロセッサーが含まれています。このプロセッサーは**厳格なインクルードセマンティクス**を使用します `metric_names` に明示的にリストされたメトリクスのみが転送され、その他のメトリクスはすべてドロップされます。これは以下の理由で不可欠です
 
-- **メトリクスの爆発的増加を防止**: Cilium、Hubble、Tetragon は数百のメトリクスを生成する可能性があります
-- **コストの制御**: Splunk はメトリクスのボリューム（MTS - Metric Time Series）に基づいて課金されます
+- **メトリクスの爆発的増加を防止**: Cilium、Hubble、Tetragonは数百のメトリクスを生成する可能性があります
+- **コストの制御**: Splunkはメトリクスのボリューム（MTS - Metric Time Series）に基づいて課金されます
 - **主要な指標に集中**: アクション可能なインサイトを提供するメトリクスのみを送信します
 
 **デフォルトでフィルタリングされるメトリクス:**
 
-- コンテナおよび Pod のリソースメトリクス（CPU、メモリ、再起動）
-- Cilium ネットワーキングメトリクス（エンドポイント、BPF マップ、ポリシー、API リミッター）
-- Hubble オブザーバビリティメトリクス（フロー、DNS、HTTP、ドロップ）
-- Tetragon セキュリティメトリクス（プロセス、HTTP、DNS、ソケット）
+- コンテナおよびPodのリソースメトリクス（CPU、メモリ、再起動）
+- Ciliumネットワーキングメトリクス（エンドポイント、BPFマップ、ポリシー、APIリミッター）
+- Hubbleオブザーバビリティメトリクス（フロー、DNS、HTTP、ドロップ）
+- Tetragonセキュリティメトリクス（プロセス、HTTP、DNS、ソケット）
 
 **フィルターのカスタマイズ:**
 監視要件に基づいてメトリクスを追加または削除するには、`processors.filter/includemetrics` 配下の `metric_names` リストを編集します。利用可能なメトリクスを確認するには `kubectl exec` を使用します
@@ -143,7 +143,7 @@ kubectl exec -n tetragon ds/tetragon -- curl -s localhost:2112/metrics | grep "^
 
 - `cluster.yaml` と `nodegroup.yaml` でクラスター名とリージョンを変更する
 - `nodegroup.yaml` でインスタンスタイプとキャパシティを調整する
-- `cilium-enterprise-values.yaml` で Hubble メトリクスを変更する
+- `cilium-enterprise-values.yaml` でHubbleメトリクスを変更する
 - `splunk-otel-isovalent.yaml` でクラスター名をデプロイメントに合わせて更新する
 - `splunk-otel-isovalent.yaml` で監視ニーズに基づいてメトリクスフィルターリストをカスタマイズする
 
@@ -152,5 +152,5 @@ kubectl exec -n tetragon ds/tetragon -- curl -s localhost:2112/metrics | grep "^
 1. **機密情報をバージョン管理にコミットしない**でください
 2. 認証情報には**環境変数**または**シークレット管理ツール**（例: AWS Secrets Manager、HashiCorp Vault）を使用してください
 3. アクセストークンを定期的にローテーションしてください
-4. IAM ロールとサービスアカウントには**最小権限の原則**を使用してください
-5. EKS と Splunk Observability Cloud の両方で**監査ログ**を有効にしてください
+4. IAMロールとサービスアカウントには**最小権限の原則**を使用してください
+5. EKSとSplunk Observability Cloudの両方で**監査ログ**を有効にしてください

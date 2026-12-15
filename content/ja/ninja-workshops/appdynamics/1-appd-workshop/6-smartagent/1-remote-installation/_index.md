@@ -35,17 +35,17 @@ description: smartagentctl を使用して、複数のリモートホストに A
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
-│                  Remote Installation Architecture                │
+│                  Remote Installation Architecture               │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  Control Node (smartagentctl) ──▶ SSH Connection               │
-│                                          │                       │
+│                                                                 │
+│  Control Node (smartagentctl) ──▶ SSH Connection                │
+│                                          │                      │
 │                                          ├──▶ Host 1 (SSH)      │
 │                                          ├──▶ Host 2 (SSH)      │
 │                                          ├──▶ Host 3 (SSH)      │
 │                                          └──▶ Host N (SSH)      │
-│                                                                  │
-│  All hosts send metrics ──▶ AppDynamics Controller             │
+│                                                                 │
+│  All hosts send metrics ──▶ AppDynamics Controller              │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -79,10 +79,3 @@ description: smartagentctl を使用して、複数のリモートホストに A
 - `--service` フラグ - systemdサービスとしてインストール
 
 すべてのコマンドは、詳細なログのための `--verbose` フラグをサポートしています。
-
-{{% notice title="Tip" style="primary" icon="lightbulb" %}}
-このワークショップを進める最も簡単な方法は以下を使用することです
-
-- このページの右上にある左右の矢印（**<** | **>**）
-- キーボードの左（◀️）と右（▶️）のカーソルキー
-{{% /notice %}}

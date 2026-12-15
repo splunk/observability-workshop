@@ -11,9 +11,8 @@ time: 5 minutes
 `server.js` を保存しただけでは、リビルドと再起動を行うまで実行中のPodは更新 **されません**。
 {{% /notice %}}
 
-プロジェクトルートから実行します
-
 ```bash
+cd ~/workshop/context-propagation
 bash scripts/build-images.sh payment-gateway
 bash scripts/import-images-k3d.sh payment-gateway
 kubectl -n cosmic-shop rollout restart deployment/payment-gateway
@@ -24,7 +23,7 @@ kubectl -n cosmic-shop rollout status deployment/payment-gateway --timeout=180s
 
 再デプロイが完了した後、以下のコマンドを実行します。
 
-#### 1. ヘルスエンドポイントがpropagationを報告していることを確認
+#### 1. ヘルスエンドポイントがコンテキスト伝播を報告していることを確認
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}
@@ -62,7 +61,7 @@ curl -s -X POST http://localhost:30080/api/purchases \
 
 ```json
 {
-    "message": "Purchase complete — order placed and payment submitted for fulfillment",
+    "message": "Purchase complete \u2014 order placed and payment submitted for fulfillment",
     "order": {
         "orderId": "ORD-1783667419611",
         "productId": "telescope-orion-8",
@@ -88,7 +87,7 @@ curl -s -X POST http://localhost:30080/api/purchases \
 {{< /tabs >}}
 
 {{% notice title="注意" style="info" %}}
-このワークショップではNode.jsプロキシを使用しており、**アプリケーション層** のpropagationバグ（BFFやカスタムゲートウェイでよく見られる）を実践します。Step 06のNGINX ConfigMapアプローチは、問題が **インフラストラクチャプロキシ** 層にある場合に適用されます。
+このワークショップではNode.jsプロキシを使用しており、**アプリケーション層** のコンテキスト伝播のバグ（BFFやカスタムゲートウェイでよく見られる）への対処を実践します。Step 06のNGINX ConfigMapアプローチは、問題が **インフラストラクチャプロキシ** 層にある場合に適用されます。
 {{% /notice %}}
 
 ## トラブルシューティング
@@ -112,7 +111,7 @@ curl -s -X POST http://localhost:30080/api/purchases \
 
 一部のチームではNode.jsプロキシの代わりに **APIゲートウェイまたはNGINXサイドカー** でペイメントルーティングを実装しています。障害モードはStep 06と同じで、`proxy_set_header traceparent` ディレクティブが欠落しています。
 
-組織でそのパターンを使用している場合、修正はJavaScriptではなく（`gateway-config.yaml`への）**ConfigMap** の変更になります
+組織でそのパターンを使用している場合、修正はJavaScriptではなく（`gateway-config.yaml` への）**ConfigMap** の変更になります
 
 ```nginx
 location /payments/ {

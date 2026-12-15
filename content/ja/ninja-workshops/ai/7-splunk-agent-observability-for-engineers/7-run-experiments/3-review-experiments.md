@@ -9,7 +9,7 @@ time: 5 minutes
 ワークショップで使用する組織を確認してください。
 {{% /notice %}}
 
-Galileoコンソールで実験を確認します。行ごとのスコアを検査し、個別のTraceにドリルダウンし、2つの実行を比較します。
+Galileoコンソールで実験を確認します。行ごとのスコアを検査し、個別のトレースにドリルダウンし、2つの実行を比較します。
 
 {{< exercise title="Galileoで実験を確認する" >}}
 
@@ -17,7 +17,7 @@ Galileoコンソールで実験を確認します。行ごとのスコアを検�
 
 <!-- PLACEHOLDER UI NAVIGATION: replace with exact console steps + screenshot once finalized -->
 
-Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`ORGANIZATION_PLACEHOLDER`** org）で、 **`healthcare-assistant`** プロジェクトを開き、 **Experiments** ビューに移動します。先ほど実行した実験（例: `healthcare-experiment` または `lisinopril-eval`）が表示されます。
+Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`ORGANIZATION_PLACEHOLDER`** 組織）で、 **`healthcare-assistant`** プロジェクトを開き、 **Experiments** ビューに移動します。先ほど実行した実験（例: `healthcare-experiment` または `lisinopril-eval`）が表示されます。
 
 <!-- TODO screenshot: Experiments list in the healthcare-assistant project showing the experiment run(s) with aggregate metric columns -->
 ![Experiments list](../../images/galileo-experiments-list.png?width=750px)
@@ -39,7 +39,7 @@ Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`ORG
 
 <!-- PLACEHOLDER UI NAVIGATION: replace with exact row-drilldown steps + screenshot once finalized -->
 
-個別の行を選択して、入力、エージェントの生成出力、参照出力、および行ごとのメトリクススコアを確認します。ここから基礎となるTraceを開くと、第4章で探索したものと同じネストされたSpanが表示されます。今回はスコア付きの実験行に紐付けられています。
+個別の行を選択して、入力、エージェントの生成出力、参照出力、および行ごとのメトリクススコアを確認します。ここから基礎となるトレースを開くと、第4章で探索したものと同じネストされたスパンが表示されます。今回はスコア付きの実験行に紐付けられています。
 
 <!-- TODO screenshot: single experiment row detail showing input, generated output, reference output, per-row metric scores, and a link to the underlying trace -->
 ![Experiment row detail](../../images/galileo-experiment-row-detail.png?width=750px)
@@ -65,10 +65,10 @@ Galileoコンソール（`https://console.multitenant.galileocloud.io`、 **`ORG
 
 {{% /notice %}}
 
-{{< checkpoint title="知識チェック" >}}
+{{< checkpoint title="理解度チェック" >}}
 
 ある行が高い *Prompt Injection* スコアを示しています。これは何を意味し、次にどこを確認しますか？
 
-{{< details summary="回答を表示" >}}
-高い *Prompt Injection* スコアは、 **入力** がエージェントの指示を上書きしようとする試みであることを示しています。その行のTraceを開いて、エージェントがどのように対処したか（注入された指示に従ったのか、それともタスクに留まったのか）を確認します。これはまさに、次の章の **agent controls** で防御する種類の動作です。
+{{< details summary="ここをクリックして回答を表示" >}}
+高い *Prompt Injection* スコアは、 **入力** がエージェントの指示を上書きしようとする試みであることを示しています。その行のトレースを開いて、エージェントがどのように対処したか（注入された指示に従ったのか、それともタスクに留まったのか）を確認します。これはまさに、次の章の **agent controls** で防御する種類の動作です。
 {{< /details >}}

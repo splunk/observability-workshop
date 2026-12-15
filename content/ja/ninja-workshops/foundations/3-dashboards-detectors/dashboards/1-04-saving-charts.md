@@ -12,7 +12,7 @@ weight: 1.04
 
 現在 **Copy of Latency Histogram** とラベル付けされているチャートタイトルをクリックし、**"Active Latency" (1)** に名前を変更します。
 
-次に、チャートの説明を更新します。既存のテキスト **Spread of latency values across time** をクリックし、以下に変更します：
+次に、チャートの説明を更新します。既存のテキスト **Spread of latency values across time** をクリックし、以下に変更します
 **Overview of latency values in real-time** **(2)**
 
 これらの更新により、チャートが大きなダッシュボードの一部になった場合や他のユーザーと共有された場合に、識別と理解がしやすくなります。

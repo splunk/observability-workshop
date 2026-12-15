@@ -1,6 +1,6 @@
 ---
-title: 4.8 Decomposition Pattern
-linkTitle: 4.8 Decomposition Pattern
+title: 4.8 分解パターン
+linkTitle: 4.8 分解パターン
 weight: 8
 ---
 
@@ -56,11 +56,8 @@ def plan_synthesizer_node(state: PlannerState) -> PlannerState:
 
 アプリが1つのエージェントに旅行プラン全体を生成させるのではなく、個別の `plan_synthesizer` ノードを使用するのはなぜですか？
 
-<details>
-  <summary><b>ここをクリックして回答を表示</b></summary>
-
+{{< details summary="ここをクリックして回答を表示" >}}
 システムはまず問題を**専門的なタスク**（フライト、ホテル、アクティビティ）に分解するためです。各専門エージェントが焦点を絞った要約を生成し、`plan_synthesizer` ノードがそれらの**出力を1つのまとまった旅程に統合**します。
 
 このパターンは**モジュール性、信頼性、オブザーバビリティ**を向上させます。各エージェントがより小さな問題を処理し、最後のノードが結果を統合するためです。
-
-</details>
+{{< /details >}}

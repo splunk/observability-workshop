@@ -5,15 +5,15 @@ weight: 3
 time: 15 minutes
 ---
 
-ここまでで、K8s クラスターに OpenTelemetry Collector をデプロイし、インフラストラクチャメトリクスの収集に成功しました。
+ここまでで、K8sクラスターにOpenTelemetry Collectorをデプロイし、インフラストラクチャメトリクスの収集に成功しました。
 
-次のステップは、サンプルアプリケーションをデプロイし、OpenTelemetry で計装してトレースをキャプチャすることです。
+次のステップは、サンプルアプリケーションをデプロイし、OpenTelemetryで計装してトレースをキャプチャすることです。
 
-Python で書かれたマイクロサービスベースのアプリケーションを使用します。ワークショップをシンプルにするため、credit check サービスと credit processor サービスの2つのサービスに焦点を当てます。
+Pythonで書かれたマイクロサービスベースのアプリケーションを使用します。ワークショップをシンプルにするため、credit checkサービスとcredit processorサービスの2つのサービスに焦点を当てます。
 
 ## アプリケーションのデプロイ
 
-時間を節約するため、両方のサービスの Docker イメージはすでにビルド済みで、Docker Hub で利用可能です。以下のコマンドで K8s クラスターに credit check サービスをデプロイできます。
+時間を節約するため、両方のサービスのDockerイメージはすでにビルド済みで、Docker Hubで利用可能です。以下のコマンドでK8sクラスターにcredit checkサービスをデプロイできます。
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -33,7 +33,7 @@ service/creditcheckservice created
 {{% /tab %}}
 {{< /tabs >}}
 
-次に、credit processor サービスをデプロイします。
+次に、credit processorサービスをデプロイします。
 
 {{< tabs >}}
 {{% tab title="Script" %}}
@@ -78,7 +78,7 @@ deployment.apps/loadgenerator created
 
 ### OpenTelemetry による計装
 
-credit check サービスと credit processor サービスのビルドに使用された Dockerfile を確認すると、すでに OpenTelemetry で計装されていることがわかります。例として、`/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/Dockerfile` を見てみましょう。
+credit checkサービスとcredit processorサービスのビルドに使用されたDockerfileを確認すると、すでにOpenTelemetryで計装されていることがわかります。例として、`/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/Dockerfile` を見てみましょう。
 
 ``` dockerfile
 FROM python:3.11-slim
@@ -106,11 +106,11 @@ RUN opentelemetry-bootstrap -a install
 CMD ["opentelemetry-instrument", "python3", "main.py"]
 ```
 
-`opentelemetry-bootstrap` が含まれており、アプリケーションで使用されるサポート対象パッケージの OpenTelemetry 計装をインストールしていることがわかります。また、アプリケーションの起動コマンドの一部として `opentelemetry-instrument` が使用されていることも確認できます。
+`opentelemetry-bootstrap` が含まれており、アプリケーションで使用されるサポート対象パッケージのOpenTelemetry計装をインストールしていることがわかります。また、アプリケーションの起動コマンドの一部として `opentelemetry-instrument` が使用されていることも確認できます。
 
 `/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/requirements.txt` ファイルを確認すると、パッケージリストに `splunk-opentelemetry[all]` が含まれていることがわかります。
 
-最後に、このサービスのデプロイに使用した Kubernetes マニフェスト（`/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/creditcheckservice-dockerhub.yaml`）を確認すると、OTLP データのエクスポート先を OpenTelemetry に伝えるための環境変数がコンテナに設定されていることがわかります。
+最後に、このサービスのデプロイに使用したKubernetesマニフェスト（`/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/creditcheckservice-dockerhub.yaml`）を確認すると、OTLPデータのエクスポート先をOpenTelemetryに伝えるための環境変数がコンテナに設定されていることがわかります。
 
 ``` yaml
   env:
@@ -128,7 +128,7 @@ CMD ["opentelemetry-instrument", "python3", "main.py"]
       value: "tracecontext,baggage"
 ```
 
-これだけで、サービスに OpenTelemetry を計装できます。
+これだけで、OpenTelemetryでサービスを計装できます。
 
 ### アプリケーションの確認
 
@@ -141,11 +141,11 @@ CMD ["opentelemetry-instrument", "python3", "main.py"]
 例えば、決済処理アプリケーションでは、以下を追跡できると便利です。
 
 * 使用された決済タイプ（クレジットカード、ギフトカードなど）
-* 決済をリクエストした顧客の ID
+* 決済をリクエストした顧客のID
 
 これにより、決済処理中にエラーやパフォーマンスの問題が発生した場合に、トラブルシューティングに必要なコンテキストを得ることができます。
 
-一部のタグは OpenTelemetry Collector で追加できますが、このワークショップで扱うタグはより詳細なもので、OpenTelemetry SDK を使用してアプリケーション開発者が追加します。
+一部のタグはOpenTelemetry Collectorで追加できますが、このワークショップで扱うタグはより詳細なもので、OpenTelemetry SDKを使用してアプリケーション開発者が追加します。
 
 ### なぜタグはそれほど重要なのか
 
@@ -155,7 +155,7 @@ CMD ["opentelemetry-instrument", "python3", "main.py"]
 
 ### タグのキャプチャ方法
 
-Python アプリケーションでタグをキャプチャするには、まず `/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/main.py` ファイルの先頭に import 文を追加して trace モジュールをインポートします。
+Pythonアプリケーションでタグをキャプチャするには、まず `/home/splunk/workshop/tagging/creditcheckservice-py-with-tags/main.py` ファイルの先頭にimport文を追加してtraceモジュールをインポートします。
 
 ```` python
 import requests
@@ -175,7 +175,7 @@ def credit_check():
 ...
 ````
 
-とても簡単ですね。credit check サービスでは合計4つのタグをキャプチャしており、最終的な結果は以下のようになります。
+とても簡単ですね。credit checkサービスでは合計4つのタグをキャプチャしており、最終的な結果は以下のようになります。
 
 ```` python
 def credit_check():
@@ -184,7 +184,7 @@ def credit_check():
     current_span.set_attribute("customer.num", customerNum)  # <--- ADDED BY WORKSHOP
 
     # Get Credit Score
-    creditScoreReq = requests.get("http://creditprocessorservice:8899/getScore?customernum=" + customerNum)
+    creditScoreReq = requests.get("http://creditprocessorservice:8899/getScore", params={"customernum": customerNum})
     creditScoreReq.raise_for_status()
     creditScore = int(creditScoreReq.text)
     current_span.set_attribute("credit.score", creditScore)  # <--- ADDED BY WORKSHOP
@@ -193,7 +193,7 @@ def credit_check():
     current_span.set_attribute("credit.score.category", creditScoreCategory)  # <--- ADDED BY WORKSHOP
 
     # Run Credit Check
-    creditCheckReq = requests.get("http://creditprocessorservice:8899/runCreditCheck?customernum=" + str(customerNum) + "&score=" + str(creditScore))
+    creditCheckReq = requests.get("http://creditprocessorservice:8899/runCreditCheck", params={"customernum": customerNum, "score": creditScore})
     creditCheckReq.raise_for_status()
     checkResult = str(creditCheckReq.text)
     current_span.set_attribute("credit.check.result", checkResult)  # <--- ADDED BY WORKSHOP
@@ -203,15 +203,15 @@ def credit_check():
 
 ## トレースデータの確認
 
-Splunk Observability Cloud でトレースデータを確認する前に、以下のコマンドでエージェント Collector のログを tail して、debug exporter がキャプチャした内容を確認しましょう。
+Splunk Observability Cloudでトレースデータを確認する前に、以下のコマンドでエージェントCollectorのログをtailして、debug exporterがキャプチャした内容を確認しましょう。
 
 ``` bash
 kubectl logs -l component=otel-collector-agent -f
 ```
 
-ヒント: ログの tail を停止するには `CTRL+C` を使用します。
+ヒント: ログのtailを停止するには `CTRL+C` を使用します。
 
-エージェント Collector のログに、以下のようなトレースが書き込まれていることが確認できます。
+エージェントCollectorのログに、以下のようなトレースが書き込まれていることが確認できます。
 
 ````
 InstrumentationScope opentelemetry.instrumentation.flask 0.44b0
@@ -244,4 +244,4 @@ Attributes:
      -> http.status_code: Int(200)
 ````
 
-トレースに、コード内でキャプチャしたタグ（属性）が含まれていることに注目してください。例えば `credit.score` や `credit.score.category` などです。次のセクションでは、Splunk Observability Cloud でトレースを分析してパフォーマンス問題の根本原因を特定する際に、これらのタグを使用します。
+トレースに、コード内でキャプチャしたタグ（属性）が含まれていることに注目してください。例えば `credit.score` や `credit.score.category` などです。次のセクションでは、Splunk Observability Cloudでトレースを分析してパフォーマンス問題の根本原因を特定する際に、これらのタグを使用します。

@@ -10,18 +10,18 @@ description: ThousandEyes エージェントモデルと、Kubernetes、Thousand
 
 ### Enterprise Agents
 
-Enterprise Agents は、自社のインフラストラクチャ内にデプロイするソフトウェアベースの監視エージェントです。以下の機能を提供します
+Enterprise Agentsは、自社のインフラストラクチャ内にデプロイするソフトウェアベースの監視エージェントです。以下の機能を提供します
 
 - **内部からの可視性**: 内部ネットワークから外部サービスへの監視とテスト
 - **カスタマイズ可能な配置**: ユーザーとアプリケーションがある場所にデプロイ可能
 - **フルテスト機能**: HTTP、ネットワーク、DNS、音声、その他のテストタイプ
 - **永続的な監視**: スケジュールされたテストを実行する常時稼働エージェント
 
-このワークショップでは、Enterprise Agent を Kubernetes クラスター内のコンテナ化されたワークロードとしてデプロイします。
+このワークショップでは、Enterprise AgentをKubernetesクラスター内のコンテナ化されたワークロードとしてデプロイします。
 
 ### Endpoint Agents
 
-Endpoint Agents は、エンドユーザーデバイス（ノートPC、デスクトップ）にインストールされる軽量エージェントで、以下を提供します
+Endpoint Agentsは、エンドユーザーデバイス（ノートPC、デスクトップ）にインストールされる軽量エージェントで、以下を提供します
 
 - **実際のユーザー視点**: 実際のユーザーエンドポイントからの監視
 - **ブラウザベースの監視**: 実際のユーザーエクスペリエンスメトリクスのキャプチャ
@@ -32,34 +32,27 @@ Endpoint Agents は、エンドユーザーデバイス（ノートPC、デス�
 ## アーキテクチャ
 
 ```mermaid
----
-config:
-  theme: 'base'
----
 graph LR
     subgraph k8s["Kubernetes Cluster"]
-        secret["Secret<br/>te-creds"]
-        agent["ThousandEyes<br/>Enterprise Agent<br/>Pod"]
-        
+        secret["Secret te-creds"]
+        agent["ThousandEyes<br>Enterprise Agent<br>Pod"]
         subgraph apps["Application Pods"]
             api["API Gateway<br/>Pod"]
             customers["Customers Service<br/>Pod"]
             vets["Vets Service<br/>Pod"]
             visits["Visits Service<br/>Pod"]
         end
-        
         subgraph svcs["Services"]
             api_svc["api-gateway<br/>Service"]
             customers_svc["customers-service<br/>Service"]
             vets_svc["vets-service<br/>Service"]
             visits_svc["visits-service<br/>Service"]
         end
-        
         api_svc --> api
         customers_svc --> customers
         vets_svc --> vets
         visits_svc --> visits
-        
+
         secret -.-> agent
         agent -->|"HTTP Tests"| api_svc
         agent -->|"HTTP Tests"| customers_svc
@@ -131,26 +124,26 @@ graph LR
 
 ### 1. Kubernetes クラスター
 
-- **Secret (te-creds)**: 認証用の base64 エンコードされた `TEAGENT_ACCOUNT_TOKEN` を保存します
+- **Secret (te-creds)**: 認証用のbase64エンコードされた `TEAGENT_ACCOUNT_TOKEN` を保存します
 - **ThousandEyes Enterprise Agent Pod**:
   - コンテナイメージ: `thousandeyes/enterprise-agent:latest`
   - ホスト名: `te-agent-aleccham`（カスタマイズ可能）
   - セキュリティケーパビリティ: `NET_ADMIN`、`SYS_ADMIN`（ネットワークテストに必要）
-  - メモリ割り当て: 2GB リクエスト、3.5GB リミット
-  - ネットワークモード: IPv4 のみ（`TEAGENT_INET: "4"` 環境変数で設定）
+  - メモリ割り当て: 2GBリクエスト、3.5GBリミット
+  - ネットワークモード: IPv4のみ（`TEAGENT_INET: "4"` 環境変数で設定）
   - イメージプルポリシー: `Always`（最新イメージが確実にプルされます）
-  - Init コマンド: `/sbin/my_init`（適切なエージェント初期化に必要）
-- **内部サービス**: REST API、マイクロサービス、データベース、gRPC サービスを含む Kubernetes ワークロード
+  - Initコマンド: `/sbin/my_init`（適切なエージェント初期化に必要）
+- **内部サービス**: REST API、マイクロサービス、データベース、gRPCサービスを含むKubernetesワークロード
 
 ### 2. テスト対象
 
-- **内部サービス**: Kubernetes クラスター内のサービスを監視します
+- **内部サービス**: Kubernetesクラスター内のサービスを監視します
 - **外部サービス**: 以下のような外部依存関係をテストします
   - 決済ゲートウェイ（Stripe、PayPal）
-  - サードパーティ API
-  - SaaS アプリケーション
-  - CDN エンドポイント
-  - パブリック Web サイト
+  - サードパーティAPI
+  - SaaSアプリケーション
+  - CDNエンドポイント
+  - パブリックWebサイト
 
 ### 3. ThousandEyes Platform
 
@@ -159,20 +152,20 @@ graph LR
   - テストの設定とスケジューリング
   - メトリクスの収集と集約
   - 組み込みアラートエンジン
-- **ThousandEyes API**: プログラムによるアクセスのための RESTful API（v7/stream エンドポイント）
+- **ThousandEyes API**: プログラムによるアクセスのためのRESTful API（v7/streamエンドポイント）
 
 ### 4. テストタイプとメトリクス
 
-Enterprise Agent は以下を実行します
+Enterprise Agentは以下を実行します
 
-- **HTTP/HTTPS テスト**: Web ページの可用性、応答時間、ステータスコード
+- **HTTP/HTTPS テスト**: Webページの可用性、応答時間、ステータスコード
 - **DNS テスト**: 名前解決時間、レコード検証
 - **ネットワークレイヤーテスト**: レイテンシ、パケットロス、パス可視化
 - **Voice/RTP テスト**: 音声トラフィックの品質メトリクス
 
 収集されるメトリクスには以下が含まれます
 
-- HTTP サーバー可用性（%）
+- HTTPサーバー可用性（%）
 - スループット（bytes/s）
 - リクエスト時間（秒）
 - ページロード完了率（%）
@@ -182,41 +175,41 @@ Enterprise Agent は以下を実行します
 
 - **OpenTelemetry Metrics Stream**:
   - エンドポイント: `https://ingest.{realm}.signalfx.com/v2/datapoint/otlp`
-  - プロトコル: HTTP または gRPC
+  - プロトコル: HTTPまたはgRPC
   - フォーマット: Protobuf
   - 認証: `X-SF-Token` ヘッダー
   - シグナルタイプ: Metrics（OpenTelemetry v2）
 - **分散トレーシング統合**:
-  - ThousandEyes テストタイプ: 分散トレーシングが有効な **HTTP Server** または **API**
-  - ThousandEyes コネクタターゲット: `https://api.{realm}.signalfx.com`
-  - 認証: `X-SF-Token` ヘッダーの Splunk **API** トークン
-  - 結果: ThousandEyes は関連する Splunk APM トレースを開くことができ、Splunk APM トレースは元の ThousandEyes テストにリンクバックできます
+  - ThousandEyesテストタイプ: 分散トレーシングが有効な **HTTP Server** または **API**
+  - ThousandEyesコネクタターゲット: `https://api.{realm}.signalfx.com`
+  - 認証: `X-SF-Token` ヘッダーのSplunk **API** トークン
+  - 結果: ThousandEyesは関連するSplunk APMトレースを開くことができ、Splunk APMトレースは元のThousandEyesテストにリンクバックできます
 - **オブザーバビリティ機能**:
-  - **Metrics**: ThousandEyes データのリアルタイム可視化
-  - **Dashboards**: 統合ビューを備えた構築済み ThousandEyes ダッシュボード
+  - **Metrics**: ThousandEyesデータのリアルタイム可視化
+  - **Dashboards**: 統合ビューを備えた構築済みThousandEyesダッシュボード
   - **APM/RUM 統合**: シンセティックテストとアプリケーショントレースおよびリアルユーザーモニタリングの相関
   - **Alerting**: 相関ルールを備えた一元的なアラート管理
 
 ### 6. データフロー
 
-1. エージェントが Kubernetes Secret のトークンを使用して認証します
+1. エージェントがKubernetes Secretのトークンを使用して認証します
 2. エージェントが内部および外部ターゲットに対してスケジュールされたテストを実行します
-3. テスト結果が ThousandEyes Cloud に送信されます
-4. ThousandEyes が OpenTelemetry プロトコル経由で Splunk にメトリクスをストリーミングします
-5. 分散トレーシングが有効な HTTP Server および API テストの場合、ThousandEyes はリクエストに `b3`、`traceparent`、`tracestate` ヘッダーを注入します
-6. 計装されたアプリケーションが結果のトレースを Splunk APM に送信します
-7. ThousandEyes は関連する Splunk トレースを開くことができ、Splunk APM は元の ThousandEyes テストにリンクバックできます
+3. テスト結果がThousandEyes Cloudに送信されます
+4. ThousandEyesがOpenTelemetryプロトコル経由でSplunkにメトリクスをストリーミングします
+5. 分散トレーシングが有効なHTTP ServerおよびAPIテストの場合、ThousandEyesはリクエストに `b3`、`traceparent`、`tracestate` ヘッダーを注入します
+6. 計装されたアプリケーションが結果のトレースをSplunk APMに送信します
+7. ThousandEyesは関連するSplunkトレースを開くことができ、Splunk APMは元のThousandEyesテストにリンクバックできます
 8. DevOps、ネットワーク、アプリケーションチームが調査中に両方のビューで連携します
 
 ## テスト機能
 
 このデプロイにより、以下が可能になります
 
-- ✅ **内部サービスのテスト**: クラスター内から Kubernetes サービス、API、マイクロサービスを監視します
-- ✅ **外部依存関係のテスト**: 決済ゲートウェイ、サードパーティ API、SaaS プラットフォームへの接続性を検証します
+- ✅ **内部サービスのテスト**: クラスター内からKubernetesサービス、API、マイクロサービスを監視します
+- ✅ **外部依存関係のテスト**: 決済ゲートウェイ、サードパーティAPI、SaaSプラットフォームへの接続性を検証します
 - ✅ **パフォーマンスの測定**: クラスターの視点からレイテンシ、可用性、パフォーマンスメトリクスをキャプチャします
 - ✅ **問題のトラブルシューティング**: 問題がインフラストラクチャ、ネットワークパス、または計装されたアプリケーションサービスのいずれに起因するかを特定します
 
 {{% notice title="Note" style="info" %}}
-これは ThousandEyes エージェントデプロイの**公式にサポートされた構成ではありません**。ただし、テスト済みであり、本番環境に近い環境で非常にうまく動作します。
+これはThousandEyesエージェントデプロイの**公式にサポートされた構成ではありません**。ただし、テスト済みであり、本番環境に近い環境で非常にうまく動作します。
 {{% /notice %}}

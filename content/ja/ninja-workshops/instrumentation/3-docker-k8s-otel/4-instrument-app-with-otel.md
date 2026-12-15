@@ -13,7 +13,7 @@ time: 20 minutes
 最新の `splunk-otel-dotnet-install.sh` ファイルをダウンロードすることから始めます。
 これを使用して.NETアプリケーションを計装します
 
-```bash
+``` bash
 cd ~/workshop/docker-k8s-otel/helloworld
 
 curl -sSfL https://github.com/signalfx/splunk-otel-dotnet/releases/latest/download/splunk-otel-dotnet-install.sh -O
@@ -29,31 +29,28 @@ curl -sSfL https://github.com/signalfx/splunk-otel-dotnet/releases/latest/downlo
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
-sh ./splunk-otel-dotnet-install.sh
+``` bash
+SKIP_RELEASE_VERIFICATION=true sh ./splunk-otel-dotnet-install.sh
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
-Downloading v1.8.0 for linux-glibc (/tmp/tmp.m3tSdtbmge/splunk-opentelemetry-dotnet-linux-glibc-x64.zip)...
+``` bash
+Warning: GitHub release and artifact attestation verification is skipped. The ZIP archive will not be verified.
+Downloading v1.16.0 for linux-glibc (/tmp/splunk-otel-dotnet.XXXX/splunk-opentelemetry-dotnet-linux-glibc-x64.zip)...
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-> 注意：上記のコマンドを実行する際には、ARCHITECTURE 環境変数を含める必要がある場合があります
->
-> ```bash
-> ARCHITECTURE=x64 sh ./splunk-otel-dotnet-install.sh
-> ```
+> 注意: 現在のバージョンの `splunk-otel-dotnet-install.sh` は、ダウンロードしたアーカイブを GitHub CLI で検証します。この検証は GitHub API を呼び出すため、`gh auth login` または `GH_TOKEN` が必要です。このラボでは GitHub アカウントを使用しないため、リリース検証をスキップします。
 
 ## 計装の有効化
 
 次に、OpenTelemetry計装を有効化できます
 
-```bash
+``` bash
 . $HOME/.splunk-otel-dotnet/instrument.sh
 ```
 
@@ -62,7 +59,7 @@ Downloading v1.8.0 for linux-glibc (/tmp/tmp.m3tSdtbmge/splunk-opentelemetry-dot
 デプロイメント環境を設定して、データがSplunk Observability Cloud内の独自の
 環境に流れるようにしましょう
 
-```bash
+``` bash
 export OTEL_RESOURCE_ATTRIBUTES=deployment.environment=otel-$INSTANCE
 ```
 
@@ -70,49 +67,44 @@ export OTEL_RESOURCE_ATTRIBUTES=deployment.environment=otel-$INSTANCE
 
 以下のようにアプリケーションを実行できます
 
-```bash
+```
 dotnet run
 ```
 
 ## チャレンジ
 
-LinuxインスタンスからC#アプリケーションによってエクスポートされているトレースをどのように確認できるでしょうか？
+Linuxインスタンスから.NETアプリケーションによってエクスポートされているトレースをどのように確認できるでしょうか？
 
-<details>
-  <summary><b>答えを見るにはここをクリック</b></summary>
-
+{{< details summary="答えを見るにはここをクリック" >}}
 これを行う方法は2つあります
 
 1. `dotnet run` コマンドの開始時に `OTEL_TRACES_EXPORTER=otlp,console` を追加することで、トレースがOTLP経由でコレクターに書き込まれるとともに、コンソールにも書き込まれるようになります。
 
-```bash
-OTEL_TRACES_EXPORTER=otlp,console dotnet run
+``` bash
+OTEL_TRACES_EXPORTER=otlp,console dotnet run 
 ```
 
-2. あるいは、コレクター設定にデバッグエクスポーターを追加し、それをトレースパイプラインに追加することで、トレースがコレクターログに書き込まれるようになります。
+1. あるいは、トレースパイプラインにデバッグエクスポーターを追加することで、トレースがコレクターログに書き込まれるようになります。
 
-```yaml
-exporters:
-  debug:
-    verbosity: detailed
-service:
+``` yaml
   pipelines:
     traces:
       receivers: [jaeger, otlp, zipkin]
       processors:
-        - memory_limiter
-        - batch
-        - resourcedetection
-      exporters: [otlphttp, signalfx, debug]
+      - memory_limiter
+      - batch
+      - resource_detection
+      #- resource/add_environment
+      exporters: [otlp_http, debug]
 ```
 
-</details>
+{{< /details >}}
 
 ## アプリケーションへのアクセス
 
 アプリケーションが実行中になったら、2つ目のSSHターミナルを使用してcurlでアクセスします
 
-```bash
+``` bash
 curl http://localhost:8080/hello
 ```
 
@@ -120,7 +112,7 @@ curl http://localhost:8080/hello
 
 トレースログを有効にした場合は、以下のようなトレースがコンソールまたはコレクターログに書き込まれているのを確認できるはずです
 
-```bash
+````
 info: Program[0]
       /hello endpoint invoked anonymously
 Activity.TraceId:            c7bbf57314e4856447508cd8addd49b0
@@ -163,13 +155,13 @@ Resource associated with Activity:
     telemetry.sdk.language: dotnet
     telemetry.sdk.version: 1.9.0
     deployment.environment: otel-derek-1
-```
+````
 
 ## Splunk Observability Cloud でのアプリケーションの確認
 
 セットアップが完了したので、トレースが**Splunk Observability Cloud**に送信されていることを確認しましょう。アプリケーションが初回デプロイされた場合、データが表示されるまでに数分かかる場合があることに注意してください。
 
-APMにナビゲートし、Environmentドロップダウンを使用してあなたの環境（つまり `otel-instancename`）を選択します。
+**APM** -> **Overview** に移動し、**Environment** ドロップダウンを使用してご自身の環境（つまり `otel-instancename`）を選択します。
 
 すべてが正しくデプロイされている場合、サービスのリストに `helloworld` が表示されるはずです
 

@@ -9,13 +9,13 @@ time: 15 minutes
 
 Kubernetesでは、環境変数は通常、Dockerイメージに組み込むのではなく `.yaml` マニフェストファイルで管理されます。そこで、Dockerfileから以下の2つの環境変数を削除しましょう
 
-```bash
+``` bash
 vi /home/splunk/workshop/docker-k8s-otel/helloworld/Dockerfile
 ```
 
 次に、以下の2つの環境変数を削除します
 
-```dockerfile
+``` dockerfile
 ENV OTEL_SERVICE_NAME=helloworld
 ENV OTEL_RESOURCE_ATTRIBUTES='deployment.environment=otel-$INSTANCE'
 ```
@@ -26,47 +26,49 @@ ENV OTEL_RESOURCE_ATTRIBUTES='deployment.environment=otel-$INSTANCE'
 
 環境変数を除外した新しいDockerイメージをビルドしましょう
 
-```bash
-cd /home/splunk/workshop/docker-k8s-otel/helloworld
+``` bash
+cd /home/splunk/workshop/docker-k8s-otel/helloworld 
 
 docker build -t helloworld:1.2 .
 ```
 
-> Note: we've used a different version (1.2) to distinguish the image from our earlier version.
-> To clean up the older versions, run the following command to get the container id:
+> 注意: 以前のバージョンと区別するために、異なるバージョン（1.2）を使用しています。
+> 古いバージョンをクリーンアップするには、以下のコマンドでコンテナIDを取得します
 >
-> ```bash
-> docker ps -a
+> ``` bash
+> docker ps -a | grep helloworld
 > ```
 >
-> Then run the following command to delete the container:
+> 次に、以下のコマンドでコンテナを削除します
 >
-> ```bash
+> ``` bash
 > docker rm <old container id> --force
 > ```
 >
-> Now we can get the container image id:
+> コンテナイメージIDを取得します
 >
-> ```bash
+> ``` bash
 > docker images | grep 1.1
 > ```
 >
-> Finally, we can run the following command to delete the old image:
+> 最後に、以下のコマンドで古いイメージを削除できます
 >
-> ```bash
+> ``` bash
 > docker image rm <old image id>
 > ```
 
-## Docker イメージを Kubernetes にインポート
+## Docker イメージをローカルのコンテナリポジトリにインポート
 
 通常であれば、DockerイメージをDocker Hubなどのリポジトリにプッシュします。
-しかし、今回のセッションでは、k3sに直接インポートする回避策を使用します。
+しかし、このワークショップでは、EC2インスタンス上の `localhost:9999` で実行されている
+ローカルのコンテナリポジトリにDockerイメージをプッシュします
 
-```bash
-cd /home/splunk
+``` bash
+# Update the image tag
+docker tag helloworld:1.2 localhost:9999/helloworld:1.2
 
-# Import the image into k3d
-sudo k3d image import helloworld:1.2 --cluster $INSTANCE-cluster
+# Import the image into the local repository
+docker push localhost:9999/helloworld:1.2
 ```
 
 ## .NET アプリケーションのデプロイ
@@ -75,13 +77,13 @@ sudo k3d image import helloworld:1.2 --cluster $INSTANCE-cluster
 
 .NETアプリケーションをK8sにデプロイするために、`/home/splunk` に `deployment.yaml` という名前のファイルを作成しましょう
 
-```bash
+``` bash
 vi /home/splunk/deployment.yaml
 ```
 
 そして以下を貼り付けます
 
-```yaml
+``` yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -98,8 +100,8 @@ spec:
     spec:
       containers:
         - name: helloworld
-          image: docker.io/library/helloworld:1.2
-          imagePullPolicy: Never
+          image: localhost:9999/helloworld:1.2
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
@@ -108,17 +110,17 @@ spec:
 ```
 
 > [!tip]- Kubernetes における Deployment とは？
-> deployment.yaml ファイルは、deployment リソースを定義するために使用される kubernetes 設定ファイルです。このファイルは Kubernetes でアプリケーションを管理するための基盤となります！deployment 設定は deployment の **_望ましい状態_** を定義し、Kubernetes が **_実際の状態_** がそれと一致するよう保証します。これにより、アプリケーション pod の自己修復が可能になり、アプリケーションの簡単な更新やロールバックも可能になります。
+> deployment.yaml ファイルは、deployment リソースを定義するために使用される kubernetes 設定ファイルです。このファイルは Kubernetes でアプリケーションを管理するための基盤となります！deployment 設定は deployment の ***望ましい状態*** を定義し、Kubernetes が ***実際の*** 状態がそれと一致するよう保証します。これにより、アプリケーション pod の自己修復が可能になり、アプリケーションの簡単な更新やロールバックも可能になります。
 
 次に、同じディレクトリに `service.yaml` という名前の2つ目のファイルを作成します
 
-```bash
+``` bash
 vi /home/splunk/service.yaml
 ```
 
 そして以下を貼り付けます
 
-```yaml
+``` yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -137,25 +139,64 @@ spec:
 > [!tip]- Kubernetes における Service とは？
 > Kubernetes の Service は抽象化レイヤーであり、仲介者のような役割を果たします。Pod にアクセスするための固定 IP アドレスや DNS 名を提供し、時間の経過とともに Pod が追加、削除、または交換されても同じままです。
 
+次に、同じディレクトリに `ingress.yaml` という名前の3つ目のファイルを作成します
+
+``` bash
+vi /home/splunk/ingress.yaml
+```
+
+そして以下を貼り付けます
+
+``` yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: helloworld-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: helloworld.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: helloworld
+                port:
+                  number: 8080
+```
+
+> [!tip]- Kubernetes における Ingress とは？
+> Kubernetes の Ingress は、クラスター内のサービスへの外部からのアクセス（通常は HTTP および HTTPS トラフィック）を管理する Kubernetes API オブジェクトです。受信した接続を適切な内部のサービスや Pod にルーティングするためのルールの集合として機能し、ロードバランシング、SSL/TLS 終端、名前ベースの仮想ホスティングなどの機能を担います
+
 これらのマニフェストファイルを使用してアプリケーションをデプロイできます
 
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
+cd /home/splunk
+
 # create the deployment
 kubectl apply -f deployment.yaml
 
 # create the service
 kubectl apply -f service.yaml
+
+# create the ingress
+kubectl apply -f ingress.yaml
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 deployment.apps/helloworld created
 service/helloworld created
+ingress.networking.k8s.io/helloworld-ingress created
 ```
 
 {{% /tab %}}
@@ -163,31 +204,10 @@ service/helloworld created
 
 ## アプリケーションのテスト
 
-アプリケーションにアクセスするには、まずIPアドレスを取得する必要があります
+以下のコマンドを使用してアプリケーションにアクセスします
 
-{{< tabs >}}
-{{% tab title="Script" %}}
-
-```bash
-kubectl describe svc helloworld | grep IP:
-```
-
-{{% /tab %}}
-{{% tab title="Example Output" %}}
-
-```bash
-IP:                10.43.102.103
-```
-
-{{% /tab %}}
-{{< /tabs >}}
-
-その後、前のコマンドから返されたCluster IPを使用してアプリケーションにアクセスできます。  
-
-例：
-
-```bash
-curl http://10.43.102.103:8080/hello/Kubernetes
+``` bash
+curl http://helloworld.localhost/hello/Kubernetes
 ```
 
 ## OpenTelemetry の設定
@@ -196,28 +216,28 @@ curl http://10.43.102.103:8080/hello/Kubernetes
 
 先ほど作成した `deployment.yaml` ファイルに以下を追加します
 
-> **重要** 以下の YAML の `$INSTANCE` をあなたのインスタンス名に置き換えてください。
+> **重要** 以下の YAML の `$INSTANCE` をご自身のインスタンス名に置き換えてください。
 > インスタンス名は `echo $INSTANCE` を実行することで確認できます。
 
-```yaml
-env:
-  - name: PORT
-    value: "8080"
-  - name: NODE_IP
-    valueFrom:
-      fieldRef:
-        fieldPath: status.hostIP
-  - name: OTEL_EXPORTER_OTLP_ENDPOINT
-    value: "http://$(NODE_IP):4318"
-  - name: OTEL_SERVICE_NAME
-    value: "helloworld"
-  - name: OTEL_RESOURCE_ATTRIBUTES
-    value: "deployment.environment=otel-$INSTANCE"
+``` yaml
+          env:
+            - name: PORT
+              value: "8080"
+            - name: NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://$(NODE_IP):4318"
+            - name: OTEL_SERVICE_NAME
+              value: "helloworld"
+            - name: OTEL_RESOURCE_ATTRIBUTES 
+              value: "deployment.environment=otel-$INSTANCE" 
 ```
 
-完全な `deployment.yaml` ファイルは以下のようになります（`$INSTANCE` ではなく**あなたの**インスタンス名を使用してください）
+完全な `deployment.yaml` ファイルは以下のようになります（`$INSTANCE` ではなく**ご自身の**インスタンス名を使用してください）
 
-```yaml
+``` yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -234,8 +254,8 @@ spec:
     spec:
       containers:
         - name: helloworld
-          image: docker.io/library/helloworld:1.2
-          imagePullPolicy: Never
+          image: localhost:9999/helloworld:1.2
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
@@ -249,8 +269,8 @@ spec:
               value: "http://$(NODE_IP):4318"
             - name: OTEL_SERVICE_NAME
               value: "helloworld"
-            - name: OTEL_RESOURCE_ATTRIBUTES
-              value: "deployment.environment=otel-$INSTANCE"
+            - name: OTEL_RESOURCE_ATTRIBUTES 
+              value: "deployment.environment=otel-$INSTANCE" 
 ```
 
 以下のコマンドで変更を適用します
@@ -258,21 +278,25 @@ spec:
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl apply -f deployment.yaml
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 deployment.apps/helloworld configured
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-その後、`curl` を使用してトラフィックを生成します。
+その後、以下のコマンドを使用してトラフィックを生成します
+
+``` bash
+curl http://helloworld.localhost/hello/Kubernetes
+```
 
 1分ほど経過すると、o11y cloudでトレースが流れているのが確認できるはずです。ただし、より早くトレースを確認したい場合は、以下の方法があります...
 
@@ -280,45 +304,43 @@ deployment.apps/helloworld configured
 
 開発者として、トレースIDを素早く取得するか、コンソールフィードバックを見たい場合、deployment.yamlファイルにどのような環境変数を追加できるでしょうか？
 
-<details>
-  <summary><b>答えを見るにはここをクリック</b></summary>
-
-セクション4「.NET ApplicationをOpenTelemetryで計装する」のチャレンジで思い出していただければ、`OTEL_TRACES_EXPORTER` 環境変数を使ってtraceをconsoleに書き込むトリックをお見せしました。この変数をdeployment.yamlに追加し、アプリケーションを再deployして、helloworldアプリからlogをtailすることで、trace idを取得してSplunk Observability Cloudでtraceを見つけることができます。（ワークショップの次のセクションでは、debug exporterの使用についても説明します。これはK8s環境でアプリケーションをdebugする際の典型的な方法です。）
+{{< details summary="答えを見るにはここをクリック" >}}
+セクション4「*OpenTelemetryで.NETアプリケーションを計装する*」のチャレンジを思い出してください。`OTEL_TRACES_EXPORTER` 環境変数を使ってトレースをコンソールに書き込むトリックを紹介しました。この変数をdeployment.yamlに追加してアプリケーションを再デプロイし、helloworldアプリのログをtailすれば、トレースIDを取得してSplunk Observability Cloudでそのトレースを見つけられます。（ワークショップの次のセクションでは、debugエクスポーターの使い方も説明します。これはK8s環境でアプリケーションをデバッグする際の典型的な方法です。）
 
 まず、viでdeployment.yamlファイルを開きます
 
-```bash
+``` bash
 vi deployment.yaml
 
 ```
 
 次に、`OTEL_TRACES_EXPORTER` 環境変数を追加します
 
-```yaml
-env:
-  - name: PORT
-    value: "8080"
-  - name: NODE_IP
-    valueFrom:
-      fieldRef:
-        fieldPath: status.hostIP
-  - name: OTEL_EXPORTER_OTLP_ENDPOINT
-    value: "http://$(NODE_IP):4318"
-  - name: OTEL_SERVICE_NAME
-    value: "helloworld"
-  - name: OTEL_RESOURCE_ATTRIBUTES
-    value: "deployment.environment=YOURINSTANCE"
-  # NEW VALUE HERE:
-  - name: OTEL_TRACES_EXPORTER
-    value: "otlp,console"
+``` yaml
+          env:
+            - name: PORT
+              value: "8080"
+            - name: NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://$(NODE_IP):4318"
+            - name: OTEL_SERVICE_NAME
+              value: "helloworld"
+            - name: OTEL_RESOURCE_ATTRIBUTES 
+              value: "deployment.environment=YOURINSTANCE"
+            # NEW VALUE HERE:
+            - name: OTEL_TRACES_EXPORTER
+              value: "otlp,console" 
 ```
 
-変更を保存してからアプリケーションを再deployします
+変更を保存してからアプリケーションを再デプロイします
 
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl apply -f deployment.yaml
 ```
 
@@ -332,19 +354,19 @@ deployment.apps/helloworld configured
 {{% /tab %}}
 {{< /tabs >}}
 
-helloworldのlogをtailします
+helloworldのログをtailします
 
 {{< tabs >}}
 {{% tab title="Script" %}}
 
-```bash
+``` bash
 kubectl logs -l app=helloworld -f
 ```
 
 {{% /tab %}}
 {{% tab title="Example Output" %}}
 
-```bash
+``` bash
 info: HelloWorldController[0]
       /hello endpoint invoked by K8s9
 Activity.TraceId:            5bceb747cc7b79a77cfbde285f0f09cb
@@ -392,6 +414,5 @@ Resource associated with Activity:
 {{% /tab %}}
 {{< /tabs >}}
 
-次に、別のterminal windowでcurlコマンドを使ってtraceを生成します。logをtailしているconsoleでtrace idが表示されるはずです。`Activity.TraceId:` の値をコピーして、APMのTrace検索フィールドに貼り付けてください。
-
-</details>
+次に、もう一方のターミナルウィンドウでcurlコマンドを使ってトレースを生成します。ログをtailしているコンソールにトレースIDが表示されます。`Activity.TraceId:` の値をコピーして、APMのTrace検索フィールドに貼り付けてください。
+{{< /details >}}

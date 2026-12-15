@@ -6,7 +6,7 @@ time: 15 minutes
 
 ## ワークフローのトリガー
 
-すべてのワークフローは `workflow_dispatch` で設定されており、手動でトリガーする必要があります。ワークフローを実行する主な方法は2つあります:
+すべてのワークフローは `workflow_dispatch` で設定されており、手動でトリガーする必要があります。ワークフローを実行する主な方法は2つあります
 
 1. **GitHub UI** - ビジュアルインターフェース、ほとんどのユーザーにとって最も簡単
 2. **GitHub CLI** - コマンドラインインターフェース、自動化に最適
@@ -20,7 +20,7 @@ time: 15 minutes
 
 ### ステップ 2: ワークフローを選択
 
-左側のサイドバーに、利用可能なすべてのワークフローが表示されます:
+左側のサイドバーに、利用可能なすべてのワークフローが表示されます
 
 - Deploy Smart Agent
 - Install Node Agent (Batched)
@@ -120,11 +120,11 @@ gh run view RUN_ID --log-failed --repo YOUR_USERNAME/github-actions-lab
 
 ## 初回デプロイのウォークスルー
 
-完全な初回デプロイの手順を説明します:
+完全な初回デプロイの手順を説明します
 
 ### ステップ 1: セットアップの確認
 
-ワークフローを実行する前に、以下を確認します:
+ワークフローを実行する前に、以下を確認します
 
 - セルフホストランナーが「Idle」（緑色）と表示されている
 - `SSH_PRIVATE_KEY` Secretが設定されている
@@ -149,7 +149,7 @@ gh workflow run "Deploy Smart Agent" --repo YOUR_USERNAME/github-actions-lab
 
 ### ステップ 3: 実行の監視
 
-ワークフローは以下を表示します:
+ワークフローは以下を表示します
 
 1. **Prepare** ジョブ - バッチマトリックスの作成
 2. **Deploy** ジョブ（バッチごとに1つ）- ホストへのデプロイ
@@ -158,7 +158,7 @@ gh workflow run "Deploy Smart Agent" --repo YOUR_USERNAME/github-actions-lab
 
 ### ステップ 4: インストールの確認
 
-ターゲットホストにSSH接続して確認します:
+ターゲットホストにSSH接続して確認します
 
 ```bash
 # SSH to target
@@ -179,7 +179,7 @@ Status: active (running)
 
 ### ステップ 5: 追加エージェントのインストール（オプション）
 
-必要に応じて、特定のエージェントタイプをインストールします:
+必要に応じて、特定のエージェントタイプをインストールします
 
 ```bash
 # Install Machine Agent
@@ -348,13 +348,13 @@ ssh -i ~/.ssh/test-key.pem ubuntu@172.31.1.243
 
 ### バッチサイズの調整
 
-**小さなバッチ**（リソース使用量が少ない、速度は低下）:
+**小さなバッチ**（リソース使用量が少ない、速度は低下）
 
 ```bash
 gh workflow run "Deploy Smart Agent" -f batch_size=128
 ```
 
-**大きなバッチ**（リソース使用量が多い、速度は向上）:
+**大きなバッチ**（リソース使用量が多い、速度は向上）
 
 ```bash
 gh workflow run "Deploy Smart Agent" -f batch_size=256

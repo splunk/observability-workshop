@@ -8,8 +8,8 @@ time: 15 minutes
 
 [RUM](https://docs.splunk.com/observability/en/rum/intro-to-rum.html) を計装することで、エンドユーザーをより深く理解し、彼らが何をしているか、どのような問題に遭遇しているかを把握できるようになります。
 
-このワークショップでは、デモサイトがどのように計装されているか、およびデータをどのように解釈するかを説明します。すでに RUM ライセンスをお持ちの場合、RUM の仕組みと、エンドユーザーエクスペリエンスを最適化するための活用方法を理解するのに役立ちます。
+このワークショップでは、デモサイトがどのように計装されているか、およびデータをどのように解釈するかを説明します。すでにRUMライセンスをお持ちの場合、RUMの仕組みと、エンドユーザーエクスペリエンスを最適化するための活用方法を理解するのに役立ちます。
 
-{{% notice title="Tip" style="primary"  icon="lightbulb" %}}
+{{% notice title="ヒント" style="primary"  icon="lightbulb" %}}
 ドキュメントには、[Splunk RUM を使用したシナリオ](https://docs.splunk.com/observability/en/rum/rum-scenario-library/scenario-landingpage.html)や、[モバイルアプリ向け RUM](https://docs.splunk.com/observability/en/rum/sample-app.html) を試すためのデモアプリケーションなどのガイダンスも含まれています。
 {{% /notice %}}

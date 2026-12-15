@@ -18,24 +18,32 @@ Namespacesは、これらの大規模なKubernetesクラスターを仮想的な
 
 Domain Name System（DNS）は、IPアドレスなどのさまざまな情報を覚えやすい名前にリンクするメカニズムです。DNSシステムを使用してリクエスト名をIPアドレスに変換することで、エンドユーザーは目的のドメイン名に簡単にアクセスできます。
 
-ほとんどのKubernetesクラスターには、サービスディスカバリのための軽量なアプローチを提供するデフォルトで設定された内部DNSサービスが含まれています。Podやサービスが作成、削除、またはノード間で移動された場合でも、組み込みのサービスディスカバリにより、アプリケーションはKubernetesクラスター上のサービスを識別して通信することが簡素化されます。
+ほとんどのKubernetesクラスターには、サービスディスカバリのための軽量なアプローチを提供するデフォルトで設定された内部DNSサービスが含まれています。Podやサービスが作成、削除、またはノード間で移動された場合でも、組み込みのサービスディスカバリにより、アプリケーションがKubernetesクラスター上のサービスを識別して通信する処理が簡素化されます。
 
-簡単に言えば、KubernetesのDNSシステムは、各Podとサービスに対してDNSエントリを作成します。一般的に、Podは以下のDNS解決を持ちます:
+簡単に言えば、KubernetesのDNSシステムは、サービスとPodに対してDNSレコードを作成します。
 
-``` text
-pod-name.my-namespace.pod.cluster-domain.example
+**Service** には、以下の形式のDNS名が割り当てられます
+
+```text
+service-name.my-namespace.svc.cluster-domain.example
 ```
 
-例えば、`default` Namespace内のPodが `my_pod` というPod名を持ち、クラスターのドメイン名が `cluster.local` の場合、Podは以下のDNS名を持ちます:
+例えば、`apache` Namespace内の `apache-hpa-svc` サービスは、以下の名前で解決されます
 
-``` text
-my_pod.default.pod.cluster.local
+```text
+apache-hpa-svc.apache.svc.cluster.local
 ```
 
-サービスによって公開されるPodは、以下のDNS解決が利用可能です:
+**Pod** には、以下の形式のIPベースのDNSレコードが割り当てられます（IPアドレスのドットはハイフンに置き換えられます）
 
-``` text
-my_pod.service-name.my-namespace.svc.cluster-domain.example
+```text
+pod-ipv4-address.my-namespace.pod.cluster-domain.example
 ```
 
-詳細については、こちらを参照してください: [**DNS for Service and Pods**](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+例えば、`default` Namespace内のIPが `10.244.0.5` のPodは、`10-244-0-5.default.pod.cluster.local` で解決されます。StatefulSetがヘッドレスサービスに紐付いている場合、各Podには固定のPodごとのDNS名も割り当てられます
+
+```text
+pod-name.service-name.my-namespace.svc.cluster-domain.example
+```
+
+詳細については、こちらを参照してください: [**DNS for Services and Pods**](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)

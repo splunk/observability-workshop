@@ -1,6 +1,6 @@
 ---
-title: RabbitMQ Propagationの修正
-linkTitle: 8. RabbitMQ Propagationの修正
+title: RabbitMQのコンテキスト伝播を修正する
+linkTitle: 8. RabbitMQのコンテキスト伝播を修正する
 weight: 8
 time: 15 minutes 
 
@@ -11,18 +11,19 @@ time: 15 minutes
 {{% notice title="注意" style="info" %}}
 RabbitMQにはブローカーレベルのトレース設定がありません。伝播は常にアプリケーションコードで実装します。
 
-`payment-api`から`fulfillment-worker`への**非同期ハンドオフ**には、AMQPメッセージヘッダーでの**手動コンテキストインジェクションとエクストラクション**が必要です。
+`payment-api` から `fulfillment-worker` への**非同期ハンドオフ**には、AMQPメッセージヘッダーでの**手動コンテキストインジェクションとエクストラクション**が必要です。
 
-どちらか一方がこれを省略すると、消費された各メッセージは**新しいルートTrace**を開始します。これは本番環境で最も一般的な非同期オブザーバビリティのギャップの1つです。
+どちらか一方がこれを省略すると、消費された各メッセージは**新しいルートトレース**を開始します。これは本番環境で最も一般的な非同期オブザーバビリティのギャップの1つです。
 {{% /notice %}}
 
 ## 修正方法
 
 ### 1. Producer -（payment-api）
 
-プロジェクトルート[~/workshop/context-propagation]から、ファイルを開いて編集します。
+編集するファイルを開きます。
 
 ```
+cd ~/workshop/context-propagation
 vi services/payment-api/server.js
 ```
 
@@ -53,6 +54,13 @@ function buildFulfillmentMessageHeaders(order, payment) {
 ```
 
 {{% /tab %}}
+{{% tab title="解答ファイル" %}}
+
+```
+cp ./services/payment-api/server-fixed.js ./services/payment-api/server.js
+```
+
+{{% /tab %}}
 {{< /tabs >}}
 
 {{% notice title="次に進む前に作業を確認してください" style="primary" icon="running" %}}
@@ -66,9 +74,10 @@ diff ./services/payment-api/server.js  ./services/payment-api/server-fixed.js
 
 ### 2. Consumer -（fulfillment-worker）
 
-プロジェクトルート[~/workshop/context-propagation]から、ファイルを開いて編集します。
+編集するファイルを開きます。
 
 ```
+cd ~/workshop/context-propagation
 vi services/fulfillment-worker/worker.js
 ```
 
@@ -98,6 +107,13 @@ import { extractTraceContext } from './shared/propagation.js';
 
 // Instead of ignoring AMQP headers, use the shared helper in processFulfillment instead:
 const parentContext = extractTraceContext(msg.properties.headers ?? {});
+```
+
+{{% /tab %}}
+{{% tab title="解答ファイル" %}}
+
+```
+cp ./services/fulfillment-worker/worker-fixed.js ./services/fulfillment-worker/worker.js
 ```
 
 {{% /tab %}}

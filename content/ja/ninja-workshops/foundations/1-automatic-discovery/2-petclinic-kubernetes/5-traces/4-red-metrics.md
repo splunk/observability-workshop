@@ -10,4 +10,4 @@ Splunk APMは、エンジニアに1つの集中ビューでサービスパフォ
 
 ![service_maps](../../images/service-view.png)
 
-インストルメントされた各サービスで利用可能なこのビューは、**Service metrics**、**Error breakdown**、**Runtime metrics (Java)**、**Infrastructure metrics**の概要を提供します。
+計装された各サービスで利用可能なこのビューは、**Service metrics**、**Error breakdown**、**Runtime metrics (Java)**、**Infrastructure metrics**の概要を提供します。

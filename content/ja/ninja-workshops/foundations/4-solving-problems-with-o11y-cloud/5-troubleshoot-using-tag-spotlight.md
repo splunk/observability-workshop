@@ -11,11 +11,11 @@ time: 15 minutes
 
 **APM** に移動し、**Environment** ドロップダウンを使用して環境を選択します（例：`tagging-workshop-instancename`）。
 
-サービスのリストに `creditprocessorservice` と `creditcheckservice` が表示されているはずです：
+サービスのリストに `creditprocessorservice` と `creditcheckservice` が表示されているはずです
 
 ![APM Overview](../images/apm_overview.png)
 
-右側の **Service Map** をクリックしてサービスマップを表示します。`creditcheckservice` が `creditprocessorservice` を呼び出しており、平均応答時間が少なくとも3秒であることがわかります：
+右側の **Service Map** をクリックしてサービスマップを表示します。`creditcheckservice` が `creditprocessorservice` を呼び出しており、平均応答時間が少なくとも3秒であることがわかります
 
 ![Service Map](../images/service_map.png)
 
@@ -23,13 +23,13 @@ time: 15 minutes
 
 ![Traces](../images/traces.png)
 
-実行時間の長いトレースの1つをクリックします。この例では、トレースに5秒かかり、ほとんどの時間が `creditprocessorservice` の一部である `/runCreditCheck` 操作の呼び出しに費やされていることがわかります：
+実行時間の長いトレースの1つをクリックします。この例では、トレースに5秒かかり、ほとんどの時間が `creditprocessorservice` の一部である `/runCreditCheck` 操作の呼び出しに費やされていることがわかります
 
 ![Long Running Trace](../images/long_running_trace.png)
 
 しかし、なぜ一部のトレースは遅く、他のトレースは比較的速いのでしょうか？
 
-トレースを閉じてTrace Analyzerに戻ります。**Errors only** を `on` に切り替えると、一部のトレースにエラーがあることにも気づくでしょう：
+トレースを閉じてTrace Analyzerに戻ります。**Errors only** を `on` に切り替えると、一部のトレースにエラーがあることにも気づくでしょう
 
 ![Traces](../images/traces_with_errors.png)
 
@@ -52,7 +52,7 @@ time: 15 minutes
 
 **![Tag Spotlight with Errors](../images/tag_spotlight_errors.png)**
 
-これは **Tag Spotlight** の威力を示しています！この機能がなければ、このパターンを見つけるのは時間がかかります。数百のトレースを手動で確認してパターンを特定する必要があり（それでも見つかる保証はありません）。
+これは **Tag Spotlight** の威力を示しています！この機能がなければ、このパターンを見つけるのは時間がかかります。数百のトレースを手動で確認してパターンを特定する必要があるためです（それでも見つかる保証はありません）。
 
 エラーを確認しましたが、レイテンシはどうでしょうか？**Requests & errors distribution** ドロップダウンをクリックして **Latency distribution** に変更しましょう。
 
@@ -72,7 +72,7 @@ Dynamic Service Mapsを使用すると、特定のサービスをタグ別に分
 
 `creditcheckservice` をクリックします。次に、右側のメニューで **Breakdown** というドロップダウンをクリックし、`credit.score.category` タグを選択します。
 
-この時点で、サービスマップは動的に更新され、`creditcheckservice` に到達するリクエストのパフォーマンスがクレジットスコアカテゴリ別に分解されて表示されます：
+この時点で、サービスマップは動的に更新され、`creditcheckservice` に到達するリクエストのパフォーマンスがクレジットスコアカテゴリ別に分解されて表示されます
 
 **![Service Map Breakdown](../images/service_map_breakdown.png)**
 
@@ -80,7 +80,7 @@ Dynamic Service Mapsを使用すると、特定のサービスをタグ別に分
 
 ## 発見事項
 
-**Tag Spotlight** により、このサービスを担当するエンジニアがさらに調査すべきいくつかの興味深いパターンが明らかになりました：
+**Tag Spotlight** により、このサービスを担当するエンジニアがさらに調査すべきいくつかの興味深いパターンが明らかになりました
 
 * なぜすべての `impossible` クレジットスコアリクエストがエラーになるのか？
 * なぜすべての `poor` クレジットスコアリクエストが遅く実行されるのか？

@@ -7,20 +7,16 @@ time: 5 minutes
 
 ## EC2 インスタンスへの接続
 
-各参加者用に AWS/EC2 上に Ubuntu Linux インスタンスを用意しています。
+各参加者用にAWS/EC2上にUbuntu Linuxインスタンスを用意しています。EC2インスタンスに接続するには、以下の手順を実行します。
 
-講師から提供された IP アドレスとパスワードを使用して、以下のいずれかの方法で EC2 インスタンスに接続します。
-
-* Mac OS / Linux
-    * ssh splunk@IP address
-* Windows 10+
-    * OpenSSH クライアントを使用
-* それ以前のバージョンの Windows
-    * Putty を使用
+* Splunk Showのインスタンス情報から `Web SSH` のURLをコピーします。
+* そのURLをブラウザに貼り付けます。
+* プロンプトが表示されたら、ユーザー名に `splunk` を入力します。
+* パスワードには、Splunk Showの `SSH Password` の値をコピーして使用します。
 
 ## ワークショップ参加者番号の設定
 
-講師が各参加者に 1 から 30 までの番号を割り当てます。
+講師が各参加者に1から30までの番号を割り当てます。
 この番号を環境変数に保存してください。ワークショップ全体を通して使用するため、番号を覚えておいてください。
 
 ``` bash
@@ -29,9 +25,9 @@ export PARTICIPANT_NUMBER=<your participant number>
 
 ## OpenShift CLI のインストール
 
-OpenShift クラスターにアクセスするために、OpenShift CLI をインストールする必要があります。
+OpenShiftクラスターにアクセスするために、OpenShift CLIをインストールする必要があります。
 
-以下のコマンドを使用して、OpenShift CLI バイナリを EC2 インスタンスに直接ダウンロードします。
+以下のコマンドを使用して、OpenShift CLIバイナリをEC2インスタンスに直接ダウンロードします。
 
 ````
 curl -L -O https://mirror.openshift.com/pub/openshift-v4/x86_64/clients/ocp/stable/openshift-client-linux.tar.gz
@@ -52,19 +48,19 @@ sudo mv kubectl /usr/local/bin/kubectl
 
 ## OpenShift クラスターへの接続
 
-Kube config ファイルが splunk ユーザーによって変更可能であることを確認します。
+Kube configファイルがsplunkユーザーによって変更可能であることを確認します。
 
 ``` bash
 chmod 600 /home/splunk/.kube/config
 ```
 
-ワークショップ主催者から提供されたクラスター API URL とパスワードを使用して、OpenShift クラスターにログインします。
+ワークショップ主催者から提供されたクラスター API URLとパスワードを使用して、OpenShiftクラスターにログインします。
 
 ``` bash
 oc login https://api.<cluster-domain>:443 -u participant$PARTICIPANT_NUMBER -p '<password>'
 ```
 
-OpenShift クラスターに接続されていることを確認します。
+OpenShiftクラスターに接続されていることを確認します。
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}

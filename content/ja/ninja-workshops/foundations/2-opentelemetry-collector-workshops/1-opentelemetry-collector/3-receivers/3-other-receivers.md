@@ -4,19 +4,19 @@ linkTitle: 3. Other Receivers
 weight: 3
 ---
 
-## その他の Receiver
+## その他のレシーバー
 
-デフォルト設定には、**otlp**、**opencensus**、**jaeger**、**zipkin** などの他の Receiver があることに気づくでしょう。これらは他のソースからテレメトリデータを受信するために使用されます。このワークショップではこれらの Receiver については取り上げませんので、そのままにしておいてください。
+デフォルト設定には、**otlp**、**opencensus**、**jaeger**、**zipkin** などの他のレシーバーがあることに気づくでしょう。これらは他のソースからテレメトリデータを受信するために使用されます。このワークショップではこれらのレシーバーについては取り上げませんので、そのままにしておいてください。
 
 ---
 
-{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** Receiver を動的に作成する{{% /badge %}}" %}}
+{{% expand title="{{% badge style=primary icon=star %}}**Ninja:** レシーバーを動的に作成する{{% /badge %}}" %}}
 
-Docker コンテナ、Kubernetes Pod、SSH セッションなどの短期間のタスクを監視するために、[receiver creator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/receivercreator) と [observer extensions](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/observer) を使用して、これらのサービスが起動するときに新しい Receiver を作成できます。
+Dockerコンテナ、Kubernetes Pod、SSHセッションなどの短期間のタスクを監視するために、[receiver creator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/receivercreator) と [observer extensions](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/observer) を使用して、これらのサービスが起動するときに新しいレシーバーを作成できます。
 
 ## 何が必要ですか？
 
-receiver creator とそれに関連する observer extension を使い始めるには、それらが Collector のビルドマニフェストに含まれている必要があります。
+receiver creatorとそれに関連するobserver extensionを使い始めるには、それらがCollectorのビルドマニフェストに含まれている必要があります。
 
 詳細は [installation](../1-installation/) を参照してください。
 
@@ -29,9 +29,9 @@ receiver creator とそれに関連する observer extension を使い始める�
 
 ## Ninja ゾーン
 
-この Ninja ゾーンに必要なことは2つだけです
+このNinjaゾーンに必要なことは2つだけです
 
-1. ビルダーマニフェストに receiver creator と observer extension が追加されていることを確認します。
+1. ビルダーマニフェストにreceiver creatorとobserver extensionが追加されていることを確認します。
 2. 検出されたエンドポイントとマッチングするために使用できる設定を作成します。
 
 テンプレート化された設定を作成するには、以下のようにします
@@ -54,7 +54,7 @@ receiver_creator:
 
 ## 設定の確認
 
-Receiver について説明しましたので、設定の変更を確認しましょう。
+レシーバーについて説明しましたので、設定の変更を確認しましょう。
 
 ---
 
@@ -164,8 +164,8 @@ service:
 
 ---
 
-Receiver を通じてデータが OpenTelemetry Collector にどのように取り込まれるかを確認しました。次は、Collector が受信したデータをどのように処理するかを見ていきましょう。
+レシーバーを通じてデータがOpenTelemetry Collectorにどのように取り込まれるかを確認しました。次は、Collectorが受信したデータをどのように処理するかを見ていきましょう。
 
 {{% notice style="warning" %}}
-`/etc/otelcol-contrib/config.yaml` はまだ完成していないため、この時点では Collector を再起動**しないでください**。
+`/etc/otelcol-contrib/config.yaml` はまだ完成していないため、この時点ではCollectorを再起動**しないでください**。
 {{% /notice %}}

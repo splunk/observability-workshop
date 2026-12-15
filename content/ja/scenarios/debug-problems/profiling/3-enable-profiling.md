@@ -5,18 +5,18 @@ weight: 3
 time: 20 minutes
 ---
 
-メモリプロファイラと CPU プロファイラを有効にし、動作を確認し、Splunk Observability Cloud で結果を使用してアプリケーションの起動が遅い原因を特定する方法を学びましょう。
+メモリプロファイラとCPUプロファイラを有効にし、動作を確認し、Splunk Observability Cloudで結果を使用してアプリケーションの起動が遅い原因を特定する方法を学びましょう。
 
 ### アプリケーション設定の更新
 
-両方のプロファイラを有効にするために、Splunk OpenTelemetry Java エージェントに追加の設定引数を渡す必要があります。設定の詳細は[こちらに記載されています](https://docs.splunk.com/observability/en/gdi/get-data-in/application/java/instrumentation/instrument-java-application.html#activate-alwayson-profiling)が、現時点では以下の設定のみが必要です
+両方のプロファイラを有効にするために、Splunk OpenTelemetry Javaエージェントに追加の設定引数を渡す必要があります。設定の詳細は[こちらに記載されています](https://docs.splunk.com/observability/en/gdi/get-data-in/application/java/instrumentation/instrument-java-application.html#activate-alwayson-profiling)が、現時点では以下の設定のみが必要です
 
 ````
 SPLUNK_PROFILER_ENABLED="true"
 SPLUNK_PROFILER_MEMORY_ENABLED="true"
 ````
 
-アプリケーションは Kubernetes にデプロイされているため、Kubernetes マニフェストファイルを更新してこれらの環境変数を設定できます。`doorgame/doorgame.yaml` ファイルを編集用に開き、以下の環境変数の値が "true" に設定されていることを確認してください
+アプリケーションはKubernetesにデプロイされているため、Kubernetesマニフェストファイルを更新してこれらの環境変数を設定できます。`doorgame/doorgame.yaml` ファイルを編集用に開き、以下の環境変数の値が "true" に設定されていることを確認してください
 
 ```` yaml
 - name: SPLUNK_PROFILER_ENABLED
@@ -25,14 +25,14 @@ SPLUNK_PROFILER_MEMORY_ENABLED="true"
   value: "true"
 ````
 
-次に、以下のコマンドを実行して Door Game アプリケーションを再デプロイしましょう
+次に、以下のコマンドを実行してDoor Gameアプリケーションを再デプロイしましょう
 
 ``` bash
 cd ~/workshop/profiling
 kubectl apply -f doorgame/doorgame.yaml
 ```
 
-数秒後、更新されたアプリケーション設定で新しい Pod がデプロイされます。
+数秒後、更新されたアプリケーション設定で新しいPodがデプロイされます。
 
 ### 動作確認
 
@@ -48,13 +48,13 @@ kubectl logs -l app=doorgame --tail=100 | grep JfrActivator
 [otel.javaagent 2024-02-05 19:01:12:416 +0000] [main] INFO com.splunk.opentelemetry.profiler.JfrActivator - Profiler is active.```
 ````
 
-これにより、プロファイラが有効になり、Kubernetes クラスターにデプロイされた OpenTelemetry コレクターにデータを送信していることが確認できます。コレクターはプロファイリングデータを Splunk Observability Cloud に転送します。
+これにより、プロファイラが有効になり、KubernetesクラスターにデプロイされたOpenTelemetryコレクターにデータを送信していることが確認できます。コレクターはプロファイリングデータをSplunk Observability Cloudに転送します。
 
 ### APM でのプロファイリング
 
-`http://<your IP address>:81` にアクセスし、The Door Game を数回プレイしてください。
+`http://<your IP address>:81` にアクセスし、The Door Gameを数回プレイしてください。
 
-次に Splunk Observability Cloud に戻り、**APM** -> **Trace analyzer** をクリックします。
+次にSplunk Observability Cloudに戻り、**APM** -> **Trace analyzer** をクリックします。
 
 `doorgame` サービスと `GET new-game` オペレーションに関連するトレースでフィルタリングします（ゲームの起動シーケンスのトラブルシューティングを行っているため）
 
@@ -64,19 +64,19 @@ kubectl logs -l app=doorgame --tail=100 | grep JfrActivator
 
 ![Trace with Call Stacks](../images/trace_with_call_stacks.png)
 
-スパンに「Call Stacks」が含まれていることがわかります。これは、先ほど CPU プロファイリングとメモリプロファイリングを有効にした結果です。
+スパンに「Call Stacks」が含まれていることがわかります。これは、先ほどCPUプロファイリングとメモリプロファイリングを有効にした結果です。
 
-`doorgame: SELECT doorgamedb` という名前のスパンをクリックし、右側の CPU stack traces をクリックします
+`doorgame: SELECT doorgamedb` という名前のスパンをクリックし、右側のCPU stack tracesをクリックします
 
 ![Trace with CPU Call Stacks](../images/trace_with_cpu_call_stacks.png)
 
-プロファイラによってキャプチャされた CPU コールスタックが表示されます。
+プロファイラによってキャプチャされたCPUコールスタックが表示されます。
 
-CPU スタックトレースをより詳細に確認するために、AlwaysOn Profiler を開きましょう。`View in AlwaysOn Profiler` の横にある `Span` リンクをクリックします
+CPUスタックトレースをより詳細に確認するために、AlwaysOn Profilerを開きましょう。`View in AlwaysOn Profiler` の横にある `Span` リンクをクリックします
 
 ![Flamegraph and table](../images/flamegraph_and_table.png)
 
-AlwaysOn Profiler にはテーブルと[フレームグラフ](https://www.brendangregg.com/flamegraphs.html)の両方が含まれています。以下の操作を行って、このビューを探索してみてください
+AlwaysOn Profilerにはテーブルと[フレームグラフ](https://www.brendangregg.com/flamegraphs.html)の両方が含まれています。以下の操作を行って、このビューを探索してみてください
 
 * テーブルのアイテムをクリックして、フレームグラフの変化を確認する
 * スタックフレームをクリックしてズームイン、親フレームをクリックしてズームアウトして、フレームグラフをナビゲートする
@@ -119,8 +119,8 @@ java.lang.ThreadLocal.get(Unknown Source:0)
 
 スタックトレースは以下のように解釈できます
 
-* 新しい Door Game を開始する際に、ユーザーデータを読み込む呼び出しが行われます。
-* これにより、ユーザーデータを読み込むための SQL クエリが実行されます（先ほど確認した遅い SQL クエリに関連しています）。
+* 新しいDoor Gameを開始する際に、ユーザーデータを読み込む呼び出しが行われます。
+* これにより、ユーザーデータを読み込むためのSQLクエリが実行されます（先ほど確認した遅いSQLクエリに関連しています）。
 * その後、データベースからデータを読み取る呼び出しが確認できます。
 
 では、これは何を意味するのでしょうか？アプリケーションの起動が遅いのは、ユーザーデータの読み込みに時間を費やしているためです。実際、プロファイラはこれが発生するコードの正確な行を教えてくれています
@@ -162,7 +162,7 @@ public class UserData {
             }
 ````
 
-ここでアプリケーションのロジックが動作しているのがわかります。データベースへの接続を確立し、先ほど確認した SQL クエリを実行します
+ここでアプリケーションのロジックが動作しているのがわかります。データベースへの接続を確立し、先ほど確認したSQLクエリを実行します
 
 ````
 select * FROM DoorGameDB.Users, DoorGameDB.Organizations
@@ -172,28 +172,28 @@ select * FROM DoorGameDB.Users, DoorGameDB.Organizations
 
 ゲームの起動シーケンスが遅い理由はよく理解できましたが、どのように修正すればよいでしょうか？
 
-さらなる手がかりを得るために、AlwaysOn Profiling のもう一つの部分であるメモリプロファイリングを見てみましょう。AlwaysOn Profiling の `Memory` タブをクリックします
+さらなる手がかりを得るために、AlwaysOn Profilingのもう一つの部分であるメモリプロファイリングを見てみましょう。AlwaysOn Profilingの `Memory` タブをクリックします
 
 ![Memory Profiling](../images/memory_profiling.png)
 
 このビューの上部では、アプリケーションが使用しているヒープメモリの量、ヒープメモリの割り当てレート、およびガベージコレクションのアクティビティを確認できます。
 
-アプリケーションが最大 1 GB のヒープサイズのうち約 400 MB を使用していることがわかります。このような単純なアプリケーションとしては過剰に思えます。また、ガベージコレクションが発生し、アプリケーションが一時停止したことも確認できます（Door Game をプレイしたいユーザーにとっては迷惑だったでしょう）。
+アプリケーションが最大1 GBのヒープサイズのうち約400 MBを使用していることがわかります。このような単純なアプリケーションとしては過剰に思えます。また、ガベージコレクションが発生し、アプリケーションが一時停止したことも確認できます（Door Gameをプレイしたいユーザーにとっては迷惑だったでしょう）。
 
-画面の下部では、Java アプリケーションコードのどのメソッドが最も多くのヒープメモリ使用量に関連しているかを確認できます。リストの最初のアイテムをクリックして、`java.util.Arrays.copyOf` メソッドに関連する Memory Allocation Stack Traces を表示します
+画面の下部では、Javaアプリケーションコードのどのメソッドが最も多くのヒープメモリ使用量に関連しているかを確認できます。リストの最初のアイテムをクリックして、`java.util.Arrays.copyOf` メソッドに関連するMemory Allocation Stack Tracesを表示します
 
 ![Memory Allocation Stack Traces](../images/memory_allocation_stack_traces.png)
 
-プロファイラの助けにより、`loadUserData` メソッドが過剰な CPU 時間を消費するだけでなく、ユーザーデータを `HashMap` コレクションオブジェクトに格納する際に過剰なメモリも消費していることがわかります。
+プロファイラの助けにより、`loadUserData` メソッドが過剰なCPU時間を消費するだけでなく、ユーザーデータを `HashMap` コレクションオブジェクトに格納する際に過剰なメモリも消費していることがわかります。
 
 ## 何を達成しましたか？
 
 ここまでで多くのことを学びました！
 
-* Splunk OpenTelemetry Java インストルメンテーションエージェントでプロファイラを有効にする方法を学びました。
+* Splunk OpenTelemetry Javaインストルメンテーションエージェントでプロファイラを有効にする方法を学びました。
 * エージェントの出力でプロファイラが有効であることを確認する方法を学びました。
-* APM でのプロファイリング関連のワークフローをいくつか探索しました
-  * トラブルシューティングビューから AlwaysOn Profiling に移動する方法
+* APMでのプロファイリング関連のワークフローをいくつか探索しました
+  * トラブルシューティングビューからAlwaysOn Profilingに移動する方法
   * ナビゲーションとフィルタリングを通じてフレームグラフとメソッド呼び出し時間テーブルを探索する方法
   * スパンにサンプリングされたコールスタックが関連付けられていることを識別する方法
   * ヒープ使用率とガベージコレクションアクティビティを探索する方法

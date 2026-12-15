@@ -6,7 +6,7 @@ time: 10 minutes
 
 ## 概要
 
-GitHubリポジトリには、Smart Agentのライフサイクル管理のための4つのメインパイプラインが含まれています:
+GitHubリポジトリには、Smart Agentのライフサイクル管理のための4つのメインパイプラインが含まれています
 
 1. **Deploy Smart Agent** - Smart Agentサービスのインストールと起動
 2. **Install Machine Agent** - smartagentctlによるMachine Agentのインストール
@@ -17,9 +17,9 @@ GitHubリポジトリには、Smart Agentのライフサイクル管理のため
 
 ## パイプラインファイル
 
-リポジトリには以下のJenkinsfileパイプライン定義が含まれています:
+リポジトリには以下のJenkinsfileパイプライン定義が含まれています
 
-```text
+```
 sm-jenkins/
 └── pipelines/
     ├── Jenkinsfile.deploy                  # Deploy Smart Agent
@@ -52,7 +52,7 @@ sm-jenkins/
 
 #### ステップ3: パイプラインの設定
 
-パイプライン設定ページで以下を設定します:
+パイプライン設定ページで以下を設定します
 
 **General セクション:**
 
@@ -79,7 +79,7 @@ sm-jenkins/
 
 #### ステップ5: 他のパイプラインでも繰り返す
 
-作成したい各パイプラインに対して、適切なスクリプトパスを使用してステップ2-4を繰り返します:
+作成したい各パイプラインに対して、適切なスクリプトパスを使用してステップ2-4を繰り返します
 
 | パイプライン名 | スクリプトパス |
 | --- | --- |
@@ -93,7 +93,7 @@ sm-jenkins/
 または、Jenkinsfileの内容をJenkinsに直接コピーすることもできます。
 
 1. **New Item を作成** します（方法1と同様）
-2. **Pipeline** セクションで:
+2. **Pipeline** セクションで
    - **Definition**: `Pipeline script` を選択します
    - **Script**: GitHubからJenkinsfileの内容全体をコピー/ペーストします
 3. **Save** をクリックします
@@ -104,7 +104,7 @@ sm-jenkins/
 
 ## パイプラインパラメータ
 
-各パイプラインは設定可能なパラメータを受け付けます。メインデプロイパイプラインの主要なパラメータを以下に示します:
+各パイプラインは設定可能なパラメータを受け付けます。メインデプロイパイプラインの主要なパラメータを以下に示します
 
 ### Deploy Smart Agent パイプラインのパラメータ
 
@@ -132,7 +132,7 @@ Cleanupパイプラインには、誤って削除することを防ぐための�
 
 ## パイプライン構造の理解
 
-デプロイパイプラインの主要なコンポーネントを見ていきます:
+デプロイパイプラインの主要なコンポーネントを見ていきます
 
 ### 1. エージェント宣言
 
@@ -148,7 +148,7 @@ agent { label 'linux' }
 parameters {
     string(name: 'SMARTAGENT_ZIP_PATH', ...)
     string(name: 'REMOTE_INSTALL_DIR', ...)
-    // ... その他のパラメータ
+    // ... more parameters
 }
 ```
 
@@ -156,7 +156,7 @@ parameters {
 
 ### 3. ステージ
 
-デプロイパイプラインには以下のステージがあります:
+デプロイパイプラインには以下のステージがあります
 
 1. **Preparation** - 認証情報からターゲットホストを読み込み
 2. **Extract Smart Agent** - ZIPファイルをステージングディレクトリに展開
@@ -171,7 +171,7 @@ withCredentials([
     sshUserPrivateKey(credentialsId: 'ssh-private-key', ...),
     string(credentialsId: 'account-access-key', ...)
 ]) {
-    // 認証情報にアクセスできるパイプラインコード
+    // Pipeline code with access to credentials
 }
 ```
 
@@ -191,11 +191,11 @@ post {
 
 ## パイプラインの命名規則
 
-明確さと整理のために、一貫した命名規則を使用します:
+明確さと整理のために、一貫した命名規則を使用します
 
 **推奨名称:**
 
-```text
+```
 01-Deploy-Smart-Agent
 02-Install-Machine-Agent
 03-Install-Database-Agent
@@ -206,7 +206,7 @@ post {
 
 ## フォルダーによるパイプラインの整理
 
-より良い整理のために、Jenkinsフォルダーを使用できます:
+より良い整理のために、Jenkinsフォルダーを使用できます
 
 1. **フォルダーを作成**:
    - **New Item** をクリックします
@@ -220,7 +220,7 @@ post {
 
 **構成例:**
 
-```text
+```
 AppDynamics Smart Agent/
 ├── Deployment/
 │   └── 01-Deploy-Smart-Agent
@@ -233,7 +233,7 @@ AppDynamics Smart Agent/
 
 ## パイプラインコードの表示
 
-完全なパイプラインコードはGitHubリポジトリで確認できます:
+完全なパイプラインコードはGitHubリポジトリで確認できます
 
 **メインデプロイパイプライン:**
 [https://github.com/chambear2809/sm-jenkins/blob/main/pipelines/Jenkinsfile.deploy](https://github.com/chambear2809/sm-jenkins/blob/main/pipelines/Jenkinsfile.deploy)
@@ -246,7 +246,7 @@ AppDynamics Smart Agent/
 
 ## パイプライン設定のテスト
 
-本番デプロイを実行する前に、パイプライン設定をテストします:
+全ホストへのデプロイを実行する前に、パイプライン設定をテストします
 
 ### 1. 単一ホストでのドライラン
 
@@ -257,7 +257,7 @@ AppDynamics Smart Agent/
 
 ### 2. 構文チェック
 
-Jenkinsには組み込みの構文バリデーターがあります:
+Jenkinsには組み込みの構文バリデーターがあります
 
 1. パイプラインに移動します
 2. **Pipeline Syntax** リンクをクリックします

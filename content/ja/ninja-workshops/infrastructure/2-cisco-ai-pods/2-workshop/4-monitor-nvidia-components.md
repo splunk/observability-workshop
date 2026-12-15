@@ -5,7 +5,7 @@ weight: 4
 time: 10 minutes
 ---
 
-このセクションでは、OpenTelemetry Collector で Prometheus **receiver**を使用して、OpenShift クラスターで動作している NVIDIA コンポーネントをモニタリングします。まず、Collector の設定ファイルが保存されているディレクトリに移動します。
+このセクションでは、OpenTelemetry CollectorでPrometheus **レシーバー**を使用して、OpenShiftクラスターで動作しているNVIDIAコンポーネントをモニタリングします。まず、Collectorの設定ファイルが保存されているディレクトリに移動します。
 
 ``` bash
 cd otel-collector
@@ -13,11 +13,11 @@ cd otel-collector
 
 ## NVIDIA DCGM Exporter メトリクスの取得
 
-[NVIDIA DCGM exporter](https://github.com/NVIDIA/dcgm-exporter) は OpenShift クラスターで動作しています。これは Splunk に送信できる GPU メトリクスを公開します。
+[NVIDIA DCGM exporter](https://github.com/NVIDIA/dcgm-exporter) はOpenShiftクラスターで動作しています。これはSplunkに送信できるGPUメトリクスを公開します。
 
-これを行うために、Collector のデプロイ時に使用した `otel-collector-values.yaml` ファイルを編集して、Collector の設定をカスタマイズしましょう。
+これを行うために、Collectorのデプロイ時に使用した `otel-collector-values.yaml` ファイルを編集して、Collectorの設定をカスタマイズしましょう。
 
-`kubeletstats` **receiver**の直下に、以下の内容を追加します。
+`kubelet_stats` **レシーバー**の直下に、以下の内容を追加します。
 
 ``` yaml
       receiver_creator/nvidia:
@@ -36,14 +36,15 @@ cd otel-collector
             rule: type == "pod" && labels["app"] == "nvidia-dcgm-exporter"
 ```
 
-これにより、Collector は `app=nvidia-dcgm-exporter` というラベルを持つ Pod を検索します。このラベルを持つ Pod が見つかると、その Pod のポート 9400 に接続し、デフォルトのメトリクスエンドポイント（`/v1/metrics`）をスクレイプします。
+これにより、Collectorは `app=nvidia-dcgm-exporter` というラベルを持つPodを検索します。このラベルを持つPodが見つかると、そのPodのポート9400に接続し、デフォルトのメトリクスエンドポイント（`/v1/metrics`）をスクレイプします。
 
-> なぜ **Prometheus** receiverだけでなく **receiver_creator** receiverを使用するのでしょうか?
-> * **Prometheus** receiverは、事前に定義されたエンドポイントからメトリクスをスクレイプする静的な設定を使用します。
-> * **receiver_creator** receiverは、ランタイム情報に基づいてreceiver（Prometheus receiverを含む）を動的に作成でき、スケーラブルで柔軟なスクレイプ設定を可能にします。
+> **Prometheus** レシーバーだけを使うのではなく、なぜ **receiver_creator** レシーバーを使用するのでしょうか？
+>
+> * **Prometheus** レシーバーは、事前に定義されたエンドポイントからメトリクスをスクレイプする静的な設定を使用します。
+> * **receiver_creator** レシーバーは、ランタイム情報に基づいてレシーバー（Prometheusレシーバーを含む）を動的に作成でき、スケーラブルで柔軟なスクレイプ設定を可能にします。
 > * **receiver_creator** を使用すると、動的な環境で複数の Prometheus スクレイプターゲットの管理を自動化し、設定を簡素化できます。
 
-この新しい**receiver**が使用されるようにするために、`otel-collector-values.yaml` ファイルに新しい**パイプライン**も追加する必要があります。
+この新しい**レシーバー**が使用されるようにするために、`otel-collector-values.yaml` ファイルに新しい**パイプライン**も追加する必要があります。
 
 以下のコードをファイルの末尾に追加します。
 
@@ -56,17 +57,17 @@ cd otel-collector
           processors:
             - memory_limiter
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/nvidia
 ```
 
-次のセクションで、NVIDIA に関連するもう 1 つの Prometheus **receiver**を追加します。
+次のセクションで、NVIDIAに関連するもう1つのPrometheus **レシーバー**を追加します。
 
 ## NVIDIA NIM メトリクスの取得
 
-`meta-llama-3-2-1b-instruct` 大規模言語モデルは、NVIDIA NIM を使用して OpenShift クラスターにデプロイされました。Collector でスクレイプできる Prometheus エンドポイントが含まれています。以下を `otel-collector-values.yaml` ファイルの、先ほど追加した `prometheus/dcgm` **receiver**の直下に追加しましょう。
+`meta-llama-3-2-1b-instruct` 大規模言語モデルは、NVIDIA NIMを使用してOpenShiftクラスターにデプロイされました。CollectorでスクレイプできるPrometheusエンドポイントが含まれています。以下を `otel-collector-values.yaml` ファイルの、先ほど追加した `prometheus/dcgm` **レシーバー**の直下に追加しましょう。
 
 ``` yaml
           prometheus/nim-llm:
@@ -82,15 +83,15 @@ cd otel-collector
             rule: type == "pod" && labels["app"] == "meta-llama-3-2-1b-instruct"
 ```
 
-これにより、Collector は `app=meta-llama-3-2-1b-instruct` というラベルを持つ Pod を検索します。このラベルを持つ Pod が見つかると、その Pod のポート 8000 に接続し、`/v1/metrics` メトリクスエンドポイントをスクレイプします。
+これにより、Collectorは `app=meta-llama-3-2-1b-instruct` というラベルを持つPodを検索します。このラベルを持つPodが見つかると、そのPodのポート8000に接続し、`/v1/metrics` メトリクスエンドポイントをスクレイプします。
 
-このreceiverは `receiver_creator/nvidia` receiverの一部として既に取得されるため、**パイプライン**を変更する必要はありません。
+この**レシーバー**は `receiver_creator/nvidia` レシーバーの一部として既に取り込まれるため、**パイプライン**を変更する必要はありません。
 
-## filter processorの追加
+## filterプロセッサーの追加
 
-Prometheus エンドポイントのスクレイプは、大量のメトリクスを生成することがあり、カーディナリティが高くなる場合があります。
+Prometheusエンドポイントのスクレイプは、大量のメトリクスを生成することがあり、カーディナリティが高くなる場合があります。
 
-Splunk に送信するメトリクスを正確に定義する filter **processor** を追加しましょう。具体的には、ダッシュボードのチャートまたはアラートディテクターで使用されているメトリクス **のみ** を送信します。
+Splunkに送信するメトリクスを正確に定義するfilter **プロセッサー**を追加しましょう。具体的には、ダッシュボードのチャートまたはアラートディテクターで使用されているメトリクス **のみ** を送信します。
 
 以下のコードを `otel-collector-values.yaml` ファイルの、**exporters** セクションの後、**receivers** セクションの前に追加します。
 
@@ -173,7 +174,7 @@ Splunk に送信するメトリクスを正確に定義する filter **processor
               - request_generation_tokens
 ```
 
-先ほど追加した `metrics/nvidia-metrics` **パイプライン**に `filter/metrics_to_be_included` **processor**が含まれていることを確認します。
+先ほど追加した `metrics/nvidia-metrics` **パイプライン**に `filter/metrics_to_be_included` **プロセッサー**が含まれていることを確認します。
 
 ``` bash
     service:
@@ -185,7 +186,7 @@ Splunk に送信するメトリクスを正確に定義する filter **processor
             - memory_limiter
             - filter/metrics_to_be_included
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/nvidia
@@ -201,8 +202,8 @@ diff otel-collector-values.yaml otel-collector-values-with-nvidia.yaml
 
 必要に応じてファイルを更新し、内容が一致することを確認してください。
 
-{{% notice title="まだ Collector を再起動しないでください" style="warning" %}}
+{{% notice title="まだCollectorを再起動しないでください" style="warning" %}}
 
-OpenShift 環境では Collector の再起動にノードあたり 3 分かかるため、すべての設定変更が完了するまで再起動は待ちます。
+OpenShift環境ではCollectorの再起動にノードあたり3分かかるため、すべての設定変更が完了するまで再起動は待ちます。
 
 {{% /notice %}}

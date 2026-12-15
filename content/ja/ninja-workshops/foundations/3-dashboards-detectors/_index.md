@@ -1,6 +1,6 @@
 ---
-title: Dashboard Workshop
-description: Splunk Observability Cloud のチャート機能、フィルター、分析関数、SignalFlow を使用して、洞察に満ちた可視化とカスタムダッシュボードを構築する方法を学びます
+title: ダッシュボード
+description: Splunk Observability Cloud でカスタムダッシュボードを構築します。チャート、フィルター、分析関数、SignalFlow の数式を扱います。
 weight: 3
 authors: ["Pieter Hagen"]
 time: 45 minutes
@@ -14,11 +14,11 @@ Splunk Observability Cloudの **Dashboards** に関するワークショップ�
 
 Splunk Observability Suiteで利用可能な既存のデモデータを使用して作業します。アクセス可能な **trial** または **production** のSplunk Observability組織を使用してフォローできます。
 
-### 学習内容
+## 学習内容
 
 ### ダッシュボード
 
-ワークショップの最初のパートでは、ダッシュボードとチャートに焦点を当てます：
+ワークショップの最初のパートでは、ダッシュボードとチャートに焦点を当てます
 
 * ダッシュボードの理解とチャートの役割
 * 既存のチャートの編集と新しいチャートの作成

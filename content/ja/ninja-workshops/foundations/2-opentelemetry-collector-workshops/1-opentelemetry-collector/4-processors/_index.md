@@ -4,7 +4,7 @@ linkTitle: 4. Processors
 weight: 4
 ---
 
-[**Processors**](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/README.md) は、データを受信してからエクスポートするまでの間に実行されます。Processors はオプションですが、一部は推奨されています。OpenTelemetry contrib Collector には [**多数の Processors**](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor) が含まれています。
+[**プロセッサー**](https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/README.md) は、データを受信してからエクスポートするまでの間に実行されます。プロセッサーはオプションですが、一部は推奨されています。OpenTelemetry contrib Collectorには [**多数のプロセッサー**](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor) が含まれています。
 
 {{< mermaid >}}
 %%{
@@ -21,9 +21,9 @@ weight: 4
 flowchart LR;
     style Processors fill:#e20082,stroke:#333,stroke-width:4px,color:#fff
     subgraph Collector
-    A[OTLP] --> M(Receivers)
-    B[JAEGER] --> M(Receivers)
-    C[Prometheus] --> M(Receivers)
+    A[OTLP]--> M(Receivers)
+    B[JAEGER]--> M(Receivers)
+    C[Prometheus]--> M(Receivers)
     end
     subgraph Processors
     M(Receivers) --> H(Filters, Attributes, etc)

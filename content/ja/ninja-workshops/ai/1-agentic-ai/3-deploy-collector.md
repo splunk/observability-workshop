@@ -5,33 +5,34 @@ weight: 3
 time: 10 minutes
 ---
 
-このワークショップでは、Kubernetes 上で動作する Agentic AI アプリケーションからメトリクス、トレース、ログをキャプチャするために OpenTelemetry を使用します。このセクションでは、Helm を使用して Kubernetes クラスターに OpenTelemetry Collector をインストールします。これにより、環境からメトリクス、トレース、ログをキャプチャし、Splunk に送信できるようになります。
+このワークショップでは、Kubernetes上で動作するAgentic AIアプリケーションからメトリクス、トレース、ログをキャプチャするためにOpenTelemetryを使用します。このセクションでは、Helmを使用してKubernetesクラスターにOpenTelemetry Collectorをインストールします。これにより、環境からメトリクス、トレース、ログをキャプチャし、Splunkに送信できるようになります。
 
 ## Helm を使用して Collector をインストールする
 
-まず、Helm リポジトリを追加する必要があります:
+まず、Helmリポジトリを追加する必要があります
 
 ``` bash
 helm repo add splunk-otel-collector-chart https://signalfx.github.io/splunk-otel-collector-chart
 ```
 
-次に、リポジトリが最新であることを確認します:
+次に、リポジトリが最新であることを確認します
 
 ``` bash
 helm repo update
 ```
 
-Helm チャートのデプロイメントを設定するために、`/home/splunk` ディレクトリに `values.yaml` という名前の新しいファイルを作成します:
+Helmチャートのデプロイメントを設定するために、`/home/splunk` ディレクトリに `values.yaml` という名前の新しいファイルを作成します
 
 ``` bash
-# swith to the /home/splunk dir
+# switch to the /home/splunk dir
 cd /home/splunk
 # create a values.yaml file in vi
 vi values.yaml
 ```
 
-次に、以下の内容を貼り付けます:
+次に、以下の内容を貼り付けます
 
+> [!TIP]
 > 貼り付ける前に `:set paste` と入力してください。これにより、`vi` が貼り付けたコードを自動インデントするのを防ぐことができます。
 
 ``` yaml
@@ -42,14 +43,15 @@ agent:
         send_otlp_histograms: true
 ```
 
+> [!TIP]
 > vi で変更を保存するには、`esc` キーを押してコマンドモードに入り、`:wq!` と入力してから `enter/return` キーを押します。
 
-このカスタム設定により、エクスポーターが受信したヒストグラムメトリクスは、SignalFx 形式に変換されることなく OTLP 形式で Splunk Observability バックエンドに送信されます。この設定は、`gen_ai.evaluation.score` などの AI Agent Monitoring で使用されるヒストグラムメトリクスが期待通りに処理されるようにするために重要です。
+このカスタム設定により、エクスポーターが受信したヒストグラムメトリクスは、SignalFx形式に変換されることなくOTLP形式でSplunk Observabilityバックエンドに送信されます。この設定は、`gen_ai.evaluation.score` などのAI Agent Monitoringで使用されるヒストグラムメトリクスが期待通りに処理されるようにするために重要です。
 
-次のコマンドを使用して Collector をインストールできます:
+次のコマンドを使用してCollectorをインストールできます
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
   helm upgrade --install splunk-otel-collector --version {{< legacy-otel-version >}} \
@@ -61,11 +63,11 @@ agent:
   --set="splunkPlatform.endpoint=$HEC_URL" \
   --set="splunkPlatform.index=splunk4rookies-workshop" \
   -f values.yaml \
-  splunk-otel-collector-chart/splunk-otel-collector 
+  splunk-otel-collector-chart/splunk-otel-collector
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME: splunk-otel-collector
@@ -83,17 +85,17 @@ Splunk OpenTelemetry Collector is installed and configured to send data to Splun
 
 ## Collector が動作していることを確認する
 
-次のコマンドで Collector が動作しているかどうかを確認できます:
+次のコマンドでCollectorが動作しているかどうかを確認できます
 
 {{< tabs >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ``` bash
 kubectl get pods
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ``` bash
 NAME                                                         READY   STATUS    RESTARTS   AGE
@@ -110,22 +112,24 @@ splunk-otel-collector-k8s-cluster-receiver-dbf64995b-xgm9b   1/1     Running   0
 
 ### 新しい Kubernetes エクスペリエンスを使用する場合
 
-O11y Cloud で新しい Kubernetes エクスペリエンスを使用するように設定されている場合は、このセクションの手順に従ってください。そうでない場合は、代わりに **従来の Kubernetes エクスペリエンスを使用する場合** のセクションを参照してください。
+O11y Cloudで新しいKubernetesエクスペリエンスを使用するように設定されている場合は、このセクションの手順に従ってください。そうでない場合は、代わりに **従来の Kubernetes エクスペリエンスを使用する場合** のセクションを参照してください。
 
-Splunk Observability Cloud で、**Infrastructure** -> **Kubernetes overview** に移動し、クラスター名（`<your instance name>-cluster`）を追加します:
+Splunk Observability Cloudで、**Infrastructure** -> **Kubernetes overview** に移動し、クラスター名（`<your instance name>-cluster`）を追加します
 
-> ヒント: インスタンス名を忘れた場合は、`echo $INSTANCE` コマンドを使用してください
+> [!TIP]
+> インスタンス名を忘れた場合は、`echo $INSTANCE` コマンドを使用してください
 
 ![Kubernetes overview filter](../images/k8sOverviewFilter.png)
 
-**Apply Filters** をクリックすると、以下のようなクラスターの概要が表示されます:
+**Apply Filters** をクリックすると、以下のようなクラスターの概要が表示されます
 
 ![Kubernetes overview new experience](../images/k8sOverviewNewExperience.png)
 
 ### 従来の Kubernetes エクスペリエンスを使用する場合
 
-Splunk Observability Cloud で、**Infrastructure** -> **Kubernetes** -> **Kubernetes Clusters** に移動し、クラスター名（`<your instance name>-cluster`）を検索します:
+Splunk Observability Cloudで、**Infrastructure** -> **Kubernetes** -> **Kubernetes Clusters** に移動し、クラスター名（`<your instance name>-cluster`）を検索します
 
-> ヒント: インスタンス名を忘れた場合は、`echo $INSTANCE` コマンドを使用してください
+> [!TIP]
+> インスタンス名を忘れた場合は、`echo $INSTANCE` コマンドを使用してください
 
 ![Kubernetes cluster](../images/k8scluster.png)

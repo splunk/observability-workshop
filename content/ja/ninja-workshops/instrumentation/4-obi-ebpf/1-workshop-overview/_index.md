@@ -11,11 +11,11 @@ description: OBI ワークショップの目標、前提条件、アーキテク
 
 このワークショップを完了すると、以下のことができるようになります
 
-- eBPF が Linux カーネルレベルでゼロコード計装をどのように実現するかを理解する
-- ベアホスト上で OBI バイナリを使用して実行中のアプリケーションを計装する
-- Docker Compose でポリグロット（複数言語）マイクロサービススタックをデプロイし、1つのコンテナで分散トレーシングを追加する
-- Splunk OTel Collector Helm chart を使用して同じスタックを Kubernetes にデプロイし、1つのフラグで OBI を有効化する
-- Splunk APM で分散トレース、サービスマップ、リクエストフローを確認する
+- eBPFがLinuxカーネルレベルでゼロコード計装をどのように実現するかを理解する
+- ベアホスト上でOBIバイナリを使用して実行中のアプリケーションを計装する
+- Docker Composeでポリグロット（複数言語）マイクロサービススタックをデプロイし、1つのコンテナで分散トレーシングを追加する
+- Splunk OTel Collector Helm chartを使用して同じスタックをKubernetesにデプロイし、1つのフラグでOBIを有効化する
+- Splunk APMで分散トレース、サービスマップ、リクエストフローを確認する
 
 ## 前提条件
 
@@ -48,13 +48,13 @@ description: OBI ワークショップの目標、前提条件、アーキテク
 Frontend (Node.js :3000)  →  Order-Processor (Go :8080)  →  Payment-Service (Go :8081)
 ```
 
-これらのサービスには**オブザーバビリティコードが一切ありません** — OpenTelemetry SDK も、トレーシングヘッダーも、いかなる種類の計装もありません。OBI は eBPF プローブを使用してカーネルからこれらを計装し、OpenTelemetry 互換のトレースを生成して、Splunk OTel Collector に送信します。Splunk OTel Collector はそれを Splunk Observability Cloud に転送します。
+これらのサービスには**オブザーバビリティコードが一切ありません** — OpenTelemetry SDKも、トレーシングヘッダーも、いかなる種類の計装もありません。OBIはeBPFプローブを使用してカーネルからこれらを計装し、OpenTelemetry互換のトレースを生成して、Splunk OTel Collectorに送信します。Splunk OTel CollectorはそれをSplunk Observability Cloudに転送します。
 
 ## OBI とは？
 
-[OBI (OpenTelemetry eBPF Instrumentation)](https://opentelemetry.io/docs/zero-code/obi/) は、Linux カーネルの eBPF プローブを使用してアプリケーションを流れる HTTP/gRPC トラフィックを観測するスタンドアロンエージェントです。**カーネルから**プロセスにアタッチするため、SDK もコード変更も再コンパイルも不要です。リクエストを検出し、OpenTelemetry 互換のトレーススパンを生成して、コレクターに送信します。
+[OBI (OpenTelemetry eBPF Instrumentation)](https://opentelemetry.io/docs/zero-code/obi/) は、LinuxカーネルのeBPFプローブを使用してアプリケーションを流れるHTTP/gRPCトラフィックを観測するスタンドアロンエージェントです。**カーネルから**プロセスにアタッチするため、SDKもコード変更も再コンパイルも不要です。リクエストを検出し、OpenTelemetry互換のトレーススパンを生成して、コレクターに送信します。
 
-これは SDK で計装**できない**、または**したくない**組織にとって価値があります
+これはSDKで計装**できない**、または**したくない**組織にとって価値があります
 
 - ソースアクセスのないレガシーシステム
 - 再コンパイルが選択肢にないコンパイル言語
@@ -63,23 +63,23 @@ Frontend (Node.js :3000)  →  Order-Processor (Go :8080)  →  Payment-Service 
 
 ## 価値提案
 
-多くの組織には、OpenTelemetry SDK で計装**できない**、または**したくない**アプリケーションがあります
+多くの組織には、OpenTelemetry SDKで計装**できない**、または**したくない**アプリケーションがあります
 
-- **レガシーシステム**: COBOL から Java への移行、10年以上前の .NET Framework アプリ、ソースアクセスのないベンダー提供バイナリ
-- **コンパイル言語**: 再コンパイルが選択肢にない、またはチームが離れてしまった Go、Rust、C++ サービス
-- **開発者の抵抗**: 「時間がない」、「スプリントに入っていない」、「動いているコードは変えない」
+- **レガシーシステム**: COBOLからJavaへの移行、10年以上前の .NET Frameworkアプリ、ソースアクセスのないベンダー提供バイナリ
+- **コンパイル言語**: 再コンパイルが選択肢にない、またはチームが離れてしまったGo、Rust、C++ サービス
+- **開発者の抵抗**:「時間がない」、「スプリントに入っていない」、「動いているコードは変えない」
 - **規制上の制約**: コード変更によって完全な監査・認証サイクルが発生する
 
-OBI は**コード変更なしで完全な分散トレーシング**を提供します
+OBIは**コード変更なしで完全な分散トレーシング**を提供します
 
 - **SDK 統合不要**: インポートなし、依存関係なし、コンパイル時の変更なし
-- **アプリケーション再起動不要**: OBI は eBPF を介して実行中のプロセスにアタッチします
-- **言語非依存**: Go、Node.js、Python、Java、Rust、C++ など、HTTP または gRPC を使用するあらゆるものに対応
-- **1つのコンテナまたは1つの Helm フラグ**: compose に追加するか、Helm chart で `obi.enabled=true` を有効にするだけで完了
+- **アプリケーション再起動不要**: OBIはeBPFを介して実行中のプロセスにアタッチします
+- **言語非依存**: Go、Node.js、Python、Java、Rust、C++ など、HTTPまたはgRPCを使用するあらゆるものに対応
+- **1つのコンテナまたは1つの Helm フラグ**: composeに追加するか、Helm chartで `obi.enabled=true` を有効にするだけで完了
 
 ## OBI と従来のゼロコード計装の比較
 
-OBI と既存の従来型言語固有ゼロコード計装（Java、JS、.NET、Python、Go、PHP）は、オブザーバビリティ戦略において補完的な役割を果たします。違いを理解することで、各アプローチをいつ使用すべきかを判断できます。
+OBIと既存の従来型言語固有ゼロコード計装（Java、JS、.NET、Python、Go、PHP）は、オブザーバビリティ戦略において補完的な役割を果たします。違いを理解することで、各アプローチをいつ使用すべきかを判断できます。
 
 ### 1. 計装モデル
 

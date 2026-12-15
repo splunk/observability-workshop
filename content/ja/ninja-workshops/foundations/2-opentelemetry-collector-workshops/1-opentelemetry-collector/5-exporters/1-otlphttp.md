@@ -6,9 +6,9 @@ weight: 1
 
 ## OTLP HTTP Exporter
 
-HTTP 経由で Splunk Observability Cloud にメトリクスを送信するには、**otlphttp** エクスポーターを設定する必要があります。
+HTTP経由でSplunk Observability Cloudにメトリクスを送信するには、**otlphttp** エクスポーターを設定する必要があります。
 
-`/etc/otelcol-contrib/config.yaml` ファイルを編集して、**otlphttp** エクスポーターを設定しましょう。以下の YAML を **exporters** セクションの下に挿入してください。インデントは2スペースで揃えます。
+`/etc/otelcol-contrib/config.yaml` ファイルを編集して、**otlphttp** エクスポーターを設定しましょう。以下のYAMLを **exporters** セクションの下に挿入してください。インデントは2スペースで揃えます。
 
 また、ディスクがいっぱいになるのを防ぐために、ロギングエクスポーターの詳細度も変更します。デフォルトの `detailed` は非常に出力が多いです。
 
@@ -19,10 +19,10 @@ exporters:
   otlphttp/splunk:
 ```
 
-次に、`metrics_endpoint` を定義してターゲット URL を設定する必要があります。
+次に、`metrics_endpoint` を定義してターゲットURLを設定する必要があります。
 
 {{% notice style="note" %}}
-Splunk 主催のワークショップに参加している場合、使用しているインスタンスにはすでに Realm 環境変数が設定されています。設定ファイルでその環境変数を参照します。それ以外の場合は、新しい環境変数を作成して Realm を設定する必要があります。例
+Splunk主催のワークショップに参加している場合、使用しているインスタンスにはすでにRealm環境変数が設定されています。設定ファイルでその環境変数を参照します。それ以外の場合は、新しい環境変数を作成してRealmを設定する必要があります。例
 
 ``` bash
 export REALM="us1"
@@ -30,9 +30,9 @@ export REALM="us1"
 
 {{% /notice %}}
 
-使用する URL は `https://ingest.${env:REALM}.signalfx.com/v2/datapoint/otlp` です。（Splunk はデータレジデンシーのために、世界の主要な地理的ロケーションに Realm を設置しています）。
+使用するURLは `https://ingest.${env:REALM}.signalfx.com/v2/datapoint/otlp` です。（Splunkはデータレジデンシーのために、世界の主要な地理的ロケーションにRealmを設置しています）。
 
-**otlphttp** エクスポーターは、`traces_endpoint` と `logs_endpoint` にそれぞれターゲット URL を定義することで、トレースとログを送信するように設定することもできます。これらの設定はこのワークショップの範囲外です。
+**otlphttp** エクスポーターは、`traces_endpoint` と `logs_endpoint` にそれぞれターゲットURLを定義することで、トレースとログを送信するように設定することもできます。これらの設定はこのワークショップの範囲外です。
 
 ```yaml {hl_lines="5"}
 exporters:
@@ -44,10 +44,10 @@ exporters:
 
 デフォルトでは、すべてのエンドポイントで `gzip` 圧縮が有効になっています。これはエクスポーター設定で `compression: none` を設定することで無効にできます。このワークショップでは、データを送信する最も効率的な方法であるため、圧縮を有効のままにしてデフォルトを使用します。
 
-Splunk Observability Cloud にメトリクスを送信するには、アクセストークンを使用する必要があります。これは Splunk Observability Cloud UI で新しいトークンを作成することで行えます。トークンの作成方法の詳細については、[Create a token](https://docs.splunk.com/Observability/admin/authentication-tokens/org-tokens.html) を参照してください。トークンのタイプは **INGEST** である必要があります。
+Splunk Observability Cloudにメトリクスを送信するには、アクセストークンを使用する必要があります。これはSplunk Observability Cloud UIで新しいトークンを作成することで行えます。トークンの作成方法の詳細については、[Create a token](https://docs.splunk.com/Observability/admin/authentication-tokens/org-tokens.html) を参照してください。トークンのタイプは **INGEST** である必要があります。
 
 {{% notice style="note" %}}
-Splunk 主催のワークショップに参加している場合、使用しているインスタンスにはすでにアクセストークンが設定されています（環境変数として設定済み）。設定ファイルでその環境変数を参照します。それ以外の場合は、新しいトークンを作成して環境変数として設定する必要があります。例
+Splunk主催のワークショップに参加している場合、使用しているインスタンスにはすでにアクセストークンが設定されています（環境変数として設定済み）。設定ファイルでその環境変数を参照します。それ以外の場合は、新しいトークンを作成して環境変数として設定する必要があります。例
 
 ``` bash
 export ACCESS_TOKEN=<replace-with-your-token>
@@ -196,4 +196,4 @@ service:
 
 もちろん、`metrics_endpoint` を **OTLP** プロトコルをサポートする他のソリューションに向けて設定することも簡単にできます。
 
-次に、`config.yaml` の service セクションで、設定したレシーバー、プロセッサー、エクスポーターを有効にする必要があります。
+次に、`config.yaml` のserviceセクションで、設定したレシーバー、プロセッサー、エクスポーターを有効にする必要があります。

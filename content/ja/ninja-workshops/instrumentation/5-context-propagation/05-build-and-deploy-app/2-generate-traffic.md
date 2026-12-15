@@ -10,17 +10,30 @@ time: 15 minutes
 
 ## アプリケーションへのアクセス
 
-ブラウザでCosmic Observatory Shopを開きます。
+ノートPCで新しいSSHウィンドウを開き、以下を入力します。
 
-**http://(your-instance-url):30080**
+```
+ssh -p 2222 \
+  -L 30080:localhost:30080 \
+  -L 15672:localhost:15672 \
+  user@1.111.11.111 //Change this to your actual ssh user & IP Address for your instsance
+```
+
+このセッションは開いたままにしておきます。続いて、ブラウザでCosmic Observatory Shopを開きます。
+
+```
+http://localhost:30080
+```
 
 望遠鏡、アイピース、天体写真撮影機材などの天文機器カタログが表示されます...
 
 ![cosmic-shop](../images/cosmic-shop.png)
 
-オプション - RabbitMQ管理UI
+オプション - RabbitMQ管理UI（ログイン: `guest` / `guest`）
 
-**http://(your-instance-url):15672** (ログイン: `guest` / `guest`)
+```
+http://localhost:15672 
+```
 
 ![rabbitmq](../images/rabbitmq.png)
 
@@ -33,7 +46,7 @@ kubectl -n cosmic-shop port-forward svc/rabbitmq 15672:15672
 
 ## 初期トラフィックの生成
 
-1. http://(your-instance-url):30080 でショップを開きます
+1. `http://localhost:30080` でショップを開きます
 2. メールアドレスを入力します（例: `observer@cosmic.shop`）
 3. 任意の商品の **Purchase** をクリックします
 4. モーダルで注文を確認します

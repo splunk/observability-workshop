@@ -14,7 +14,7 @@ time: 5 minutes
 
 - 基本的なKubernetesの概念（Pod、Deployment、Service）
 - HTTPリクエスト/レスポンスの流れ
-- 分散トレーシングの概念（Span、Traceなど）
+- 分散トレーシングの概念（Span、トレースなど）
 
 OpenTelemetryの経験が必要です。コンテキスト伝播の課題については、ワークショップの中で説明します。
 
@@ -31,13 +31,18 @@ OpenTelemetryの経験が必要です。コンテキスト伝播の課題につ�
 | [Helm](https://helm.sh/docs/intro/install/) | 3.12+ | `helm version` |
 | [Node.js](https://nodejs.org/)（オプション） | 20.x | `node --version` |
 
-## Splunk Observability Cloudへのアクセス
+## Splunk Observabilityへのアクセス
 
 以下の権限を持つSplunk Observability Cloud組織へのアクセスが必要です。
 
-1. **APM Traceの表示** - APM → Service Map & APM → Traces
+1. **APMトレースの表示** - APM → Service Map & APM → Traces
 2. **RUMセッションの表示** - Digital Experience → Session Search
 3. **[オプション] RealmとTokenの詳細の取得** - 注意: これらの値はインスタンスに設定されており、詳細は次のステップで提供されます。
+
+{{% notice title="注意" style="info" %}}
+このワークショップでは、Splunk4Ninjas - Observabilityテンプレートを使用します。
+インストラクターが必要なログイン認証情報と環境の詳細をすべて提供します。
+{{% /notice %}}
 
 ## 検証チェックリスト
 
@@ -45,7 +50,7 @@ OpenTelemetryの経験が必要です。コンテキスト伝播の課題につ�
 
 #### 1. 必要なツールの確認
 
-**期待される出力（バージョンは異なる場合があります）**
+**期待される出力は以下のとおりです（バージョンは異なる場合があります）。**
 
 {{< tabs >}}
 {{% tab title="スクリプト" %}}
@@ -62,11 +67,13 @@ git --version
 {{% tab title="出力例" %}}
 
 ``` text
-Docker version 27.4.0, build bde2b89
-Client Version: v1.31.0
-k3d version v5.7.4
-v3.16.2+gf786678
-git version 2.47.0
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+k3d version v5.9.0
+k3s version v1.35.5-k3s1 (default)
+v3.21.3+g1ad6e68
+git version 2.34.1
 ```
 
 {{% /tab %}}

@@ -8,8 +8,8 @@ description: ワークショップのまとめ
 
 このセッションでは、以下のことを学びました
 
-- ThousandEyes インテグレーションのセットアップ
+- ThousandEyesインテグレーションのセットアップ
   - Metrics（datapoint）インテグレーション
-  - APM インテグレーション
-- ThousandEyes 固有のインストルメンテーションヘッダーとサンプラー設定を使用して、アプリケーションのトレーシングを有効にする方法
-- テストスクリプトを作成し、Splunk APM と ThousandEyes 間をナビゲートする方法
+  - APMインテグレーション
+- ThousandEyes固有のインストルメンテーションヘッダーとサンプラー設定を使用して、アプリケーションのトレーシングを有効にする方法
+- テストスクリプトを作成し、Splunk APMとThousandEyes間をナビゲートする方法

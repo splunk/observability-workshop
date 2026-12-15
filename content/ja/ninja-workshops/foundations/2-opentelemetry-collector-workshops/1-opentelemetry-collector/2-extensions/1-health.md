@@ -6,7 +6,7 @@ weight: 1
 
 ## Health Check
 
-拡張機能は、インストール手順で参照した同じ `config.yaml` ファイルで設定します。`config.yaml` ファイルを編集して拡張機能を設定しましょう。**pprof** と **zpages** 拡張機能はデフォルトの `config.yaml` ファイルに既に設定されていることに注意してください。このワークショップでは、Collector のヘルス状態にアクセスできるよう、すべてのネットワークインターフェースでポートを公開するように **health_check** 拡張機能のみを更新します。
+拡張機能は、インストール手順で参照した同じ `config.yaml` ファイルで設定します。`config.yaml` ファイルを編集して拡張機能を設定しましょう。**pprof** と **zpages** 拡張機能はデフォルトの `config.yaml` ファイルに既に設定されていることに注意してください。このワークショップでは、Collectorのヘルス状態にアクセスできるよう、すべてのネットワークインターフェースでポートを公開するように **health_check** 拡張機能のみを更新します。
 
 {{% tab title="Command" %}}
 
@@ -26,7 +26,7 @@ extensions:
 
 {{% /tab %}}
 
-Collector を起動します
+Collectorを起動します
 
 {{% tab title="Command" %}}
 
@@ -36,9 +36,9 @@ otelcol-contrib --config=file:/etc/otelcol-contrib/config.yaml
 
 {{% /tab %}}
 
-この拡張機能により、OpenTelemetry Collector のステータスを確認するためにプローブできる HTTP URL が有効になります。この拡張機能は、Kubernetes で liveness プローブや readiness プローブとして使用できます。`curl` コマンドについて詳しく知るには、[curl man page](https://curl.se/docs/manpage.html) を確認してください。
+この拡張機能により、OpenTelemetry Collectorのステータスを確認するためにプローブできるHTTP URLが有効になります。この拡張機能は、Kubernetesでlivenessプローブやreadinessプローブとして使用できます。`curl` コマンドについて詳しく知るには、[curl man page](https://curl.se/docs/manpage.html) を確認してください。
 
-新しいターミナルセッションを開き、インスタンスに SSH 接続して以下のコマンドを実行します
+新しいターミナルセッションを開き、インスタンスにSSH接続して以下のコマンドを実行します
 
 {{< tabs >}}
 {{% tab title="curl Command" %}}

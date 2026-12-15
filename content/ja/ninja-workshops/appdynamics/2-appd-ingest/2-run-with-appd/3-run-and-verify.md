@@ -3,11 +3,11 @@ title: 3. AppD での実行と確認
 weight: 3
 ---
 
-AppDynamics エージェントをアタッチしてアプリケーションを実行します。これは「通常の」単一送信先へのインストルメンテーションです。
+AppDynamicsエージェントをアタッチしてアプリケーションを実行します。これは「通常の」単一送信先への計装です。
 
 ## AppDynamics エージェントで実行する
 
-`<YOUR-ACCESS-KEY>` を前のステップで取得した AppDynamics トークンに置き換えてください
+`<YOUR-ACCESS-KEY>` を前のステップで取得したAppDynamicsトークンに置き換えてください
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -23,7 +23,7 @@ export APPD_ACCESS_KEY=<Your-AppDynamics-access-key>
 export APPD_APP_NAME=Dual-Ingest-${INSTANCE}
 ```
 
-次に、エージェント付きで Java を起動します
+次に、エージェント付きでJavaを起動します
 
 ```bash
 cd ~/workshop/appd
@@ -59,8 +59,8 @@ java -javaagent:agent/javaagent.jar \
 {{% /tab %}}
 {{< /tabs >}}
 
-Spring Boot の起動バナーが表示されるまで待ちます（約10〜15秒）。
-Enter キーを押してプロンプトに戻ります。
+Spring Bootの起動バナーが表示されるまで待ちます（約10〜15秒）。
+Enterキーを押してプロンプトに戻ります。
 
 ## 負荷を生成する
 
@@ -77,7 +77,7 @@ done &
 ## AppDynamics Controller で確認する
 
 1. [AppDynamics Controller](https://se-lab.saas.appdynamics.com/controller/) を開きます
-2. **Applications** に移動し、お使いのアプリケーションを探します（例`Dual-Ingest-<your_INSTANCE_var>`）
+2. **Applications** に移動し、お使いのアプリケーションを探します（例 `Dual-Ingest-<your_INSTANCE_var>`）
 3. アプリケーションをクリックして **Flow Map** を表示します
 
 {{% notice title="お待ちください" style="info" icon="info-circle" %}}
@@ -90,7 +90,7 @@ done &
 - `/order` および `/inventory` エンドポイントのビジネストランザクション
 - コントローラーに流れるメトリクスデータ
 
-この時点では、データは **AppDynamics にのみ**送信されています。アプリケーションは Splunk Observability Cloud に接続されていません。次のフェーズでは、デュアルシグナルモードを有効にしてこれを変更します。
+この時点では、データは **AppDynamics にのみ**送信されています。アプリケーションはSplunk Observability Cloudに接続されていません。次のフェーズでは、デュアルシグナルモードを有効にしてこれを変更します。
 ![AppDynamics Application](../../_images/appd-service.png?width=30vw)
 
 {{% notice title="実行を継続してください" style="warning" icon="exclamation-triangle" %}}

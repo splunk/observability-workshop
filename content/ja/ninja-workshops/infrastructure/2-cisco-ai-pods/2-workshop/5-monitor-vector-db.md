@@ -1,33 +1,33 @@
 ---
-title: ベクターデータベースのモニタリング
-linkTitle: 5. ベクターデータベースのモニタリング
+title: ベクトルデータベースのモニタリング
+linkTitle: 5. ベクトルデータベースのモニタリング
 weight: 5
 time: 5 minutes
 ---
 
-このステップでは、Weaviate ベクターデータベースをモニタリングするために Prometheus receiverを設定します。
+このステップでは、WeaviateベクトルデータベースをモニタリングするためにPrometheusレシーバーを設定します。
 
-## ベクターデータベースとは？
+## ベクトルデータベースとは？
 
-**ベクターデータベース** は、テキストや画像などの情報の **意味的な意味** を捉えた数値的な「ベクター埋め込み」としてデータを保存し、インデックス化します。従来のデータベースとは異なり、完全一致ではなく概念的に関連するデータポイントを見つける **類似性検索** に優れています。
+**ベクトルデータベース** は、テキストや画像などの情報の **意味内容** を捉えた数値的な「ベクトルエンベディング」としてデータを保存し、インデックス化します。従来のデータベースとは異なり、完全一致ではなく概念的に関連するデータポイントを見つける **類似性検索** に優れています。
 
-## ベクターデータベースはどのように使用されるのか？
+## ベクトルデータベースはどのように使用されるのか？
 
-ベクターデータベースは、Large Language Models（LLM）を活用するアプリケーションで広く使用されている **Retrieval Augmented Generation（RAG）** と呼ばれるパターンにおいて重要な役割を果たします。
+ベクトルデータベースは、Large Language Models（LLM）を活用するアプリケーションで広く使用されている **Retrieval Augmented Generation（RAG）** と呼ばれるパターンにおいて重要な役割を果たします。
 
-パターンは以下の通りです：
+パターンは以下の通りです
 
 * エンドユーザーがアプリケーションに質問します
-* アプリケーションはその質問を受け取り、ベクター埋め込みを計算します
-* アプリケーションは類似性検索を実行し、ベクターデータベース内の関連ドキュメントを探します
-* アプリケーションは元の質問と関連ドキュメントをコンテキストとして LLM に送信します
-* LLM はコンテキストを確認し、アプリケーションにレスポンスを返します
+* アプリケーションはその質問を受け取り、ベクトルエンベディングを計算します
+* アプリケーションは類似性検索を実行し、ベクトルデータベース内の関連ドキュメントを探します
+* アプリケーションは元の質問と関連ドキュメントをコンテキストとしてLLMに送信します
+* LLMはコンテキストを確認し、アプリケーションにレスポンスを返します
 
 ## Prometheus で Weaviate メトリクスを取得する
 
-OpenTelemetry Collector の設定を変更して、Weaviate の Prometheus メトリクスをスクレイプしましょう。
+OpenTelemetry Collectorの設定を変更して、WeaviateのPrometheusメトリクスをスクレイプしましょう。
 
-`otel-collector-values.yaml` ファイルに追加の Prometheus **receiver**クリエーターセクションを追加します。`receiver_creator/nvidia` セクションの後、`pipelines` セクションの前に追加してください：
+`otel-collector-values.yaml` ファイルに追加のPrometheus **レシーバー**クリエーターセクションを追加します。`receiver_creator/nvidia` セクションの後、`pipelines` セクションの前に追加してください
 
 ``` yaml
       receiver_creator/weaviate:
@@ -46,7 +46,7 @@ OpenTelemetry Collector の設定を変更して、Weaviate の Prometheus メ�
             rule: type == "pod" && labels["app"] == "weaviate"
 ```
 
-Weaviate のメトリクスが `filter/metrics_to_be_included` filter processorの設定にも追加されていることを確認する必要があります：
+Weaviateのメトリクスが `filter/metrics_to_be_included` filterプロセッサーの設定にも追加されていることを確認する必要があります
 
 ``` yaml
     processors:
@@ -73,7 +73,7 @@ Weaviate のメトリクスが `filter/metrics_to_be_included` filter processor�
 
 > 注意: `object_count` から始まる新しいメトリクスのみを追加してください。
 
-また、設定ファイルに Resource **processor**を追加します。`filter/metrics_to_be_included` **processor**の後、`receivers` セクションの前に以下の設定を追加してください：
+また、設定ファイルにResource **プロセッサー**を追加します。`filter/metrics_to_be_included` **プロセッサー**の後、`receivers` セクションの前に以下の設定を追加してください
 
 ``` yaml
       resource/weaviate:
@@ -83,9 +83,9 @@ Weaviate のメトリクスが `filter/metrics_to_be_included` filter processor�
             action: insert
 ```
 
-この**processor**は、Weaviate メトリクスの `service.instance.id` プロパティを取得し、`weaviate.instance.id` という新しいプロパティにコピーします。これにより、Splunk Observability Cloud で標準的な OpenTelemetry プロパティとして使用される `service.instance.id` を持つ他のメトリクスと、Weaviate メトリクスをより簡単に区別できるようになります。
+この**プロセッサー**は、Weaviateメトリクスの `service.instance.id` プロパティを取得し、`weaviate.instance.id` という新しいプロパティにコピーします。これにより、Splunk Observability Cloudで標準的なOpenTelemetryプロパティとして使用される `service.instance.id` を持つ他のメトリクスと、Weaviateメトリクスをより簡単に区別できるようになります。
 
-Weaviate メトリクス用の新しいメトリクス**パイプライン**も追加する必要があります（Weaviate 以外のメトリクスに `weaviate.instance.id` メトリクスが追加されないように、別の**パイプライン**を使用する必要があります）。以下をファイルの末尾に追加してください：
+Weaviateメトリクス用の新しいメトリクス**パイプライン**も追加する必要があります（Weaviate以外のメトリクスに `weaviate.instance.id` メトリクスが追加されないように、別の**パイプライン**を使用する必要があります）。以下をファイルの末尾に追加してください
 
 ``` yaml
         metrics/weaviate:
@@ -96,13 +96,13 @@ Weaviate メトリクス用の新しいメトリクス**パイプライン**も�
             - filter/metrics_to_be_included
             - resource/weaviate
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/weaviate
 ```
 
-変更した `otel-collector-values.yaml` ファイルの内容を `otel-collector-values-with-weaviate.yaml` ファイルと比較してください。`yaml` ファイルではインデントが重要であり、正確である必要があることを忘れないでください：
+変更した `otel-collector-values.yaml` ファイルの内容を `otel-collector-values-with-weaviate.yaml` ファイルと比較してください。`yaml` ファイルではインデントが重要であり、正確である必要があることを忘れないでください
 
 ``` bash
 diff otel-collector-values.yaml otel-collector-values-with-weaviate.yaml
@@ -110,8 +110,8 @@ diff otel-collector-values.yaml otel-collector-values-with-weaviate.yaml
 
 必要に応じてファイルを更新し、内容が一致することを確認してください。
 
-{{% notice title="まだ Collector を再起動しないでください" style="warning" %}}
+{{% notice title="まだCollectorを再起動しないでください" style="warning" %}}
 
-OpenShift 環境では Collector の再起動にノードあたり 3 分かかるため、すべての設定変更が完了するまで再起動は待ちます。
+OpenShift環境ではCollectorの再起動にノードあたり3分かかるため、すべての設定変更が完了するまで再起動は待ちます。
 
 {{% /notice %}}

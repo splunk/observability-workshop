@@ -10,7 +10,7 @@ Tag Spotlightは、タグやメタデータ全体のパターンを自動的に�
 
 ## Tag Spotlight が解決する問題
 
-以下のようなサービスがあると想像してください：
+以下のようなサービスがあると想像してください
 
 - 10の異なるリージョン
 - リージョンごとに5つのアベイラビリティゾーン
@@ -21,7 +21,7 @@ Tag Spotlightは、タグやメタデータ全体のパターンを自動的に�
 
 ## Tag Spotlight の仕組み
 
-Tag Spotlightはいくつかの分析技術を使用します：
+Tag Spotlightはいくつかの分析技術を使用します
 
 1. **統計分析**：すべてのタグ値にわたるパフォーマンスを比較します
 2. **パターン認識**：多次元データの異常なパターンを識別します
@@ -30,7 +30,7 @@ Tag Spotlightはいくつかの分析技術を使用します：
 
 ## Tag Spotlight へのアクセス
 
-Tag Spotlightは主に2つの場所で利用できます：
+Tag Spotlightは主に2つの場所で利用できます
 
 ### APM Service Maps 内
 
@@ -45,7 +45,7 @@ Tag Spotlightは主に2つの場所で利用できます：
 
 ## ハンズオン演習：Tag Spotlight の使用
 
-{{% notice title="演習" style="primary" icon="tasks" %}}
+{{% exercise %}}
 
 ### ステップ 1：APM で Tag Spotlight にアクセス
 
@@ -55,7 +55,7 @@ Tag Spotlightは主に2つの場所で利用できます：
 
 ### ステップ 2：結果を分析
 
-Tag Spotlightは以下を表示します：
+Tag Spotlightは以下を表示します
 
 - パフォーマンス問題への**貢献度でランク付けされたタグ**
 - タグ値ごとのパフォーマンスを示す**比較チャート**
@@ -64,7 +64,7 @@ Tag Spotlightは以下を表示します：
 
 ### ステップ 3：結果を解釈
 
-以下を探します：
+以下を探します
 
 - **高貢献度のタグ**：上位にあるタグが最も影響が大きい
 - **外れ値**：異なるパフォーマンスを示す特定のタグ値
@@ -77,13 +77,13 @@ Tag Spotlightは以下を表示します：
 3. パフォーマンスが良好なタグ値と比較します
 4. 根本原因を特定します（コード、インフラストラクチャ、設定）
 
-{{% /notice %}}
+{{% /exercise %}}
 
 ## Tag Spotlight の結果を理解する
 
 ### 貢献度スコア
 
-各タグに関連するパフォーマンス問題の割合を示します：
+各タグに関連するパフォーマンス問題の割合を示します
 
 ```text
 Region: us-west-2    → 78% contribution
@@ -95,7 +95,7 @@ Endpoint: /checkout  → 23% contribution
 
 ### 統計的有意性
 
-Tag Spotlightは以下も考慮します：
+Tag Spotlightは以下も考慮します
 
 - **サンプルサイズ**：十分なデータポイントがあるか？
 - **分散**：パターンはどの程度一貫しているか？
@@ -107,7 +107,7 @@ Tag Spotlightは以下も考慮します：
 
 **症状**：全体的なレイテンシが300ms増加
 
-**Tag Spotlight が明らかにすること**：
+**Tag Spotlight で判明すること**は次のとおりです。
 
 - `aws_region: eu-central-1` → 92% の貢献度
 - 他のリージョンは正常に動作
@@ -118,7 +118,7 @@ Tag Spotlightは以下も考慮します：
 
 **症状**：デプロイ後にエラー率が急上昇
 
-**Tag Spotlight が明らかにすること**：
+**Tag Spotlight で判明すること**は次のとおりです。
 
 - `version: v3.0.1` → 85% の貢献度
 - `endpoint: /api/search` → 67% の貢献度
@@ -129,7 +129,7 @@ Tag Spotlightは以下も考慮します：
 
 **症状**：チェックアウトのレイテンシが増加
 
-**Tag Spotlight が明らかにすること**：
+**Tag Spotlight で判明すること**は次のとおりです。
 
 - `tenant: enterprise-tier` → 71% の貢献度
 - `payment_method: invoice` → 58% の貢献度
@@ -140,7 +140,7 @@ Tag Spotlightは以下も考慮します：
 
 ### 1. 豊富なタグ付けを確保する
 
-Tag Spotlightはタグの質に依存します。以下を含めてください：
+Tag Spotlightはタグの質に依存します。以下を含めてください
 
 - **インフラストラクチャタグ**：リージョン、AZ、クラスター、ノード
 - **アプリケーションタグ**：バージョン、環境、機能フラグ
@@ -155,7 +155,7 @@ Tag Spotlightはタグの質に依存します。以下を含めてください�
 
 ### 3. 他のツールと組み合わせる
 
-Tag Spotlightを以下と併用します：
+Tag Spotlightを以下と併用します
 
 - **APM トレース**：実際のトレースデータで結果を検証
 - **メトリクス**：時系列データでパターンを確認
@@ -163,7 +163,7 @@ Tag Spotlightを以下と併用します：
 
 ### 4. Troubleshooting MetricSets を作成する
 
-重要なサービスには、以下を含むTroubleshooting MetricSetsを事前に設定します：
+重要なサービスには、以下を含むTroubleshooting MetricSetsを事前に設定します
 
 - 主要なパフォーマンス指標（レイテンシ、エラー率、スループット）
 - 重要なディメンション（リージョン、バージョン、エンドポイント）
@@ -171,7 +171,7 @@ Tag Spotlightを以下と併用します：
 
 ## Troubleshooting MetricSets (TMS)
 
-TMSはTag Spotlight用に設計されたカスタムメトリクス集計です：
+TMSはTag Spotlight用に設計されたカスタムメトリクス集計です
 
 ### TMS の作成
 

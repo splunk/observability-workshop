@@ -5,25 +5,25 @@ weight: 6
 time: 5 minutes
 ---
 
-このステップでは、ストレージをモニタリングするために Prometheus receiverを設定します。
+このステップでは、ストレージをモニタリングするためにPrometheusレシーバーを設定します。
 
 ## Cisco AI PODs はどのようなストレージを使用しているか？
 
-Cisco AI PODs には、Pure Storage、VAST、NetApp など、さまざまなストレージオプションがあります。
+Cisco AI PODsには、Pure Storage、VAST、NetAppなど、さまざまなストレージオプションがあります。
 
-このワークショップでは Pure Storage に焦点を当てます。
+このワークショップではPure Storageに焦点を当てます。
 
 ## Pure Storage メトリクスをどのように取得するか？
 
-Pure Storage を使用する Cisco AI PODs は、Kubernetes に永続ストレージを提供する Portworx というテクノロジーも使用しています。
+Pure Storageを使用するCisco AI PODsは、Kubernetesに永続ストレージを提供するPortworxというテクノロジーも使用しています。
 
-Portworx には Prometheus receiverでスクレイプできるメトリクスエンドポイントがあります。
+PortworxにはPrometheusレシーバーでスクレイプできるメトリクスエンドポイントがあります。
 
 ## Prometheus でストレージメトリクスを取得する
 
-OpenTelemetry Collector の設定を変更して、Prometheus **receiver**で Portworx メトリクスをスクレイプしましょう。
+OpenTelemetry Collectorの設定を変更して、Prometheus **レシーバー**でPortworxメトリクスをスクレイプしましょう。
 
-`otel-collector-values.yaml` ファイルに追加の Prometheus **receiver creator**セクションを追加します。`receiver_creator/weaviate` セクションの後、`pipelines` セクションの前に追加してください：
+`otel-collector-values.yaml` ファイルに追加のPrometheus **レシーバークリエーター**セクションを追加します。`receiver_creator/weaviate` セクションの後、`pipelines` セクションの前に追加してください
 
 ``` yaml
       receiver_creator/storage:
@@ -42,7 +42,7 @@ OpenTelemetry Collector の設定を変更して、Prometheus **receiver**で Po
             rule: type == "pod" && labels["app"] == "portworx-metrics-sim"
 ```
 
-Portworx メトリクスが `filter/metrics_to_be_included` filter processorの設定にも追加されていることを確認する必要があります：
+Portworxメトリクスが `filter/metrics_to_be_included` filterプロセッサーの設定にも追加されていることを確認する必要があります
 
 ``` yaml
     processors:
@@ -69,7 +69,7 @@ Portworx メトリクスが `filter/metrics_to_be_included` filter processorの�
 
 > 注意: `px_cluster_cpu_percent` から始まる新しいメトリクスのみを追加してください。
 
-Portworx メトリクス用の新しいメトリクス**パイプライン**も追加する必要があります。以下をファイルの末尾に追加してください：
+Portworxメトリクス用の新しいメトリクス**パイプライン**も追加する必要があります。以下をファイルの末尾に追加してください
 
 ``` yaml
         metrics/storage:
@@ -79,13 +79,13 @@ Portworx メトリクス用の新しいメトリクス**パイプライン**も�
             - memory_limiter
             - filter/metrics_to_be_included
             - batch
-            - resourcedetection
+            - resource_detection
             - resource
           receivers:
             - receiver_creator/storage
 ```
 
-変更した `otel-collector-values.yaml` ファイルの内容を `otel-collector-values-with-portworx.yaml` ファイルと比較してください。`yaml` ファイルではインデントが重要であり、正確である必要があることを忘れないでください：
+変更した `otel-collector-values.yaml` ファイルの内容を `otel-collector-values-with-portworx.yaml` ファイルと比較してください。`yaml` ファイルではインデントが重要であり、正確である必要があることを忘れないでください
 
 ``` bash
 diff otel-collector-values.yaml otel-collector-values-with-portworx.yaml
@@ -93,8 +93,8 @@ diff otel-collector-values.yaml otel-collector-values-with-portworx.yaml
 
 必要に応じてファイルを更新し、内容が一致することを確認してください。
 
-{{% notice title="まだ Collector を再起動しないでください" style="warning" %}}
+{{% notice title="まだCollectorを再起動しないでください" style="warning" %}}
 
-OpenShift 環境では Collector の再起動にノードあたり 3 分かかるため、すべての設定変更が完了するまで再起動は待ちます。
+OpenShift環境ではCollectorの再起動にノードあたり3分かかるため、すべての設定変更が完了するまで再起動は待ちます。
 
 {{% /notice %}}

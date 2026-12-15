@@ -12,13 +12,13 @@ time: 15 minutes
 
 ## Monitoring MetricSets とは？
 
-**Monitoring MetricSets** はトラブルシューティングを超えて、タグをアラート、ダッシュボード、SLO に使用できるようにします。
+**Monitoring MetricSets** はトラブルシューティングを超えて、タグをアラート、ダッシュボード、SLOに使用できるようにします。
 
 ## Monitoring MetricSet の作成
 
 （**注意**: *以下の手順はワークショップのインストラクターが代わりに行いますが、手順を確認してください*）
 
-**Settings** -> **APM & RUM MetricSets** に移動し、`credit.score.category` の MetricSet の横にある編集ボタン（鉛筆アイコン）をクリックします。
+**Settings** -> **APM & RUM MetricSets** に移動し、`credit.score.category` のMetricSetの横にある編集ボタン（鉛筆アイコン）をクリックします。
 
 ![edit APM MetricSet](../images/edit_apm_metricset.png)
 

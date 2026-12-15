@@ -5,17 +5,17 @@ weight: 2
 
 ## フロントエンドへのアクセス
 
-{{% notice title="演習" style="green" icon="running" %}}
+{{% exercise %}}
 
-curlを使用してトラフィックを生成します:
+curlを使用してトラフィックを生成します
 
 ``` bash
-curl -s http://localhost:3000/create-order | python3 -m json.tool
+curl -s http://localhost:3000/create-order | jq
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
-以下のようなJSONレスポンスが表示されます:
+以下のようなJSONレスポンスが表示されます
 
 ``` json
 {
@@ -32,9 +32,9 @@ curl -s http://localhost:3000/create-order | python3 -m json.tool
 
 ## コードの確認
 
-ソースコードを確認し、計装がまったく行われていないことを確認してください:
+ソースコードを確認し、計装がまったく行われていないことを確認してください
 
-{{% notice title="演習" style="green" icon="running" %}}
+{{% exercise %}}
 
 ``` bash
 grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/frontend/
@@ -42,6 +42,6 @@ grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/
 grep -r "opentelemetry\|otel\|tracing\|instrument" ~/workshop/obi/02-obi-docker/payment-service/
 ```
 
-{{% /notice %}}
+{{% /exercise %}}
 
 3つのコマンドはすべて何も返しません。アプリケーションコードには**トレースヘッダー、SDK、計装が一切ありません**。

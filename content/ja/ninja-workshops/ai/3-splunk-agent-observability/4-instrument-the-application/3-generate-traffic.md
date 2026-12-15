@@ -9,24 +9,6 @@ time: 4 minutes
 
 {{< exercise title="アプリの実行とトレースの生成" >}}
 
-{{< step title="新しいDockerイメージのビルド" >}}
-
-アプリのベースディレクトリに移動し、以下のコマンドを実行して最近の変更を含むアプリケーションの新しいDockerイメージをビルドします。
-
-```bash
-cd ~/workshop/healthcare-assistant
-docker build -f 2-app-with-instrumentation/Dockerfile -t localhost:9999/healthcare-assistant:app-with-instrumentation .
-docker push localhost:9999/healthcare-assistant:app-with-instrumentation
-```
-
-{{% notice title="うまくいかない場合" style="info" %}}
-
-Dockerイメージのビルドに問題がある場合、またはビルドに5分以上かかる場合は、ビルド済みのDockerイメージを代わりに使用できます。その場合、`~/workshop/healthcare-assistant/2-app-with-instrumentation/k8s.yaml` ファイルを編集し、イメージを `ghcr.io/splunk/healthcare-assistant:app-with-instrumentation` に変更してください。
-
-{{% /notice %}}
-
-{{< /step >}}
-
 {{< step title="ヘルスケアアシスタントアプリのデプロイ" >}}
 
 以下のコマンドを実行してヘルスケアアシスタントアプリをデプロイします。
@@ -39,14 +21,14 @@ kubectl apply -f k8s.yaml
 新しいアプリケーションPodが実行中であることを確認します。
 
 {{< tabs id="healthcare-app-monitor" >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ```bash
 kubectl get pods -l app=healthcare-assistant
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ````
 NAME                                   READY   STATUS    RESTARTS   AGE
@@ -56,12 +38,9 @@ healthcare-assistant-d764fc757-l9fxt   1/1     Running   0          20s
 {{% /tab %}}
 {{< /tabs >}}
 
-EC2インスタンスのIPアドレスとポート81を使用して、ブラウザでヘルスケアアシスタントアプリを開きます。
-例:
+アプリケーションにアクセスするには、Splunk Showイベントの **Connection Information** セクションにある **Shop URL** リンクをクリックします。
 
-```text
-  External URL: http://98.86.181.9:81
-```
+![Connection Information](../../images/connectioninformation.webp)
 
 {{< /step >}}
 
@@ -75,7 +54,7 @@ RAGトレースとtext-to-SQLトレースの両方を生成するために、両
 
 各プロンプトは計装前と同じ回答を返します。コールバックはアプリの動作を変更せず、記録するだけです。
 
-{{% notice title="Tip" style="tip" icon="exclamation-triangle" %}}
+{{% notice title="ヒント" style="tip" icon="exclamation-triangle" %}}
 
 他の薬について質問したい場合は、以下のドキュメントを参照してください。
 
@@ -121,41 +100,49 @@ Collecting usage statistics. To deactivate, set browser.gatherUsageStats to fals
   External URL: http://98.92.157.71:8501
 ````
 
-{{% notice title="Tip" style="tip" icon="exclamation-triangle" %}}
+{{% notice title="ヒント" style="tip" icon="exclamation-triangle" %}}
 
-SDKが何を行っているかを正確に確認するには、`agent.py` の先頭付近に以下を一時的に追加します。
+アプリは `~/workshop/healthcare-assistant/2-app-with-instrumentation/agent.py` の先頭付近で、SDKのコンソールログを `INFO` レベルですでに有効にしています。SDKが何を行っているかをさらに詳しく確認するには、一時的に `DEBUG` に上げます。
 
 ```python
-from galileo.utils.log_config import enable_console_logging
+from splunk_ao.utils.log_config import enable_console_logging
+import logging
 
-enable_console_logging()
+enable_console_logging(level=logging.DEBUG)
 ```
 
 その後、Dockerイメージを再ビルドします。
 
 ```bash
 cd ~/workshop/healthcare-assistant
-docker build -f 2-app-with-instrumentation/Dockerfile -t localhost:9999/healthcare-assistant:app-with-instrumentation .
-docker push localhost:9999/healthcare-assistant:app-with-instrumentation
+docker build -f 2-app-with-instrumentation/Dockerfile -t localhost:9999/healthcare-assistant:app-with-instrumentation-v5 .
+docker push localhost:9999/healthcare-assistant:app-with-instrumentation-v5
 ```
+
+代わりにローカルイメージを参照するように、`~/workshop/healthcare-assistant/2-app-with-instrumentation/k8s.yaml` ファイルを更新します。
+
+````
+image: localhost:9999/healthcare-assistant:app-with-instrumentation-v5
+````
 
 そしてアプリケーションを再デプロイします。
 
 ```bash
-kubectl rollout restart deploy/healthcare-assistant
+cd ~/workshop/healthcare-assistant/2-app-with-instrumentation
+kubectl apply -f k8s.yaml
 ```
 
 以下のコマンドを使用してアプリケーションログを表示します。
 
 {{< tabs id="healthcare-app-logs" >}}
-{{% tab title="Script" %}}
+{{% tab title="スクリプト" %}}
 
 ```bash
 kubectl logs -l app=healthcare-assistant
 ```
 
 {{% /tab %}}
-{{% tab title="Example Output" %}}
+{{% tab title="出力例" %}}
 
 ````
   You can now view your Streamlit app in your browser.
@@ -164,10 +151,10 @@ kubectl logs -l app=healthcare-assistant
   Network URL: http://10.42.2.14:8501
   External URL: http://35.175.237.123:8501
 
-INFO - galileo.logger - Ingest service healthy at https://api.multitenant.galileocloud.io, using IngestTraces client
-INFO - galileo.logger - Searching for session with external ID: ca0f30ed-9b69-401a-8258-b9c043bdc73a ...
-INFO - galileo.logger - Starting a new session...
-INFO - galileo.logger - Session started with ID: ec03c538-cf9e-4bed-b97e-4b3c2e46ffbc
+INFO - splunk_ao.logger - Ingest service healthy at https://api.multitenant.galileocloud.io, using IngestTraces client
+INFO - splunk_ao.logger - Searching for session with external ID: ca0f30ed-9b69-401a-8258-b9c043bdc73a ...
+INFO - splunk_ao.logger - Starting a new session...
+INFO - splunk_ao.logger - Session started with ID: ec03c538-cf9e-4bed-b97e-4b3c2e46ffbc
 ````
 
 {{% /tab %}}
@@ -190,5 +177,5 @@ INFO - galileo.logger - Session started with ID: ec03c538-cf9e-4bed-b97e-4b3c2e4
 3つのメッセージを送信しました。おおよそいくつのトレースが作成され、何がそれを決定しますか？
 
 {{< details summary="クリックして回答を表示" >}}
-**3つのトレース（ユーザーのターンごとに1つ）。** 呼び出しごとに新しいコールバックが接続され、LangGraphのターン全体が単一のルート実行として動作するため、各メッセージがネストされたLLMおよびツールのSpanを含む1つのトレースになります。次のセクションでトレースをより詳しく確認します。
+**3つのトレース（ユーザーのターンごとに1つ）。** 呼び出しごとに新しいコールバックが接続され、LangGraphのターン全体が単一のルート実行として動作するため、各メッセージがネストされたLLMおよびツールのスパンを含む1つのトレースになります。次のセクションでトレースをより詳しく確認します。
 {{< /details >}}

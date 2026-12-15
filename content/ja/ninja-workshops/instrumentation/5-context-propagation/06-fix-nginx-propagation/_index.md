@@ -1,9 +1,9 @@
 ---
-title: NGINXのプロパゲーション修正
-linkTitle: 06. NGINXのプロパゲーション修正
+title: NGINXのコンテキスト伝播を修正する
+linkTitle: 06. NGINXのコンテキスト伝播を修正する
 weight: 6
 time: 15 minutes
-description: このステップでは、エッジゲートウェイのNGINX設定を **編集** してW3C Trace Contextヘッダーを転送し、ゲートウェイを **再デプロイ** して変更を反映させます。これにより、Splunk RUMとバックエンドAPM Traceの間のorderパスにおける相関が復元されます。
+description: このステップでは、エッジゲートウェイのNGINX設定を **編集** してW3C Trace Contextヘッダーを転送し、ゲートウェイを **再デプロイ** して変更を反映させます。これにより、Splunk RUMとバックエンドAPMトレースの間のorderパスにおける相関が復元されます。
 
 ---
 
@@ -18,26 +18,27 @@ description: このステップでは、エッジゲートウェイのNGINX設�
 Browser
   → Frontend NGINX (port 30080, NodePort)
     → frontend-api (Node.js BFF)
-      → Edge Gateway NGINX (ClusterIP service gateway:80)   ← ここに修正を適用します
+      → Edge Gateway NGINX (ClusterIP service gateway:80)   ← We are applying the fixes here
         → order-api:3001
 ```
 
-`/api/purchases`のTraceヘッダーは **frontend-api → gateway → order-api** を通過する必要があります。エッジゲートウェイが `order-api` へのプロキシホップで `traceparent`、`tracestate`、`baggage` をドロップしています。
+`/api/purchases` のトレースヘッダーは **frontend-api → gateway → order-api** を通過する必要があります。エッジゲートウェイが `order-api` へのプロキシホップで `traceparent`、`tracestate`、`baggage` をドロップしています。
 {{% /notice %}}
 
 ## 修正の適用
 
 各 `location` ブロックに3つのW3Cコンテキストヘッダーの明示的な転送を追加する必要があります。
 
-これらのディレクティブは、クライアント（Splunk RUM）からの受信Traceコンテキストをアップストリームサービスに渡すようNGINXに指示します。
+これらのディレクティブは、クライアント（Splunk RUM）からの受信トレースコンテキストをアップストリームサービスに渡すようNGINXに指示します。
 
 {{% notice title="注意" style="info" %}}
 注意: vi以外のエディタも使用できます
 {{% /notice %}}
 
-プロジェクトルート [~/workshop/context-propagation] から、gateway-configファイルを開いて編集します
+gateway-configファイルを開いて編集します。
 
 ```
+cd ~/workshop/context-propagation
 vi deploy/k8s/gateway-config.yaml 
 ```
 
@@ -88,6 +89,13 @@ proxy_set_header baggage $http_baggage;
 ```
 
 {{% /tab %}}
+{{% tab title="解答ファイル" %}}
+
+```
+cp ./deploy/k8s/gateway-config-fixed.yaml ./deploy/k8s/gateway-config.yaml
+```
+
+{{% /tab %}}
 {{< /tabs >}}
 
 {{% notice title="続行する前に作業を確認してください" style="primary" icon="running" %}}
@@ -100,5 +108,5 @@ diff ./deploy/k8s/gateway-config.yaml  ./deploy/k8s/gateway-config-fixed.yaml
 {{% / notice %}}
 
 {{% notice title="注意" style="green" icon="running" %}}
-これらのディレクティブは、`frontend-api` からの受信Traceコンテキストを `order-api` に渡すようNGINXに指示します。
+これらのディレクティブは、`frontend-api` からの受信トレースコンテキストを `order-api` に渡すようNGINXに指示します。
 {{% /notice %}}

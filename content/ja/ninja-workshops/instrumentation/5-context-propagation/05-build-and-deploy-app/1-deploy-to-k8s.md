@@ -1,24 +1,25 @@
 ---
-title: K8sへのデプロイ
-linkTitle: 1. K8sへのデプロイ
+title: K8sへのアプリのデプロイ
+linkTitle: 1. K8sへのアプリのデプロイ
 weight: 1
 time: 10 minutes
 
 ---
-このステップでは、Helmを使用してSplunk Distribution of the OpenTelemetry Collectorをk3dクラスターにデプロイします。
+このステップでは、Helmを使用してSplunk Distribution of the OpenTelemetry Collectorをアプリケーションクラスターにデプロイします。
 
-## Kubernetesへのデプロイ
+## クラスターへのアプリケーションのデプロイ
 
-プロジェクトルート [~/workshop/context-propagation] から以下を実行します
+以下を実行します。
 
 ```bash
+cd ~/workshop/context-propagation
 make deploy
 ```
 
 このスクリプトは以下を実行します
 
 1. `deploy/k8s/` にあるすべてのKubernetesマニフェストを適用する
-2. `.env` の認証情報から `splunk-otel` Secretを作成する
+2. `env` の認証情報から `splunk-otel` Secretを作成する
 3. デプロイメントをレジストリイメージに紐付ける
 4. すべてのロールアウトが完了するまで待機する
 
@@ -168,7 +169,7 @@ RabbitMQ Serviceは **NodePort 15672** を使用しており、k3dがロード�
 {{% tab title="スクリプト" %}}
 
 ```bash
-docker ps --filter name=k3d-cosmic-shop-serverlb --format '{{.Ports}}'
+docker ps --filter name=k3d-$INSTANCE-cluster-serverlb --format '{{.Ports}}'
 ```
 
 {{% /tab %}}
@@ -201,15 +202,3 @@ HTTP 200
 
 {{% /tab %}}
 {{< /tabs >}}
-
-#### RabbitMQへのログイン（任意）
-
-ブラウザで **http://(your-instance-url):15672** を開き、`guest` / `guest` でログインします。
-
-**RabbitMQ UIが読み込めない場合**、**別のターミナル** でport-forwardを実行します（開いたままにしてください）
-
-```bash
-kubectl -n cosmic-shop port-forward svc/rabbitmq 15672:15672
-```
-
-その後、再度 http://(your-instance-url):15672 を開きます。

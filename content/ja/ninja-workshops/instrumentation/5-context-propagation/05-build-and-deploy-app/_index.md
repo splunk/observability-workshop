@@ -9,9 +9,10 @@ time: 10 minutes
 
 ## コンテナイメージのビルド
 
-プロジェクトルート [~/workshop/context-propagation] で `.env` が設定済みであることを確認し、以下を実行します
+必要な `env` の値がすべて設定された状態で、以下を実行します。
 
 ```bash
+cd ~/workshop/context-propagation
 make build
 ```
 
@@ -32,7 +33,7 @@ make build
 {{% tab title="スクリプト" %}}
 
 ```bash
-curl -s http://(your-instance-url):5111/v2/_catalog | python3 -m json.tool
+curl -s http://localhost:5111/v2/_catalog | python3 -m json.tool
 ```
 
 {{% /tab %}}
@@ -58,17 +59,20 @@ curl -s http://(your-instance-url):5111/v2/_catalog | python3 -m json.tool
 {{% tab title="スクリプト" %}}
 
 ```bash
-docker images | grep cosmic-shop
+docker images | grep '^cosmic-shop/'
 ```
 
 {{% /tab %}}
 {{% tab title="出力例" %}}
 
 ```
-localhost:5111/cosmic-shop/frontend          latest    abc123def456   2 minutes ago   45MB
-localhost:5111/cosmic-shop/storefront-api    latest    def456abc789   2 minutes ago   180MB
-localhost:5111/cosmic-shop/catalog-api       latest    ...
-localhost:5111/cosmic-shop/order-worker      latest    ...
+cosmic-shop/catalog-api:latest      04c6bff29774        364MB         77.7MB        
+cosmic-shop/frontend-api:latest         ...             ...            ...    
+cosmic-shop/frontend:latest             ...             ...            ...       
+cosmic-shop/fulfillment-worker:latest   ...             ...            ...        
+cosmic-shop/order-api:latest            ...             ...            ...        
+cosmic-shop/payment-api:latest          ...             ...            ...   
+cosmic-shop/payment-gateway:latest      ...             ...            ...
 ```
 
 {{% /tab %}}
