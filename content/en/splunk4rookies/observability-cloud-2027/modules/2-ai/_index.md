@@ -17,8 +17,8 @@ params:
 Before this module:
 
 * On the shop **`/Feature`** page, **turn payment errors off**. Set **paymentFailure** to **0%** (disabled). Disable the other fault demos as well (**paymentUnreachable**, **promoDiscountBug**, and so on). Leave **aiRunawayAgent** off. Wait a couple of minutes so the APM map is no longer red from the intro 50% checkout flag. Restore **paymentFailure = 50%** only when you leave this module for Intro / DEM / logs.
-* Confirm **Agent Observability → All projects** shows a project named after the workshop instance (`deployment.environment` / Splunk Show instance). Open stream **Astronomy-Shop**. Loadgen already chats; students do not need a green `/prompt` rate to start.
-* Org access token needs **`agent_observability_user`**. Share the custom LLM integration **`lite-llm-integration`** (Viewer) with that token if you want **Context Adherence** scores. The SLM judge may flag the 11-year-old Optical Tube as an incorrect product — that is the intended bug, not a platform failure.
+* Confirm **Agent Observability → All projects** shows a project named after the workshop instance (`deployment.environment` / Splunk Show instance). Open stream **Astronomy-Shop**. Loadgen already chats; students do not need a green `/prompt` rate to start. If a student’s list stays empty after refresh, SAO export on `agent` / `chatbot` / `mcp` may not be enabled. MCP transport spans are optional; students only need the tool span and LLM span.
+* Org access token needs **`agent_observability_user`**. Share the custom LLM integration **`lite-llm-integration`** (Viewer) with that token if you want **Context Adherence** scores. Context Adherence is groundedness (did the model stay in the tool context?), not “wrong gift.” If the tool returned Optical Tube and the model repeated it, a **high** score is expected. Blank scores are fine for this lab.
 * Students open the assistant with the shop header **Chat** link or `{shop}/chatbot/`. Exercise order: **9-year-old** (Explorascope) → **11-year-old** (Optical Tube, the ticket) → optional **15-year-old** (Starsense) after the quiz. Exact sample-button strings only. Replay-only VCR: other wording has no cassette row and `/prompt` 500s. Do not call this “scripted fake AI” — it is a **recording of a real model session**, played back so the class sees prompt → tool → answer without spending tokens. Product-page **Ask AI** chips are DXA, not this module.
 * Chatbot screenshots in this module are from `https://workshop.splunko11y.com/chatbot/`. Replace **`images/apm-assistant-services.webp`** with a clean APM map (paymentFailure off) that shows **chatbot**, **agent**, and **mcp**. Agent Observability UI shots still need a logged-in session in the **Observability Workshop** org (project **workshop**, stream **Astronomy-Shop**). Do not reuse the ninja healthcare-assistant images.
 {{< /presenter >}}
@@ -36,13 +36,22 @@ Support says the shop assistant recommended the wrong telescope for an 11-year-o
 {{< /webex-msg >}}
 
 {{< webex-msg me=true time="10:12" >}}
-On it. I'll reproduce it on /chatbot/, then open the stream. 👍
+On it. I'll ask the shop assistant the same 11-year-old question, then open Agent Observability and find that chat so we can see the prompt, the tool it called, and the answer. 👍
 {{< /webex-msg >}}
 {{< /webex >}}
 
-**APM** still shows those services as circles on the map. **Splunk Agent Observability** shows the conversation: the user prompt, the model, the tools, the tokens, and the answer.
+In the Introduction you used **AI Assistant** to ask questions about telemetry, and **APM** to see if a service was failing. This module adds a third view:
+
+| AI Assistant | APM | Agent Observability |
+| :-------: | :------: | :----: |
+| _**What does the telemetry say?**_ | _**Is the service healthy?**_ | _**What did the agent do?**_ |
+
+* **AI Assistant** (Introduction) answers questions *about* your metrics, traces, and logs. It is not this shop chat.
+* **APM** still shows **chatbot**, **agent**, and **mcp** as circles on the map. A healthy map does not tell you what the assistant recommended.
 
 ![service map with chatbot, agent, and mcp](images/apm-process-flow.webp)
+
+* **Splunk Agent Observability** shows the conversation: the user prompt, the model, the tools, the tokens, and the answer.
 
 ## What you will do
 
