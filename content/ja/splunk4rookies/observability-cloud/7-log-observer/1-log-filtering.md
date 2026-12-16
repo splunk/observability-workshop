@@ -7,23 +7,23 @@ weight: 1
 
 これの利点は、RUMとAPM間のリンクと同様に、以前のアクションのコンテキスト内でログを見ていることです。この場合、コンテキストはトレースの時間枠（**1**）と**trace_id**に設定されたフィルター（**2**）です。
 
-![トレースログ](../images/log-observer-trace-logs.webp)
+![Trace Logs](../images/log-observer-trace-logs.webp)
 
 このビューには、エンドユーザーとオンラインブティックのやり取りによって開始されたバックエンドトランザクションに参加した**すべての**アプリケーションまたはサービスからの**すべての**ログ行が含まれます。
 
 私たちのオンラインブティックのような小さなアプリケーションでさえ、見つかるログの膨大な量により、調査している実際のインシデントに関連する特定のログ行を見つけることが難しくなる場合があります。
 
-{{% notice title="演習" style="green" icon="running" %}}
+{{% exercise title="エラーログに絞り込む" %}}
 
 ログ内のエラーメッセージだけに焦点を当てる必要があります
 
 - **Group By**（グループ化）ドロップダウンボックスをクリックし、フィルターを使用して**Severity**（重要度）を見つけます。
-- 選択したら{{% button style="blue" %}}Apply{{% /button %}}ボタンをクリックします（チャートの凡例がデバッグ、エラー、情報を表示するように変わることに注意してください）。
-  ![凡例](../images/severity-logs.webp)
+- 選択したら{{% button style="blue" %}}Apply{{% /button %}}ボタンをクリックします（チャートの凡例が `debug`、`error`、`info` を表示するように変わることに注意してください）。
+  ![legend](../images/severity-logs.webp)
 - エラーログのみを選択するには、凡例の「error」（**1**）という単語をクリックし、**Add to filter**を選択します。次に{{% button style="blue" %}}Run Search{{% /button %}}をクリックします。
 - 複数のサービスにエラー行がある場合は、`sf_service=paymentservice` などのサービス名もフィルターに追加できますが、今回のケースでは必要ありません。
-  ![エラーログ](../images/log-observer-errors.webp)
+  ![Error Logs](../images/log-observer-errors.webp)
 
-{{% /notice %}}
+{{% /exercise %}}
 
 次に、ログエントリの詳細を見ていきます。

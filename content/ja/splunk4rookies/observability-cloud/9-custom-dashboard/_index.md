@@ -9,7 +9,7 @@ description: このセクションでは、サービスの健全性を監視す�
 
 {{% notice icon="user" style="orange" title="ペルソナ" %}}
 
-**SRE**の帽子が似合っているので、引き続き着用して**paymentservice**用のカスタムサービスヘルスダッシュボードの構築を依頼されたと想定します。要件はREDメトリクス、ログ、Syntheticテスト期間の結果を表示することです。
+引き続き**SRE**の立場として、**paymentservice**用のカスタムサービスヘルスダッシュボードの構築を依頼されました。要件はREDメトリクス、ログ、Syntheticテストの実行時間の結果を表示することです。
 
 {{% /notice %}}
 

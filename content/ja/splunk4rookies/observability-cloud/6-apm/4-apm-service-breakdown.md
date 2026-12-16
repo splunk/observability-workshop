@@ -3,7 +3,7 @@ title: 4. APMサービスブレイクダウン
 weight: 4
 ---
 
-{{% notice title="演習" style="green" icon="running" %}}
+{{% exercise title="テナントレベルでブレイクダウンする" %}}
 
 - サービスマップで**paymentservice**を選択します。
 - 右側のペインで{{% button style="grey"  %}}Breakdown{{% /button %}}をクリックします。
@@ -11,21 +11,20 @@ weight: 4
 - サービスマップに戻り、**gold**をクリックします。
 - {{% button style="grey"  %}}Breakdown{{% /button %}}をクリックして `version` を選択します。これはサービスバージョンを表示するタグです。
 - これを**silver**と**bronze**についても繰り返します。
-
-{{< tabs >}}
-{{% tab title="質問" %}}
-**表示されている内容からどのような結論が導き出せますか？**
-{{% /tab %}}
-{{% tab title="回答" %}}
+{{< quiz question="表示されている内容からどのような結論が導き出せますか？" >}}
+{{< quiz-option correct=true >}}すべての `tenant.level` が `v350.10` の影響を受けています。{{< /quiz-option >}}
+{{< quiz-option >}}1つのテナントレベルだけが影響を受けています。{{< /quiz-option >}}
+{{< quiz-option >}}`v350.9` がエラーの原因となっているバージョンです。{{< /quiz-option >}}
+{{< quiz-feedback >}}
 **すべての `tenant.level` が `v350.10` の影響を受けています**
-{{% /tab %}}
-{{< /tabs >}}
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
-{{% /notice %}}
+{{% /exercise %}}
 
 これで**paymentservice**が**gold**、**silver**、**bronze**の3つのサービスに分解されているのが確認できます。各テナントは2つのサービスに分解されており、それぞれのバージョン（`v350.10` と `v350.9`）に対応しています。
 
-![APMサービスブレイクダウン](../images/apm-service-breakdown.webp)
+![APM Service Breakdown](../images/apm-service-breakdown.webp)
 
 {{% notice title="スパンタグ" style="info" %}}
 
