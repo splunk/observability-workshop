@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>インフラストラクチャの概要 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/4-infrastructure-home/</link><description>Recent content in インフラストラクチャの概要 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/4-infrastructure-home/index.xml" rel="self" type="application/rss+xml"/><item><title>Infrastructure ナビゲーター</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/4-infrastructure-home/1-infrastructure-home/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/4-infrastructure-home/1-infrastructure-home/</guid><description>&lt;p&gt;メインメニューの &lt;strong&gt;Infrastructure&lt;/strong&gt; をクリックします。Infrastructureホームページは4つのセクションで構成されています。&lt;/p&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/infrastructure-main.webp" alt="Infra main" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;オンボーディングペイン:&lt;/strong&gt; Splunk Infrastructure Monitoringを使い始めるためのトレーニング動画とドキュメントへのリンクです。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;時間とフィルターのペイン:&lt;/strong&gt; 時間ウィンドウです（トップレベルでは設定できません）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;インテグレーションペイン:&lt;/strong&gt; Splunk Observability Cloudにメトリクスを送信しているすべてのテクノロジーの一覧です。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;タイルペイン:&lt;/strong&gt; 監視対象のサービスの総数をインテグレーション別に表示します。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Infrastructureペインでは、関心のあるインフラストラクチャやテクノロジーを選択できます。さっそくやってみましょう。&lt;/p&gt;</description></item></channel></rss>

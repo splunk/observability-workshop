@@ -1,2 +1,48 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Splunk APM on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/</link><description>Recent content in Splunk APM on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/index.xml" rel="self" type="application/rss+xml"/><item><title>1. APM Explore</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/1-apm-explore/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/1-apm-explore/</guid><description>&lt;p&gt;Splunk Observability Cloud の APM セクションをクリックすると、エラー率の高いサービスや、サービスとワークフローの R.E.D. メトリクスなど、APM データの概要が表示されます。&lt;/p&gt;
-&lt;p&gt;APM Service Map は、APM でインストルメントされたサービスと推論されたサービス間の依存関係と接続を表示します。マップは、時間範囲、環境、ワークフロー、サービス、タグフィルターでの選択に基づいて動的に生成されます。&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APM はすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、Splunk APM はすべてのトレースをキャプチャします。このワークショップでは、送金の &lt;strong&gt;orderId&lt;/strong&gt; がタグとして利用可能です。これにより、ユーザーが経験した悪いユーザー体験の正確なトレースを検索することができます。&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Splunk APM on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/</link><description>Recent content in Splunk APM on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/index.xml" rel="self" type="application/rss+xml"/><item><title>1. APM Explore</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/1-apm-explore/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/1-apm-explore/</guid><description>&lt;p&gt;Splunk Observability CloudのAPMセクションをクリックすると、エラー率の高いサービスや、サービスとワークフローのR.E.D. メトリクスなど、APMデータの概要が表示されます。&lt;/p&gt;</description></item><item><title>2. APM サービスビュー</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/2-apm-service-view/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/2-apm-service-view/</guid><description>&lt;div class="callout callout--info"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;line x1="12" y1="16" x2="12" y2="12"/&gt;&lt;line x1="12" y1="8" x2="12.01" y2="8"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;サービスビュー&lt;/p&gt;&lt;div class="callout__body"&gt;サービスオーナーは、Splunk APMのサービスビューを使用して、サービスの健全性の全体像を1つの画面で把握できます。サービスビューには、選択したサービスの可用性に関するサービスレベルインジケーター（SLI）、依存関係、リクエスト・エラー・期間（RED）メトリクス、ランタイムメトリクス、インフラストラクチャメトリクス、Tag Spotlight、エンドポイント、ログが含まれます。また、サービスビューからサービスのコードプロファイリングやメモリプロファイリングにすばやく移動することもできます。&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/apm-service-dashboard.webp" alt="Service Dashboard" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;</description></item><item><title>3. APM Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/3-apm-tag-spotlight/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;wire-transfer-service&lt;/strong&gt; のタグを表示するには、&lt;strong&gt;wire-transfer-service&lt;/strong&gt; をクリックし、右側のFunctionsペインで &lt;strong&gt;Tag Spotlight&lt;/strong&gt; をクリックします（画面の解像度によっては、下にスクロールする必要があります）。&lt;strong&gt;Tag Spotlight&lt;/strong&gt; に移動したら、&lt;strong&gt;Show tags with no values&lt;/strong&gt; トグルがオフになっていることを確認します。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/apm-tag-spotlight.webp" alt="APM Tag Spotlight" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;</description></item><item><title>4. APM サービスブレイクダウン</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;Service Mapで &lt;strong&gt;wire-transfer-service&lt;/strong&gt; を選択します。&lt;/li&gt;
+&lt;li&gt;右側のペインで &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックします。&lt;/li&gt;
+&lt;li&gt;一覧から &lt;code&gt;tenant.level&lt;/code&gt; を選択します。&lt;/li&gt;
+&lt;li&gt;Service Mapに戻り、&lt;strong&gt;gold&lt;/strong&gt;（最も価値の高いユーザー層）をクリックします。&lt;/li&gt;
+&lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックして &lt;code&gt;version&lt;/code&gt; を選択します。これはサービスのバージョンを示すタグです。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;silver&lt;/strong&gt; と &lt;strong&gt;bronze&lt;/strong&gt; についても同じ操作を繰り返します。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APMはすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、Splunk APMはすべてのトレースをキャプチャします。このワークショップでは、送金の &lt;strong&gt;orderId&lt;/strong&gt; がタグとして利用可能です。これにより、ユーザーが経験した悪いユーザー体験の正確なトレースを検索できます。&lt;/p&gt;</description></item><item><title>6. APM ウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; から &lt;strong&gt;Trace Waterfall&lt;/strong&gt; に移動しました。トレースは同じトレースIDを共有するスパンの集まりで、アプリケーションとそれを構成するサービスが処理する1つのトランザクションを表します。&lt;/p&gt;</description></item></channel></rss>

@@ -1,15 +1,25 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ログから針を見つける on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/</link><description>Recent content in ログから針を見つける on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/index.xml" rel="self" type="application/rss+xml"/><item><title>2. Log Observer への移動</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/2-navigate-log-observer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/2-navigate-log-observer/</guid><description>&lt;div class="callout callout--success"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="9"/&gt;&lt;/svg&gt;
-&lt;/span&gt;&lt;p class="callout__title"&gt;演習&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;ul&gt;
-&lt;li&gt;Splunk Observability Cloud のメインナビゲーションメニューから、&lt;strong&gt;Log Observer&lt;/strong&gt; をクリックします。&lt;/li&gt;
-&lt;li&gt;右上のタイムピッカーを使用して、時間範囲を &lt;strong&gt;Last 15 minutes&lt;/strong&gt; に設定します。&lt;/li&gt;
-&lt;li&gt;フィルターバーで、ワークショップ環境のフィルターを追加します
-&lt;ul&gt;
-&lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: #1d5d99"&gt;&lt;span&gt;Add Filter&lt;/span&gt;&lt;/button&gt; をクリックします&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;deployment.environment&lt;/code&gt; を選択します&lt;/li&gt;
-&lt;li&gt;インストラクターから提供された環境名を値に設定します&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;!-- TODO screenshot: Log Observer landing page with time range and environment filter set --&gt;
-&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Log Observer のランディングページに、2つの主要なエリアが表示されます&lt;/p&gt;</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>気付かれない売上の漏れ on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/</link><description>Recent content in 気付かれない売上の漏れ on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/index.xml" rel="self" type="application/rss+xml"/><item><title>1. ビジネス上のシグナル</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/1-introduction/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/1-introduction/</guid><description>&lt;p&gt;次の引き継ぎ内容が、今回の調査の前提です。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;&lt;strong&gt;Finance:&lt;/strong&gt; 完了した注文の金額と回収した支払いの間にずれがあることを確認しました。この差異を調査し、どの注文が影響を受けているかを特定してください。&lt;/p&gt;</description></item><item><title>2. 調査の範囲を決める</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/2-navigate-log-observer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/2-navigate-log-observer/</guid><description>&lt;p&gt;すべての比較が同じアプリケーションと期間を対象にするよう、最初に調査の範囲をはっきり決めます。&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Logsを開いて環境を選択する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ol&gt;
+&lt;li&gt;Splunk Observability Cloudのメインナビゲーションから &lt;strong&gt;Logs&lt;/strong&gt; を開きます。この演習では &lt;strong&gt;Builder&lt;/strong&gt; を使います。&lt;/li&gt;
+&lt;li&gt;インストラクターから提供された &lt;strong&gt;connection&lt;/strong&gt; と &lt;strong&gt;index&lt;/strong&gt; を選択します。&lt;/li&gt;
+&lt;li&gt;タイムピッカーで &lt;strong&gt;Custom → Absolute&lt;/strong&gt; を選択し、インストラクターから提供された調査期間を入力します。表示されているタイムゾーンを確認してから &lt;strong&gt;Apply&lt;/strong&gt; を選択します。結果を比較している間は、この期間を変更しないでください。&lt;/li&gt;
+&lt;li&gt;以前の調査で残っているトレースID、重大度などのフィルターを削除します。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Add Filter → Fields&lt;/strong&gt; を選択し、&lt;code&gt;deployment.environment&lt;/code&gt; を検索してフィールドを選択します。ワークショップの環境名を入力し、&lt;strong&gt;include&lt;/strong&gt; を選択します。&lt;code&gt;service.name = checkout&lt;/code&gt; についても同じ操作を繰り返します。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Run search&lt;/strong&gt; を選択します。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;p&gt;&lt;strong&gt;timeline&lt;/strong&gt; は、条件に一致するログのアクティビティを要約したものです。&lt;strong&gt;Logs table&lt;/strong&gt; には個々のイベントが含まれ、&lt;strong&gt;Fields&lt;/strong&gt; リストを使うとイベントの構造化された属性を調べられます。&lt;/p&gt;</description></item><item><title>3. ビジネスイベントを見つける</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/3-filtering-and-grouping/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/3-filtering-and-grouping/</guid><description>&lt;p&gt;checkoutは購入を処理する間に複数のメッセージを出力します。&lt;strong&gt;&lt;code&gt;order placed&lt;/code&gt;&lt;/strong&gt; イベントを使って完了した購入に絞り込み、各注文の金額と請求額の比較に使うフィールドを調べます。&lt;/p&gt;</description></item><item><title>4. 差異を見つけて説明する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/4-timeline-and-patterns/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/4-timeline-and-patterns/</guid><description>&lt;p&gt;ステップ3の完了注文の検索を使います。&lt;strong&gt;Logs table&lt;/strong&gt; に列を追加し、各行に注文の金額、請求額、そして最終的には差額の理由が表示されるようにします。&lt;/p&gt;
+&lt;p&gt;connection、index、環境、checkoutサービス、&lt;code&gt;order placed&lt;/code&gt; イベント、調査期間はそのままにします。USDの通貨フィルターが必要な場合は、それも残します。完了した注文はすべて結果に残します。列を追加してもテーブルの表示が変わるだけで、検索内容は変わりません。&lt;/p&gt;</description></item><item><title>5. 検索を保存して結果を確認する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/5-save-and-verify/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/6-logs/5-save-and-verify/</guid><description>&lt;p&gt;検索を保存しておくと、この調査に戻ったり、修正後に新しい注文を確認したりできます。このワークショップには正規の無料注文はないため、金額がプラスの完了済みの購入で請求額がゼロのものは調査が必要です。&lt;/p&gt;</description></item></channel></rss>

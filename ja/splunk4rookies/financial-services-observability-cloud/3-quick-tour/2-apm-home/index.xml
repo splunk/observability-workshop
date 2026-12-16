@@ -1,1 +1,14 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Application Performance Monitoring の概要 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/</link><description>Recent content in Application Performance Monitoring の概要 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Application Performance Monitoring の概要 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/</link><description>Recent content in Application Performance Monitoring の概要 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/index.xml" rel="self" type="application/rss+xml"/><item><title>Application Performance Monitoring ホームページ</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/1-apm-home/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/3-quick-tour/2-apm-home/1-apm-home/</guid><description>&lt;p&gt;メインメニューの &lt;strong&gt;APM&lt;/strong&gt; をクリックします。APMホームページは3つのセクションで構成されています。&lt;/p&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/apm-main.webp" alt="APM page" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;オンボーディングペイン:&lt;/strong&gt; Splunk APMを使い始めるためのトレーニング動画とドキュメントへのリンクです。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;APM Overview ペイン:&lt;/strong&gt; 上位のサービス（Top Services）と上位のビジネスワークフロー（Top Business Workflows）のリアルタイムメトリクスです。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Functions ペイン:&lt;/strong&gt; サービス、タグ、トレース、データベースクエリのパフォーマンス、コードプロファイリングを詳しく分析するためのリンクです。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;APM Overview&lt;/strong&gt; ペインでは、アプリケーションの健全性を大まかに把握できます。アプリケーション内のサービス、レイテンシー、エラーの概要が含まれています。また、エラー率の高い上位のサービスと、エラー率の高い上位のビジネスワークフローの一覧も含まれています（ビジネスワークフローとは、特定のアクティビティやトランザクションに関連するトレースの集まりを開始から終了までたどったもので、エンドツーエンドのKPIの監視や、根本原因とボトルネックの特定に役立ちます）。&lt;/p&gt;</description></item></channel></rss>

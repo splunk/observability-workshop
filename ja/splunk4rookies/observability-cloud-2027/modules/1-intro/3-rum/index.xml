@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Digital Experience (RUM) on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/</link><description>Recent content in Digital Experience (RUM) on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/index.xml" rel="self" type="application/rss+xml"/><item><title>RUM Overviewを開く</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/1-rum-overview-i/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/1-rum-overview-i/</guid><description>&lt;p&gt;この演習では、RUM Overviewダッシュボードを開きます。ここには、皆さん自身のAstronomy Shopセッションと、ほかの全員のセッションのデータが含まれています。先ほどAstronomy Shopで全員が行った閲覧や買い物が、ページビュー、エラー、読み込みパフォーマンスなどの実ユーザーメトリクスとして表示されます。自分のセッションをReal User Monitoringの視点から確認してみましょう。&lt;/p&gt;</description></item><item><title>ストアのデータを確認する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</guid><description>&lt;div class="callout callout--tip"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Tip&lt;/p&gt;&lt;div class="callout__body"&gt;以下のスクリーンショットで使用しているRUMアプリケーションの名前は &lt;strong&gt;workshop&lt;/strong&gt; のため、アプリケーション名の例として &lt;strong&gt;workshop-store&lt;/strong&gt; を使用しています。&lt;br&gt;
+&lt;code&gt;[NAME OF WORKSHOP]&lt;/code&gt; は、インストラクターから割り当てられたワークショップ名に置き換えてください。&lt;/div&gt;&lt;/div&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;自分のストアに絞り込む&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;自分のAstronomy Shopのデータを表示するには、(2) のフィルターを次のように設定します。&lt;/p&gt;</description></item><item><title>3. アプリケーションビュー</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/3-rum-app-view/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;RUMダッシュボードを確認する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;p&gt;Astronomy Shopの詳細なRUMダッシュボードが表示されています。上部のフィルターには、現在分析しているアプリケーション、環境、データソース、時間範囲が表示されます。&lt;/p&gt;</description></item><item><title>4. Tag Spotlight</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/4-tag-spotlight/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/4-tag-spotlight/</guid><description>&lt;p&gt;&lt;strong&gt;Tag Spotlight&lt;/strong&gt; を使うと、RUMデータに付与されたタグを調べられます。タグは各インタラクションを説明するキーと値のペアで、ワークフロー名、アプリケーション、環境、ブラウザ、オペレーティングシステム、場所などがあります。
+パネルには、各タグで最も多い値と、それに関連するパフォーマンスのパーセンタイル（&lt;strong&gt;P50&lt;/strong&gt;、&lt;strong&gt;P75&lt;/strong&gt;、&lt;em&gt;P99&lt;/em&gt; など）が表示されます。値を選択すると、クエリを書かずにフィルターとして追加できます。これにより、アプリケーション全体の概要から、特定のワークフローやユーザーセッションのグループへと、データを簡単に絞り込めます。&lt;/p&gt;</description></item><item><title>5. Related Sessions</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/5-related-user-sessions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/5-related-user-sessions/</guid><description>&lt;p&gt;&lt;strong&gt;Related Session&lt;/strong&gt;（&lt;strong&gt;User Session&lt;/strong&gt;）は、特定の訪問中に1人のユーザーがアプリケーション内で行ったアクティビティを表します。各セッションには一意のSession IDがあり、RUMが記録したイベントの時系列のタイムラインが含まれます。&lt;/p&gt;</description></item><item><title>6. RUMからAPMへ</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/6-rum-to-apm/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/6-rum-to-apm/</guid><description>&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;失敗しているサービスを特定する&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;APMサービスマップのサービスの円を確認します。円の色はサービスの健全性を示し、エラーの発生源を特定するのに役立ちます。赤い円はエラーの発生源として特定されたサービスを示し、赤い経路は失敗したリクエストがサービスの依存関係をどのように通過したかを示します。&lt;/p&gt;</description></item></channel></rss>

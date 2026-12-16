@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>カスタムサービスヘルスダッシュボード 🏥 on Splunk Observability Cloud Workshops</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/</link><description>Recent content in カスタムサービスヘルスダッシュボード 🏥 on Splunk Observability Cloud Workshops</description><generator>Hugo</generator><language>ja</language><atom:link href="https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/index.xml" rel="self" type="application/rss+xml"/><item><title>ダッシュボードの拡張</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/1-custom-dashboard/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/1-custom-dashboard/</guid><description>&lt;p&gt;Log Observerの演習で便利なログチャートをすでにダッシュボードに保存しているので、そのダッシュボードを拡張していきます。&lt;/p&gt;
+&lt;p&gt;&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/wall-mount.webp" alt="Wall mounted" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+ 
+&lt;/figure&gt;
+&lt;/p&gt;
+&lt;section class="exercise"&gt;
+&lt;header class="exercise__bar"&gt;
+&lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;/header&gt;
+&lt;div class="exercise__panel"&gt;
+&lt;div class="exercise__body"&gt;
+&lt;ul&gt;
+&lt;li&gt;2つのログチャートがあるダッシュボードに戻るには、メインメニューから &lt;strong&gt;Dashboards&lt;/strong&gt; をクリックします。Team Dashboardビューに移動します。&lt;strong&gt;Dashboards&lt;/strong&gt; の下の &lt;strong&gt;Search dashboards&lt;/strong&gt; をクリックし、自分のService Health Dashboardグループを検索します。&lt;/li&gt;
+&lt;li&gt;名前をクリックすると、先ほど保存したダッシュボードが表示されます。
+&lt;figure class="figure"&gt;
+ &lt;div class="figure__inner"&gt;
+ &lt;img src="../images/log-observer-custom-dashboard.webp" alt="log list" loading="lazy" decoding="async"&gt;
+ &lt;/div&gt;
+&lt;/figure&gt;
+&lt;/li&gt;
+&lt;li&gt;ログの情報は役に立ちますが、チームにとって意味のあるものにするにはもっと情報が必要です。情報を少し追加しましょう。&lt;/li&gt;
+&lt;li&gt;まず、ダッシュボードに説明用のチャートを追加します。&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;New text note&lt;/span&gt;&lt;/button&gt; をクリックし、ノートのテキストを次のテキストに置き換えてから &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: #1d5d99"&gt;&lt;span&gt;Save and close&lt;/span&gt;&lt;/button&gt; ボタンをクリックし、チャートに &lt;strong&gt;Instructions&lt;/strong&gt; という名前を付けます。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;テキストノートに使用する情報&lt;/p&gt;</description></item><item><title>コピーしたチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</guid><description>&lt;p&gt;このセクションでは、&lt;strong&gt;Copy and Paste&lt;/strong&gt; 機能を使ってダッシュボードを拡張します。APM Service Dashboardのセクションでいくつかのチャートをコピーしたことを思い出してください。それらのチャートをダッシュボードに追加します。&lt;/p&gt;</description></item><item><title>カスタムチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/3-custom-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/3-custom-chart/</guid><description>&lt;p&gt;ワークショップのこのパートでは、ダッシュボードに追加するチャートを作成し、以前に作成したディテクターにもリンクします。これにより、テストの動作を確認し、1つ以上のテスト実行がSLAに違反した場合にアラートを受け取れるようになります。&lt;/p&gt;</description></item></channel></rss>
