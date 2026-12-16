@@ -37,4 +37,4 @@ APMは、サービスが遅いか失敗しているかを教えてくれます�
 
 ランタイムのガードレールやカスタム評価器は、より長い **Agent Observability** ワークショップで扱います。これで、実際のAstronomy Shopのチャットをどこで確認すればよいかがわかりました。
 
-{{< pager prev="/en/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}
+{{< pager prev="/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}

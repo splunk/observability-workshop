@@ -32,4 +32,4 @@ draft: true
 **データベースの問題の発見** を完了しました。アプリケーションの遅い依存先から特定のSQLクエリへと掘り下げ、その実行計画を説明し、根拠に基づいた改善案を提案できるようになりました。成功したクエリでも非効率な場合があります。アプリケーションとデータベースの両方の動作を観測することで、その理由が明らかになります。
 {{% /notice %}}
 
-{{< pager next="/en/splunk4rookies/observability-cloud-2027/modules/" nextLabel="モジュール一覧に戻る" >}}
+{{< pager next="/splunk4rookies/observability-cloud-2027/modules/" nextLabel="モジュール一覧に戻る" >}}

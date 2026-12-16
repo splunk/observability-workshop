@@ -45,4 +45,4 @@ time: 1 minute
 - [Splunk RUM metrics reference](https://help.splunk.com/en/splunk-observability-cloud/digital-experience-monitoring/real-user-monitoring/splunk-rum-metrics-reference)
 - Splunk Lanternの [Running Synthetic browser tests](https://lantern.splunk.com/Observability_Use_Cases/Understand_Journeys/Running_Synthetic_browser_tests)
 
-{{< pager prev="/en/splunk4rookies/o11y-rookies-26/modules/" prevLabel="レッスン一覧に戻る" >}}
+{{< pager prev="/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}

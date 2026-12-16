@@ -37,7 +37,7 @@ Splunk Observability Cloudの **Database Monitoring** を使うと、アプリ�
 インストラクターが、PostgreSQLのモニタリングとレコメンデーションのクエリのシナリオを有効にしたAstronomy Shopの環境を用意します。スクリーンショットは環境の一例です。名前、所要時間、行数、AIの回答は、皆さんのセッションでは異なる場合があります。この演習ではAPMとDatabase Monitoringの間を手動で移動するため、トレースとの直接の相関には依存しません。
 {{% /notice %}}
 
-{{< pager prev="/en/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}
+{{< pager prev="/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}
 
 {{< presenter >}}
 

@@ -35,4 +35,4 @@ draft: true
 このモジュールでは、Kubernetesを**主な**調査の場として使い、最後のシナリオではAPMを入口にしました。Related Contentは引き続き、トレース、インフラストラクチャ、メトリクス、ログを結び付けます。適切な出発点は、インシデントの発生時に手元にあるシグナルによって決まります。
 {{% /notice %}}
 
-{{< pager prev="/en/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}
+{{< pager prev="/splunk4rookies/observability-cloud-2027/modules/" prevLabel="レッスン一覧に戻る" >}}
