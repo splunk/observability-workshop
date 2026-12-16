@@ -42,13 +42,17 @@ Filtering by United States and setting Auto Refresh gives you a live view of sit
 
 **8.** Select the most recently created episode
 
-**9.** In the **Episode details** confirm that the **Aggregation Policy** used was the NEAP you created in the previous step
+**9.** In the episode details, confirm that **Aggregation Policy** is `Network Events by Location`. Under **Apps**, look for both `catalyst_center` and `Solarwinds`. Open **Events Timeline** to inspect the contributing alerts. The two sources arrive at different points in the scenario, so both may not appear immediately.
 
 {{% notice style="Info" %}}
 Episodes created by the custom NEAP group Catalyst Center and SolarWinds alerts together under a single site-named episode
 
-![Alerts and Episodes](../../images/episode-review.png?width=40vw)
+![Alerts and Episodes](../../images/episode-review.webp?width=40vw)
 {{% / notice %}}
+
+{{% notice title="Checkpoint" style="primary" %}}
+Confirm that the episode title identifies the site, both vendors contribute alerts, and the selected aggregation policy is yours. As the scenario recovers, check that each alert type returns to **Normal**. After all alert types remain Normal for 60 seconds, the action rule should set the episode to **Normal** and **Resolved**. This is separate from the ten-minute pause that ends event collection.
+{{% /notice %}}
 
 {{% notice style="Primary" title="Nice Job!" %}}
 The full pipeline is confirmed. Services and their dependencies are configured, KPIs are calculating, and the custom NEAP is grouping cross-vendor alerts by site.

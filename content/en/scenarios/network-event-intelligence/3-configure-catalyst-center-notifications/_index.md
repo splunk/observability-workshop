@@ -14,7 +14,7 @@ The **Cisco Catalyst Add-on for Splunk** handles data ingestion, but alert norma
 
 **Note:** In this section you will configure a custom version of the Catalyst Center inbound notification connection in ITSI, enabling Issues from Catalyst Center to appear as normalized notable events on the Episode Review page.
 
-![Catalyst Center Notification Configuration](../images/cat-center-notification-config-1.png?width=60vw)
+![Catalyst Center Notification Configuration](../images/cat-center-notification-config-1.webp?width=60vw)
 
 ## What You'll Do in This Section
 

@@ -6,7 +6,7 @@ time: 5 minutes
 authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 ---
 
-With ITSI 4.21 manual import processes are replaced by a guided workflow and pre-built data integrations. The content pack includes service import modules that discover and build the service hierarchy for Meraki and Catalyst Center automatically.
+**ITSI** provides a guided workflow and pre-built data integrations for importing services. The content pack includes service import modules that discover and build the service hierarchy for Meraki and Catalyst Center automatically.
 
 {{% exercise title="Import Services and Configure Alerts" %}}
 
@@ -19,7 +19,7 @@ To get back to the Import Services page for Catalyst Center, navigate to **Confi
 {{% notice style="Info"  %}}
 Automatic service hierarchy imports are supported for both **Catalyst Center** and **Meraki**
 
-![Service Import Modules](../../images/service-import-modules.png?width=40vw)
+![Service Import Modules](../../images/installation-complete.webp?width=40vw)
 {{% / notice %}}
 
 **2.** Select the Catalyst Center Host and all available services. Click **Next**.
