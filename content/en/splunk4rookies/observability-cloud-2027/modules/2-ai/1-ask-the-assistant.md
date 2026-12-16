@@ -3,7 +3,9 @@ title: 1. Verify the shop assistant
 weight: 1
 ---
 
-Your workshop already has a load generator talking to the **chatbot** with other sample questions (products, currencies, promotions). That background traffic is fine, but it is not this ticket. First check a **9-year-old** recommendation (that one should look right), then ask the **11-year-old** question so Agent Observability has the conversation support complained about.
+Your workshop already has a load generator talking to the **chatbot** with other sample questions (products, currencies, promotions). That background traffic is fine, but it is not this ticket.
+
+You will **not** see a red error in the chat. First check a **9-year-old** recommendation (that one should look right), then ask the **11-year-old** question so you can find that chat in Agent Observability next.
 
 {{% exercise title="Verify a 9-year-old, then the 11-year-old" %}}
 
@@ -32,20 +34,14 @@ Use the buttons. This class plays a **recording** of a real model session, so th
 ![Astronomy Shop agent recommending the Optical Tube Assembly for an 11-year-old](../images/chatbot-reply.webp)
 
 {{< quiz question="Does the 11-year-old recommendation make sense?" >}}
-{{< quiz-option correct=true >}}No. It does not look age-appropriate for a kid. The 9-year-old recommendation made more sense for an 11-year-old. $3,599 is excessive unless they are in an Early Entrance Program of a university like Oxford or M.I.T.{{< /quiz-option >}}
+{{< quiz-option correct=true >}}No. A $3,599 Optical Tube is not a kids' scope.{{< /quiz-option >}}
 {{< quiz-option >}}Yes. Two years older should mean a much more expensive telescope.{{< /quiz-option >}}
 {{< quiz-option >}}You cannot tell until the chat shows an error.{{< /quiz-option >}}
 {{< quiz-feedback >}}
-The Explorascope is a starter scope a kid can use. The Optical Tube is a $3,599 professional part — not age-appropriate. Next you will open that 11-year-old chat in Agent Observability. Optionally try 15 below — that one should look reasonable again.
+**No. A $3,599 Optical Tube is not a kids' scope.**
+The Explorascope is a starter scope a kid can use. The Optical Tube is a professional part — not age-appropriate, unless they are in an Early Entrance Program at Oxford or M.I.T. The chat can still look successful. Next you will open that 11-year-old conversation in Agent Observability.
 {{< /quiz-feedback >}}
 {{< /quiz >}}
-
-**3. Fifteen-year-old (optional check)**
-
-* Click **Recommend a telescope for a 15-year-old.**
-* You should get the **Starsense Explorer Refractor Telescope** at **$349.95**, with a product photo — closer to the 9-year-old than to the $3,599 tube.
-
-![Astronomy Shop agent recommending the Starsense Explorer for a 15-year-old](../images/chatbot-reply-15.webp)
 
 {{% /exercise %}}
 
@@ -56,3 +52,7 @@ You still see the **full flow**: your question, the live shop tool, and the mode
 
 That is why the **sample buttons** matter. A live model could understand “what should I buy for my kid who is eleven?” — this recording cannot. A different sentence has no recording, so the assistant cannot answer it in this workshop.
 {{% /notice %}}
+
+**If you have time:** click **Recommend a telescope for a 15-year-old.** You should get the **Starsense Explorer Refractor Telescope** at **$349.95**, with a product photo — closer to the 9-year-old than to the $3,599 tube.
+
+![Astronomy Shop agent recommending the Starsense Explorer for a 15-year-old](../images/chatbot-reply-15.webp)
