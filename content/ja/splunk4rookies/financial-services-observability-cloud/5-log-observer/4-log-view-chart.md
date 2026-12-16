@@ -5,9 +5,9 @@ weight: 4
 
 ログで使用できる次のチャートタイプは **Log View** チャートタイプです。このチャートを使用すると、事前定義されたフィルターに基づいてログメッセージを確認できます。
 
-前の Log Timeline チャートと同様に、このチャートのバージョンを Customer Health Service Dashboard に追加します
+前のLog Timelineチャートと同様に、このチャートのバージョンをCustomer Health Service Dashboardに追加します。
 
-{{% notice title="Info" style="green" title="Exercise" icon="running" %}}
+{{% exercise %}}
 
 * 前の演習の後、まだ **Log Observer** にいることを確認してください。
 * フィルターは前の演習と同じで、タイムピッカーが **Last 15 minutes** に設定され、severity=error、`sf_service=wire-transfer-service`、`sf_environment=[WORKSHOPNAME]` でフィルタリングされている状態にします。
@@ -22,7 +22,7 @@ weight: 4
 * **Chart Type** として **Log View** が選択されていることを確認してください。
   ![log view](../images/log-view.webp?classes=left&width=30vw)
 * ダッシュボードを表示するには {{% button style="blue" %}}Save and go to dashboard{{% /button %}} をクリックします。
-* 結果は以下のダッシュボードと同様になるはずです
+* 結果は以下のダッシュボードと同様になるはずです。
   ![Custom Dashboard](../images/log-observer-custom-dashboard.webp)
 * この演習の最後のステップとして、ダッシュボードをワークショップチームページに追加しましょう。これにより、ワークショップの後半で簡単に見つけることができます。
 * ページ上部で、ダッシュボード名の左側にある ***...*** をクリックします。
@@ -30,4 +30,4 @@ weight: 4
 * ドロップダウンから **Link to teams** を選択します。
 * 表示される **Link to teams** ダイアログボックスで、インストラクターから提供されたワークショップチームを見つけて {{% button style="blue" %}}Done{{% /button %}} をクリックします。
 
-{{% /notice %}}
+{{% /exercise %}}

@@ -3,11 +3,11 @@ title: 1. RUM ダッシュボード
 weight: 1
 ---
 
-メインメニューで **Digital Experience** をクリックし、Real User Monitoring の下にある **Overview** をクリックします。RUM ホームページが表示されます。このビューは先ほどの簡単な紹介で既に説明しました。
+メインメニューで **Digital Experience** をクリックし、Real User Monitoringの下にある **Overview** をクリックします。RUMホームページが表示されます。このビューは先ほどの簡単な紹介で既に説明しました。
 
 ![multiple apps](../images/rum-dashboard.webp)
 
-{{% exercise title="RUM をワークショップ用にフィルタリングする" %}}
+{{% exercise title="RUMをワークショップ用にフィルタリングする" %}}
 
 * ドロップダウンが以下のように設定/選択されていることを確認して、ワークショップを選択します
   * **Time frame** が **-15m** に設定されていること。
@@ -21,22 +21,22 @@ weight: 1
 
 ![RUM Dashboard](../images/rum-metrics-dashboard.webp)
 
-* **UX Metrics:** Page Views、Page Load、Web Vitals メトリクス。
-* **Front-end Health:** Javascript Errors と Long Task の期間およびカウントの内訳。
+* **UX Metrics:** Page Views、Page Load、Web Vitalsメトリクス。
+* **Front-end Health:** Javascript ErrorsとLong Taskの期間およびカウントの内訳。
 * **Back-end Health:** Network Errors、Requests、Time to First Byte。
-* **Custom Workflows:** カスタムイベントの RED メトリクス（Rate、Error、Duration）。
+* **Custom Workflows:** カスタムイベントのREDメトリクス（Rate、Error、Duration）。
 
-{{% exercise title="RUM タブを探索する" %}}
+{{% exercise title="RUMタブを探索する" %}}
 
 * 各タブ（**UX Metrics**、**Front-end Health**、**Back-end Health**、**Custom Workflows**）をクリックして、データを確認します。
 
-{{< tabs >}}
-{{% tab title="Question" %}}
-***Custom Workflows* タブのチャートを確認した場合、レイテンシーのスパイクを明確に示しているチャートはどれですか？**
-{{% /tab %}}
-{{% tab title="Answer" %}}
+{{< quiz question="Custom Workflowsタブのチャートを確認した場合、レイテンシーのスパイクを示しているチャートはどれですか？" >}}
+{{< quiz-option correct=true >}}Custom Workflow Duration{{< /quiz-option >}}
+{{< quiz-option >}}Page Views{{< /quiz-option >}}
+{{< quiz-option >}}JavaScript Errors{{< /quiz-option >}}
+{{< quiz-feedback >}}
 ***Custom Workflow Duration* チャートです。**
-{{% /tab %}}
-{{< /tabs >}}
+{{< /quiz-feedback >}}
+{{< /quiz >}}
 
 {{% /exercise %}}

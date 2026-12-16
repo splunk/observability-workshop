@@ -1,50 +1,57 @@
 ---
-title: Unified Visibility
+title: 2. 統合的な可視性
 weight: 2
 ---
 
 ## 統合的な可視性が重要な理由
 
-信頼性とセキュリティが別々のツールに存在する場合、優先順位付けの議論が停滞します。SRE は*何が壊れたのか？*と問い、AppSec は*何が悪用可能か？*と問いますが、どちらのビューも同時に不健全かつ高リスクなサービスを表示しません。
+信頼性とセキュリティが別々のツールにあると、優先順位付けの議論が停滞します。SREは *何が壊れたのか？* と問い、AppSecは *何が悪用可能か？* と問いますが、どちらのビューにも、健全でない状態と高リスクな状態を同時に抱えたサービスは表示されません。
 
-Splunk Secure Application は、**APM Overview**、**Service Map**、および**サービスごとの Application Security** ワークスペース上で、ゴールデンシグナルと並べて脆弱性と攻撃のサマリーを表示します。エンジニアリング、アプリケーションセキュリティ、SecOps は、重複するエージェントやワークフローなしで1つのランタイムビューを共有できます。
+Splunk Secure Applicationは、**APM Overview**、**Service Map**、**サービスごとの Application Security** ワークスペースで、ゴールデンシグナルと並べて脆弱性と攻撃のサマリーを表示します。
 
----
+エンジニアリング、アプリケーションセキュリティ、SecOpsは、エージェントやワークフローを重複させることなく、1つのセキュリティリスクプロファイルのビューを共有できます。
 
-## 2.1 APM Overview でのセキュリティ態勢
+{{% notice title="エントリーポイント" style="info" %}}
+ここからは、Splunk Observability Cloudでアプリケーションセキュリティの指標にアクセスするさまざまな方法を見ていきます。
+{{% /notice %}}
+
+### 組織レベルのセキュリティ態勢
+
+ほとんどのアプリケーションオーナーは、脆弱性コンソールから1日を始めるわけではありません。サービスの健全性の詳細が強調表示されるAPMから始めます。
+
+ここでは、この画面から離れることなく、セキュリティリスクを理解し、何から修正すべきかを判断できることを示します。
+
+{{% exercise title="APM Overviewでセキュリティ態勢を確認する" %}}
 
 1. **APM → Overview** に移動します。
 2. **environment** フィルターを 'astronomy-shop-*' に設定します。
-3. **Services** タブまでスクロールします。
+3. **Services** タブまで下に移動します。
 
-各サービス行を確認してください。標準的なヘルスメトリクスに加えて、インストルメント済みサービスのランタイム脆弱性と脅威プロファイルのサマリー（Critical および High の CVE と攻撃の件数）が表示されます。
+ここで各サービスの行を確認していきます。標準的なヘルスメトリクスに加えて、計装済みサービスのランタイム脆弱性と脅威プロファイルのサマリーが表示され、CriticalとHighのCVEの件数や、悪用された脆弱性の数がわかります。
 
-![apm](../images/02-overview.webp)
+![APM Overview Services tab showing runtime vulnerability and threat profile summaries alongside service health metrics](../images/02-overview.webp)
+{{% /exercise %}}
 
-> *「私たちはセキュリティと信頼性を統合し、チームがアプリケーションのパフォーマンスと動作を理解するのと同じ場所で Application Security のリスクを確認できるようにしています。」*
+### Service Map のランタイムセキュリティウィジェット
 
----
+多くのアプリケーションユーザーが使うもう1つのビューが、連携しているすべてのサービスの配置を示すService Mapです。このビューでは、上位の脆弱性（CVEタイトル、ID、CVSSスコア、ライブラリ）と攻撃アクティビティ（タイプと結果）の要約も、サービスを中心に相関付けた1つのビューで確認できます。
 
-## 2.2 Service Map のランタイムセキュリティウィジェット
+{{% exercise title="Service Mapのランタイムセキュリティウィジェットを確認する" %}}
 
 1. **APM → Service Map** に移動します。
 2. **Services** フィルターを開き、**'ad'** を選択します。
-3. Service Map 内の **`ad`** ノードをクリックします。
-4. **Runtime Vulnerabilities** と **Attacks** ウィジェット（画面右側）までスクロールします。
+3. Service Mapで **`ad`** ノードをクリックします。
+4. **Runtime Vulnerabilities** と **Attacks** のウィジェット（画面右側）までスクロールします。
 
-![apm](../images/02-servicemap.webp)
+![APM Service Map with the ad service selected, showing Runtime Vulnerabilities and Attacks widgets on the right](../images/02-servicemap.webp)
+{{% /exercise %}}
 
-ウィジェットには、上位の脆弱性（CVE タイトル、ID、スコア、ライブラリ）と攻撃アクティビティ（タイプと結果）がまとめて表示されます。
+{{% notice title="注意" style="info" %}}
+Service Mapのビューでは、関連するすべての依存関係、アプリケーションのトラフィック、パフォーマンスのパターンと並べて問題が示されるため、影響範囲の観点で考えられます。
+{{% /notice %}}
 
-（オプション）- 脆弱性または攻撃の詳細（関連するウィジェットから）にドリルインして、ナビゲーションパスを確認します。
+### 学んだこと
 
-> *「このビューは、依存関係やトラフィックと並べて問題を表示する Blast-radius 思考を強調します。」*
----
-
-## 学んだこと
-
-- APM Overview でサービスの健全性と脆弱性・脅威プロファイルを相関させる方法。
-- Service Map ウィジェットがトポロジーコンテキストでセキュリティの問題をどのように表示するか。
-- サービスごとの Application Security が APM ワークスペース内でトリアージを維持する方法。
-
----
+- エンタープライズレベルで、サービスの健全性を脆弱性・脅威プロファイルと相関付ける方法。
+- サービスごとのApplication Securityによって、トリアージをAPMワークスペース内で完結させる方法。
+- Service Mapのウィジェットが、トポロジーのコンテキストでセキュリティの問題をどのように示すか。

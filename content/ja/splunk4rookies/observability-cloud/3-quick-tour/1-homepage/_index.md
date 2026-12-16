@@ -6,26 +6,24 @@ time: 2 minutes
 description: Splunk Observability Cloudの使い方を学びます。
 ---
 
-### 1. Splunk Observability Cloud にサインインする
-
-Splunkが主催するワークショップの場合、Workshop Orgに招待するメールを受け取っているはずです。このメールは下のスクリーンショットのようになっています。見つからない場合は、迷惑メールフォルダを確認するか、インストラクターにお知らせください。また、[**ログイン FAQ**](99-login-faq)で他の解決策を確認することもできます。
+SplunkからWorkshop Orgへの招待メールを受け取っているはずです。このメールは下のスクリーンショットのようになっています。見つからない場合は、迷惑メールフォルダを確認するか、インストラクターにお知らせください。また、[**ログイン FAQ**](99-login-faq)で他の解決策を確認することもできます。
 
 進めるには、**Join Now**（参加する）ボタンをクリックするか、メールに記載されているリンクをクリックしてください。
 
-登録プロセスをすでに完了している場合は、残りの手順をスキップして直接Splunk Observability Cloudにログインできます
+登録プロセスをすでに完了している場合は、残りの手順をスキップして直接Splunk Observability Cloudにログインできます。
 
 - [**https://app.eu0.signalfx.com (EMEA)**](https://app.eu0.signalfx.com)
 - [**https://app.us1.signalfx.com (APAC/AMER)**](https://app.us1.signalfx.com)
 
-![メール](images/invite-email.webp?width=25vw)
+![email](images/invite-email.webp?width=25vw)
 
-Splunk Observability Cloudを初めて使用する場合は、登録フォームが表示されます。フルネームと希望するパスワードを入力してください。パスワードの要件は次のとおりです
+Splunk Observability Cloudを初めて使用する場合は、登録フォームが表示されます。フルネームと希望するパスワードを入力してください。パスワードの要件は次のとおりです。
 
-- 8文字から32文字の間である
+- 8文字以上32文字以下
 - 少なくとも1つの大文字を含む
 - 少なくとも1つの数字を含む
 - 少なくとも1つの記号（例：!@#$%^&\*()\_+）を含む
 
 利用規約に同意するためのチェックボックスをクリックし、**SIGN IN NOW**（今すぐサインイン）ボタンをクリックします。
 
-![ユーザー設定](images/enter-password.webp?width=25vw)
+![User-Setup](images/enter-password.webp?width=25vw)

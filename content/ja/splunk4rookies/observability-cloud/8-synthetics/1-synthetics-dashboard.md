@@ -3,14 +3,14 @@ title: 1. Synthetics ダッシュボード
 weight: 1
 ---
 
-Splunk Observability Cloud のメインメニューから **Synthetics** をクリックします。**All** または **Browser tests** をクリックして、アクティブなテストの一覧を表示します。
+メニューで **Digital Experience** をクリックし、Syntheticsの下にある **Synthetics tests** をクリックします。**All** または **Browser tests** をクリックして、アクティブなテストの一覧を表示します。
 
-RUM セクションでの調査中に、**Place Order** トランザクションに問題があることがわかりました。Synthetics テストからもこれを確認できるか見てみましょう。テストの4ページ目、つまり **Place Order** ステップの **First byte time** メトリクスを使用します。
+RUMセクションでの調査中に、**Place Order** トランザクションに問題があることがわかりました。Syntheticsテストからもこれを確認できるか見てみましょう。テストの4ページ目、つまり **Place Order** ステップの **First byte time** メトリクスを使用します。
 
 {{% exercise title="テストのパフォーマンスを詳しく確認する" %}}
 
-* **Search** ボックスに **[WORKSHOP NAME]** と入力し、ワークショップ用のテストを選択します（どれを選択するかはインストラクターが案内します）。
-* **Performance KPIs** の下で、Time Picker を **Last 1 hour** に設定し、Enter を押します。
+* **Search** ボックスに **[WORKSHOP NAME]** と入力し、ワークショップ用のテストの名前をクリックします（どれを選択するかはインストラクターが案内します）。
+* **Performance KPIs** の下で、Time Pickerを **Last 1 hour** に設定し、Enterを押します。
 * **Location** をクリックし、ドロップダウンから **Page** を選択します。次のフィルターにテストに含まれるページが表示されます。
 * **Duration** をクリックし、**Duration** の選択を解除して **First byte time** を選択します。
   ![Transaction Filter](../images/synthetics-transaction-filter.webp)

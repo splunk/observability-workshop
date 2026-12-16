@@ -1,41 +1,40 @@
 ---
-title: Infrastructure Exercise - Part 1
-linkTitle: Part 1
+title: Infrastructure 演習 - パート1
+linkTitle: パート1
 weight: 1
 time: 5 minutes
 ---
 
-This is the first section of our optimal Kubernetes Navigator exercise. Below is some high-level information regarding Kubernetes, just in case you're not familiar with it.
+ここからはKubernetes Navigatorのオプション演習の最初のセクションです。Kubernetesに馴染みがない方のために、Kubernetesの概要を以下にまとめます。
 
-{{% notice title=" Kubernetes Terminology" style="info" %}}
-K8s, short for Kubernetes, is an open-source container orchestration platform. It manages the deployment, scaling, and maintenance of containerized applications, and we use it in this workshop to host our e-commerce application
+{{% notice title="Kubernetesの用語" style="info" %}}
+K8sはKubernetesの略で、オープンソースのコンテナオーケストレーションプラットフォームです。コンテナ化されたアプリケーションのデプロイ、スケーリング、メンテナンスを管理します。このワークショップでは、eコマースアプリケーションのホストに使用しています。
 
-**Some terminology:**
+**いくつかの用語:**
 
-* A Kubernetes cluster is a group of machines, called nodes, that work together to run containerized applications.
-* Nodes are individual servers or VMs in the cluster. Typically, you would have several nodes in a cluster but you may have just one node, just like in this workshop.
-* Pods are the smallest deployable units in Kubernetes, representing one or more containers that share the same network and storage, enabling efficient application scaling and management
-* Applications are a collection of one or more Pods interacting together to provide a service.
-* Namespaces help you keep your applications organized and separate within the cluster, by providing a logical separation for multiple teams or projects within a cluster.
-* Workloads are like a task list and  define how many instances of your application should run, how they should be created, and how they should respond to failures
+* Kubernetesクラスターは、ノードと呼ばれるマシンのグループで、連携してコンテナ化されたアプリケーションを実行します。
+* ノードは、クラスター内の個々のサーバーまたはVMです。通常、クラスターには複数のノードがありますが、このワークショップのようにノードが1つだけの場合もあります。
+* PodはKubernetesでデプロイ可能な最小単位で、同じネットワークとストレージを共有する1つ以上のコンテナを表します。これにより、アプリケーションのスケーリングと管理を効率的に行えます。
+* アプリケーションは、連携してサービスを提供する1つ以上のPodの集まりです。
+* Namespaceは、クラスター内で複数のチームやプロジェクトを論理的に分離することで、アプリケーションを整理し、分けて管理するのに役立ちます。
+* ワークロードはタスクリストのようなもので、アプリケーションのインスタンスをいくつ実行するか、どのように作成するか、障害時にどのように対応するかを定義します。
 {{% /notice %}}
 
-Please select the **K8s nodes** tile from the Tile pane if you have not yet done so.
-(Select **Kubernetes** as your Technology). This will bring you to the Kubernetes Navigator Page.
+まだ選択していない場合は、タイルペインから **K8s nodes** タイルを選択してください（Technologyとして **Kubernetes** を選択します）。Kubernetes Navigatorのページが表示されます。
 
 ![Kubernetes](../images/im-kubernetes.webp)
 
-The screenshot above shows the main part of the Kubernetes navigator. It will show all the clusters & their nodes that send metrics to Splunk Observability Cloud, and the first row of charts that show cluster-based Metrics. In the workshop, you will mostly see single-node Kubernetes clusters.
+上のスクリーンショットはKubernetes Navigatorの主要部分です。Splunk Observability Cloudにメトリクスを送信しているすべてのクラスターとそのノード、およびクラスターベースのメトリクスを表示するチャートの1行目が表示されます。ワークショップでは、ほとんどの場合シングルノードのKubernetesクラスターが表示されます。
 
-Before we dive deeper, let's make sure we are looking at our cluster.
+詳しく見ていく前に、自分のクラスターを表示していることを確認しましょう。
 
-{{% notice title="Exercise" style="green" icon="running" %}}
+{{% exercise title="自分のクラスターでフィルタリングする" %}}
 
-* First, use the ![k8s filter](../images/k8s-add-filter.webp?classes=inline) option to pick your cluster.
-* This can be done by selecting `k8s.cluster.name` from the filter drop-down box.
-* You then can start typing the name of your cluster, (as provided by your instructor). The name should also appear in the drop-down values. Select yours and make sure just the one for your workshop is highlighted with a ![blue tick](../images/select-checkmark.webp?classes=inline&width=30px).
-* Click the {{% button style="blue"  %}} Apply Filter  {{% /button %}} button to focus on our Cluster
-* We now should have a single cluster visible.
-{{% /notice %}}
+* まず、![k8s filter](../images/k8s-add-filter.webp?classes=inline) オプションを使用してクラスターを選択します。
+* フィルターのドロップダウンボックスから `k8s.cluster.name` を選択します。
+* 次に、（インストラクターから提供された）クラスター名を入力し始めます。名前はドロップダウンの値にも表示されるはずです。自分のクラスターを選択し、ワークショップ用のクラスターだけが ![blue tick](../images/select-checkmark.webp?classes=inline&width=30px) でハイライトされていることを確認します。
+* {{% button style="blue"  %}} Apply Filter  {{% /button %}} ボタンをクリックして、クラスターに絞り込みます。
+* これで、単一のクラスターが表示されているはずです。
+{{% /exercise %}}
 
-Let's move on to the next page of this exercise and look at your cluster in detail.
+この演習の次のページに進み、クラスターを詳しく見ていきましょう。

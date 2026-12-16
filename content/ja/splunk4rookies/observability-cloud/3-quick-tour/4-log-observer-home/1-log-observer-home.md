@@ -4,18 +4,18 @@ linkTitle: 4.1 Log Observerホームページ
 weight: 2
 ---
 
-メインメニューの**Log Observer**をクリックすると、Log Observerホームページが表示されます。Log Observerホームページは4つの明確なセクションで構成されています
+メインメニューの**Logs**をクリックし、**Log Observer**をクリックします。Log Observerホームページは4つの明確なセクションで構成されています。
 
-![LOページ](../images/log-observer-main.webp)
+![Lo Page](../images/log-observer-main.webp)
 
-1. **オンボーディングペイン:** SplunkLog Observerの使用を開始するためのトレーニングビデオとドキュメントへのリンク。
+1. **オンボーディングペイン:** Splunk Log Observerの使用を開始するためのトレーニングビデオとドキュメントへのリンク。
 2. **フィルターバー:** 時間、インデックス、フィールドでフィルタリングし、クエリを保存することもできます。
 3. **ログテーブルペイン:** 現在のフィルター条件に一致するログエントリのリスト。
 4. **フィールドペイン:** 現在選択されているインデックスで利用可能なフィールドのリスト。
 
-{{% notice title="Splunk Index" style="info" %}}
+{{% notice title="Splunkインデックス" style="info" %}}
 
-一般的に、Splunkでは、「Index」はデータが保存される指定された場所を指します。これはデータのフォルダやコンテナのようなものです。Splunkでは、「Index」はデータが保存される指定された場所を指します。これはデータのフォルダやコンテナのようなものです。Splunk内のデータは、検索や分析が容易になるように整理され構造化されています。特定のタイプのデータを保存するために異なるインデックスを作成できます。たとえば、Webサーバーログ用のインデックス、アプリケーションログ用の別のインデックスなどがあります。
+一般的に、Splunkでは、「インデックス」はデータが保存される指定された場所を指します。これはデータのフォルダやコンテナのようなものです。Splunkインデックス内のデータは、検索や分析が容易になるように整理され構造化されています。特定のタイプのデータを保存するために異なるインデックスを作成できます。たとえば、Webサーバーログ用のインデックス、アプリケーションログ用の別のインデックスなどがあります。
 
 {{% /notice %}}
 
@@ -25,27 +25,29 @@ weight: 2
 
 {{% /notice %}}
 
-簡単な検索演習を行いましょう
+簡単な検索演習を行いましょう。
 
-{{% notice title="演習" style="green" icon="running" %}}
+{{% exercise title="Log ObserverをVisaのトランザクションでフィルタリングする" %}}
 
 - 時間枠を **-15m** に設定します。
-- フィルターバーで{{% button style="gray" %}}Add Filter{{% /button %}}をクリックし、ダイアログで**Field**をクリックします。
+- フィルターバーで{{% button style="gray" %}}Add Filter{{% /button %}}をクリックし、ダイアログで**Fields**をクリックします。
 - **cardType**と入力して選択します。
-- **トップ値**の下で**visa**をクリックし、次に **=** をクリックしてフィルターに追加します。
+- **Top values**の下で**visa**をクリックし、次に **=** をクリックしてフィルターに追加します。
+- {{% button style="blue" %}}Run search{{% /button %}}をクリックします。
 
-  ![ロゴ検索](../images/log-filter-bar.webp?width=920px)
+  ![logo search](../images/log-filter-bar.webp?width=920px)
 
 - ログテーブルのログエントリの1つをクリックして、エントリに `cardType: "visa"` が含まれていることを確認します。
 - 出荷されたすべての注文を見つけましょう。フィルターバーの**Clear All**をクリックして、前のフィルターを削除します。
-- フィルターバーで再び{{% button style="gray" %}}Add Filter{{% /button %}}をクリックし、**キーワード**を選択します。次に**キーワードを入力...**ボックスに `order:` と入力し、Enterキーを押します。
-- これで「order:」という単語を含むログ行のみが表示されるはずです。まだたくさんのログ行があるので、さらにフィルタリングしましょう。
-- 別のフィルターを追加します。今回は**Field**ボックスを選択し、**Find a field ...** 検索ボックスに `severity` と入力して選択します。
-  ![重要度](../images/find-severity.webp?width=15vw&classes=left)
-- 注文ログ行には重要度が割り当てられていないため、ダイアログボックスの下部にある{{% button style="gray" %}}**Exclude all logs with this field**{{% /button %}}をクリックしてください。これにより、他のログが削除されます。
-- 上部にオンボーディングコンテンツがまだ表示されている場合は、**Exclude all logs with this field**ボタンを見るためにページを下にスクロールする必要があるかもしれません。
-- これで、過去15分間に販売された注文のリストが表示されるはずです。
+- フィルターバーで再び{{% button style="gray" %}}Add Filter{{% /button %}}をクリックし、**Keyword**を選択します。次に **Enter Keyword...** ボックスに `order` と入力し、Enterキーを押します。
+- {{% button style="blue" %}}Run search{{% /button %}}をクリックします。
+- これで `order` という単語を含むログ行のみが表示されるはずです。まだたくさんのログ行があるので、さらにフィルタリングしましょう。
+- 別のフィルターを追加します。今回は**Fields**ボックスを選択し、**Find a field ...** 検索ボックスに `severity` と入力して選択します。
+  ![severity](../images/find-severity.webp?width=15vw&classes=left)
+- **Top values**の下で**error**をクリックし、次に **=** をクリックしてフィルターに追加します。
+- {{% button style="blue" %}}Run search{{% /button %}}をクリックします。
+- これで、過去15分間に完了できなかった注文のリストが表示されるはずです。
 
-{{% /notice %}}
+{{% /exercise %}}
 
 次に、**Splunk Synthetics**を確認しましょう。

@@ -5,17 +5,17 @@ weight: 4
 
 ログで使用できる次のチャートタイプは **Log View** チャートタイプです。このチャートを使用すると、事前定義されたフィルターに基づいてログメッセージを確認できます。
 
-前の Log Timeline チャートと同様に、このチャートのバージョンを Customer Health Service Dashboard に追加します
+前のLog Timelineチャートと同様に、このチャートのバージョンをCustomer Health Service Dashboardに追加します
 
-{{% notice title="Info" style="green" title="Exercise" icon="running" %}}
+{{% exercise %}}
 
 * 前の演習の後、まだ **Log Observer** にいることを確認してください。
-* フィルターは前の演習と同じで、タイムピッカーを **Last 15 minutes** に設定し、severity=error、`sf_service=paymentservice`、`sf_environment=[WORKSHOPNAME]` でフィルタリングしてください。
+* フィルターは前の演習と同じで、タイムピッカーを **Last 15 minutes** に設定し、severity=error、`service.name=paymentservice`、`sf_environment=[WORKSHOPNAME]` でフィルタリングしてください。
 * 必要なフィールドだけのヘッダーになっていることを確認してください。
 * 再度 **Save** をクリックし、次に **Save to Dashboard** をクリックします。
 * 再びチャート作成ダイアログが表示されます。
 * **Chart name** に **Log View** と入力します。
-* 今回は {{% button style="blue" %}}Select Dashboard{{% /button %}} をクリックし、前の演習で作成した Dashboard を検索します。検索ボックスにイニシャルを入力して検索を開始できます **(1)**。
+* 今回は {{% button style="blue" %}}Select Dashboard{{% /button %}} をクリックし、前の演習で作成したダッシュボードを検索します。検索ボックスにイニシャルを入力して検索を開始できます **(1)**。
   ![search dashboard](../images/search-dashboard.webp)
 * ダッシュボード名をクリックしてハイライトし **(2)**、{{% button style="blue" %}}OK{{% /button %}} をクリックします **(3)**。
 * チャート作成ダイアログに戻ります。
@@ -29,6 +29,6 @@ weight: 4
   ![linking](../images/linking.webp)
 * 表示される **Link to teams** ダイアログボックスで、インストラクターから提供されたワークショップチームを見つけて {{% button style="blue" %}}Done{{% /button %}} をクリックします。
 
-{{% /notice %}}
+{{% /exercise %}}
 
-次のセッションでは、Splunk Synthetics を確認し、Web ベースのアプリケーションのテストを自動化する方法を学びます。
+次のセッションでは、Splunk Syntheticsを確認し、Webベースのアプリケーションのテストを自動化する方法を学びます。

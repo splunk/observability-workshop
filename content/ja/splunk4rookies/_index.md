@@ -7,4 +7,3 @@ layout: "hero"
 ---
 
 {{% children type="card" description="true" image="true" %}}
-

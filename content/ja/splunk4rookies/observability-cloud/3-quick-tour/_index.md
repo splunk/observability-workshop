@@ -14,10 +14,3 @@ Splunk Observability Cloudの様々なコンポーネントについて簡単な
 4. **Log Observer**
 5. **Synthetics**
 6. **Infrastructure Monitoring（IM）**
-
-{{% notice title="ヒント" style="primary"  icon="lightbulb" %}}
-このワークショップを進める最も簡単な方法は以下を使用することです:
-
-- このページの右上にある左右の矢印（**<** | **>**）
-- キーボードの左（◀️）と右（▶️）のカーソルキー
-  {{% /notice %}}
