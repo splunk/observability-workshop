@@ -7,6 +7,7 @@ authors: ["Sarah Ware"]
 description: Monitor real user experiences and set up proactive tests so you catch problems before your users complain online.
 product:
   - ["Synthetics", "Synthetic Monitoring", "purple"]
+  - ["RUM", "Real User Monitoring", "blue"]
 params:
   images:
     - images/rum.webp
@@ -18,7 +19,7 @@ Before the workshop begins:
 * Open the *Astronomy Shop URL* provided for your workshop, append `/Feature`, and confirm **paymentFailure** is enabled at **50%** with the other demonstrations disabled. Roughly half of the checkout attempts must fail for this module to work.
 * Confirm attendees can **create Synthetic tests and activate detectors** in the workshop org. This module has them save real tests.
 * **Validate the browser test yourself once.** Build the test on page 2 exactly as written and run it. This confirms the `data-cy` selectors and the order confirmation wording still match the deployed build of the shop, and that the shop's certificate does not require turning off TLS/SSL validation. Give attendees any corrections up front — a wrong selector costs a beginner most of the module.
-* Note the store's environment and application names so attendees can filter RUM on page 1, and confirm whether the combined dashboard on page 6 exists in this org.
+* Note the store's environment and application names so attendees can filter RUM on page 1, and confirm whether the combined dashboard on page 6 exists in this org. The dashboard script is stored in `workshop/synthetics/create-dem-dashboard.sh`.
 * After the session, **delete the attendee tests and detectors** (search Synthetics for the workshop name). Every attendee leaves one browser test, one uptime test, and one detector behind.
 {{< /presenter >}}
 
