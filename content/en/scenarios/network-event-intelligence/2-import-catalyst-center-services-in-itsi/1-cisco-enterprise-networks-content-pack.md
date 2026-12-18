@@ -6,63 +6,32 @@ time: 5 minutes
 authors: ["Chris Putnam", "Sam Scudere-Weiss", "Tim Hard"]
 ---
 
-In this section you will install the Cisco Enterprise Networks Content Pack which provides pre-built services, KPIs, and data integrations for Cisco network infrastructure.
+The **Cisco Enterprise Networks Content Pack** provides service templates, KPI base searches, and service import modules for Cisco network infrastructure. Installing it gives you the building blocks to discover your sites and monitor their health without creating each object manually.
 
-{{% exercise %}}
-**1.** In ITSI Navigate to **Configuration -> Data Integrations**
+{{% exercise title="Install the Cisco Enterprise Networks Content Pack" %}}
 
-**2.** Select **Content Library** in the tabs under Data Integrations
+**1.** In **ITSI**, navigate to **Configuration** > **Data Integrations**.
 
-{{% notice style="Info" %}}
-Here you can see all of the available Out of the box Integrations that are available in the Splunk App for Content Packs
-
-![Data Integrations](../../images/content-library.png?width=40vw)
-{{% / notice %}}
-
-**3.** Select the **Content Pack for Cisco Enterprise Networks**, and click **Proceed**
+**2.** Select the **Content library** tab, then **Cisco Enterprise Networks**.
 
 {{% notice style="Info" %}}
-This page gives you an overview of what's available in the content pack
+The content library lists the available content packs and their installation status. If this pack already shows **Installed**, continue to the next section without reinstalling it.
 
-![Content Pack for Cisco Enterprise Networks](../../images/content-pack-overview.png?width=40vw)
-{{% / notice %}}
+![Content library showing Cisco Enterprise Networks](../../images/content-library.webp?width=40vw)
+{{% /notice %}}
 
-**5.** Make sure **Add all 14 objects** is enabled
+**3.** On **Overview / Objects to install**, review the included objects and click **Next**.
 
-**6.** Enable the **Import As Enabled** toggle
+**4.** Turn on **Import as enabled (Optional)**, then click **Next**.
 
-**IMPORTANT: Do not enter a prefix in the Add a prefix to your new objects section**
+**5.** Leave the object prefix blank and click **Install**. The workshop uses the original object names.
 
-**7.** Click **Install Selected**
+**6.** Confirm that the knowledge objects show **Installed** and the import saved searches show **Enabled**. The **Service import modules** section should include **Cisco Catalyst Center** and **Cisco Meraki**.
 
-{{% notice style="Info" %}}
-Make sure Add all 14 objects and Import As Enabled are both toggled on before clicking Install Selected
-
-![Install Selected](../../images/install-selected.png?width=40vw)
-{{% / notice %}}
-
-**8.** Click **Install**.
-
-{{% notice style="Info" %}}
-In production environments it's a best practice to take a backup before any major changes
-
-![Install](../../images/install-confirm.png?width=40vw)
-{{% / notice %}}
-
-**9.** Confirm the installation is complete.
-
-{{% notice style="Info" %}}
-The summary confirms all objects were successfully installed
-
-![Installation Complete](../../images/installation-complete.png?width=40vw)
-{{% / notice %}}
+![Installed knowledge objects and service import modules](../../images/installation-complete.webp?width=40vw)
 
 {{% notice style="Primary" title="Nice Job!" %}}
-The Cisco Enterprise Networks Content Pack is now installed!
+The content pack is installed. Continue to the next section to use its **Cisco Catalyst Center** service import module to discover sites and build the service hierarchy.
+{{% /notice %}}
 
-In the next section you see how the content pack can be used to automatically import Catalyst Center Sites as services in ITSI.
-
-Click **Configure Services** and continue to the next section of the workshop.
-{{% / notice %}}
-
-{{% / exercise %}}
+{{% /exercise %}}
