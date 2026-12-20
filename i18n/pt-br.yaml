@@ -252,3 +252,39 @@
   translation: "Ocultar notas do apresentador (ou pressione P duas vezes)"
 - id: presenterShow
   translation: "Mostrar notas do apresentador (ou pressione P duas vezes)"
+- id: brandHome
+  translation: "{{ .Brand }} — início"
+- id: primaryNav
+  translation: "Principal"
+- id: githubRepo
+  translation: "Repositório no GitHub"
+- id: breadcrumbNav
+  translation: "Navegação estrutural"
+- id: socialLinks
+  translation: "Redes sociais"
+- id: copyCodeLabel
+  translation: "Copiar código"
+- id: copyCommands
+  translation: "Copiar comandos"
+- id: difficultyLevel
+  translation: "Dificuldade {{ .Level }} de {{ .Max }}"
+- id: fileTree
+  translation: "Árvore de arquivos"
+- id: quizCorrect
+  translation: "Correto"
+- id: quizIncorrect
+  translation: "Incorreto"
+- id: quizIncorrectWithAnswer
+  translation: "Incorreto — a resposta correta é: {answer}"
+- id: themeSwitchLight
+  translation: "Alternar para o modo claro"
+- id: themeSwitchDark
+  translation: "Alternar para o modo escuro"
+- id: themeSwitchLightAuto
+  translation: "Alternar para o modo claro (seguindo o sistema)"
+- id: themeSwitchDarkAuto
+  translation: "Alternar para o modo escuro (seguindo o sistema)"
+- id: themeSwitchLightOverride
+  translation: "Alternar para o modo claro (Shift+clique para seguir o sistema)"
+- id: themeSwitchDarkOverride
+  translation: "Alternar para o modo escuro (Shift+clique para seguir o sistema)"

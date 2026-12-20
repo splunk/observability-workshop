@@ -252,3 +252,39 @@
   translation: "発表者ノートを非表示（または P を 2 回押す）"
 - id: presenterShow
   translation: "発表者ノートを表示（または P を 2 回押す）"
+- id: brandHome
+  translation: "{{ .Brand }} — ホーム"
+- id: primaryNav
+  translation: "メインナビゲーション"
+- id: githubRepo
+  translation: "GitHub リポジトリ"
+- id: breadcrumbNav
+  translation: "パンくずリスト"
+- id: socialLinks
+  translation: "ソーシャルリンク"
+- id: copyCodeLabel
+  translation: "コードをコピー"
+- id: copyCommands
+  translation: "コマンドをコピー"
+- id: difficultyLevel
+  translation: "難易度 {{ .Level }} / {{ .Max }}"
+- id: fileTree
+  translation: "ファイルツリー"
+- id: quizCorrect
+  translation: "正解"
+- id: quizIncorrect
+  translation: "不正解"
+- id: quizIncorrectWithAnswer
+  translation: "不正解 — 正解は: {answer}"
+- id: themeSwitchLight
+  translation: "ライトモードに切り替え"
+- id: themeSwitchDark
+  translation: "ダークモードに切り替え"
+- id: themeSwitchLightAuto
+  translation: "ライトモードに切り替え（現在システム設定に従っています）"
+- id: themeSwitchDarkAuto
+  translation: "ダークモードに切り替え（現在システム設定に従っています）"
+- id: themeSwitchLightOverride
+  translation: "ライトモードに切り替え（Shift+クリックでシステム設定に従う）"
+- id: themeSwitchDarkOverride
+  translation: "ダークモードに切り替え（Shift+クリックでシステム設定に従う）"
