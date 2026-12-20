@@ -1,0 +1,254 @@
+- id: home
+  translation: "ホーム"
+- id: workshops
+  translation: "ワークショップ"
+- id: previous
+  translation: "前へ"
+- id: next
+  translation: "次へ"
+- id: onThisPage
+  translation: "このページの内容"
+- id: skipToContent
+  translation: "本文へスキップ"
+- id: editOnGitHub
+  translation: "GitHub でこのページを編集"
+- id: reportIssue
+  translation: "問題を報告"
+- id: searchPlaceholder
+  translation: "ワークショップを検索…"
+- id: searchTrigger
+  translation: "検索"
+- id: searchHint
+  translation: "/ キーで検索"
+- id: searchEmpty
+  translation: "一致する結果がありません"
+- id: keyboardShortcuts
+  translation: "キーボードショートカット"
+- id: categoryOther
+  translation: "その他"
+- id: recentlyUpdated
+  translation: "最近の更新"
+- id: updatedLabel
+  translation: "更新"
+- id: newLabel
+  translation: "新着"
+- id: browseFilter
+  translation: "名前、トピック、難易度でワークショップを絞り込む…"
+- id: clearFilter
+  translation: "フィルターをクリア"
+- id: browseNoMatch
+  translation: '"{query}" に一致するワークショップはありません。'
+- id: browseCount
+  translation: "{{ .Workshops }} 件のワークショップ · {{ .Categories }} カテゴリー"
+- id: workshopsCount
+  translation:
+    one: "{{ .Count }} 件のワークショップ"
+    other: "{{ .Count }} 件のワークショップ"
+- id: categoriesCount
+  translation:
+    one: "{{ .Count }} カテゴリー"
+    other: "{{ .Count }} カテゴリー"
+- id: relTimeToday
+  translation: "今日"
+- id: relTimeYesterday
+  translation: "昨日"
+- id: relTimeDaysAgo
+  translation:
+    one: "{{ .Count }} 日前"
+    other: "{{ .Count }} 日前"
+- id: relTimeWeeksAgo
+  translation: "{{ .Count }} 週間前"
+- id: relTimeMonthsAgo
+  translation: "{{ .Count }} か月前"
+- id: relTimeYearsAgo
+  translation: "{{ .Count }} 年前"
+- id: sidebarNav
+  translation: "ワークショップの章"
+- id: pagerNav
+  translation: "ページナビゲーション"
+- id: pagesCount
+  translation:
+    one: "{{ .Count }} ページ"
+    other: "{{ .Count }} ページ"
+- id: copyCode
+  translation: "コピー"
+- id: copied
+  translation: "コピーしました"
+- id: completed
+  translation: "完了"
+- id: chapter
+  translation: "章"
+- id: notFoundTitle
+  translation: "このページにはトレースがありません。"
+- id: notFoundLead
+  translation: "この URL をすべてのメトリクス、ログ、スパンで検索しましたが、一致しませんでした。ワークショップ一覧は適切に計装されています。"
+- id: notFoundEyebrow
+  translation: "404 · スパンが見つかりません"
+- id: notFoundQueryLabel
+  translation: "クエリ"
+- id: notFoundResultLabel
+  translation: "結果"
+- id: notFoundResultValue
+  translation: "過去 30 日間で 0 件のイベント"
+- id: takeMeHome
+  translation: "ホームに戻る"
+- id: browseWorkshops
+  translation: "ワークショップを見る"
+- id: viewOnGitHub
+  translation: "GitHub で見る"
+- id: builtWithHugo
+  translation: "Hugo で構築"
+- id: theme
+  translation: "テーマ"
+- id: languageSwitcher
+  translation: "言語"
+- id: overview
+  translation: "概要"
+- id: openMenu
+  translation: "メニューを開く"
+- id: yourPosition
+  translation: "読了の進捗"
+- id: tip
+  translation: "ヒント"
+- id: note
+  translation: "注記"
+- id: info
+  translation: "情報"
+- id: warning
+  translation: "警告"
+- id: danger
+  translation: "危険"
+- id: success
+  translation: "成功"
+- id: exercise
+  translation: "演習"
+- id: solution
+  translation: "解答を表示"
+- id: checkpoint
+  translation: "チェックポイント"
+- id: personaLabel
+  translation: "ペルソナ"
+- id: personaYouAre
+  translation: "あなたの役割"
+- id: personaSituation
+  translation: "状況"
+- id: personaGoal
+  translation: "目標"
+- id: quickCheck
+  translation: "確認クイズ"
+- id: quizQuestion
+  translation: "問題"
+- id: exerciseDefault
+  translation: "試してみよう"
+- id: objectivesTitle
+  translation: "このワークショップで学ぶこと"
+- id: prerequisitesTitle
+  translation: "始める前に"
+- id: acknowledge
+  translation: "確認"
+- id: acknowledgeDefault
+  translation: "続行するには確認してください"
+- id: iUnderstand
+  translation: "理解しました"
+- id: expand
+  translation: "展開"
+- id: details
+  translation: "詳細"
+- id: presenterNote
+  translation: "発表者ノート"
+- id: slidesKicker
+  translation: "スライド資料"
+- id: slidesOpen
+  translation: "プレゼンテーションを開く"
+- id: slidesSlide
+  translation: "スライド"
+- id: slidesSlides
+  translation: "スライド"
+- id: lastModified
+  translation: "最終更新"
+- id: author
+  translation: "作成者"
+- id: authors
+  translation: "作成者"
+- id: workshopVersion
+  translation: "ワークショップバージョン"
+- id: difficultyBeginner
+  translation: "初級"
+- id: difficultyEasy
+  translation: "やさしい"
+- id: difficultyIntermediate
+  translation: "中級"
+- id: difficultyAdvanced
+  translation: "上級"
+- id: difficultyExpert
+  translation: "エキスパート"
+- id: searchResultsLabel
+  translation: "検索結果"
+- id: searchLoading
+  translation: "検索インデックスを読み込み中…"
+- id: searchError
+  translation: "検索を読み込めませんでした。接続を確認してから検索を開き直してください。"
+- id: searchNoMatch
+  translation: '"{query}" に一致するワークショップやページはありません。より短い、または一般的な語句でお試しください。'
+- id: searchCategoriesHint
+  translation: "ワークショップカテゴリー — 入力して全ページを検索"
+- id: searchNavigate
+  translation: "移動"
+- id: searchOpen
+  translation: "開く"
+- id: searchClose
+  translation: "閉じる"
+- id: kbdPrevNext
+  translation: "前のページ / 次のページ"
+- id: kbdOpenSearch
+  translation: "検索を開く"
+- id: kbdNavigateSearch
+  translation: "検索結果を移動"
+- id: kbdOpenResult
+  translation: "選択中の検索結果を開く"
+- id: kbdCloseModal
+  translation: "モーダルまたはメニューを閉じる"
+- id: kbdTogglePresenter
+  translation: "発表者ノートを切り替え（2 回押す）"
+- id: kbdShowShortcuts
+  translation: "キーボードショートカットを表示"
+- id: kbdClose
+  translation: "閉じる"
+- id: kbdOr
+  translation: "または"
+- id: copyLine
+  translation: "この行をコピー"
+- id: copyFailed
+  translation: "コピーに失敗しました — {key} を押してください"
+- id: showFullCode
+  translation: "コード全体を表示"
+- id: showFullScreenshot
+  translation: "スクリーンショット全体を表示"
+- id: collapseScreenshot
+  translation: "スクリーンショットを折りたたむ"
+- id: imagePreview
+  translation: "画像プレビュー"
+- id: fitToScreen
+  translation: "画面に合わせる"
+- id: actualWidth
+  translation: "原寸表示"
+- id: closeImagePreview
+  translation: "画像プレビューを閉じる"
+- id: openImagePreview
+  translation: "画像プレビューを開く"
+- id: slidesLoading
+  translation: "プレゼンテーションを読み込み中…"
+- id: slidesLoadError
+  translation: "プレゼンテーションを読み込めませんでした。接続を確認してもう一度お試しください。"
+- id: slidesClose
+  translation: "プレゼンテーションを閉じる"
+- id: closeMenu
+  translation: "メニューを閉じる"
+- id: presenterLabel
+  translation: "発表者"
+- id: presenterNotes
+  translation: "発表者ノート"
+- id: presenterHide
+  translation: "発表者ノートを非表示（または P を 2 回押す）"
+- id: presenterShow
+  translation: "発表者ノートを表示（または P を 2 回押す）"
