@@ -25,6 +25,15 @@ if ! command -v google-chrome >/dev/null 2>&1; then
   rm -f /tmp/google-chrome.deb
 fi
 
+# Some Ubuntu 24.04 apparmor updates ship the chrome profile in enforce mode, which stops Chrome
+# loading its own libraries (libdl.so.2: Permission denied). Upstream marks it unconfined.
+profile=/etc/apparmor.d/chrome
+if [ -f "$profile" ] && grep -qE '^profile chrome /opt/google/chrome/chrome \{' "$profile"; then
+  echo "Marking the AppArmor chrome profile unconfined"
+  sudo sed -i -E 's#^(profile chrome /opt/google/chrome/chrome) \{#\1 flags=(unconfined) {#' "$profile"
+  sudo apparmor_parser -r "$profile"
+fi
+
 java -version 2>&1 | head -n 1
 mvn -v 2>/dev/null | head -n 1
 google-chrome --version
