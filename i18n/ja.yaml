@@ -77,7 +77,7 @@
 - id: completed
   translation: "完了"
 - id: chapter
-  translation: "章"
+  translation: "チャプター"
 - id: notFoundTitle
   translation: "このページにはトレースがありません。"
 - id: notFoundLead
