@@ -275,7 +275,7 @@
 - id: quizIncorrect
   translation: "不正解"
 - id: quizIncorrectWithAnswer
-  translation: "不正解 — 正解は: {answer}"
+  translation: "不正解 — 正解は {answer} です"
 - id: themeSwitchLight
   translation: "ライトモードに切り替え"
 - id: themeSwitchDark
