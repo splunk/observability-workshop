@@ -46,8 +46,8 @@
     other: "{{ .Count }} 件のワークショップ"
 - id: categoriesCount
   translation:
-    one: "{{ .Count }} カテゴリー"
-    other: "{{ .Count }} カテゴリー"
+    one: "{{ .Count }} カテゴリ"
+    other: "{{ .Count }} カテゴリ"
 - id: relTimeToday
   translation: "今日"
 - id: relTimeYesterday
