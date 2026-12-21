@@ -12,8 +12,10 @@
   translation: "Ir para o conteúdo"
 - id: editOnGitHub
   translation: "Editar esta página no GitHub"
+- id: reportIssue
+  translation: "Relatar um problema"
 - id: searchPlaceholder
-  translation: "Buscar workshops..."
+  translation: "Buscar workshops…"
 - id: searchTrigger
   translation: "Buscar"
 - id: searchHint
@@ -31,13 +33,39 @@
 - id: newLabel
   translation: "Novo"
 - id: browseFilter
-  translation: "Filtrar workshops por nome, tema ou dificuldade..."
+  translation: "Filtrar workshops por nome, tema ou dificuldade…"
+- id: clearFilter
+  translation: "Limpar filtro"
+- id: browseNoMatch
+  translation: 'Nenhum workshop corresponde a "{query}".'
 - id: browseCount
   translation: "{{ .Workshops }} workshops · {{ .Categories }} categorias"
 - id: workshopsCount
   translation:
     one: "{{ .Count }} workshop"
     other: "{{ .Count }} workshops"
+- id: categoriesCount
+  translation:
+    one: "{{ .Count }} categoria"
+    other: "{{ .Count }} categorias"
+- id: relTimeToday
+  translation: "hoje"
+- id: relTimeYesterday
+  translation: "ontem"
+- id: relTimeDaysAgo
+  translation:
+    one: "há {{ .Count }} dia"
+    other: "há {{ .Count }} dias"
+- id: relTimeWeeksAgo
+  translation: "há {{ .Count }} sem"
+- id: relTimeMonthsAgo
+  translation: "há {{ .Count }} meses"
+- id: relTimeYearsAgo
+  translation: "há {{ .Count }} a"
+- id: sidebarNav
+  translation: "Capítulos do workshop"
+- id: pagerNav
+  translation: "Navegação entre páginas"
 - id: pagesCount
   translation:
     one: "{{ .Count }} página"
@@ -98,6 +126,14 @@
   translation: "Mostrar solução"
 - id: checkpoint
   translation: "Checkpoint"
+- id: personaLabel
+  translation: "Persona"
+- id: personaYouAre
+  translation: "Você é"
+- id: personaSituation
+  translation: "Situação"
+- id: personaGoal
+  translation: "Objetivo"
 - id: quickCheck
   translation: "Checagem rápida"
 - id: quizQuestion
@@ -146,3 +182,109 @@
   translation: "Avançado"
 - id: difficultyExpert
   translation: "Especialista"
+- id: searchResultsLabel
+  translation: "Resultados da busca"
+- id: searchLoading
+  translation: "Carregando índice de busca…"
+- id: searchError
+  translation: "Não foi possível carregar a busca. Verifique sua conexão e reabra a busca para tentar novamente."
+- id: searchNoMatch
+  translation: 'Nenhum workshop ou página corresponde a "{query}". Tente um termo mais curto ou mais amplo.'
+- id: searchCategoriesHint
+  translation: "Categorias de workshops — digite para buscar em todas as páginas"
+- id: searchNavigate
+  translation: "navegar"
+- id: searchOpen
+  translation: "abrir"
+- id: searchClose
+  translation: "fechar"
+- id: kbdPrevNext
+  translation: "Página anterior / próxima"
+- id: kbdOpenSearch
+  translation: "Abrir busca"
+- id: kbdNavigateSearch
+  translation: "Navegar pelos resultados da busca"
+- id: kbdOpenResult
+  translation: "Abrir resultado selecionado"
+- id: kbdCloseModal
+  translation: "Fechar modal ou menu aberto"
+- id: kbdTogglePresenter
+  translation: "Alternar notas do apresentador (pressione duas vezes)"
+- id: kbdShowShortcuts
+  translation: "Mostrar atalhos de teclado"
+- id: kbdClose
+  translation: "Fechar"
+- id: kbdOr
+  translation: "ou"
+- id: copyLine
+  translation: "Copiar esta linha"
+- id: copyFailed
+  translation: "Falha ao copiar — pressione {key}"
+- id: showFullCode
+  translation: "Mostrar código completo"
+- id: showFullScreenshot
+  translation: "Mostrar captura completa"
+- id: collapseScreenshot
+  translation: "Recolher captura"
+- id: imagePreview
+  translation: "Pré-visualização da imagem"
+- id: fitToScreen
+  translation: "Ajustar à tela"
+- id: actualWidth
+  translation: "Largura real"
+- id: closeImagePreview
+  translation: "Fechar pré-visualização da imagem"
+- id: openImagePreview
+  translation: "Abrir pré-visualização da imagem"
+- id: slidesLoading
+  translation: "Carregando apresentação…"
+- id: slidesLoadError
+  translation: "Não foi possível carregar a apresentação. Verifique sua conexão e tente novamente."
+- id: slidesClose
+  translation: "Fechar apresentação"
+- id: closeMenu
+  translation: "Fechar menu"
+- id: presenterLabel
+  translation: "Apresentador"
+- id: presenterNotes
+  translation: "Notas do apresentador"
+- id: presenterHide
+  translation: "Ocultar notas do apresentador (ou pressione P duas vezes)"
+- id: presenterShow
+  translation: "Mostrar notas do apresentador (ou pressione P duas vezes)"
+- id: brandHome
+  translation: "{{ .Brand }} — início"
+- id: primaryNav
+  translation: "Principal"
+- id: githubRepo
+  translation: "Repositório no GitHub"
+- id: breadcrumbNav
+  translation: "Navegação estrutural"
+- id: socialLinks
+  translation: "Redes sociais"
+- id: copyCodeLabel
+  translation: "Copiar código"
+- id: copyCommands
+  translation: "Copiar comandos"
+- id: difficultyLevel
+  translation: "Dificuldade {{ .Level }} de {{ .Max }}"
+- id: fileTree
+  translation: "Árvore de arquivos"
+- id: quizCorrect
+  translation: "Correto"
+- id: quizIncorrect
+  translation: "Incorreto"
+- id: quizIncorrectWithAnswer
+  translation: "Incorreto — a resposta correta é: {answer}"
+- id: themeSwitchLight
+  translation: "Alternar para o modo claro"
+- id: themeSwitchDark
+  translation: "Alternar para o modo escuro"
+- id: themeSwitchLightAuto
+  translation: "Alternar para o modo claro (seguindo o sistema)"
+- id: themeSwitchDarkAuto
+  translation: "Alternar para o modo escuro (seguindo o sistema)"
+- id: themeSwitchLightOverride
+  translation: "Alternar para o modo claro (Shift+clique para seguir o sistema)"
+- id: themeSwitchDarkOverride
+  translation: "Alternar para o modo escuro (Shift+clique para seguir o sistema)"
