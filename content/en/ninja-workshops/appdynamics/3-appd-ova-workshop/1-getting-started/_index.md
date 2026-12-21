@@ -25,6 +25,10 @@ Write down each instance's **public IP** and **private IP**. You'll use the publ
 The utility server can't reach the VA nodes on their public IPs. From the utility server, always use the nodes' private IPs.
 {{% /notice %}}
 
+{{% notice title="The utility server is slower to start" style="primary" icon="lightbulb" %}}
+The VA nodes usually show **Running** within a few minutes. The utility server can stay at **Starting** (around 49%, "assigning security groups and Splunk Show agents") for 15 minutes or more, and the status can lag even after the server is ready. Don't stop it while it says Starting. Try its **Web SSH** link instead. Once that page loads and you can log in, the utility server is ready, whatever the status says.
+{{% /notice %}}
+
 ## Connect over SSH
 
 All four servers run SSH on port **2222**, not 22. How you reach them depends on whether you're on the VPN:
