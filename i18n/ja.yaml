@@ -39,7 +39,7 @@
 - id: browseNoMatch
   translation: '"{query}" に一致するワークショップはありません。'
 - id: browseCount
-  translation: "{{ .Workshops }} 件のワークショップ · {{ .Categories }} カテゴリー"
+  translation: "{{ .Workshops }} 件のワークショップ · {{ .Categories }} カテゴリ"
 - id: workshopsCount
   translation:
     one: "{{ .Count }} 件のワークショップ"
