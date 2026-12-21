@@ -85,9 +85,9 @@
 - id: notFoundEyebrow
   translation: "404 · スパンが見つかりません"
 - id: notFoundQueryLabel
-  translation: "クエリ"
+  translation: "query"
 - id: notFoundResultLabel
-  translation: "結果"
+  translation: "result"
 - id: notFoundResultValue
   translation: "過去 30 日間で 0 件のイベント"
 - id: takeMeHome
