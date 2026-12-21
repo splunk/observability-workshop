@@ -139,7 +139,7 @@
 - id: quizQuestion
   translation: "問題"
 - id: exerciseDefault
-  translation: "試してみよう"
+  translation: "試してみましょう"
 - id: objectivesTitle
   translation: "このワークショップで学ぶこと"
 - id: prerequisitesTitle
