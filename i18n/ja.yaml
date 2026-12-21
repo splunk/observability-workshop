@@ -97,7 +97,7 @@
 - id: viewOnGitHub
   translation: "GitHub で見る"
 - id: builtWithHugo
-  translation: "Hugo で構築"
+  translation: "Built with Hugo"
 - id: theme
   translation: "テーマ"
 - id: languageSwitcher
