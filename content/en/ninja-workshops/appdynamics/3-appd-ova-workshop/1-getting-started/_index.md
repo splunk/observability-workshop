@@ -26,7 +26,7 @@ The utility server can't reach the VA nodes on their public IPs. From the utilit
 {{% /notice %}}
 
 {{% notice title="The utility server is slower to start" style="primary" icon="lightbulb" %}}
-The VA nodes usually show **Running** within a few minutes. The utility server can stay at **Starting** (around 49%, "assigning security groups and Splunk Show agents") for 15 minutes or more, and the status can lag even after the server is ready. Don't stop it while it says Starting. Try its **Web SSH** link instead. Once that page loads and you can log in, the utility server is ready, whatever the status says.
+The VA nodes usually show **Running** within a few minutes. The utility server can stay at **Starting** (around 49%, "assigning security groups and Splunk Show agents") for 10 to 15 minutes, and Web SSH often works a few minutes before the status changes to Running. Don't stop it while it says Starting. Try its **Web SSH** link instead. Once that page loads and you can log in, the utility server is ready, whatever the status says.
 {{% /notice %}}
 
 ## Connect over SSH
