@@ -171,7 +171,7 @@
 - id: authors
   translation: "作成者"
 - id: workshopVersion
-  translation: "ワークショップバージョン"
+  translation: "バージョン"
 - id: difficultyBeginner
   translation: "初級"
 - id: difficultyEasy
