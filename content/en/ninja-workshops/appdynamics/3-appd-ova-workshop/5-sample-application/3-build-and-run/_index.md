@@ -9,7 +9,7 @@ Run everything here from `~/observability-workshop/workshop/appd-ova/shopeasy` o
 
 ## Set up
 
-`bin/setup.sh` does the one-time work. It takes about three minutes.
+`bin/setup.sh` does the one-time work. It takes one to three minutes.
 
 - Downloads the AppDynamics Java agent 25.6 and unpacks it into `agent/`. Agents should be the same version as the Controller or older, and the Controller here is 26.7.
 - Trusts the Controller's self-signed certificate. It reads the certificate from `APPD_CONTROLLER_HOST` on port 443 and adds it to a truststore for the agent.
@@ -28,6 +28,7 @@ bin/setup.sh
 
 ``` text
 Downloading Java agent 25.6.0.37159
+Unpacking Java agent from /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/downloads/AppServerAgent.zip
 Trusting the certificate served by 54.81.60.36.nip.io:443
 Certificate was added to keystore
 Imported 1 Controller certificate(s) into /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/agent/conf/cacerts.jks
@@ -81,6 +82,7 @@ bin/status.sh
 
 ``` text
 Load driver started (pid 800815, 3 shoppers); log: /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/logs/load-driver.log
+mysql            active
 catalog-service  running (pid 800186)     :8081 HTTP 404
 payment-service  running (pid 800229)     :8083 HTTP 404
 order-service    running (pid 800289)     :8082 HTTP 404
@@ -91,7 +93,7 @@ load-driver      running (pid 800815)
 {{% /tab %}}
 {{< /tabs >}}
 
-The three backend services only serve API paths, so `HTTP 404` on `/` is expected. The web store should show `HTTP 200`.
+MySQL should be `active`. The three backend services only serve API paths, so `HTTP 404` on `/` is expected. The web store should show `HTTP 200`.
 
 Follow the shoppers with `tail -f logs/load-driver.log`. Each service writes its own log in `logs/` too.
 

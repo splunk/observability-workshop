@@ -7,7 +7,7 @@ draft: false
 
 ## Log in to the utility server
 
-Connect to the utility server as `splunk`. The password is on your Splunk Show event page. On the Cisco VPN (CCI VPN, Splunk profile), use SSH on port 2222:
+Connect to the utility server as `splunk`. The password is on your Splunk Show event page. Splunk Show lists two SSH passwords for the utility server. Use the one under **SSH URL**. On the Cisco VPN (CCI VPN, Splunk profile), use SSH on port 2222:
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -73,11 +73,15 @@ bin/install-prereqs.sh
 {{% tab title="Example Output" %}}
 
 ``` text
+Marking the AppArmor chrome profile unconfined
 openjdk version "17.0.21.1" 2026-11-17
 Apache Maven 3.8.7
-Google Chrome 158.0.8127.107
+Google Chrome 159.0.8154.112
+mysql  Ver 8.0.46-0ubuntu0.24.04.6 for Linux on x86_64 ((Ubuntu))
 Prerequisites installed. Next: configure config/shopeasy.env, then bin/setup.sh
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
+
+Current Ubuntu 24.04 updates ship an AppArmor profile that stops Google Chrome from starting, with `libdl.so.2: cannot open shared object file: Permission denied`. The script marks that profile unconfined, which is how upstream AppArmor ships it, and prints the `Marking the AppArmor chrome profile unconfined` line the first time.

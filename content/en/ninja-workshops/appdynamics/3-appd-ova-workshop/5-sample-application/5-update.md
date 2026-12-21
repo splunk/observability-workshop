@@ -29,6 +29,11 @@ Stopped payment-service
 Stopped order-service
 Stopped web-store
 Already up to date.
+openjdk version "17.0.21.1" 2026-11-17
+Apache Maven 3.8.7
+Google Chrome 159.0.8154.112
+mysql  Ver 8.0.46-0ubuntu0.24.04.6 for Linux on x86_64 ((Ubuntu))
+Prerequisites installed. Next: configure config/shopeasy.env, then bin/setup.sh
 Trusting the certificate served by 54.81.60.36.nip.io:443
 Certificate was added to keystore
 Imported 1 Controller certificate(s) into /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/agent/conf/cacerts.jks

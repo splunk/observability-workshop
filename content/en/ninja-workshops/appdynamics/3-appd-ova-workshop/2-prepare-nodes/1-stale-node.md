@@ -18,10 +18,10 @@ appdctl show cluster
 {{% tab title="Example Output" %}}
 
 ``` text
- NODE                         | ROLE  | READY
-------------------------------+-------+-------
- appd-va-i-0aebedc43280a0d55  | voter | true
- appd-va-i-03b12bdeed87524ec  | voter | false
+ NODE                        | INTERNAL IP   | K8S ROLE      | HA ROLE | READY | SCHEDULABLE
+-----------------------------+---------------+---------------+---------+-------+-------------
+ appd-va-i-03b12bdeed87524ec | 172.31.17.52  | control-plane | voter   | false | true
+ appd-va-i-0aebedc43280a0d55 | 172.31.39.235 | control-plane | voter   | true  | true
 ```
 
 {{% /tab %}}

@@ -39,11 +39,11 @@ kubectl get pods -n cisco-mcp
 {{% tab title="Example Output" %}}
 
 ``` text
-NAME                                  READY   STATUS
-appdynamics-va-mcp-...                1/1     Running
-appdynamics-va-mcp-...                1/1     Running
-appdynamics-mcp-...                   1/1     Running
-appdynamics-mcp-...                   1/1     Running
+NAME                                             READY   STATUS
+appdynamics-mcp-deployment-665978b9d9-wfs5t      1/1     Running
+appdynamics-mcp-deployment-665978b9d9-xl2pj      1/1     Running
+appdynamics-va-mcp-deployment-7bc46ffd8b-gn5gm   1/1     Running
+appdynamics-va-mcp-deployment-7bc46ffd8b-wvk2b   1/1     Running
 ```
 
 {{% /tab %}}

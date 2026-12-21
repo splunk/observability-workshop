@@ -22,17 +22,21 @@ appdcli start atd small
 {{% tab title="Example Output" %}}
 
 ``` text
+Helmfile summary
+  Completed successfully
+  Time taken: 3s
 Services started successfully.
 ConfigMap atd-bootstrap-configmap created successfully.
 ConfigMap atd-bootstrap-configmap updated successfully.
-Bootstrap job atd-bootstrap-<id> completed successfully.
-ConfigMap atd-bootstrap-configmap deleted after bootstrap job completion.
+Waiting for container associated with job atd-bootstrap-<id>: Unknown.
+Pod for job atd-bootstrap-<id> is in state: Running.
+ConfigMap atd-bootstrap-configmap deleted after container creation.
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-The bootstrap job is what writes the Controller Settings. It finishes in a few seconds. In the Administration Console, under **Controller Settings**, these two are now set:
+The bootstrap job is what writes the Controller Settings. Its pod runs in the `cisco-controller` namespace and finishes a few seconds after the command returns. In the Administration Console, under **Controller Settings**, these two are then set:
 
 | Name | Value |
 |---|---|
@@ -41,7 +45,7 @@ The bootstrap job is what writes the Controller Settings. It finishes in a few s
 
 `metrics.min.retention.period` is hours. `20` is what Transaction Diagnostics needs. The Controller's own default is `4`. Open `https://<NODE1_PUBLIC_IP>.nip.io/controller/admin.jsp` as `root` if you want to see them. For the example environment that URL is `https://54.81.60.36.nip.io/controller/admin.jsp`.
 
-The pods are in `cisco-atd`. The two that stay up are `snapshot-analyze` and `ds-sa-svc`. A Completed `atd-bootstrap` job is the settings write from above.
+The pods are in `cisco-atd`. The two that stay up are `snapshot-analyze` and `ds-sa-svc`. The `atd-bootstrap` pod in `cisco-controller` shows `Completed` once the settings write from above is done.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -81,6 +85,10 @@ Automated Transaction Diagnostics    Success
 {{% /tab %}}
 {{< /tabs >}}
 
-`appdcli status application` checks that `snapshot-analyze` and `ds-sa-svc` are Ready. The service answers at `https://<NODE1_PUBLIC_IP>.nip.io/controller/snapshotanalyze/version` with its version. For the example environment that URL is `https://54.81.60.36.nip.io/controller/snapshotanalyze/version`.
+`appdcli status application` checks that `snapshot-analyze` and `ds-sa-svc` are Ready. The service answers at `https://<NODE1_PUBLIC_IP>.nip.io/controller/snapshotanalyze/version` with its version. For the example environment that URL is `https://54.81.60.36.nip.io/controller/snapshotanalyze/version`. It needs a Controller login. Open it in the browser after you log in to the Controller, or pass the admin user to `curl`. Without a login it returns HTTP 500.
 
-If the bootstrap job line says it failed, run `appdcli start atd small` again. Keep `small` on that command too.
+``` bash
+curl -sk -u 'admin@customer1:<ADMIN_PASSWORD>' https://<NODE1_PUBLIC_IP>.nip.io/controller/snapshotanalyze/version
+```
+
+If the bootstrap pod ends in `Error` instead of `Completed`, run `appdcli start atd small` again. Keep `small` on that command too.

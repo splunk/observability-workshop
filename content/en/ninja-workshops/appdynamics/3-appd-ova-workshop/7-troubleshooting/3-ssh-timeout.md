@@ -51,3 +51,7 @@ unset
 {{< /tabs >}}
 
 Do this on all three nodes if you keep a session open on each one. Run the `sed` once. A second run comments the line again.
+
+The utility server has the same timer, so the **Web SSH** terminal closes too, and any node sessions opened from it end with it. Run the same `sed` there as `splunk`. `sudo` doesn't ask for a password on the utility server. Then reload the Web SSH page and log in again.
+
+ShopEasy keeps running when a session closes. Its services and shoppers run in the background.

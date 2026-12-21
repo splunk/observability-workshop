@@ -5,11 +5,13 @@ description: Run appdctl cluster init from node 1 to join nodes 2 and 3.
 draft: false
 ---
 
-On **node 1 only**, run `cluster init` with the **private IPs** of nodes 2 and 3. It takes about 2 minutes.
+On **node 1 only**, run `cluster init` with the **private IPs** of nodes 2 and 3. It takes about 1 to 2 minutes.
 
 `<NODE2_PRIVATE_IP>` and `<NODE3_PRIVATE_IP>` are the addresses you wrote down on nodes 2 and 3 in [Find each node's private IP](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/1-getting-started/#private-ip), from `hostname -I | awk '{print $1}'`.
 
 You'll be asked for a password three times: once for `ssh-copy-id` to each peer, and once for `sudo`. Each time, enter your `appduser` password.
+
+If node 1 hasn't connected to a peer over SSH before, it also asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?` for that peer. Type `yes`.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -48,17 +50,17 @@ appdctl show cluster
 {{% tab title="Example Output" %}}
 
 ``` text
- NODE                         | ROLE  | READY
-------------------------------+-------+-------
- appd-va-i-0aebedc43280a0d55  | voter | true
- appd-va-i-0ae3cd1a679537032  | voter | true
- appd-va-i-0c6f73563f2c48bce  | voter | true
+ NODE                        | INTERNAL IP   | K8S ROLE      | HA ROLE | READY | SCHEDULABLE
+-----------------------------+---------------+---------------+---------+-------+-------------
+ appd-va-i-0ae3cd1a679537032 | 172.31.80.236 | control-plane | voter   | true  | true
+ appd-va-i-0aebedc43280a0d55 | 172.31.39.235 | control-plane | voter   | true  | true
+ appd-va-i-0c6f73563f2c48bce | 172.31.6.34   | control-plane | voter   | true  | true
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-All three nodes should be `voter` and `READY` set to `true`.
+All three nodes should show `HA ROLE` `voter` and `READY` `true`.
 
 ## Fix node 1's registry pod
 
@@ -79,7 +81,7 @@ kubectl -n appd-container-registry rollout status ds --timeout=120s
 {{% tab title="Example Output" %}}
 
 ``` text
-pod "appd-registry-bh82c" deleted
+pod "appd-registry-bh82c" deleted from appd-container-registry namespace
 daemon set "appd-registry" successfully rolled out
 ```
 

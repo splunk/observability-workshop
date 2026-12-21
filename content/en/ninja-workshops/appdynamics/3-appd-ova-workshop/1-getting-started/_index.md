@@ -19,10 +19,10 @@ Your instructor will give you four instances. Each one has a Splunk Show host na
 | VA node 2 (`appd-va-i-...`) | Cluster member | `appduser` |
 | VA node 3 (`appd-va-i-...`) | Cluster member | `appduser` |
 
-Write down each instance's **public IP** and **private IP**. You'll use the public IPs from your laptop and the private IPs between the servers.
+Write down each instance's **host name** and **public IP**. You'll find each node's private IP on the node itself [later on this page](#private-ip).
 
 {{% notice title="Note" style="info" icon="info-circle" %}}
-The utility server can't reach the VA nodes on their public IPs. From the utility server, always use the nodes' private IPs.
+The utility server can't reach SSH on the VA nodes' public IPs. From the utility server, SSH to a node by its `i-<instance-id>.splunk.show` host name. Inside AWS that name resolves to the node's private IP.
 {{% /notice %}}
 
 {{% notice title="The utility server is slower to start" style="primary" icon="lightbulb" %}}
@@ -36,9 +36,11 @@ All four servers run SSH on port **2222**, not 22. How you reach them depends on
 | Where you are | How to connect |
 |---|---|
 | On the Cisco VPN (CCI VPN, **Splunk** profile) | SSH straight from your laptop to any of the four servers on their public IPs, port 2222 |
-| Off the VPN | Open the utility server's **Web SSH** terminal in your browser at `https://i-<util-instance-id>.splunk.show:7469`. From there, SSH to the VA nodes on their **private** IPs, port 2222 |
+| Off the VPN | Open the utility server's **Web SSH** terminal in your browser at `https://i-<util-instance-id>.splunk.show:7469`. From there, SSH to the VA nodes by their `splunk.show` host names, port 2222 |
 
 Direct SSH on port 2222 is not reachable from outside the VPN, so attendees without VPN access use Web SSH for everything.
+
+Web SSH logs you in to the utility server as `splunk`. Splunk Show lists two SSH passwords for the utility server. Use the one under **SSH URL**.
 
 On the VPN, connect to node 1 like this:
 
@@ -61,13 +63,15 @@ appduser@appd-va-i-0aebedc43280a0d55:~$
 {{% /tab %}}
 {{< /tabs >}}
 
-Off the VPN, from the utility server's Web SSH terminal, connect to node 1 on its private IP instead:
+Off the VPN, from the utility server's Web SSH terminal, connect to node 1 by its host name instead:
 
 ``` bash
-ssh -p 2222 appduser@<NODE1_PRIVATE_IP>
+ssh -p 2222 appduser@i-<node1-instance-id>.splunk.show
 ```
 
-Take the private IPs from the instance list you wrote down above.
+The first connection to each node asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?`. Type `yes`.
+
+Every shell on these servers, Web SSH included, logs out after 15 minutes at the prompt. Running commands keep going. To turn the timer off, see [SSH Session Times Out]({{< relref "../7-troubleshooting/3-ssh-timeout.md" >}}).
 
 ## First login on the VA nodes
 

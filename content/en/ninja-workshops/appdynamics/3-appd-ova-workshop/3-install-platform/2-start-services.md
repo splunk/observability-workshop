@@ -22,17 +22,17 @@ appdctl show cluster
 {{% tab title="Example Output" %}}
 
 ``` text
- NODE                         | ROLE  | READY
-------------------------------+-------+-------
- appd-va-i-0aebedc43280a0d55  | voter | true
- appd-va-i-0ae3cd1a679537032  | voter | true
- appd-va-i-0c6f73563f2c48bce  | voter | true
+ NODE                        | INTERNAL IP   | K8S ROLE      | HA ROLE | READY | SCHEDULABLE
+-----------------------------+---------------+---------------+---------+-------+-------------
+ appd-va-i-0ae3cd1a679537032 | 172.31.80.236 | control-plane | voter   | true  | true
+ appd-va-i-0aebedc43280a0d55 | 172.31.39.235 | control-plane | voter   | true  | true
+ appd-va-i-0c6f73563f2c48bce | 172.31.6.34   | control-plane | voter   | true  | true
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-All three nodes should be `voter` and `READY` set to `true`. Stop here if a node is missing or `READY` is `false`.
+All three nodes should show `HA ROLE` `voter` and `READY` `true`. Stop here if a node is missing or `READY` is `false`.
 
 ## Confirm globals.yaml.gotmpl
 
@@ -119,7 +119,7 @@ ls -l /var/appd/config/license.lic
 {{% tab title="Example Output" %}}
 
 ``` text
--rw-r--r-- 1 appduser appduser <size> <date> /var/appd/config/license.lic
+-rw-r----- 1 appduser appduser <size> <date> /var/appd/config/license.lic
 ```
 
 {{% /tab %}}
@@ -133,7 +133,7 @@ The command is `appdcli start <service> <profile>`.
 
 `<service>` is which set of services to install. `appd` is the core platform: the Controller, Events, EUM, Synthetic, and the metrics services. That set also starts the Kubernetes operators. Later steps use the same command with another service name, such as `aiops`, `secureapp`, or `atd`.
 
-`<profile>` is the size: `small`, `medium`, `large`, or `xlarge`. `small` is the size for this three-node workshop. The command reads `/var/appd/config/globals.yaml.gotmpl` and `secrets.yaml`, and copies that config to the other nodes. It usually finishes in a few minutes and can take about 10. Keep the SSH session open until it finishes. A quiet prompt still logs out after 15 minutes. That fix is in [SSH session times out](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-troubleshooting/3-ssh-timeout/).
+`<profile>` is the size: `small`, `medium`, `large`, or `xlarge`. `small` is the size for this three-node workshop. The command reads `/var/appd/config/globals.yaml.gotmpl` and `secrets.yaml`, and copies that config to the other nodes. It usually takes about 8 minutes and can take 10. While it runs it prints a progress line for each step, so the output is longer than the example below. Keep the SSH session open until it finishes. A quiet prompt still logs out after 15 minutes. That fix is in [SSH session times out](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-troubleshooting/3-ssh-timeout/).
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -147,6 +147,9 @@ appdcli start appd small
 
 ``` text
 Kubernetes operators started successfully.
+...
+Helmfile summary
+  Completed successfully
 Services started successfully.
 ```
 
@@ -159,7 +162,7 @@ If the command fails in `auth-service-ingress` with `pods "auth-mysql-router-...
 
 ## Confirm the services are up
 
-Wait 2 to 3 minutes after `Services started successfully`. Synthetic and Data Ingestion can show `Failed` until their pods are ready. Run the status command again and those rows become `Success`.
+The services keep starting after `Services started successfully`. For the next 10 to 15 minutes, Controller, Metrics Reader, Synthetic, and Data Ingestion can show `Failed` until their pods are ready. Run the status command every few minutes until those rows become `Success`.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
