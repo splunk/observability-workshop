@@ -191,7 +191,7 @@
 - id: searchNoMatch
   translation: '"{query}" に一致するワークショップやページはありません。より短い、または一般的な語句でお試しください。'
 - id: searchCategoriesHint
-  translation: "ワークショップカテゴリー — 入力して全ページを検索"
+  translation: "ワークショップカテゴリ — 入力して全ページを検索"
 - id: searchNavigate
   translation: "移動"
 - id: searchOpen
