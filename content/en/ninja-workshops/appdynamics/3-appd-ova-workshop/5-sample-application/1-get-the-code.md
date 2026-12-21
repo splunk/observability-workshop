@@ -7,7 +7,7 @@ draft: false
 
 ## Log in to the utility server
 
-Connect to the utility server as `splunk` on port 2222. The password is on your Splunk Show event page.
+Connect to the utility server as `splunk`. The password is on your Splunk Show event page. On the Cisco VPN (CCI VPN, Splunk profile), use SSH on port 2222:
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -28,7 +28,7 @@ splunk@show-demo-i-0cff2997f0aa30e60:~$
 {{% /tab %}}
 {{< /tabs >}}
 
-If port 2222 is blocked on your network, open the **Web SSH** terminal at `https://i-<util-instance-id>.splunk.show:7469` instead.
+Off the VPN, open the utility server's **Web SSH** terminal at `https://i-<util-instance-id>.splunk.show:7469` instead. Direct SSH on port 2222 only works from the VPN.
 
 ## Download ShopEasy
 

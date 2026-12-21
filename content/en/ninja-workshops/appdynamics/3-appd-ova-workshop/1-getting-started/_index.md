@@ -27,7 +27,16 @@ The utility server can't reach the VA nodes on their public IPs. From the utilit
 
 ## Connect over SSH
 
-All four servers run SSH on port **2222**, not 22.
+All four servers run SSH on port **2222**, not 22. How you reach them depends on whether you're on the VPN:
+
+| Where you are | How to connect |
+|---|---|
+| On the Cisco VPN (CCI VPN, **Splunk** profile) | SSH straight from your laptop to any of the four servers on their public IPs, port 2222 |
+| Off the VPN | Open the utility server's **Web SSH** terminal in your browser at `https://i-<util-instance-id>.splunk.show:7469`. From there, SSH to the VA nodes on their **private** IPs, port 2222 |
+
+Direct SSH on port 2222 is not reachable from outside the VPN, so attendees without VPN access use Web SSH for everything.
+
+On the VPN, connect to node 1 like this:
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -48,7 +57,13 @@ appduser@appd-va-i-0aebedc43280a0d55:~$
 {{% /tab %}}
 {{< /tabs >}}
 
-If your network blocks port 2222, use the browser-based **Web SSH** for the utility server at `https://i-<util-instance-id>.splunk.show:7469`, then SSH from there to the nodes' private IPs.
+Off the VPN, from the utility server's Web SSH terminal, connect to node 1 on its private IP instead:
+
+``` bash
+ssh -p 2222 appduser@<NODE1_PRIVATE_IP>
+```
+
+Take the private IPs from the instance list you wrote down above.
 
 ## First login on the VA nodes
 
