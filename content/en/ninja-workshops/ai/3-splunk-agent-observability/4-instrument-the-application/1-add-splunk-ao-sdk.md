@@ -22,6 +22,42 @@ splunk-ao
 
 {{< /step >}}
 
+{{< step title="Create an API key" >}}
+
+To send traces to Splunk Agent Observability, you'll need to create an API key. 
+
+Login to the console (https://console.multitenant.sao.splunkcloud.com/workshop) using 
+your email address and password. 
+
+Click on your username at the top-right, and select **API keys** from the menu: 
+
+![Splunk Agent Observability Settings](../../images/sao-settings.webp)
+
+Then click the **Create new key** button to create a new API key: 
+
+![Splunk Agent Observability API Keys](../../images/sao-api-keys.webp)
+
+Then enter a name for the key, such as `my-workshop-key` and click **Create**: 
+
+![Splunk Agent Observability Create API Key](../../images/sao-create-api-key.webp)
+
+Copy the API key provided by Splunk Agent Observability and put it in a safe place, 
+as you won't be able to see it again. 
+
+{{< /step >}}
+
+
+{{< step title="Set the API Key" >}}
+
+Using the terminal for your EC2 instance, set an environment variable for your 
+API key by adding your key to the following command and then executing it: 
+
+```bash
+export SPLUNK_AO_API_KEY=your_api_key
+```
+
+{{< /step >}}
+
 {{< step title="Create a Kubernetes Secret" >}}
 
 Run the following command to create a Kubernetes secret, which stores the 

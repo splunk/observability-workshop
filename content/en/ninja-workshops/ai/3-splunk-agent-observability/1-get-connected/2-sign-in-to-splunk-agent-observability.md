@@ -7,17 +7,12 @@ time: 5 minutes
 
 ## Sign In to Splunk Agent Observability 
 
-To access Splunk Agent Observability, navigate to 
-[https://console.multitenant.sao.splunkcloud.com`](https://console.multitenant.sao.splunkcloud.com) using your browser. 
+Workshop attendees will receive an invitation email from Splunk Agent Observability. 
+Check your inbox for the email, then click on **Accept invite**: 
 
-The credentials are stored as environment variables on your EC2 instance: 
+![Splunk Agent Observability Invitation Email](../../images/sao-invitation.webp)
 
-```bash
-echo $SPLUNK_AO_USER
-echo $SPLUNK_AO_PASSWORD
-```
-
-Use these credentials to sign in to Splunk Agent Observability. 
+Set your preferred password, then use it to log in to Splunk Agent Observability. 
 
 After signing in, ensure that the `workshop` org is selected.  Then, you should see a screen 
 similar to the following example: 
