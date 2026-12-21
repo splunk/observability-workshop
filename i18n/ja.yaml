@@ -173,9 +173,9 @@
 - id: workshopVersion
   translation: "バージョン"
 - id: difficultyBeginner
-  translation: "初級"
+  translation: "入門"
 - id: difficultyEasy
-  translation: "やさしい"
+  translation: "初級"
 - id: difficultyIntermediate
   translation: "中級"
 - id: difficultyAdvanced
