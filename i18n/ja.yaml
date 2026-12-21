@@ -81,7 +81,7 @@
 - id: notFoundTitle
   translation: "このページにはトレースがありません。"
 - id: notFoundLead
-  translation: "この URL をすべてのメトリクス、ログ、スパンで検索しましたが、一致しませんでした。ワークショップ一覧は適切に計装されています。"
+  translation: "この URL をすべてのメトリクス、ログ、スパンで検索しましたが、一致しませんでした。ただし、ワークショップ一覧はしっかり計装されています。"
 - id: notFoundEyebrow
   translation: "404 · スパンが見つかりません"
 - id: notFoundQueryLabel
