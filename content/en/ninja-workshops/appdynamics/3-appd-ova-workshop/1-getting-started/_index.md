@@ -89,6 +89,21 @@ The nodes enforce a strict password policy, even for `sudo`:
 A password that meets the policy is `V4ult#K8s-Lab26`. Use it, or one of your own, and use the same password on all three nodes. `appdctl cluster init` asks for it several times.
 {{% /notice %}}
 
+### Optional: log in to the nodes without a password
+
+The `appduser` password is long, and you'll log in to the nodes many times. Installing an SSH key from the utility server on each node lets you log in from the utility server without pasting the password every time. Do this after you've changed the password on all three nodes.
+
+In the utility server's Web SSH terminal, create a key, then copy it to each node. `ssh-copy-id` asks for the `appduser` password once per node.
+
+``` bash
+test -f ~/.ssh/id_ed25519 || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+for h in i-<node1-instance-id> i-<node2-instance-id> i-<node3-instance-id>; do
+  ssh-copy-id -p 2222 appduser@$h.splunk.show
+done
+```
+
+After that, `ssh -p 2222 appduser@i-<node1-instance-id>.splunk.show` logs straight in. `sudo` on the nodes still asks for the password. On the VPN, you can do the same from your laptop with the nodes' public IPs.
+
 ## Find each node's private IP {#private-ip}
 
 Run this on each VA node and note the result:
