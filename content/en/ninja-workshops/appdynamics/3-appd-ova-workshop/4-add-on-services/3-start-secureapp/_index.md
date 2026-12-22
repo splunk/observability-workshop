@@ -238,7 +238,7 @@ Cisco Secure Application                   Success
 {{% /tab %}}
 {{< /tabs >}}
 
-Until a feed is processed, `health` ends with `feed has not been processed on at least one vuln pod`, and the status row stays `Failed`.
+Until a feed is processed, `health` ends with `feed has not been processed on at least one vuln pod`, and the status row stays `Failed`. If it stays that way, check the `ats` pod's log as described in [Secure Application Feed Not Processed](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-troubleshooting/4-secure-app-feed/).
 
 {{% notice title="Command form" style="info" icon="info-circle" %}}
 Older documentation uses `appdcli run secureapp <option>`. It still works but prints a deprecation warning. Use `appdcli secureapp <option>`.
