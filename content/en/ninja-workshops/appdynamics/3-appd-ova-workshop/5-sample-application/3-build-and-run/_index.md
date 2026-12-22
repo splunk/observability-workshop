@@ -67,7 +67,7 @@ Waiting for the web store on :8080......................... - up
 
 ## Start the shoppers
 
-`bin/load-start.sh` starts three headless Chrome shoppers in the background. Each one runs a new journey every few seconds: browse, search, purchase, abandoned cart, declined card, big-ticket purchase, or the product page with a JavaScript error.
+`bin/load-start.sh` starts eight headless Chrome shoppers in the background. Each one runs a new journey every few seconds: browse, search, purchase, abandoned cart, declined card, big-ticket purchase, or the product page with a JavaScript error.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -81,7 +81,7 @@ bin/status.sh
 {{% tab title="Example Output" %}}
 
 ``` text
-Load driver started (pid 800815, 3 shoppers); log: /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/logs/load-driver.log
+Load driver started (pid 800815, 8 shoppers); log: /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/logs/load-driver.log
 mysql            active
 catalog-service  running (pid 800186)     :8081 HTTP 404
 payment-service  running (pid 800229)     :8083 HTTP 404

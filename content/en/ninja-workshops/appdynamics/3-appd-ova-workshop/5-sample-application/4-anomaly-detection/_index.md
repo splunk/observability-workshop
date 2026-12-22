@@ -50,7 +50,7 @@ Once rows are **Ready**, anomalies appear on the **Anomalies** tab, and on the b
 | Detection Sensitivity | How unusual behavior has to be before it's reported. **High** reports more anomalies with lower statistical confidence. **Low** reports fewer with higher confidence. **Medium** is the default |
 | Test mode | Tunes the models for non-production environments with low traffic, so anomalies are still detected when there are few calls |
 
-Neither setting shortens training. Sensitivity only changes how many anomalies are reported after the models are ready. Leave both at their defaults for ShopEasy; three shoppers produce enough traffic for the regular models.
+Neither setting shortens training. Sensitivity only changes how many anomalies are reported after the models are ready. Leave both at their defaults for ShopEasy; eight shoppers produce enough traffic for the regular models.
 
 {{% notice title="Browser app" style="info" icon="info-circle" %}}
 Anomaly Detection for the browser app is a separate switch. To turn it on for `ShopEasy-Web`, choose **User Experience: Browser Apps > ShopEasy-Web** in the same **Select...** menu, or open the browser app and select **Alert & Respond > Anomaly Detection** in its left menu. Then set it to **ON**.
