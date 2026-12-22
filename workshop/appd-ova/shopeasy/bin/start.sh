@@ -47,7 +47,7 @@ for svc in "${SERVICES[@]}"; do
     export APPDYNAMICS_AGENT_NODE_NAME="$svc-$(hostname -s)"
     if dual_mode; then
       # appd.app.name keeps the OpenTelemetry data out of the agent's own application.
-      export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+      export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:$OTIG_HTTP_PORT"
       export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
       export OTEL_SERVICE_NAME="$svc"
       export OTEL_RESOURCE_ATTRIBUTES="appd.app.name=${OTEL_APP_NAME:-ShopEasy-OTel},service.namespace=${OTEL_APP_NAME:-ShopEasy-OTel},deployment.environment.name=shopeasy,host.name=$(hostname -s)"

@@ -5,6 +5,9 @@ LOG_DIR="$APP_HOME/logs"
 RUN_DIR="$APP_HOME/run"
 AGENT_DIR="$APP_HOME/agent"
 OTIG_DIR="$APP_HOME/otig"
+# Off the OpenTelemetry defaults (4317, 4318, 13133): Splunk Show servers run a Splunk OpenTelemetry Collector on them.
+OTIG_GRPC_PORT=14317
+OTIG_HTTP_PORT=14318
 OTIG_HEALTH_PORT=13134
 mkdir -p "$LOG_DIR" "$RUN_DIR"
 

@@ -21,16 +21,15 @@ if [[ ! -x "$OTIG_DIR/otelcol-appd" || "$(cat "$OTIG_DIR/VERSION" 2>/dev/null | 
   rm -rf "$tmp"
 fi
 
-# Merged over collector-config.yaml by bin/start.sh. Only ShopEasy on this server sends to OTIG, and
-# the health check moves off 13133, which the Splunk OpenTelemetry Collector uses on Splunk Show servers.
+# Merged over collector-config.yaml by bin/start.sh. Only ShopEasy on this server sends to OTIG.
 cat > "$OTIG_DIR/shopeasy.yaml" <<EOF
 receivers:
   otlp:
     protocols:
       grpc:
-        endpoint: "localhost:4317"
+        endpoint: "localhost:${OTIG_GRPC_PORT}"
       http:
-        endpoint: "localhost:4318"
+        endpoint: "localhost:${OTIG_HTTP_PORT}"
 extensions:
   healthcheckv2:
     http:
