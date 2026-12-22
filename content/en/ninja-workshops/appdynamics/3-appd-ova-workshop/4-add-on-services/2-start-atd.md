@@ -5,7 +5,7 @@ description: Install Automated Transaction Diagnostics with appdcli start atd sm
 draft: false
 ---
 
-Do this on **node 1**, after AIOps is up.
+Do this on **node 1**, after AIOps is up. Transaction Diagnostics doesn't depend on AIOps, so you can also do this first or in any order. The workshop follows this order only to start one add-on at a time.
 
 The command is still `appdcli start <service> <profile>`. The service this time is `atd`. The profile is `small`, the same size you used for `appd` and `aiops`. Pass `small` every time. This installs Automated Transaction Diagnostics.
 
