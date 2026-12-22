@@ -1,13 +1,13 @@
 ---
-title: 3. Start the MCP Servers
-weight: 3
+title: 4. Start the MCP Servers
+weight: 4
 description: Install the Virtual Appliance and AppDynamics MCP servers with appdcli start mcp small.
 draft: false
 ---
 
-Do this on **node 1**, after Automated Transaction Diagnostics is up.
+Do this on **node 1**, after the Secure Application steps.
 
-The command is still `appdcli start <service> <profile>`. The service this time is `mcp`. The profile is `small`, the same size you used for `appd`, `aiops`, and `atd`. Pass `small` every time. This one command installs both Model Context Protocol servers: the Virtual Appliance server and the AppDynamics server.
+The command is still `appdcli start <service> <profile>`. The service this time is `mcp`. The profile is `small`, the same size you used for `appd`, `aiops`, `atd`, and `secureapp`. Pass `small` every time. This one command installs both Model Context Protocol servers: the Virtual Appliance server and the AppDynamics server.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -49,7 +49,7 @@ appdynamics-va-mcp-deployment-7bc46ffd8b-wvk2b   1/1     Running
 {{% /tab %}}
 {{< /tabs >}}
 
-Wait until those pods are `Running`, then check the status. **VA Model Context Protocol** and **AppDynamics Model Context Protocol** should both be `Success`. Anomaly Detection / Root Cause Analysis, Automated Transaction Diagnostics, and the core rows stay `Success`. Secure Application, AI Insights, and Log Connect stay `Not Installed` until their own steps.
+Wait until those pods are `Running`, then check the status. **VA Model Context Protocol** and **AppDynamics Model Context Protocol** should both be `Success`. Anomaly Detection / Root Cause Analysis, Automated Transaction Diagnostics, and the core rows stay `Success`. Cisco Secure Application stays `Failed` if its feed hasn't been processed yet. AI Insights and Log Connect stay `Not Installed` until their own steps.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
