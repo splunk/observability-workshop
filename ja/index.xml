@@ -71,9 +71,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -81,7 +81,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/obi/02-obi-docker
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;docker-compose down
@@ -98,7 +98,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;自分のストアに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -119,7 +119,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;SDKと設定の追加&lt;/span&gt;
 &lt;/header&gt;
@@ -132,7 +132,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;失敗したSyntheticsのテスト実行を見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -144,7 +144,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Syntheticテストを見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -162,7 +162,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;失敗したSyntheticsのテスト実行を見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -175,7 +175,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Agent Controlの追加&lt;/span&gt;
 &lt;/header&gt;
@@ -189,7 +189,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Agent Controlを追加する&lt;/span&gt;
 &lt;/header&gt;
@@ -209,7 +209,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-2-python-warmup-1-install-and-run-md-10-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-2-python-warmup-1-install-and-run-md-10-1--0-tab-0" data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/obi/01-obi-python
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;python3 -m venv .venv
@@ -219,7 +219,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-2-python-warmup-1-install-and-run-md-10-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-2-python-warmup-1-install-and-run-md-10-1--0-tab-1" hidden data-tab-label="出力例"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Collecting flask&amp;gt;=3.0,&amp;lt;4.0
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Downloading ...
@@ -244,14 +244,14 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-0" data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl get nodes&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-1" hidden data-tab-label="出力例"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME STATUS ROLES AGE VERSION
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;k3d-shw-ece9-cluster-agent-0 Ready &amp;lt;none&amp;gt; 4h6m v1.33.4+k3s1
@@ -261,14 +261,14 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-2" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-2" hidden data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl get nodes&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-3" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-3" hidden data-tab-label="出力例"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME STATUS ROLES AGE VERSION
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;k3d-shw-ece9-cluster-agent-0 Ready &amp;lt;none&amp;gt; 4h6m v1.33.4+k3s1
@@ -278,14 +278,14 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-4" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-4" hidden data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl get nodes&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-panel-5" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-1-build-and-load-images-md-10-1--0-tab-5" hidden data-tab-label="出力例"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME STATUS ROLES AGE VERSION
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;k3d-shw-ece9-cluster-agent-0 Ready &amp;lt;none&amp;gt; 4h6m v1.33.4+k3s1
@@ -311,9 +311,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -339,9 +339,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -369,7 +369,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;カスタムダッシュボードを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -419,7 +419,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エージェントの動作を調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -433,7 +433,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エージェントの動作を調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -462,7 +462,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;ファネルを調べる&lt;/span&gt;
 &lt;/header&gt;
@@ -495,7 +495,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;自分のPlaygroundでテストを始める&lt;/span&gt;
 &lt;/header&gt;
@@ -552,7 +552,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Collectorを起動してヘルスを確認する&lt;/span&gt;
 &lt;/header&gt;
@@ -622,7 +622,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Config BuilderでFilter Processorを追加する&lt;/span&gt;
 &lt;/header&gt;
@@ -641,9 +641,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -651,7 +651,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Attributes ProcessorとRedaction Processorを追加する&lt;/span&gt;
 &lt;/header&gt;
@@ -686,7 +686,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Config BuilderでTransform Processorを追加する&lt;/span&gt;
 &lt;/header&gt;
@@ -704,7 +704,7 @@
  &lt;header class="ack__bar"&gt;
  &lt;span class="ack__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/&gt;&lt;line x1="12" y1="9" x2="12" y2="13"/&gt;&lt;line x1="12" y1="17" x2="12.01" y2="17"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
- &lt;span class="ack__bar-label"&gt;Acknowledge&lt;/span&gt;
+ &lt;span class="ack__bar-label"&gt;確認&lt;/span&gt;
  &lt;span class="ack__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
  &lt;span class="ack__bar-title"&gt;統合設定は1回のみ必要です&lt;/span&gt;
  &lt;/header&gt;
@@ -735,9 +735,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -745,7 +745,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;完成した設定で起動する&lt;/span&gt;
 &lt;/header&gt;
@@ -773,7 +773,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/context-propagation
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash scripts/build-images.sh payment-gateway
@@ -795,7 +795,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/context-propagation
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash scripts/build-images.sh payment-api fulfillment-worker
@@ -884,7 +884,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;ワークショップのメトリクスパイプラインをローカルで検証する&lt;/span&gt;
 &lt;/header&gt;
@@ -894,7 +894,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Descriptor:
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; Name: system.cpu.time
@@ -936,7 +936,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;時間枠を広げてエラーを表示する&lt;/span&gt;
 &lt;/header&gt;
@@ -984,7 +984,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;helm delete splunk-otel-collector&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
@@ -1051,7 +1051,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;テストプレイバックを確認する&lt;/span&gt;
 &lt;/header&gt;
@@ -1072,7 +1072,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;テストプレイバックを確認する&lt;/span&gt;
 &lt;/header&gt;
@@ -1093,7 +1093,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Custom Eventのレイテンシーチャートを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -1119,7 +1119,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;アシスタントの実行と試用&lt;/span&gt;
 &lt;/header&gt;
@@ -1133,7 +1133,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;アシスタントを実行して試す&lt;/span&gt;
 &lt;/header&gt;
@@ -1146,7 +1146,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;RUMダッシュボードを探索する&lt;/span&gt;
 &lt;/header&gt;
@@ -1174,7 +1174,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-2-deploy-baseline-md-10-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-2-deploy-baseline-md-10-1--0-tab-0" data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/obi/03-obi-k8s
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl apply -f namespace.yaml
@@ -1184,7 +1184,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-2-deploy-baseline-md-10-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-5-kubernetes-2-deploy-baseline-md-10-1--0-tab-1" hidden data-tab-label="出力例"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;namespace/obi-workshop created
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;deployment.apps/frontend created
@@ -1208,7 +1208,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;クイックスタートセットアップ&lt;/span&gt;
 &lt;/header&gt;
@@ -1217,13 +1217,13 @@
 &lt;section class="step"&gt;
 &lt;div class="step__num"&gt;1&lt;/div&gt;
 &lt;div&gt;
-&lt;header class="step__head"&gt;&lt;p class="step__title"&gt;環境のアクティベート&lt;/p&gt;</description></item><item><title>コピーしたチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</guid><description>&lt;p&gt;このセクションでは、&lt;strong&gt;Copy and Paste&lt;/strong&gt; 機能を使ってダッシュボードを拡張します。APM Service Dashboardのセクションでいくつかのチャートをコピーしたことを思い出してください。それらのチャートをダッシュボードに追加します。&lt;/p&gt;</description></item><item><title>コピーしたチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/9-custom-dashboard/2-add-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/9-custom-dashboard/2-add-chart/</guid><description>&lt;p&gt;このセクションでは、&lt;strong&gt;コピー＆ペースト&lt;/strong&gt;機能を使用してダッシュボードを拡張します。APMサービスダッシュボードのセクションでいくつかのチャートをコピーしたことを思い出してください。これからそれらのチャートをダッシュボードに追加します。&lt;/p&gt;</description></item><item><title>コンソールでコントロールを定義する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/3-splunk-agent-observability/8-apply-guardrails/2-define-controls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/3-splunk-agent-observability/8-apply-guardrails/2-define-controls/</guid><description>&lt;p&gt;アプリは制御可能なステップを &lt;em&gt;登録&lt;/em&gt; しましたが、&lt;em&gt;ルールを定義&lt;/em&gt; するのはSplunk Agent Observabilityコンソールです。どのステップを管理するか、どの条件でトリガーするか、一致した場合にブロックするかステアリングするかを設定します。&lt;/p&gt;</description></item><item><title>コンソールでコントロールを定義する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/5-splunk-agent-observability-o11y-cloud/8-apply-guardrails/2-define-controls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/5-splunk-agent-observability-o11y-cloud/8-apply-guardrails/2-define-controls/</guid><description>&lt;p&gt;アプリは制御可能なステップを &lt;em&gt;登録&lt;/em&gt; するようになりましたが、&lt;em&gt;ルールを定義&lt;/em&gt; するのはSplunk Agent Observabilityのコンソールです。どのステップを管理対象にするか、どの条件で発動するか、一致したときにブロックするかステアリングするかを、ここで決めます。&lt;/p&gt;</description></item><item><title>ストアのデータを確認する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</guid><description>&lt;div class="callout callout--tip"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Tip&lt;/p&gt;&lt;div class="callout__body"&gt;以下のスクリーンショットで使用しているRUMアプリケーションの名前は &lt;strong&gt;workshop&lt;/strong&gt; のため、アプリケーション名の例として &lt;strong&gt;workshop-store&lt;/strong&gt; を使用しています。&lt;br&gt;
+&lt;header class="step__head"&gt;&lt;p class="step__title"&gt;環境のアクティベート&lt;/p&gt;</description></item><item><title>コピーしたチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/6-custom-dashboard/2-add-chart/</guid><description>&lt;p&gt;このセクションでは、&lt;strong&gt;Copy and Paste&lt;/strong&gt; 機能を使ってダッシュボードを拡張します。APM Service Dashboardのセクションでいくつかのチャートをコピーしたことを思い出してください。それらのチャートをダッシュボードに追加します。&lt;/p&gt;</description></item><item><title>コピーしたチャートの追加</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/9-custom-dashboard/2-add-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/9-custom-dashboard/2-add-chart/</guid><description>&lt;p&gt;このセクションでは、&lt;strong&gt;コピー＆ペースト&lt;/strong&gt;機能を使用してダッシュボードを拡張します。APMサービスダッシュボードのセクションでいくつかのチャートをコピーしたことを思い出してください。これからそれらのチャートをダッシュボードに追加します。&lt;/p&gt;</description></item><item><title>コンソールでコントロールを定義する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/3-splunk-agent-observability/8-apply-guardrails/2-define-controls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/3-splunk-agent-observability/8-apply-guardrails/2-define-controls/</guid><description>&lt;p&gt;アプリは制御可能なステップを &lt;em&gt;登録&lt;/em&gt; しましたが、&lt;em&gt;ルールを定義&lt;/em&gt; するのはSplunk Agent Observabilityコンソールです。どのステップを管理するか、どの条件でトリガーするか、一致した場合にブロックするかステアリングするかを設定します。&lt;/p&gt;</description></item><item><title>コンソールでコントロールを定義する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/5-splunk-agent-observability-o11y-cloud/8-apply-guardrails/2-define-controls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/5-splunk-agent-observability-o11y-cloud/8-apply-guardrails/2-define-controls/</guid><description>&lt;p&gt;アプリは制御可能なステップを &lt;em&gt;登録&lt;/em&gt; するようになりましたが、&lt;em&gt;ルールを定義&lt;/em&gt; するのはSplunk Agent Observabilityのコンソールです。どのステップを管理対象にするか、どの条件で発動するか、一致したときにブロックするかステアリングするかを、ここで決めます。&lt;/p&gt;</description></item><item><title>ストアのデータを確認する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/3-rum/2-rum-overview-ii/</guid><description>&lt;div class="callout callout--tip"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;ヒント&lt;/p&gt;&lt;div class="callout__body"&gt;以下のスクリーンショットで使用しているRUMアプリケーションの名前は &lt;strong&gt;workshop&lt;/strong&gt; のため、アプリケーション名の例として &lt;strong&gt;workshop-store&lt;/strong&gt; を使用しています。&lt;br&gt;
 &lt;code&gt;[NAME OF WORKSHOP]&lt;/code&gt; は、インストラクターから割り当てられたワークショップ名に置き換えてください。&lt;/div&gt;&lt;/div&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;自分のストアに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -1248,7 +1248,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エージェントの動作を調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -1262,7 +1262,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エージェントの動作を調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -1289,9 +1289,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1299,7 +1299,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -s http://localhost:3000/create-order &lt;span class="p"&gt;|&lt;/span&gt; jq&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;
@@ -1315,7 +1315,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ssh -p 2222 \
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -L 30080:localhost:30080 \
@@ -1352,16 +1352,16 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
 &lt;ul&gt;
 &lt;li&gt;ログテーブルのエラーエントリをクリックします（リストに別のサービスからのまれなエラーがある場合に備えて、&lt;code&gt;hostname: &amp;quot;wire-transfer-service-xxxx&amp;quot;&lt;/code&gt; と表示されていることを確認してください）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>2. ログエントリの表示</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/2-log-entry/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/2-log-entry/</guid><description>&lt;p&gt;特定のログ行を見る前に、これまでに行ったことと、オブザーバビリティの3本柱に基づいてなぜここにいるのかを簡単に振り返ってみましょう&lt;/p&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>2. ログエントリの表示</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/2-log-entry/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/2-log-entry/</guid><description>&lt;p&gt;特定のログ行を見る前に、これまでに行ったことと、オブザーバビリティの3本柱に基づいてなぜここにいるのかを簡単に振り返ってみましょう&lt;/p&gt;
 &lt;table&gt;
  &lt;thead&gt;
  &lt;tr&gt;
@@ -1388,7 +1388,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -1397,11 +1397,11 @@
 &lt;ul&gt;
 &lt;li&gt;ログテーブルのエラーエントリをクリックします（リストに別のサービスからのまれなエラーもある場合は、&lt;code&gt;hostname: &amp;quot;paymentservice-xxxx&amp;quot;&lt;/code&gt; と表示されていることを確認してください）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>2. ログのフィルタリング</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/5-logs/2-log-filtering/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/5-logs/2-log-filtering/</guid><description>&lt;section class="exercise"&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>2. ログのフィルタリング</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/5-logs/2-log-filtering/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/5-logs/2-log-filtering/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -1421,7 +1421,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -1436,7 +1436,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;RUMで調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -1453,21 +1453,21 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-0" data-tab-label="Command"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cd ~/o11y-lambda-lab/auto&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-1" hidden data-tab-label="Command"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cd ~/o11y-lambda-lab/auto&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-panel-2" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-2-auto-instrumentation-md-11-1--0-tab-2" hidden data-tab-label="Command"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cd ~/o11y-lambda-lab/auto&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
@@ -1479,7 +1479,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Logsを開いて環境を選択する&lt;/span&gt;
 &lt;/header&gt;
@@ -1549,9 +1549,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1596,9 +1596,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1625,7 +1625,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Ingest Pipelineの更新&lt;/span&gt;
 &lt;/header&gt;
@@ -1652,7 +1652,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;PlannerState&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;TypedDict&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;messages&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Annotated&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;List&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;AnyMessage&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt; &lt;span class="n"&gt;add_messages&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
@@ -1672,9 +1672,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1682,7 +1682,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../otelcol --config&lt;span class="o"&gt;=&lt;/span&gt;gateway.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;&lt;strong&gt;Agent を起動する&lt;/strong&gt;: &lt;strong&gt;Agent terminal&lt;/strong&gt; で次のコマンドを実行します。&lt;/p&gt;</description></item><item><title>5.2 設定の検証</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-2-validate-configuration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/2-advanced-collector/5-deploy-and-validate/5-2-validate-configuration/</guid><description>&lt;p&gt;更新したCollectorは &lt;strong&gt;Collector terminal&lt;/strong&gt; で実行したままにします。以下の各コマンドは、すでに &lt;code&gt;[WORKSHOP]/1-agent&lt;/code&gt; にいる &lt;strong&gt;Command terminal&lt;/strong&gt; で実行します。&lt;/p&gt;
@@ -1698,9 +1698,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1829,9 +1829,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -1858,7 +1858,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;テストトレースを送信する&lt;/span&gt;
 &lt;/header&gt;
@@ -1874,14 +1874,14 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-0" data-tab-label="Load Generatorの起動"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../loadgen -count &lt;span class="m"&gt;5&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-foundations-2-opentelemetry-collector-workshops-2-advanced-collector-1-agent-1-3-send-traces-md-1-1--0-tab-1" hidden data-tab-label="Collectorのデバッグ出力"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Traces {&amp;#34;otelcol.component.id&amp;#34;: &amp;#34;debug&amp;#34;, &amp;#34;otelcol.component.kind&amp;#34;: &amp;#34;exporter&amp;#34;, &amp;#34;otelcol.signal&amp;#34;: &amp;#34;traces&amp;#34;, &amp;#34;resource spans&amp;#34;: 1, &amp;#34;spans&amp;#34;: 1}
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ResourceSpans #0
@@ -1978,9 +1978,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2006,7 +2006,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-3-docker-k8s-otel-3-deploy-dotnet-app-md-12-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-3-docker-k8s-otel-3-deploy-dotnet-app-md-12-1--0-tab-0" data-tab-label="Script"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo apt-get update &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; sudo apt-get install -y dotnet-sdk-8.0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -2014,7 +2014,7 @@
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-3-docker-k8s-otel-3-deploy-dotnet-app-md-12-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-3-docker-k8s-otel-3-deploy-dotnet-app-md-12-1--0-tab-1" hidden data-tab-label="Example Output"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Hit:1 http://us-west-1.ec2.archive.ubuntu.com/ubuntu jammy InRelease
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Hit:2 http://us-west-1.ec2.archive.ubuntu.com/ubuntu jammy-updates InRelease
@@ -2050,7 +2050,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Apacheレシーバーの設定の確認&lt;/span&gt;
 &lt;/header&gt;
@@ -2061,9 +2061,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2083,7 +2083,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Tag Spotlightで問題のバージョンを見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -2101,7 +2101,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;paymentserviceのTag Spotlightを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -2131,7 +2131,7 @@
 &lt;/h2&gt;
 &lt;p&gt;ROSA CLIを使用してOpenShiftクラスターをデプロイします。&lt;/p&gt;
 &lt;p&gt;まず、いくつかの環境変数を設定する必要があります&lt;/p&gt;
-&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;</description></item><item><title>3. Cloud ControlとAI Canvas</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/7-troubleshooting-with-ai/3-cloud-control-ai-canvas/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/7-troubleshooting-with-ai/3-cloud-control-ai-canvas/</guid><description>&lt;p&gt;これまでの調査の各ステップは、すべてSplunk Observability Cloudの中で完結していました。しかし、実際のインシデントが製品の境界に収まることはほとんどありません。チェックアウトの遅さは、アプリケーションが原因の場合もあれば、ユーザーとデータセンター間のネットワーク経路、ファイアウォールポリシー、基盤となるインフラストラクチャが原因の場合もあります。それぞれ担当するチームが異なり、各チームが異なるツールを使っています。&lt;/p&gt;</description></item><item><title>Database Query Performance</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/6-profiling-db-query/3-dbquery/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/6-profiling-db-query/3-dbquery/</guid><description>&lt;p&gt;Database Query Performanceを使用すると、Splunk APMで直接、データベースクエリがサービスの可用性に与える影響をモニターできます。これにより、データベースを計装することなく、長時間実行されるクエリ、最適化されていないクエリ、または重いクエリを迅速に特定し、それらが引き起こしている可能性のある問題を軽減できます。&lt;/p&gt;</description></item><item><title>ゼロコンフィグ - Frontend サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</guid><description>&lt;h2 id="1-frontend-サービスへのパッチ適用"&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;</description></item><item><title>3. Cloud ControlとAI Canvas</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/7-troubleshooting-with-ai/3-cloud-control-ai-canvas/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/7-troubleshooting-with-ai/3-cloud-control-ai-canvas/</guid><description>&lt;p&gt;これまでの調査の各ステップは、すべてSplunk Observability Cloudの中で完結していました。しかし、実際のインシデントが製品の境界に収まることはほとんどありません。チェックアウトの遅さは、アプリケーションが原因の場合もあれば、ユーザーとデータセンター間のネットワーク経路、ファイアウォールポリシー、基盤となるインフラストラクチャが原因の場合もあります。それぞれ担当するチームが異なり、各チームが異なるツールを使っています。&lt;/p&gt;</description></item><item><title>Database Query Performance</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/6-profiling-db-query/3-dbquery/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/1-automatic-discovery/2-petclinic-kubernetes/6-profiling-db-query/3-dbquery/</guid><description>&lt;p&gt;Database Query Performanceを使用すると、Splunk APMで直接、データベースクエリがサービスの可用性に与える影響をモニターできます。これにより、データベースを計装することなく、長時間実行されるクエリ、最適化されていないクエリ、または重いクエリを迅速に特定し、それらが引き起こしている可能性のある問題を軽減できます。&lt;/p&gt;</description></item><item><title>ゼロコンフィグ - Frontend サービス</title><link>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/unsupported-field-workshops/3-nodejs-kubernetes/3-frontend-service/</guid><description>&lt;h2 id="1-frontend-サービスへのパッチ適用"&gt;
  &lt;span class="heading-text"&gt;1. Frontend サービスへのパッチ適用&lt;/span&gt;
  &lt;a class="heading-anchor" href="#1-frontend-%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e3%81%b8%e3%81%ae%e3%83%91%e3%83%83%e3%83%81%e9%81%a9%e7%94%a8" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -2144,16 +2144,16 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;helm -n obi-workshop upgrade splunk-otel-collector &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; splunk-otel-collector-chart/splunk-otel-collector &lt;span class="se"&gt;\
@@ -2194,9 +2194,9 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2229,7 +2229,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-4-docker-obi-magic-3-verify-traces-md-10-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-4-docker-obi-magic-3-verify-traces-md-10-1--0-tab-0" data-tab-label="スクリプト"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;docker-compose ps
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -s localhost:3000/create-order &lt;span class="p"&gt;|&lt;/span&gt; jq
@@ -2238,7 +2238,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-4-docker-obi-magic-3-verify-traces-md-10-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-ninja-workshops-instrumentation-4-obi-ebpf-4-docker-obi-magic-3-verify-traces-md-10-1--0-tab-1" hidden data-tab-label="期待される結果"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;# docker-compose ps - all 6 containers running
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;# curl - returns JSON order confirmation
@@ -2264,9 +2264,9 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2288,9 +2288,9 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2306,7 +2306,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;SyntheticsからAPMに移動する&lt;/span&gt;
 &lt;/header&gt;
@@ -2324,7 +2324,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;SyntheticsからAPMに移動する&lt;/span&gt;
 &lt;/header&gt;
@@ -2350,7 +2350,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;SyntheticsからAPMにジャンプする&lt;/span&gt;
 &lt;/header&gt;
@@ -2376,7 +2376,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;遅いPlaceOrderセッションに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -2395,7 +2395,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;RUMダッシュボードを確認する&lt;/span&gt;
 &lt;/header&gt;
@@ -2411,7 +2411,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;最も長いセッションを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -2437,7 +2437,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーメッセージを調査する&lt;/span&gt;
 &lt;/header&gt;
@@ -2447,7 +2447,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -2456,11 +2456,11 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;ul&gt;
 &lt;li&gt;ログテーブルのエラーエントリをクリックします（リストに別のサービスからのまれなエラーが含まれている場合に備えて、&lt;code&gt;hostname: &amp;quot;paymentservice-xxxx&amp;quot;&lt;/code&gt; と表示されていることを確認してください）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>3. ログタイムラインチャート</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/3-log-timeline-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/3-log-timeline-chart/</guid><description>&lt;p&gt;Log Observerで特定のビューを持った後、そのビューをダッシュボードで使用できると、将来的に問題の検出や解決にかかる時間を短縮するのに非常に役立ちます。ワークショップの一環として、これらのチャートを使用する例示的なカスタムダッシュボードを作成します。&lt;/p&gt;</description></item><item><title>支払いエラーを調査する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/4-apm/3-apm-payment-errors/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/4-apm/3-apm-payment-errors/</guid><description>&lt;section class="exercise"&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>3. ログタイムラインチャート</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/3-log-timeline-chart/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/7-log-observer/3-log-timeline-chart/</guid><description>&lt;p&gt;Log Observerで特定のビューを持った後、そのビューをダッシュボードで使用できると、将来的に問題の検出や解決にかかる時間を短縮するのに非常に役立ちます。ワークショップの一環として、これらのチャートを使用する例示的なカスタムダッシュボードを作成します。&lt;/p&gt;</description></item><item><title>支払いエラーを調査する</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/4-apm/3-apm-payment-errors/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/1-intro/4-apm/3-apm-payment-errors/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;支払いエラーを特定する&lt;/span&gt;
 &lt;/header&gt;
@@ -2528,7 +2528,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;plan_travel_internal&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;origin&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
@@ -2569,9 +2569,9 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2593,7 +2593,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ansible-playbook -i inventory-cloud.yaml smartagent.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;インベントリファイルに別の名前を付けた場合は、&lt;code&gt;inventory-cloud.yaml&lt;/code&gt; を適切なファイル名に置き換えます。&lt;/p&gt;</description></item><item><title>パイプライン作成</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/appdynamics/1-appd-workshop/6-smartagent/2-jenkins-automation/3-pipeline-creation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/appdynamics/1-appd-workshop/6-smartagent/2-jenkins-automation/3-pipeline-creation/</guid><description>&lt;h2 id="概要"&gt;
@@ -2612,7 +2612,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;パイプラインを通してログを送信する&lt;/span&gt;
 &lt;/header&gt;
@@ -2622,7 +2622,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../loadgen -logs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;このコマンドは、名言（quotes）を &lt;code&gt;quotes.log&lt;/code&gt; に途切れなく書き込みます。&lt;code&gt;file_log/quotes&lt;/code&gt; レシーバーがこのファイルを読み取り、各行をOpenTelemetryのログレコードに変換して、&lt;code&gt;logs/workshop&lt;/code&gt; を通じてCollectorのdebugエクスポーターとfileエクスポーターに送ります。&lt;/p&gt;</description></item><item><title>検索リクエスト</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/1-synthetics-scripting/2-api-test/4-search-request/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/1-synthetics-scripting/2-api-test/4-search-request/</guid><description>&lt;h2 id="検索リクエストの追加"&gt;
@@ -2664,7 +2664,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;apache-hpa.yamlの確認&lt;/span&gt;
 &lt;/header&gt;
@@ -2674,9 +2674,9 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -2688,11 +2688,11 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックして &lt;code&gt;version&lt;/code&gt; を選択します。これはサービスのバージョンを示すタグです。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;silver&lt;/strong&gt; と &lt;strong&gt;bronze&lt;/strong&gt; についても同じ操作を繰り返します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>4. APMサービスブレイクダウン</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>4. APMサービスブレイクダウン</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;サービスをバージョン別に分解する&lt;/span&gt;
 &lt;/header&gt;
@@ -2703,11 +2703,11 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;li&gt;右側のペインで &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックします。&lt;/li&gt;
 &lt;li&gt;リストから &lt;code&gt;version&lt;/code&gt; を選択します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>4. APMサービスブレイクダウン</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>4. APMサービスブレイクダウン</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/4-apm-service-breakdown/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/4-apm-service-breakdown/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;テナントレベルでブレイクダウンする&lt;/span&gt;
 &lt;/header&gt;
@@ -2721,7 +2721,7 @@ Collectorは、クラスター内で動作するインフラストラクチャ�
 &lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt;をクリックして &lt;code&gt;version&lt;/code&gt; を選択します。これはサービスバージョンを表示するタグです。&lt;/li&gt;
 &lt;li&gt;これを&lt;strong&gt;silver&lt;/strong&gt;と&lt;strong&gt;bronze&lt;/strong&gt;についても繰り返します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>Browser Application の健全性を一目で確認する</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/2-rum/4-browser-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/2-rum/4-browser-summary/</guid><description>&lt;ul&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>Browser Application の健全性を一目で確認する</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/2-rum/4-browser-summary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/2-rum/4-browser-summary/</guid><description>&lt;ul&gt;
 &lt;li&gt;このランディングページで利用可能なUIとオプションに慣れましょう&lt;/li&gt;
 &lt;li&gt;Page Views/JavaScript ErrorsとRequest/Errorsを単一のビューで確認します&lt;/br&gt;
 Web Vitalsメトリクスと、Browser Applicationに関連して発火したDetectorを確認します&lt;/li&gt;
@@ -2755,7 +2755,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;遅いPlaceOrderセッションに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -2780,7 +2780,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;APMへのジャンプ地点を見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -2834,7 +2834,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-4-manual-instrumentation-md-11-1--0-tab-0" data-tab-label="Command"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/o11y-lambda-lab/manual&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
@@ -2877,7 +2877,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;build_workflow&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;StateGraph&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;graph&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;StateGraph&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;PlannerState&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
@@ -2893,22 +2893,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;graph&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;add_conditional_edges&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;activity_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;should_continue&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;graph&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;add_conditional_edges&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;plan_synthesizer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;should_continue&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;graph&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;ルーティングロジックは以下の通りです&lt;/p&gt;
-&lt;div class="code-block"&gt;
- &lt;div class="code-block__header"&gt;
- &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
- &lt;/div&gt;
- &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;should_continue&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;state&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;PlannerState&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;mapping&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;start&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;coordinator&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;flight_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;flight_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;hotel_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;hotel_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;activity_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;activity_specialist&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;plan_synthesizer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;plan_synthesizer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;}&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;mapping&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;get&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;state&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;current_agent&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt; &lt;span class="n"&gt;END&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;条件付きエッジを使用していますが、ワークフローは実質的にリニア（直線的）です&lt;/p&gt;</description></item><item><title>OpenTelemetry Collector Service</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/1-opentelemetry-collector/6-service/4-attributes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/1-opentelemetry-collector/6-service/4-attributes/</guid><description>&lt;h2 id="attributes-processor"&gt;
+ &lt;/div&gt;&lt;p&gt;ルーティングロジックは以下の通りです&lt;/p&gt;</description></item><item><title>OpenTelemetry Collector Service</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/1-opentelemetry-collector/6-service/4-attributes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/foundations/2-opentelemetry-collector-workshops/1-opentelemetry-collector/6-service/4-attributes/</guid><description>&lt;h2 id="attributes-processor"&gt;
  &lt;span class="heading-text"&gt;Attributes Processor&lt;/span&gt;
  &lt;a class="heading-anchor" href="#attributes-processor" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -2982,7 +2967,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;p&gt;このアプリにおけるLangGraphのノードは、ステートを受け取り、更新されたステートを返すPython関数です。&lt;/p&gt;
 &lt;p&gt;例えば、flight specialistは以下のようになります&lt;/p&gt;</description></item><item><title>ゲーム中の遅延を修正する</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/debug-problems/profiling/5-fix-ingame-slowness/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/debug-problems/profiling/5-fix-ingame-slowness/</guid><description>&lt;p&gt;ゲーム起動時の遅延が解決されたので、Door Gameを数ラウンドプレイして、ゲームの残りの部分も高速に動作することを確認しましょう。&lt;/p&gt;
 &lt;p&gt;ゲームをプレイしていて、他に遅延に気づきませんか？&lt;strong&gt;Splunk Observability&lt;/strong&gt; Cloudのデータを確認して、体感している内容を数値で把握しましょう。&lt;/p&gt;</description></item><item><title>テストの Advanced 設定</title><link>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/3-advanced-synthetics/5-advanced-settings/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/scenarios/optimize-end-user-experiences/3-advanced-synthetics/5-advanced-settings/</guid><description>&lt;p&gt;&lt;strong&gt;Advanced&lt;/strong&gt; をクリックします。これらの設定はオプションで、テストをさらに詳細に構成するために使用できます。&lt;/p&gt;
-&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;</description></item><item><title>Agentic AI アプリケーションのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/5-deploy-the-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/5-deploy-the-app/</guid><description>&lt;h2 id="agentic-ai-アプリケーションのデプロイ-linux"&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;</description></item><item><title>Agentic AI アプリケーションのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/5-deploy-the-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/5-deploy-the-app/</guid><description>&lt;h2 id="agentic-ai-アプリケーションのデプロイ-linux"&gt;
  &lt;span class="heading-text"&gt;Agentic AI アプリケーションのデプロイ (Linux)&lt;/span&gt;
  &lt;a class="heading-anchor" href="#agentic-ai-%e3%82%a2%e3%83%97%e3%83%aa%e3%82%b1%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3%e3%81%ae%e3%83%87%e3%83%97%e3%83%ad%e3%82%a4-linux" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
@@ -3000,7 +2985,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;サービスをバージョンごとに分解する&lt;/span&gt;
 &lt;/header&gt;
@@ -3022,14 +3007,14 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-0" data-tab-label="Deploy Producer Code"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls deploy -f producer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-11-1--0-tab-1" hidden data-tab-label="Expected Output"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Deploying function producer to stage dev (us-east-1)
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
@@ -3045,14 +3030,14 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-0" data-tab-label="Deploy Consumer Code"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls deploy -f consumer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-panel-1" class="tabs__panel" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-5-redeploy-lambdas-md-28-1--1-tab-1" hidden data-tab-label="Expected Output"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Deploying function consumer to stage dev (us-east-1)
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
@@ -3070,7 +3055,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;oc create namespace nim-service&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;h2 id="ngc-apiキーを使用したsecretの追加"&gt;
@@ -3096,7 +3081,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;失敗しているサービスを特定する&lt;/span&gt;
 &lt;/header&gt;
@@ -3128,7 +3113,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;アラートを受け取る&lt;/span&gt;
 &lt;/header&gt;
@@ -3175,7 +3160,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Config Builderでagent_config.yamlを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -3193,7 +3178,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;langchain_core.messages&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;AIMessage&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
@@ -3216,7 +3201,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;失敗しているサービスを特定する&lt;/span&gt;
 &lt;/header&gt;
@@ -3252,7 +3237,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; user-setup
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;./create-namespaces.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -3260,7 +3245,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
  &lt;span class="heading-text"&gt;ユーザーの作成&lt;/span&gt;
  &lt;a class="heading-anchor" href="#%e3%83%a6%e3%83%bc%e3%82%b6%e3%83%bc%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;参加者の認証情報を含むHTPasswdファイルを作成し、ROSAが管理するHTPasswd IdPをカスタムのものに置き換えます。&lt;/p&gt;</description></item><item><title>エージェント型AIアプリケーションの計装</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/6-instrument-the-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/6-instrument-the-app/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションでは複数のファイルを変更する必要があります。
+&lt;p&gt;参加者の認証情報を含むHTPasswdファイルを作成し、ROSAが管理するHTPasswd IdPをカスタムのものに置き換えます。&lt;/p&gt;</description></item><item><title>エージェント型AIアプリケーションの計装</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/6-instrument-the-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/6-instrument-the-app/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションでは複数のファイルを変更する必要があります。
 変更箇所が不明な場合、またはアプリケーションが動作しなくなった場合は、
 &lt;code&gt;~/workshop/agentic-ai/app-with-instrumentation&lt;/code&gt; フォルダにある
 このセクションの想定される解答を参照してください。&lt;/p&gt;</description></item><item><title>EventiQ Diagnose でエピソードを調査する</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/operations/3-event-analytics/6-investigate-with-eventiq-diagnose/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/operations/3-event-analytics/6-investigate-with-eventiq-diagnose/</guid><description>&lt;p&gt;エピソードは関連する症状をまとめますが、オペレーターは依然として、何が故障したのか、それがビジネスにどう影響したのか、次にどこを調査すべきかを把握する必要があります。その答えを得るには、複数のサービスのアラートとログをつなぎ合わせなければならないことがよくあります。 &lt;strong&gt;EventiQ Diagnose&lt;/strong&gt; は、エピソードを分析し、その影響を要約し、裏付けとなる証拠と推奨事項とともに推定原因を提示することで、これを支援します。&lt;/p&gt;</description></item><item><title>ロードジェネレーターのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/1-hpa/6-deploy-loadgen/</guid><description>&lt;p&gt;それでは、&lt;code&gt;apache-hpa&lt;/code&gt; Podに負荷をかけてみましょう。これを行うには、クライアントとして動作する別のPodを起動します。このPodは無限ループで実行され、&lt;code&gt;apache-hpa-svc&lt;/code&gt; サービスにHTTP &lt;code&gt;GET&lt;/code&gt; リクエストを送信し続けます。&lt;/p&gt;</description></item><item><title>6. コンバージョンファネル</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/9-dxa/6-funnels/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/9-dxa/6-funnels/</guid><description>&lt;p&gt;個々のアクションやフラストレーションシグナルからわかるのは、全体の一部にすぎません。&lt;strong&gt;コンバージョンファネル分析&lt;/strong&gt; は、閲覧からチェックアウトまでのような複数ステップのジャーニーをユーザーが完了しているかどうか、そしてどこで離脱しているかを示します。&lt;/p&gt;</description></item><item><title>ストレージのモニタリング</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/6-monitor-storage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/6-monitor-storage/</guid><description>&lt;p&gt;このステップでは、ストレージをモニタリングするためにPrometheusレシーバーを設定します。&lt;/p&gt;
@@ -3277,7 +3262,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;実行時間のディテクターをプレビューする&lt;/span&gt;
 &lt;/header&gt;
@@ -3324,7 +3309,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;_create_llm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;agent_name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;temperature&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;float&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;session_id&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;ChatOpenAI&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;&amp;#34;&amp;#34;Create an ChatOpenAI instance.&amp;#34;&amp;#34;&amp;#34;&lt;/span&gt;
@@ -3341,7 +3326,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;APMから関連ログに移動する&lt;/span&gt;
 &lt;/header&gt;
@@ -3374,7 +3359,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Splunk APMマップでLambda関数を表示する&lt;/span&gt;
 &lt;/header&gt;
@@ -3423,7 +3408,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div id="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-panel-0" class="tabs__panel is-active" role="tabpanel" aria-labelledby="tabs---home-runner-work-observability-workshop-observability-workshop-content-ja-unsupported-field-workshops-6-lambda-kinesis-7-summary-md-11-1--0-tab-0" data-tab-label="Remove Functions"&gt;&lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sls remove&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;/div&gt;
@@ -3451,7 +3436,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;python&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;plan_synthesizer_node&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;state&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;PlannerState&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="n"&gt;PlannerState&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;llm&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;_create_llm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;
@@ -3490,7 +3475,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;関連ログを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -3500,14 +3485,14 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
  &lt;span class="heading-text"&gt;Dockerfile の更新&lt;/span&gt;
  &lt;a class="heading-anchor" href="#dockerfile-%e3%81%ae%e6%9b%b4%e6%96%b0" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Kubernetesでは、環境変数は通常、Dockerイメージに組み込むのではなく &lt;code&gt;.yaml&lt;/code&gt; マニフェストファイルで管理されます。そこで、Dockerfileから以下の2つの環境変数を削除しましょう&lt;/p&gt;</description></item><item><title>ツール呼び出しの追加</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/8-add-tool-calls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/8-add-tool-calls/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションでは複数のファイルを変更する必要があります。
+&lt;p&gt;Kubernetesでは、環境変数は通常、Dockerイメージに組み込むのではなく &lt;code&gt;.yaml&lt;/code&gt; マニフェストファイルで管理されます。そこで、Dockerfileから以下の2つの環境変数を削除しましょう&lt;/p&gt;</description></item><item><title>ツール呼び出しの追加</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/8-add-tool-calls/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/8-add-tool-calls/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションでは複数のファイルを変更する必要があります。
 どこを変更すればよいか分からない場合や、アプリケーションが動作しなくなった場合は、
 &lt;code&gt;~/workshop/agentic-ai/app-with-agents-and-tools&lt;/code&gt; フォルダにあるモデルソリューションを参照してください。&lt;/p&gt;</description></item><item><title>8. ボーナスアクティビティ！</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/9-dxa/8-bonus-activity/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/9-dxa/8-bonus-activity/</guid><description>&lt;p&gt;時間に余裕がありますか？いいですね！少し設定をしてみましょう。&lt;/p&gt;
 &lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;新しいイベント定義を作成する&lt;/span&gt;
 &lt;/header&gt;
@@ -3534,7 +3519,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;時系列分析を作成する&lt;/span&gt;
 &lt;/header&gt;
@@ -3569,7 +3554,7 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
  &lt;a class="heading-anchor" href="#%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88%e3%81%ae%e3%82%bb%e3%83%83%e3%83%88%e3%82%a2%e3%83%83%e3%83%97" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;&lt;/span&gt;&lt;strong&gt;Ninja&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
-&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このワークショップセクションを完了するまでの時間は、経験によって異なります。&lt;/p&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このワークショップセクションを完了するまでの時間は、経験によって異なります。&lt;/p&gt;
 &lt;p&gt;行き詰まった場合やインストラクターに沿って進めたい場合は、&lt;a href="https://github.com/splunk/collector-workshop-example" target="_blank" rel="noopener"&gt;&lt;strong&gt;こちら&lt;/strong&gt;&lt;svg class="link-ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 17 17 7"/&gt;&lt;path d="M9 7h8v8"/&gt;&lt;/svg&gt;&lt;/a&gt;
 に完全なソリューションがあります。&lt;/p&gt;</description></item><item><title>9. AI を活用した破壊的変更の評価</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/8-secure-application/09-ai-assistant/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-2027/modules/8-secure-application/09-ai-assistant/</guid><description>&lt;h2 id="本番展開前に変更を検証する"&gt;
  &lt;span class="heading-text"&gt;本番展開前に変更を検証する&lt;/span&gt;
@@ -3604,10 +3589,10 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
  &lt;span class="heading-text"&gt;シグナルをビジネスKPIに結び付ける&lt;/span&gt;
  &lt;a class="heading-anchor" href="#%e3%82%b7%e3%82%b0%e3%83%8a%e3%83%ab%e3%82%92%e3%83%93%e3%82%b8%e3%83%8d%e3%82%b9kpi%e3%81%ab%e7%b5%90%e3%81%b3%e4%bb%98%e3%81%91%e3%82%8b" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;ユーザー行動の分析が、アプリケーションとビジネスの成功にどのように関係するかを考えてみましょう。&lt;/p&gt;</description></item><item><title>品質問題の検出</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/9-detect-quality-issue/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/9-detect-quality-issue/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションのワークショップでは、複数のファイルを変更する必要があります。
+&lt;p&gt;ユーザー行動の分析が、アプリケーションとビジネスの成功にどのように関係するかを考えてみましょう。&lt;/p&gt;</description></item><item><title>品質問題の検出</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/9-detect-quality-issue/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/9-detect-quality-issue/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このセクションのワークショップでは、複数のファイルを変更する必要があります。
 変更箇所が分からない場合や、アプリケーションが動作しなくなった場合は、
 &lt;code&gt;~/workshop/agentic-ai/app-with-quality-issue&lt;/code&gt; フォルダにあるこのセクションの
-モデルソリューションを参照してください。&lt;/p&gt;</description></item><item><title>AI Defense 計装の追加</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このワークショップのセクションでは、複数のファイルを変更する必要があります。
+モデルソリューションを参照してください。&lt;/p&gt;</description></item><item><title>AI Defense 計装の追加</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/ai/1-agentic-ai/10-add-ai-defense-instrumentation/</guid><description>&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;&lt;div class="callout__body"&gt;&lt;p&gt;このワークショップのセクションでは、複数のファイルを変更する必要があります。
 どこを変更すればよいかわからない場合や、アプリケーションが動作しなくなった場合は、
 &lt;code&gt;~/workshop/agentic-ai/app-with-ai-defense&lt;/code&gt; フォルダにあるこのセクションの
 期待される解答を参照してください。&lt;/p&gt;</description></item><item><title>LLM アプリケーションのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/2-workshop/10-deploy-llm-app/</guid><description>&lt;h2 id="llm-アプリケーションのデプロイ"&gt;
@@ -3618,11 +3603,11 @@ Web Vitalsメトリクスと、Browser Applicationに関連して発火したDet
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; ~/workshop/cisco-ai-pods
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;oc apply -f ./llm-app/k8s-manifest.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;</description></item><item><title>OpenTelemetry Collectorの問題をトラブルシュート</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;前のセクションでは、コレクター設定にdebugエクスポーターを追加し、
+ &lt;/div&gt;&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;</description></item><item><title>OpenTelemetry Collectorの問題をトラブルシュート</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/instrumentation/3-docker-k8s-otel/10-troubleshoot-collector/</guid><description>&lt;p&gt;前のセクションでは、コレクター設定にdebugエクスポーターを追加し、
 トレースとログのパイプラインの一部として設定しました。期待通り、debug出力が
 エージェントコレクターのログに書き込まれていることが確認できます。&lt;/p&gt;</description></item><item><title>ワークショップ用 EC2 インスタンスのプロビジョニング</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/10-provision-workshop-instances/</guid><description>&lt;h2 id="ワークショップ用インスタンスのプロビジョニング"&gt;
  &lt;span class="heading-text"&gt;ワークショップ用インスタンスのプロビジョニング&lt;/span&gt;

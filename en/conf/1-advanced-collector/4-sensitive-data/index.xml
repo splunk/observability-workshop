@@ -3,7 +3,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;text&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Attributes:
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -&amp;gt; user.name: Str(George Lucas)
@@ -39,14 +39,14 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../otelcol --config&lt;span class="o"&gt;=&lt;/span&gt;gateway.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;&lt;strong&gt;Start the Agent&lt;/strong&gt;: In your &lt;strong&gt;Agent terminal&lt;/strong&gt; window start the &lt;strong&gt;Agent&lt;/strong&gt;.&lt;/p&gt;
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../otelcol --config&lt;span class="o"&gt;=&lt;/span&gt;agent.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;&lt;strong&gt;Start the Load Generator&lt;/strong&gt;: In the &lt;strong&gt;Loadgen terminal&lt;/strong&gt; window start the &lt;code&gt;loadgen&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>4.3 Test Redaction Processor</title><link>https://splunk.github.io/observability-workshop/en/conf/1-advanced-collector/4-sensitive-data/4-3-test-redaction/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/conf/1-advanced-collector/4-sensitive-data/4-3-test-redaction/</guid><description>&lt;p&gt;The &lt;code&gt;redaction&lt;/code&gt; processor gives precise control over which attributes and values are &lt;strong&gt;permitted&lt;/strong&gt; or &lt;strong&gt;removed&lt;/strong&gt; from telemetry data.&lt;/p&gt;
@@ -65,7 +65,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;../otelcol --config&lt;span class="o"&gt;=&lt;/span&gt;gateway.yaml&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;p&gt;&lt;strong&gt;Enable the &lt;code&gt;redaction/redact&lt;/code&gt; processor&lt;/strong&gt;: In the &lt;strong&gt;Agent terminal&lt;/strong&gt; window, edit &lt;code&gt;agent.yaml&lt;/code&gt; and remove the &lt;code&gt;#&lt;/code&gt; we inserted in the previous exercise.&lt;/p&gt;</description></item></channel></rss>

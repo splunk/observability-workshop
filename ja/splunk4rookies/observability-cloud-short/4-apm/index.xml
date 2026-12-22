@@ -3,7 +3,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;時間枠を広げてエラーを表示する&lt;/span&gt;
 &lt;/header&gt;
@@ -22,7 +22,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;Tag Spotlightで問題のバージョンを見つける&lt;/span&gt;
 &lt;/header&gt;
@@ -40,7 +40,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;サービスをバージョン別に分解する&lt;/span&gt;
 &lt;/header&gt;
@@ -51,12 +51,12 @@
 &lt;li&gt;右側のペインで &lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックします。&lt;/li&gt;
 &lt;li&gt;リストから &lt;code&gt;version&lt;/code&gt; を選択します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; に到達しました。&lt;/p&gt;
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; に到達しました。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; は、分散トレースを大規模に探索・分析するために設計された、Splunk APMの強力なツールです。Splunk APMはすべてのトレースをフルフィデリティ（NoSample）でキャプチャするため、サービスを流れるすべてのトランザクションを完全に可視化できます。&lt;/p&gt;</description></item><item><title>6. APMウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Waterfall&lt;/strong&gt; ビューは、トレース内のすべてのスパンを階層的なタイムラインとして表示します。各スパンは横棒で表示され、棒の長さがスパンの所要時間を、棒の位置が他のスパンと比べていつ発生したかを示します。&lt;/p&gt;</description></item><item><title>7. APMからログへ</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/7-apm-to-logs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud-short/4-apm/7-apm-to-logs/</guid><description>&lt;section class="exercise"&gt;
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;APMから関連ログに移動する&lt;/span&gt;
 &lt;/header&gt;

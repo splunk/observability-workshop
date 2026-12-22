@@ -9,9 +9,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -31,9 +31,9 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
-&lt;span class="exercise__bar-title"&gt;Try it&lt;/span&gt;
+&lt;span class="exercise__bar-title"&gt;試してみましょう&lt;/span&gt;
 &lt;/header&gt;
 &lt;div class="exercise__panel"&gt;
 &lt;div class="exercise__body"&gt;
@@ -45,4 +45,4 @@
 &lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt; をクリックして &lt;code&gt;version&lt;/code&gt; を選択します。これはサービスのバージョンを示すタグです。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;silver&lt;/strong&gt; と &lt;strong&gt;bronze&lt;/strong&gt; についても同じ操作を繰り返します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APMはすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、Splunk APMはすべてのトレースをキャプチャします。このワークショップでは、送金の &lt;strong&gt;orderId&lt;/strong&gt; がタグとして利用可能です。これにより、ユーザーが経験した悪いユーザー体験の正確なトレースを検索できます。&lt;/p&gt;</description></item><item><title>6. APM ウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; から &lt;strong&gt;Trace Waterfall&lt;/strong&gt; に移動しました。トレースは同じトレースIDを共有するスパンの集まりで、アプリケーションとそれを構成するサービスが処理する1つのトランザクションを表します。&lt;/p&gt;</description></item></channel></rss>
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APMはすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、Splunk APMはすべてのトレースをキャプチャします。このワークショップでは、送金の &lt;strong&gt;orderId&lt;/strong&gt; がタグとして利用可能です。これにより、ユーザーが経験した悪いユーザー体験の正確なトレースを検索できます。&lt;/p&gt;</description></item><item><title>6. APM ウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/financial-services-observability-cloud/4-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt; から &lt;strong&gt;Trace Waterfall&lt;/strong&gt; に移動しました。トレースは同じトレースIDを共有するスパンの集まりで、アプリケーションとそれを構成するサービスが処理する1つのトランザクションを表します。&lt;/p&gt;</description></item></channel></rss>

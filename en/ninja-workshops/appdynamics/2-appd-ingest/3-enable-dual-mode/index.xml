@@ -7,12 +7,17 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;REALM=&lt;/span&gt;&lt;span class="nv"&gt;$REALM&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;ACCESS_TOKEN=&lt;/span&gt;&lt;span class="nv"&gt;$ACCESS_TOKEN&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;INSTANCE=&lt;/span&gt;&lt;span class="nv"&gt;$INSTANCE&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
- &lt;/div&gt;&lt;p&gt;All three should have values. If any are empty, check with your instructor.&lt;/p&gt;</description></item><item><title>2. Enable Dual Mode</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/appdynamics/2-appd-ingest/3-enable-dual-mode/2-enable-dual-mode/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/appdynamics/2-appd-ingest/3-enable-dual-mode/2-enable-dual-mode/</guid><description>&lt;p&gt;Now restart the application with dual signal mode flags added to the JVM command line.&lt;/p&gt;
+ &lt;/div&gt;&lt;p&gt;All three should have values. If any are empty, check with your instructor.&lt;/p&gt;
+&lt;h2 id="install-the-splunk-opentelemetry-collector"&gt;
+ &lt;span class="heading-text"&gt;Install the Splunk OpenTelemetry Collector&lt;/span&gt;
+ &lt;a class="heading-anchor" href="#install-the-splunk-opentelemetry-collector" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Run the Splunk OTel Collector install script. This installs the collector as a &lt;code&gt;systemd&lt;/code&gt; service:&lt;/p&gt;</description></item><item><title>2. Enable Dual Mode</title><link>https://splunk.github.io/observability-workshop/en/ninja-workshops/appdynamics/2-appd-ingest/3-enable-dual-mode/2-enable-dual-mode/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/en/ninja-workshops/appdynamics/2-appd-ingest/3-enable-dual-mode/2-enable-dual-mode/</guid><description>&lt;p&gt;Now restart the application with dual signal mode flags added to the JVM command line.&lt;/p&gt;
 &lt;h2 id="stop-the-running-application"&gt;
  &lt;span class="heading-text"&gt;Stop the Running Application&lt;/span&gt;
  &lt;a class="heading-anchor" href="#stop-the-running-application" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
@@ -21,7 +26,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="Copy code"&gt;Copy&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;kill&lt;/span&gt; %2 2&amp;gt;/dev/null &lt;span class="c1"&gt;# stop load generator&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;kill&lt;/span&gt; %1 2&amp;gt;/dev/null &lt;span class="c1"&gt;# stop the java app&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;

@@ -9,7 +9,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;paymentserviceのTag Spotlightを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -32,7 +32,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;テナントレベルでブレイクダウンする&lt;/span&gt;
 &lt;/header&gt;
@@ -46,4 +46,4 @@
 &lt;li&gt;&lt;button class="btn-inline btn-inline--filled" type="button" style="--btn-color: var(--color-ink-muted)"&gt;&lt;span&gt;Breakdown&lt;/span&gt;&lt;/button&gt;をクリックして &lt;code&gt;version&lt;/code&gt; を選択します。これはサービスバージョンを表示するタグです。&lt;/li&gt;
 &lt;li&gt;これを&lt;strong&gt;silver&lt;/strong&gt;と&lt;strong&gt;bronze&lt;/strong&gt;についても繰り返します。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APMはすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、すべてのトレースをキャプチャします。このワークショップでは、&lt;strong&gt;Order Confirmation ID&lt;/strong&gt; がタグとして利用可能です。これにより、ワークショップの前半で体験した悪いユーザーエクスペリエンスの正確なトレースを検索できます。&lt;/p&gt;</description></item><item><title>6. APMウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt;から&lt;strong&gt;トレースウォーターフォール&lt;/strong&gt;に到達しました。トレースは同じトレースIDを共有するスパンの集まりで、アプリケーションとその構成サービスによって処理される一意のトランザクションを表します。&lt;/p&gt;</description></item></channel></rss>
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item><item><title>5. APM Trace Analyzer</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/5-apm-trace-analyzer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/5-apm-trace-analyzer/</guid><description>&lt;p&gt;Splunk APMはすべてのサービスに対して &lt;strong&gt;NoSample&lt;/strong&gt; のエンドツーエンドの可視性を提供するため、すべてのトレースをキャプチャします。このワークショップでは、&lt;strong&gt;Order Confirmation ID&lt;/strong&gt; がタグとして利用可能です。これにより、ワークショップの前半で体験した悪いユーザーエクスペリエンスの正確なトレースを検索できます。&lt;/p&gt;</description></item><item><title>6. APMウォーターフォール</title><link>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/6-apm-waterfall/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/splunk4rookies/observability-cloud/6-apm/6-apm-waterfall/</guid><description>&lt;p&gt;&lt;strong&gt;Trace Analyzer&lt;/strong&gt;から&lt;strong&gt;トレースウォーターフォール&lt;/strong&gt;に到達しました。トレースは同じトレースIDを共有するスパンの集まりで、アプリケーションとその構成サービスによって処理される一意のトランザクションを表します。&lt;/p&gt;</description></item></channel></rss>

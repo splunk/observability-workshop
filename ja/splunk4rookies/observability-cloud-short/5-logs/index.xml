@@ -2,7 +2,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログに絞り込む&lt;/span&gt;
 &lt;/header&gt;
@@ -22,7 +22,7 @@
 &lt;header class="exercise__bar"&gt;
 &lt;span class="exercise__bar-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;circle cx="12" cy="12" r="6"/&gt;&lt;circle cx="12" cy="12" r="2"/&gt;&lt;/svg&gt;
 &lt;/span&gt;
-&lt;span class="exercise__bar-label"&gt;Exercise&lt;/span&gt;
+&lt;span class="exercise__bar-label"&gt;演習&lt;/span&gt;
 &lt;span class="exercise__bar-divider" aria-hidden="true"&gt;·&lt;/span&gt;
 &lt;span class="exercise__bar-title"&gt;エラーログを開く&lt;/span&gt;
 &lt;/header&gt;
@@ -31,4 +31,4 @@
 &lt;ul&gt;
 &lt;li&gt;ログテーブルのエラーエントリをクリックします（リストに別のサービスからのまれなエラーが含まれている場合に備えて、&lt;code&gt;hostname: &amp;quot;paymentservice-xxxx&amp;quot;&lt;/code&gt; と表示されていることを確認してください）。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;Quick check&lt;/p&gt;</description></item></channel></rss>
+&lt;section class="quiz" data-quiz&gt;&lt;p class="quiz__label"&gt;確認クイズ&lt;/p&gt;</description></item></channel></rss>

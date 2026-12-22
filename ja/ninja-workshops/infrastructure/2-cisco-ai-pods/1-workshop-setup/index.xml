@@ -15,7 +15,7 @@
 &lt;/h2&gt;
 &lt;p&gt;ROSA CLIを使用してOpenShiftクラスターをデプロイします。&lt;/p&gt;
 &lt;p&gt;まず、いくつかの環境変数を設定する必要があります&lt;/p&gt;
-&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;Note&lt;/p&gt;</description></item><item><title>NVIDIA NIM Operatorのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</guid><description>&lt;p&gt;&lt;strong&gt;NVIDIA GPU Operator&lt;/strong&gt; は、Kubernetesクラスター内でGPUをプロビジョニングするために必要なすべてのNVIDIAソフトウェアコンポーネントのデプロイ、設定、管理を自動化するKubernetes Operatorです。&lt;/p&gt;</description></item><item><title>LLMのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/5-deploy-llm/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/5-deploy-llm/</guid><description>&lt;p&gt;このセクションでは、NVIDIA NIM Operatorを使用して、2つのLarge Language ModelsをOpenShiftクラスターにデプロイします。&lt;/p&gt;
+&lt;div class="callout callout--note"&gt;&lt;span class="callout__icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M9 13h6 M9 17h6"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;p class="callout__title"&gt;注記&lt;/p&gt;</description></item><item><title>NVIDIA NIM Operatorのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/4-deploy-nvidia-nim/</guid><description>&lt;p&gt;&lt;strong&gt;NVIDIA GPU Operator&lt;/strong&gt; は、Kubernetesクラスター内でGPUをプロビジョニングするために必要なすべてのNVIDIAソフトウェアコンポーネントのデプロイ、設定、管理を自動化するKubernetes Operatorです。&lt;/p&gt;</description></item><item><title>LLMのデプロイ</title><link>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/5-deploy-llm/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://splunk.github.io/observability-workshop/ja/ninja-workshops/infrastructure/2-cisco-ai-pods/1-workshop-setup/5-deploy-llm/</guid><description>&lt;p&gt;このセクションでは、NVIDIA NIM Operatorを使用して、2つのLarge Language ModelsをOpenShiftクラスターにデプロイします。&lt;/p&gt;
 &lt;h2 id="namespaceの作成"&gt;
  &lt;span class="heading-text"&gt;Namespaceの作成&lt;/span&gt;
  &lt;a class="heading-anchor" href="#namespace%e3%81%ae%e4%bd%9c%e6%88%90" aria-label="Permalink" aria-hidden="true"&gt;#&lt;/a&gt;
@@ -23,7 +23,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;oc create namespace nim-service&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
  &lt;/div&gt;&lt;h2 id="ngc-apiキーを使用したsecretの追加"&gt;
@@ -38,7 +38,7 @@
 &lt;div class="code-block"&gt;
  &lt;div class="code-block__header"&gt;
  &lt;span class="code-block__file"&gt;&lt;span class="code-block__lang"&gt;bash&lt;/span&gt;&lt;/span&gt;
- &lt;button class="code-block__copy" type="button" aria-label="Copy code to clipboard"&gt;Copy&lt;/button&gt;
+ &lt;button class="code-block__copy" type="button" aria-label="コードをコピー"&gt;コピー&lt;/button&gt;
  &lt;/div&gt;
  &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; user-setup
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;./create-namespaces.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
