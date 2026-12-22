@@ -119,6 +119,8 @@ Here is the same list filled in from the IP addresses assigned to one running en
 | 2 | `44.198.181.95` | `172.31.12.161` |
 | 3 | `54.166.213.3` | `172.31.45.43` |
 
+Node 1 is the primary node: the one you ran `cluster init` on and are editing these files on. `dnsDomain` and the service URLs below all use its public IP.
+
 The private IPs are what the `range` loop at the bottom of the list turns into `nip.io` names. The AWS names in the list are that environment's `local-hostname` and `public-hostname` values. With those addresses the list is:
 
 ``` yaml
@@ -189,6 +191,18 @@ events:
   externalUrl: https://<NODE1_PUBLIC_IP>.nip.io/events
 aiops:
   externalUrl: https://<NODE1_PUBLIC_IP>.nip.io/pi
+```
+
+With node 1's public IP from the [example environment](#example-from-a-running-environment), `54.81.60.36`, the section is:
+
+``` yaml
+eum:
+  externalUrl: https://54.81.60.36.nip.io
+events:
+  enableSsl: true
+  externalUrl: https://54.81.60.36.nip.io/events
+aiops:
+  externalUrl: https://54.81.60.36.nip.io/pi
 ```
 
 Leave the rest of the file as it is.
