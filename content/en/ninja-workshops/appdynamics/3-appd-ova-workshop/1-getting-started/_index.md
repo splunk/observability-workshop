@@ -14,10 +14,12 @@ Your instructor will give you four instances. Each one has a Splunk Show host na
 
 | Instance | Role | Login user |
 |---|---|---|
-| Utility server (`show-demo-i-...`) | Runs the ShopEasy sample application and its load generator | `splunk` |
-| VA node 1 (`appd-va-i-...`) | Primary node; you run most commands here | `appduser` |
-| VA node 2 (`appd-va-i-...`) | Cluster member | `appduser` |
-| VA node 3 (`appd-va-i-...`) | Cluster member | `appduser` |
+| Utility server | Runs the ShopEasy sample application and its load generator | `splunk` |
+| VA node 1 | Primary node; you run most commands here | `appduser` |
+| VA node 2 | Cluster member | `appduser` |
+| VA node 3 | Cluster member | `appduser` |
+
+Once you log in, the shell prompt shows the server's own host name: `show-demo-i-<instance-id>` on the utility server and `appd-va-i-<instance-id>` on the VA nodes. Those names show up in command output later, such as `appdctl show cluster`.
 
 Write down each instance's **host name** and **public IP**. You'll find each node's private IP on the node itself [later on this page](#private-ip).
 
