@@ -21,21 +21,34 @@ if [[ ! -x "$OTIG_DIR/otelcol-appd" || "$(cat "$OTIG_DIR/VERSION" 2>/dev/null | 
   rm -rf "$tmp"
 fi
 
+# Merged over collector-config.yaml by bin/start.sh. Only ShopEasy on this server sends to OTIG, and
+# the health check moves off 13133, which the Splunk OpenTelemetry Collector uses on Splunk Show servers.
+cat > "$OTIG_DIR/shopeasy.yaml" <<EOF
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "localhost:4317"
+      http:
+        endpoint: "localhost:4318"
+extensions:
+  healthcheckv2:
+    http:
+      endpoint: "localhost:${OTIG_HEALTH_PORT}"
+EOF
+
 if [[ "${APPD_CONTROLLER_SSL}" == "true" ]]; then
   echo "Trusting the certificate served by ${APPD_CONTROLLER_HOST}:${APPD_CONTROLLER_PORT}"
   openssl s_client -connect "${APPD_CONTROLLER_HOST}:${APPD_CONTROLLER_PORT}" \
     -servername "${APPD_CONTROLLER_HOST}" -showcerts </dev/null 2>/dev/null \
     | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/' > "$OTIG_DIR/controller-chain.pem"
-  cat > "$OTIG_DIR/shopeasy.yaml" <<EOF
-# Merged over collector-config.yaml by bin/start.sh.
+  cat >> "$OTIG_DIR/shopeasy.yaml" <<EOF
 exporters:
   appd:
     tls:
       insecure: false
       ca_file: $OTIG_DIR/controller-chain.pem
 EOF
-else
-  echo "{}" > "$OTIG_DIR/shopeasy.yaml"
 fi
 
 (otig_env && "$OTIG_DIR/otelcol-appd" validate --config "$OTIG_DIR/collector-config.yaml" --config "$OTIG_DIR/shopeasy.yaml")

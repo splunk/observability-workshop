@@ -5,6 +5,7 @@ LOG_DIR="$APP_HOME/logs"
 RUN_DIR="$APP_HOME/run"
 AGENT_DIR="$APP_HOME/agent"
 OTIG_DIR="$APP_HOME/otig"
+OTIG_HEALTH_PORT=13134
 mkdir -p "$LOG_DIR" "$RUN_DIR"
 
 if [[ -f "$APP_HOME/config/shopeasy.env" ]]; then

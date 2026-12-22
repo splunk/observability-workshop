@@ -22,6 +22,6 @@ done
 
 if dual_mode || is_running otig; then
   if is_running otig; then state="running (pid $(cat "$RUN_DIR/otig.pid"))"; else state="stopped"; fi
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://localhost:13133/status || true)
-  printf '%-16s %-24s :%s HTTP %s\n' otig "$state" 13133 "$code"
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://localhost:$OTIG_HEALTH_PORT/status" || true)
+  printf '%-16s %-24s :%s HTTP %s\n' otig "$state" "$OTIG_HEALTH_PORT" "$code"
 fi
