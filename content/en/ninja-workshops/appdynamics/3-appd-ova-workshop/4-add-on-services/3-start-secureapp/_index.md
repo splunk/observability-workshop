@@ -160,7 +160,7 @@ Secure Application matches the libraries your agents report against a vulnerabil
 
 ### Check your download portal login
 
-Automatic daily downloads use an AppDynamics download portal account. Check that the account can get a download token before you give it to the appliance. Replace `<USERNAME>` and `<PASSWORD>`, and keep the single quotes:
+Automatic daily downloads use an AppDynamics download portal account. Check that the account can get a download token before you give it to the appliance. In the workshop, that's the [workshop account](#option-1-automatic-downloads) from your instructor. Replace `<USERNAME>` and `<PASSWORD>`, and keep the single quotes:
 
 ``` bash
 curl -s -X POST -H 'Content-Type: application/json' \
@@ -172,6 +172,10 @@ history -c && history -w
 A response that starts with `{"access_token":"` means the account works. `{"error":"the credentials provided were invalid."}` means the appliance won't be able to download the feed with it. Use the feed file instead.
 
 ### Option 1: automatic downloads
+
+{{% notice title="Workshop account" style="info" icon="info-circle" %}}
+In the workshop, use the shared `workshop@splunko11y.com` download portal account. Your instructor gives you its password. Splunk employees can also find it on the internal [Setup for AppDynamics Workshop](https://splunk.atlassian.net/wiki/spaces/O11YS/pages/1080803164189/Setup+for+AppDynamics+Workshop) page. On a customer install, use the customer's own download portal account.
+{{% /notice %}}
 
 If the login check passed, store the account. The command asks for the password.
 
