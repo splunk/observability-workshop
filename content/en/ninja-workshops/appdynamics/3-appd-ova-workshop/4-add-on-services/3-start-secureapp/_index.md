@@ -73,7 +73,11 @@ kubectl get pods -n cisco-secureapp
 
 Secure Application is turned on per account with the account property `argento.enabled`. Set it in the admin console.
 
-1. Open `https://<NODE1_PUBLIC_IP>.nip.io/controller/admin.jsp` and log in with the `root` password. That's `appdController.rootPassword` from [secrets.yaml](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/3-install-platform/1-configure-globals/#secretsyaml), `welcome` unless you changed it.
+{{% notice title="Use a private window" style="warning" icon="exclamation-triangle" %}}
+Open the admin console in an incognito or private browser window. If the browser is already logged in to the Controller as `admin`, `admin.jsp` reuses that session and never shows the `root` login.
+{{% /notice %}}
+
+1. In the private window, open `https://<NODE1_PUBLIC_IP>.nip.io/controller/admin.jsp` and log in with the `root` password. That's `appdController.rootPassword` from [secrets.yaml](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/3-install-platform/1-configure-globals/#secretsyaml), `welcome` unless you changed it.
 2. Click **Account Settings**.
 
     ![Admin console home with Account Settings](images/admin-home.png)
@@ -86,7 +90,7 @@ Secure Application is turned on per account with the account property `argento.e
 
     ![customer1 account with the argento.enabled property](images/admin-account-property.png)
 
-Within a minute, Secure Application picks up the account. You can stay logged in to the admin console, or close it.
+Within a minute, Secure Application picks up the account. Close the private window when you're done.
 
 ## Give admin the Secure Application permissions
 
