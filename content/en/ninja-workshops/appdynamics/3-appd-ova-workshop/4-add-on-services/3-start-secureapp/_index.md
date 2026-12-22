@@ -9,7 +9,7 @@ draft: false
 Everything on this page works up to the vulnerability feed. Automatic feed downloads don't work yet with the shared workshop account: the AppDynamics identity service rejects it with `the credentials provided were invalid`, even though the same account can log in to the download portal in a browser. Until that is fixed, use your own account if it passes the [login check](#check-your-download-portal-login), or the feed file and key your instructor provides.
 {{% /notice %}}
 
-Do this on **node 1**, after Automated Transaction Diagnostics is up.
+Do this on **node 1**, after Automated Transaction Diagnostics is up. Secure Application doesn't depend on Transaction Diagnostics or AIOps, so you can also do this first or in any order. The workshop follows this order only to start one add-on at a time.
 
 Secure Application takes four steps. `appdcli start secureapp` installs the services, but it doesn't turn Secure Application on for the account or give any user permission to use it. Those two steps are manual on every install, not only on Splunk Show. Skip them and the feed setup fails with HTTP 502.
 
