@@ -57,10 +57,10 @@ Click `Discard Edits` to return to the list of controls for your agent stream.
 {{< step title="Create a control that steers the LLM" >}}
 
 Let's add a second control targeting the **Healthcare Assistant** LLM step that **steers** the
-response, for example to keep answers within healthcare scope or to enforce a disclaimer.
+response by removing the phone number and address, if present.
 
 To do this, click on the `Add control` button and then click `Clone and attach` beside the 
-`steer-output-pii` control.
+`steer-remove-output-pii-regex-v2` control.
 
 This control runs **after** LLM calls, and when a phone number or address are detected in the LLM response, 
 the agent is "steered" towards removing these fields from the final response. 
