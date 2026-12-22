@@ -36,7 +36,7 @@ ConfigMap atd-bootstrap-configmap deleted after container creation.
 {{% /tab %}}
 {{< /tabs >}}
 
-The bootstrap job is what writes the Controller Settings. Its pod runs in the `cisco-controller` namespace and finishes a few seconds after the command returns. In the Administration Console, under **Controller Settings**, these two are then set:
+Transaction Diagnostics needs two Controller Settings changed. You don't change them yourself: the Transaction Diagnostics install includes a bootstrap job that sets them for you. Its pod runs in the `cisco-controller` namespace and finishes a few seconds after the command returns. After that, these two show in the Administration Console under **Controller Settings**:
 
 | Name | Value |
 |---|---|
