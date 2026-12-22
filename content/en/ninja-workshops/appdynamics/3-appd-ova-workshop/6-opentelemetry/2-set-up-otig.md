@@ -45,5 +45,7 @@ OTIG is an OpenTelemetry Collector, so its defaults are the usual collector port
 | Health check | 13133 | 13134 |
 
 {{% notice title="Splunk Show only" style="info" icon="info-circle" %}}
-Splunk Show servers already run a Splunk OpenTelemetry Collector, which Splunk Show uses to monitor its own instances. It holds 4317, 4318, and 13133 on `localhost`, so OTIG can't use them on the utility server. On a customer's server without another collector, OTIG can keep its default ports.
+Splunk Show servers already run a Splunk OpenTelemetry Collector, which Splunk Show uses to monitor its own instances. It holds 4317, 4318, and 13133 on `localhost`, so OTIG can't use them on the utility server. On a customer's server, OTIG can keep its default ports unless another OpenTelemetry Collector is already running there.
 {{% /notice %}}
+
+The agents have to send to the same port OTIG listens on. You don't change anything for ShopEasy: `bin/start.sh` points each service's OpenTelemetry agent at OTIG with `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318`. If you move OTIG to other ports for a customer, set `OTEL_EXPORTER_OTLP_ENDPOINT` on their services to match. Agents that send to the default 4318 would otherwise reach the other collector instead of OTIG.
