@@ -150,6 +150,10 @@ Completed Secureapp checks
 
 If it stops at `Check if CONFIG_ARGENTO permission is set for the user`, the role isn't on `admin` yet, or the 5 minutes haven't passed.
 
+{{% notice title="Don't skip this check" style="warning" icon="exclamation-triangle" %}}
+Don't set up the feed until `checkSecureapp` shows both `Account properties are configured for Secure App` and `Permissions are set up for Secure App`. If either is missing, the feed commands fail with HTTP 502 and Secure Application stays `Failed`.
+{{% /notice %}}
+
 ## Set up the vulnerability feed
 
 Secure Application matches the libraries your agents report against a vulnerability feed. There are two ways to load it.
