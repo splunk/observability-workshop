@@ -179,6 +179,13 @@ b2c3d4e5-f6a7-8901-bcde-f12345678901
   eumKey: <second uuidgen value>
 ```
 
+With the two values from the example output above, the lines are:
+
+``` yaml
+  controllerKey: &controllerKey a1b2c3d4-e5f6-7890-abcd-ef1234567890
+  eumKey: b2c3d4e5-f6a7-8901-bcde-f12345678901
+```
+
 ### Service URLs
 
 Point EUM, Events and AIOps at node 1. The stock Events URL uses port `32105`. Change it to the `/events` path.
