@@ -44,6 +44,7 @@ Each attendee gets four Splunk Show instances: one **utility server** and three 
 - Configure and install the AppDynamics platform with `appdcli`. A license file already on the nodes is applied to the Controller and EUM as the services start.
 - Install the add-on services, including Secure Application and its vulnerability feed.
 - Deploy **ShopEasy**, a sample Java e-commerce application with browser monitoring and a Selenium load generator, on the utility server.
+- Send ShopEasy's OpenTelemetry data to the Controller through the OpenTelemetry Ingestion Gateway (OTIG), with the Java agent in dual mode.
 - Explore APM, EUM with browser-to-server correlation, AD/RCA, ATD and Secure Application findings in the Controller.
 
 ShopEasy is there so you have an application reporting to your new Controller right away, without setting one up somewhere else. It is small and simple on purpose, with shoppers and a few problems already built in, so you can quickly test what each feature shows.

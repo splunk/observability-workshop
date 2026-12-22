@@ -1,7 +1,7 @@
 ---
 title: Explore the Data
-linkTitle: 6. Explore
-weight: 6
+linkTitle: 7. Explore
+weight: 7
 archetype: chapter
 time: 45 minutes
 description: Follow a shopper from the browser to the backend, and use AD/RCA, Transaction Diagnostics and Secure Application.
@@ -10,7 +10,7 @@ draft: false
 
 | Step | What you do |
 |---|---|
-| [Check the platform health](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/6-explore/1-platform-health/) | Open the Virtual Appliance health dashboard on port 8443 |
+| [Check the platform health](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-explore/1-platform-health/) | Open the Virtual Appliance health dashboard on port 8443 |
 
 <!-- Still to be written:
 2. APM: ShopEasy flow map, business transactions, slow "vintage" search, payment fraud-screening latency, 502s

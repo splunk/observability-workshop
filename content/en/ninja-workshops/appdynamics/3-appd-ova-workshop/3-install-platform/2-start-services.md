@@ -133,7 +133,7 @@ The command is `appdcli start <service> <profile>`.
 
 `<service>` is which set of services to install. `appd` is the core platform: the Controller, Events, EUM, Synthetic, and the metrics services. That set also starts the Kubernetes operators. Later steps use the same command with another service name, such as `aiops`, `secureapp`, or `atd`.
 
-`<profile>` is the size: `small`, `medium`, `large`, or `xlarge`. `small` is the size for this three-node workshop. The command reads `/var/appd/config/globals.yaml.gotmpl` and `secrets.yaml`, and copies that config to the other nodes. It usually takes about 8 minutes and can take 10. While it runs it prints a progress line for each step, so the output is longer than the example below. Keep the SSH session open until it finishes. A quiet prompt still logs out after 15 minutes. That fix is in [SSH session times out](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-troubleshooting/3-ssh-timeout/).
+`<profile>` is the size: `small`, `medium`, `large`, or `xlarge`. `small` is the size for this three-node workshop. The command reads `/var/appd/config/globals.yaml.gotmpl` and `secrets.yaml`, and copies that config to the other nodes. It usually takes about 8 minutes and can take 10. While it runs it prints a progress line for each step, so the output is longer than the example below. Keep the SSH session open until it finishes. A quiet prompt still logs out after 15 minutes. That fix is in [SSH session times out](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/8-troubleshooting/3-ssh-timeout/).
 
 {{< tabs >}}
 {{% tab title="Command" %}}

@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
-linkTitle: 7. Troubleshooting
-weight: 7
+linkTitle: 8. Troubleshooting
+weight: 8
 archetype: chapter
 time: 5 minutes
 description: Known issues in the VA 26.7 workshop image and how to fix them.

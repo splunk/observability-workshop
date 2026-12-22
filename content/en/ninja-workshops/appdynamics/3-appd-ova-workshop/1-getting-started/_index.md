@@ -73,7 +73,7 @@ ssh -p 2222 appduser@i-<node1-instance-id>.splunk.show
 
 The first connection to each node asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?`. Type `yes`.
 
-Every shell on these servers, Web SSH included, logs out after 15 minutes at the prompt. Running commands keep going. To turn the timer off, see [SSH Session Times Out]({{< relref "../7-troubleshooting/3-ssh-timeout.md" >}}).
+Every shell on these servers, Web SSH included, logs out after 15 minutes at the prompt. Running commands keep going. To turn the timer off, see [SSH Session Times Out]({{< relref "../8-troubleshooting/3-ssh-timeout.md" >}}).
 
 ## First login on the VA nodes
 
@@ -142,6 +142,6 @@ appdctl show boot
 Every task should show `Succeeded`. The rows can appear in a different order.
 
 {{% notice title="microk8s-setup failed" style="warning" icon="exclamation-triangle" %}}
-If `microk8s-setup` shows `Failed`, the setup's 60 second wait for containerd timed out. Fix it in [microk8s-setup timed out]({{< relref "../7-troubleshooting/1-microk8s-setup.md" >}}) before you continue.
+If `microk8s-setup` shows `Failed`, the setup's 60 second wait for containerd timed out. Fix it in [microk8s-setup timed out]({{< relref "../8-troubleshooting/1-microk8s-setup.md" >}}) before you continue.
 {{% /notice %}}
 

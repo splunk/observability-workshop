@@ -28,7 +28,7 @@ helm secrets decrypt /var/appd/config/secrets.yaml.encrypted \
   | yq '.appdController.adminPassword, .appdController.rootPassword, .appdController.monitoringAgentPassword'
 ```
 
-The three lines are the admin password, the root password, and the monitoring agent password. The same steps are in [Forgot the passwords](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/7-troubleshooting/2-forgot-passwords/).
+The three lines are the admin password, the root password, and the monitoring agent password. The same steps are in [Forgot the passwords](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/8-troubleshooting/2-forgot-passwords/).
 
 ## globals.yaml.gotmpl
 
