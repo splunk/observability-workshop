@@ -96,7 +96,7 @@ Within a minute, Secure Application picks up the account. Close the private wind
 
 None of the built-in roles can configure or view Secure Application, not even **Account Owner** or **Administrator**. Create a role with the two account-level Secure Application permissions and give it to `admin`.
 
-1. Log in to the Controller at `https://<NODE1_PUBLIC_IP>.nip.io/controller` as `admin`. Open the **admin** menu at the top right, then **Administration**.
+1. In a normal browser window, not the private one, log in to the Controller at `https://<NODE1_PUBLIC_IP>.nip.io/controller` as `admin`. Open the **admin** menu at the top right, then **Administration**.
 
     ![admin menu with Administration](images/controller-admin-menu.png)
 
