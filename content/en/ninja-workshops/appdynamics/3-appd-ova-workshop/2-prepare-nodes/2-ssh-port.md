@@ -5,7 +5,11 @@ description: Point node-to-node SSH at port 2222. Needed only on Splunk Show, wh
 draft: false
 ---
 
-This step is only needed in the Splunk Show environment. Splunk Show runs SSH on port **2222** instead of port 22. On an install where SSH listens on port 22, skip this page.
+This step is only needed in the Splunk Show environment. Splunk Show runs SSH on port **2222** instead of port 22.
+
+{{% notice title="Installing at a customer site" style="info" icon="info-circle" %}}
+The Virtual Appliance's SSH listens on the default port 22, so skip this page and go straight to cluster init. You only need it if the customer has moved SSH to another port. In that case, use their port wherever this page says 2222.
+{{% /notice %}}
 
 `appdctl cluster init` calls `ssh`, `scp` and `ssh-copy-id` without a port, so it tries port 22. On these nodes that port is closed, and cluster init cannot reach the other nodes until the SSH client is pointed at 2222.
 
