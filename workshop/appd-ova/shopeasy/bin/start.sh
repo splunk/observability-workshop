@@ -1,7 +1,24 @@
 #!/usr/bin/env bash
 # Starts the four services (with the AppDynamics Java agent when it is installed).
+# With APPD_DUAL_MODE=true it starts OTIG first, and the agents also send OpenTelemetry to it.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
+
+if dual_mode; then
+  [[ -x "$OTIG_DIR/otelcol-appd" ]] || { echo "APPD_DUAL_MODE=true but OTIG isn't set up; run bin/otig-setup.sh" >&2; exit 1; }
+  if is_running otig; then
+    echo "otig already running (pid $(cat "$RUN_DIR/otig.pid"))"
+  else
+    (
+      otig_env
+      nohup "$OTIG_DIR/otelcol-appd" --config "$OTIG_DIR/collector-config.yaml" \
+        --config "$OTIG_DIR/shopeasy.yaml" > "$LOG_DIR/otig.log" 2>&1 &
+      echo $! > "$RUN_DIR/otig.pid"
+    )
+    echo "Started otig (pid $(cat "$RUN_DIR/otig.pid"))"
+    sleep 3
+  fi
+fi
 
 for svc in "${SERVICES[@]}"; do
   if is_running "$svc"; then
@@ -14,6 +31,9 @@ for svc in "${SERVICES[@]}"; do
   agent_opts=()
   if [[ -f "$AGENT_DIR/javaagent.jar" ]]; then
     agent_opts=(-javaagent:"$AGENT_DIR/javaagent.jar")
+    if dual_mode; then
+      agent_opts+=(-Dagent.deployment.mode=dual)
+    fi
   fi
 
   (
@@ -25,6 +45,14 @@ for svc in "${SERVICES[@]}"; do
     export APPDYNAMICS_AGENT_APPLICATION_NAME="$APPD_APP_NAME"
     export APPDYNAMICS_AGENT_TIER_NAME="$svc"
     export APPDYNAMICS_AGENT_NODE_NAME="$svc-$(hostname -s)"
+    if dual_mode; then
+      # appd.app.name keeps the OpenTelemetry data out of the agent's own application.
+      export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+      export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+      export OTEL_SERVICE_NAME="$svc"
+      export OTEL_RESOURCE_ATTRIBUTES="appd.app.name=${OTEL_APP_NAME:-ShopEasy-OTel},service.namespace=${OTEL_APP_NAME:-ShopEasy-OTel},deployment.environment.name=shopeasy,host.name=$(hostname -s)"
+      export OTEL_LOGS_EXPORTER=none
+    fi
     nohup java -Xms128m -Xmx384m "${agent_opts[@]}" -jar "$jar" > "$LOG_DIR/$svc.log" 2>&1 &
     echo $! > "$RUN_DIR/$svc.pid"
   )

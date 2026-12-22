@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Stops the load driver and the services.
+# Stops the load driver, the services and OTIG.
 set -uo pipefail
 source "$(dirname "$0")/common.sh"
 
-for name in load-driver "${SERVICES[@]}"; do
+for name in load-driver "${SERVICES[@]}" otig; do
   if is_running "$name"; then
     kill "$(cat "$RUN_DIR/$name.pid")"
     echo "Stopped $name"
