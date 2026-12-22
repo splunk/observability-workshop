@@ -9,6 +9,15 @@ On **node 1 only**, run `cluster init` with the **private IPs** of nodes 2 and 3
 
 `<NODE2_PRIVATE_IP>` and `<NODE3_PRIVATE_IP>` are the addresses you wrote down on nodes 2 and 3 in [Find each node's private IP](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/1-getting-started/#private-ip), from `hostname -I | awk '{print $1}'`.
 
+{{% notice title="Private, not public" style="warning" icon="exclamation-triangle" %}}
+On Splunk Show the private IPs start with `172.31.`, for example `172.31.80.236` and `172.31.6.34`. The public IPs you SSH to from your laptop or put in the Controller URL look like `54.81.60.36` and won't work here. For example:
+
+``` bash
+appdctl cluster init 172.31.80.236 172.31.6.34
+```
+
+{{% /notice %}}
+
 You'll be asked for a password three times: once for `ssh-copy-id` to each peer, and once for `sudo`. Each time, enter your `appduser` password.
 
 If node 1 hasn't connected to a peer over SSH before, it also asks `Are you sure you want to continue connecting (yes/no/[fingerprint])?` for that peer. Type `yes`.
