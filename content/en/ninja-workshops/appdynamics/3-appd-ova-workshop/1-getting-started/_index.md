@@ -104,6 +104,10 @@ done
 
 After that, `ssh -p 2222 appduser@i-<node1-instance-id>.splunk.show` logs straight in. `sudo` on the nodes still asks for the password. On the VPN, you can do the same from your laptop with the nodes' public IPs.
 
+{{% notice title="Run it again after cluster init" style="warning" icon="exclamation-triangle" %}}
+`appdctl cluster init` replaces `authorized_keys` on all three nodes, which removes this key. After you [form the cluster](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/2-prepare-nodes/3-cluster-init/), run the `for` loop again. The key already exists, so only the `ssh-copy-id` part runs.
+{{% /notice %}}
+
 ## Find each node's private IP {#private-ip}
 
 Run this on each VA node and note the result:
@@ -155,6 +159,8 @@ appdctl show boot
 {{< /tabs >}}
 
 Every task should show `Succeeded`. The rows can appear in a different order.
+
+If it prints `Socket /var/run/appd-os.sock not found. Bootstrapping maybe in progress.`, the node is still on its first boot. It takes about 25 minutes from when the instances start. Wait a few minutes and run `appdctl show boot` again.
 
 {{% notice title="microk8s-setup failed" style="warning" icon="exclamation-triangle" %}}
 If `microk8s-setup` shows `Failed`, the setup's 60 second wait for containerd timed out. Fix it in [microk8s-setup timed out]({{< relref "../8-troubleshooting/1-microk8s-setup.md" >}}) before you continue.

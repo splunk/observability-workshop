@@ -71,6 +71,8 @@ appdctl show cluster
 
 All three nodes should show `HA ROLE` `voter` and `READY` `true`.
 
+If you set up the [optional SSH key](/en/ninja-workshops/appdynamics/3-appd-ova-workshop/1-getting-started/#optional-log-in-to-the-nodes-without-a-password) from the utility server, `cluster init` just removed it from all three nodes. Run its `for` loop again on the utility server.
+
 ## Fix node 1's registry pod
 
 This step is an artifact of the Splunk Show template. You would not do this on a real system.
