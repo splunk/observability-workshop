@@ -22,13 +22,15 @@ Log in to the Controller at `https://<NODE1_PUBLIC_IP>.nip.io/controller` as `ad
 
 ## Create the browser app
 
-1. Select **User Experience** in the left menu. The **Browser Apps** tab opens.
-2. Click **Add App**.
+1. Select **User Experience** in the left menu. The **Browser Apps** tab opens. If a **What's new in Browser Monitoring?** window appears, click **OK**.
+2. Click **Add App**. On a new Controller with no browser apps yet, the button says **Create Browser App** instead.
 3. Choose **Create an Application manually**, enter `ShopEasy-Web`, and click **OK**.
 
     ![Create application dialog](images/browser-apps-add.png)
 
-4. Back on **Browser Apps**, the app key is next to `ShopEasy-Web`. Copy it.
+    The Controller opens the new app's dashboard. Until ShopEasy sends browser data, the dashboard shows red pop-ups such as `ADQL query failed` or `Invalid application id`. They're expected; close them.
+
+4. Go back to **User Experience** in the left menu. On **Browser Apps**, the app key is next to `ShopEasy-Web`. Copy it.
 
     ![Browser Apps list with the app key](images/browser-apps-list.png)
 

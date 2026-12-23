@@ -109,6 +109,8 @@ After two or three minutes, open **Applications > ShopEasy** in the Controller. 
 
 ![ShopEasy application flow map](images/shopeasy-flow-map.png)
 
+Select **Servers** in the ShopEasy menu. The utility server is listed under its host name, `show-demo-i-<UTIL_INSTANCE_ID>` on Splunk Show, with **Server Visibility** set to `Yes`. Its CPU, memory, and disk columns fill in within a few minutes. The account-wide **Servers** page under **Main Menu** also lists many entries named by container ID. Those are the VA's own pods, reported by its built-in infrastructure monitoring.
+
 Browser data takes a few more minutes. Under **User Experience > Browser Apps**, `ShopEasy-Web` starts counting requests.
 
 ## Stop and start again
