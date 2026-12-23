@@ -160,7 +160,7 @@ Secure Application matches the libraries your agents report against a vulnerabil
 
 ### Check your download portal login
 
-Automatic daily downloads use an AppDynamics download portal account. Check that the account can get a download token before you give it to the appliance. In the workshop, check your own Cisco account first. If it fails, check the [workshop account](#option-1-automatic-downloads) from your instructor. Replace `<USERNAME>` and `<PASSWORD>`, and keep the single quotes:
+Automatic daily downloads use an AppDynamics download portal account. Check that the account can get a download token before you give it to the appliance. In the workshop, check your own Cisco account first. If it fails, check the shared `workshop@splunko11y.com` account instead. Its password comes from your instructor; see the **Workshop account** note under [Option 1](#option-1-automatic-downloads). Replace `<USERNAME>` and `<PASSWORD>`, and keep the single quotes:
 
 ``` bash
 curl -s -X POST -H 'Content-Type: application/json' \
