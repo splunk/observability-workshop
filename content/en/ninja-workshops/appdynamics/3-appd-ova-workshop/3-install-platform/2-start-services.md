@@ -146,10 +146,16 @@ appdcli start appd small
 {{% tab title="Example Output" %}}
 
 ``` text
-Kubernetes operators started successfully.
 ...
 Helmfile summary
   Completed successfully
+...
+Overall: 46/50 complete | Success: 46 | Failed: 0 | Running: 0 | Pending: 4
+Phase: Auth 4/4 complete | Failed: 0
+Helmfile summary
+  Completed successfully
+  Time taken: 6m 21s
+Kubernetes operators started successfully.
 Services started successfully.
 ```
 
@@ -175,12 +181,21 @@ appdcli status application
 {{% tab title="Example Output" %}}
 
 ``` text
-Service                                    Status
-Controller                                 Success
-EUM Collector                              Success
-Events                                     Success
-Anomaly Detection / Root Cause Analysis    Not Installed
-Cisco Secure Application                   Not Installed
++-----------------------------------------+---------------+
+|                 Service                 |    Status     |
++=========================================+===============+
+| Controller                              | Success       |
++-----------------------------------------+---------------+
+| Events                                  | Success       |
++-----------------------------------------+---------------+
+| EUM Collector                           | Success       |
++-----------------------------------------+---------------+
+...
++-----------------------------------------+---------------+
+| Anomaly Detection / Root Cause Analysis | Not Installed |
++-----------------------------------------+---------------+
+| Cisco Secure Application                | Not Installed |
++-----------------------------------------+---------------+
 ```
 
 {{% /tab %}}
