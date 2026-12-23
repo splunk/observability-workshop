@@ -62,8 +62,9 @@ appdcli status application
 {{% tab title="Example Output" %}}
 
 ``` text
-VA Model Context Protocol             Success
-AppDynamics Model Context Protocol    Success
+| VA Model Context Protocol               | Success       |
++-----------------------------------------+---------------+
+| AppDynamics Model Context Protocol      | Success       |
 ```
 
 {{% /tab %}}

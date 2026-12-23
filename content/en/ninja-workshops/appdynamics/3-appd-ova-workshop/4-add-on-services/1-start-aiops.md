@@ -41,7 +41,7 @@ appdcli status application
 {{% tab title="Example Output" %}}
 
 ``` text
-Anomaly Detection / Root Cause Analysis    Success
+| Anomaly Detection / Root Cause Analysis | Success       |
 ```
 
 {{% /tab %}}

@@ -236,7 +236,7 @@ appdcli status application
 ``` text
 Feed Entries: <count>
 Secureapp checks have passed
-Cisco Secure Application                   Success
+| Cisco Secure Application                | Success       |
 ```
 
 {{% /tab %}}

@@ -79,7 +79,7 @@ appdcli status application
 {{% tab title="Example Output" %}}
 
 ``` text
-Automated Transaction Diagnostics    Success
+| Automated Transaction Diagnostics       | Success       |
 ```
 
 {{% /tab %}}
