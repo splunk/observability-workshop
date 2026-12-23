@@ -32,6 +32,8 @@ Stopped catalog-service
 Stopped payment-service
 Stopped order-service
 Stopped web-store
+Stopped machine-agent
+Started machine-agent (pid 1657388)
 Started otig (pid 1657420)
 Started catalog-service (pid 1657503)
 Started payment-service (pid 1657548)
@@ -67,6 +69,7 @@ payment-service  running (pid 1657548)    :8083 HTTP 404
 order-service    running (pid 1657585)    :8082 HTTP 404
 web-store        running (pid 1657630)    :8080 HTTP 200
 load-driver      running (pid 1658380)
+machine-agent    running (pid 1657388)
 otig             running (pid 1657420)    :13134 HTTP 200
 ```
 

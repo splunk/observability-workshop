@@ -46,9 +46,12 @@ Each journey uses a new browser, so it is a new EUM session. Customers are `C100
    and `SHOPEASY_DB_PASSWORD` in `config/shopeasy.env`.
 2. `cp config/shopeasy.env.example config/shopeasy.env && chmod 600 config/shopeasy.env`, then fill in
    the Controller host, `APPD_ACCESS_KEY`, `SHOPEASY_EUM_APP_KEY` and the EUM beacon URL.
-3. `bin/setup.sh`: downloads and unpacks the Java agent (25.6 by default; set `APPD_AGENT_VERSION` or put a
-   zip at `downloads/AppServerAgent.zip` to use another), trusts the Controller's certificate, builds the
-   services and creates the load driver's Python environment.
+3. `bin/setup.sh`: downloads the latest Java agent and machine agent with `bin/appd-download-binary.sh`
+   (newer agents work with older Controllers), unpacks them into `agent/` and `machine-agent/`, trusts the
+   Controller's certificate, points the machine agent at the Controller with Server Visibility on, builds the
+   services and creates the load driver's Python environment. To use a specific agent version, put its zip
+   in `downloads/` first. To move to newer agents later, run `bin/stop.sh`, delete `agent/`,
+   `machine-agent/` and `downloads/`, then run `bin/setup.sh` and `bin/start.sh` again.
 
 ## Updating
 
@@ -65,12 +68,12 @@ bin/start.sh && bin/load-start.sh
 ## Running
 
 ```bash
-bin/start.sh          # services, with the Java agent
+bin/start.sh          # machine agent, then the services with the Java agent
 bin/load-start.sh     # Selenium shoppers in the background (LOAD_USERS in the env file)
 bin/status.sh
 tail -f logs/load-driver.log
 bin/load-stop.sh
-bin/stop.sh           # load driver and services
+bin/stop.sh           # load driver, services and machine agent
 ```
 
 `load-driver/.venv/bin/python load-driver/journeys.py --once` runs every journey once in the foreground.

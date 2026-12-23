@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# One-time setup: unpack the Java agent, trust the Controller certificate, build the services
-# and create the load driver's Python environment.
-# Usage: bin/setup.sh [path/to/AppServerAgent.zip]
+# One-time setup: download and unpack the latest Java agent and machine agent, trust the Controller
+# certificate, build the services and create the load driver's Python environment.
+# To use a specific agent version, put its zip in downloads/ before running this.
+# Usage: bin/setup.sh
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
@@ -10,23 +11,49 @@ if ! systemctl is-active --quiet mysql; then
   exit 1
 fi
 
-AGENT_ZIP="${1:-$APP_HOME/downloads/AppServerAgent.zip}"
-# Keep the agent at or below the Controller version (VA 26.7).
-AGENT_VERSION="${APPD_AGENT_VERSION:-25.6.0.37159}"
-AGENT_URL="https://download-files.appdynamics.com/download-file/java-jdk8/${AGENT_VERSION}/AppServerAgent-1.8-${AGENT_VERSION}.zip"
+# Prints the newest zip in downloads/ matching $2, downloading the latest release of component $1 first if there is none.
+latest_zip() {
+  local component="$1" pattern="$2" zip
+  zip=$(ls -t "$DOWNLOAD_DIR"/$pattern 2>/dev/null | head -n 1 || true)
+  if [[ -z "$zip" ]]; then
+    mkdir -p "$DOWNLOAD_DIR"
+    (cd "$DOWNLOAD_DIR" && "$APP_HOME/bin/appd-download-binary.sh" "$component" > "$component-download.log" 2>&1) || true
+    zip=$(ls -t "$DOWNLOAD_DIR"/$pattern 2>/dev/null | head -n 1 || true)
+  fi
+  echo "$zip"
+}
+
+# Sets <tag>value</tag> in an agent's controller-info.xml, adding the tag if it's missing.
+set_xml() {
+  local file="$1" tag="$2" value="$3"
+  if grep -q "<$tag>" "$file"; then
+    sed -i "s|<$tag>.*</$tag>|<$tag>$value</$tag>|" "$file"
+  else
+    sed -i "s|</controller-info>|    <$tag>$value</$tag>\n</controller-info>|" "$file"
+  fi
+}
 
 if [[ ! -f "$AGENT_DIR/javaagent.jar" ]]; then
-  if [[ ! -f "$AGENT_ZIP" ]]; then
-    echo "Downloading Java agent ${AGENT_VERSION}"
-    mkdir -p "$(dirname "$AGENT_ZIP")"
-    curl -fsSL -o "$AGENT_ZIP" "$AGENT_URL" || { rm -f "$AGENT_ZIP"; echo "Agent download failed: $AGENT_URL" >&2; }
-  fi
-  if [[ -f "$AGENT_ZIP" ]]; then
-    echo "Unpacking Java agent from $AGENT_ZIP"
+  echo "Downloading the latest Java agent"
+  AGENT_ZIP=$(latest_zip javaagent 'AppServerAgent-*.zip')
+  if [[ -n "$AGENT_ZIP" ]]; then
+    echo "Unpacking $(basename "$AGENT_ZIP")"
     mkdir -p "$AGENT_DIR"
     unzip -q -o "$AGENT_ZIP" -d "$AGENT_DIR"
   else
-    echo "No Java agent zip at $AGENT_ZIP; services will run without the agent." >&2
+    echo "Java agent download failed (see $DOWNLOAD_DIR/javaagent-download.log); services will run without the agent." >&2
+  fi
+fi
+
+if [[ ! -x "$MA_DIR/bin/machine-agent" ]]; then
+  echo "Downloading the latest machine agent"
+  MA_ZIP=$(latest_zip ma 'machineagent-bundle-64bit-linux-*.zip')
+  if [[ -n "$MA_ZIP" ]]; then
+    echo "Unpacking $(basename "$MA_ZIP")"
+    mkdir -p "$MA_DIR"
+    unzip -q -o "$MA_ZIP" -d "$MA_DIR"
+  else
+    echo "Machine agent download failed (see $DOWNLOAD_DIR/ma-download.log); the server won't report to Server Visibility." >&2
   fi
 fi
 
@@ -57,6 +84,23 @@ if [[ -f "$AGENT_DIR/javaagent.jar" && "${APPD_CONTROLLER_SSL}" == "true" ]]; th
     fi
   done
   echo "Imported $n Controller certificate(s) into $AGENT_DIR/conf/cacerts.jks"
+fi
+
+if [[ -x "$MA_DIR/bin/machine-agent" ]]; then
+  # Standalone machine agent with Server Visibility; it reports this server, not an application tier.
+  xml="$MA_DIR/conf/controller-info.xml"
+  set_xml "$xml" controller-host "$APPD_CONTROLLER_HOST"
+  set_xml "$xml" controller-port "$APPD_CONTROLLER_PORT"
+  set_xml "$xml" controller-ssl-enabled "$APPD_CONTROLLER_SSL"
+  set_xml "$xml" account-name "$APPD_ACCOUNT_NAME"
+  set_xml "$xml" account-access-key "$APPD_ACCESS_KEY"
+  set_xml "$xml" sim-enabled true
+  if [[ -f "$AGENT_DIR/conf/cacerts.jks" && "${APPD_CONTROLLER_SSL}" == "true" ]]; then
+    cp -f "$AGENT_DIR/conf/cacerts.jks" "$MA_DIR/conf/cacerts.jks"
+    set_xml "$xml" controller-keystore-filename cacerts.jks
+    set_xml "$xml" controller-keystore-password changeit
+  fi
+  echo "Configured the machine agent in $MA_DIR"
 fi
 
 echo "Building services"

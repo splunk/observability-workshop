@@ -1,5 +1,6 @@
 config/shopeasy.env
 agent/
+machine-agent/
 downloads/
 logs/
 run/

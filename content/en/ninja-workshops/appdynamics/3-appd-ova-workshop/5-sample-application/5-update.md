@@ -45,6 +45,15 @@ Setup complete. Next: bin/start.sh, then bin/load-start.sh
 {{% /tab %}}
 {{< /tabs >}}
 
-`bin/install-prereqs.sh` is safe to run again. It installs anything a new version needs, such as MySQL, and leaves the rest alone. Your `config/shopeasy.env` and the downloaded agent stay in place, because Git doesn't track them. `bin/setup.sh` skips the agent download when the agent is already there. It trusts the Controller certificate again and rebuilds the services.
+`bin/install-prereqs.sh` is safe to run again. It installs anything a new version needs, such as MySQL, and leaves the rest alone. Your `config/shopeasy.env` and the downloaded agents stay in place, because Git doesn't track them. `bin/setup.sh` only downloads an agent that isn't there yet, such as the machine agent on a server set up before ShopEasy included it. It trusts the Controller certificate again and rebuilds the services.
+
+To move to the newest agent releases, delete the old ones before `bin/setup.sh`, so it downloads them again:
+
+``` bash
+bin/stop.sh
+rm -rf agent machine-agent downloads
+bin/setup.sh
+bin/start.sh && bin/load-start.sh
+```
 
 The node names stay the same, so the Controller keeps the same tiers and nodes after an update.

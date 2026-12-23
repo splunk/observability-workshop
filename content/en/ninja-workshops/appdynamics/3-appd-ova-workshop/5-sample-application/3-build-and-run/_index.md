@@ -11,8 +11,9 @@ Run everything here from `~/observability-workshop/workshop/appd-ova/shopeasy` o
 
 `bin/setup.sh` does the one-time work. It takes one to three minutes.
 
-- Downloads the AppDynamics Java agent 25.6 and unpacks it into `agent/`. Agents should be the same version as the Controller or older, and the Controller here is 26.7.
-- Trusts the Controller's self-signed certificate. It reads the certificate from `APPD_CONTROLLER_HOST` on port 443 and adds it to a truststore for the agent.
+- Downloads the latest AppDynamics Java agent and machine agent, and unpacks them into `agent/` and `machine-agent/`. Newer agents work with older Controllers, so the latest release is fine with the 26.7 Controller.
+- Trusts the Controller's self-signed certificate. It reads the certificate from `APPD_CONTROLLER_HOST` on port 443 and adds it to a truststore for both agents.
+- Points the machine agent at the Controller with Server Visibility turned on, so the utility server itself shows up under **Servers**.
 - Builds the four services with Maven.
 - Creates the Python environment for the load driver.
 
@@ -27,11 +28,14 @@ bin/setup.sh
 {{% tab title="Example Output" %}}
 
 ``` text
-Downloading Java agent 25.6.0.37159
-Unpacking Java agent from /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/downloads/AppServerAgent.zip
+Downloading the latest Java agent
+Unpacking AppServerAgent-1.8-26.10.0.38851.zip
+Downloading the latest machine agent
+Unpacking machineagent-bundle-64bit-linux-26.11.0.5758.zip
 Trusting the certificate served by 54.81.60.36.nip.io:443
 Certificate was added to keystore
 Imported 1 Controller certificate(s) into /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/agent/conf/cacerts.jks
+Configured the machine agent in /home/splunk/observability-workshop/workshop/appd-ova/shopeasy/machine-agent
 Building services
 Creating the load driver's Python environment
 Setup complete. Next: bin/start.sh, then bin/load-start.sh
@@ -42,7 +46,7 @@ Setup complete. Next: bin/start.sh, then bin/load-start.sh
 
 ## Start the services
 
-`bin/start.sh` starts the four services with the Java agent, then waits until the web store answers on port 8080.
+`bin/start.sh` starts the machine agent, then the four services with the Java agent, then waits until the web store answers on port 8080.
 
 {{< tabs >}}
 {{% tab title="Command" %}}
@@ -55,6 +59,7 @@ bin/start.sh
 {{% tab title="Example Output" %}}
 
 ``` text
+Started machine-agent (pid 800102)
 Started catalog-service (pid 800186)
 Started payment-service (pid 800229)
 Started order-service (pid 800289)
@@ -88,6 +93,7 @@ payment-service  running (pid 800229)     :8083 HTTP 404
 order-service    running (pid 800289)     :8082 HTTP 404
 web-store        running (pid 800337)     :8080 HTTP 200
 load-driver      running (pid 800815)
+machine-agent    running (pid 800102)
 ```
 
 {{% /tab %}}
@@ -110,7 +116,7 @@ Browser data takes a few more minutes. Under **User Experience > Browser Apps**,
 | Command | What it does |
 |---|---|
 | `bin/load-stop.sh` | Stops the shoppers |
-| `bin/stop.sh` | Stops the shoppers and the services |
+| `bin/stop.sh` | Stops the shoppers, the services and the machine agent |
 | `bin/start.sh && bin/load-start.sh` | Starts everything again |
 
 The services don't restart on their own after the utility server reboots. Run `bin/start.sh && bin/load-start.sh` again.

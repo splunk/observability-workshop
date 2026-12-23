@@ -4,6 +4,8 @@ SERVICES=(catalog-service payment-service order-service web-store)
 LOG_DIR="$APP_HOME/logs"
 RUN_DIR="$APP_HOME/run"
 AGENT_DIR="$APP_HOME/agent"
+MA_DIR="$APP_HOME/machine-agent"
+DOWNLOAD_DIR="$APP_HOME/downloads"
 OTIG_DIR="$APP_HOME/otig"
 # Off the OpenTelemetry defaults (4317, 4318, 13133): Splunk Show servers run a Splunk OpenTelemetry Collector on them.
 OTIG_GRPC_PORT=14317

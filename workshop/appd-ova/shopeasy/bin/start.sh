@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
-# Starts the four services (with the AppDynamics Java agent when it is installed).
+# Starts the machine agent and the four services (with the AppDynamics Java agent when it is installed).
 # With APPD_DUAL_MODE=true it starts OTIG first, and the agents also send OpenTelemetry to it.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
+
+if [[ -x "$MA_DIR/bin/machine-agent" ]]; then
+  if is_running machine-agent; then
+    echo "machine-agent already running (pid $(cat "$RUN_DIR/machine-agent.pid"))"
+  else
+    "$MA_DIR/bin/machine-agent" -d -p "$RUN_DIR/machine-agent.pid" > "$LOG_DIR/machine-agent.log" 2>&1
+    sleep 2
+    echo "Started machine-agent (pid $(cat "$RUN_DIR/machine-agent.pid" 2>/dev/null))"
+  fi
+fi
 
 if dual_mode; then
   [[ -x "$OTIG_DIR/otelcol-appd" ]] || { echo "APPD_DUAL_MODE=true but OTIG isn't set up; run bin/otig-setup.sh" >&2; exit 1; }

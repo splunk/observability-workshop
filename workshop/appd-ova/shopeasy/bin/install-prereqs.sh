@@ -6,7 +6,7 @@ set -euo pipefail
 
 sudo apt-get update -q
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q \
-  openjdk-17-jdk-headless maven mysql-server python3-venv python3-pip fonts-liberation curl unzip
+  openjdk-17-jdk-headless maven mysql-server python3-venv python3-pip fonts-liberation curl unzip jq
 
 # MySQL listens on localhost only (the Ubuntu default), so the lab password never leaves the server.
 sudo systemctl enable --now mysql
